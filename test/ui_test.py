@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     for vw, label in [((1280, 900), "desktop"), ((390, 844), "telefono")]:
         pg = b.new_page(viewport={"width": vw[0], "height": vw[1]})
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.goto(URL); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(4000)
+        pg.goto(URL); pg.evaluate("localStorage.clear(); localStorage.setItem('bio-lang', 'it')"); pg.reload(); pg.wait_for_timeout(4000)
         ftp = lambda: num(pg.inner_text("#pw"))                    # soglia in W/kg
         ftpw = lambda: num(pg.inner_text("#wkg"))                  # soglia in W
         spr = lambda: num(pg.inner_text("#ftp").split("W")[0])     # sprint in W
@@ -93,9 +93,11 @@ with sync_playwright() as pw:
         setv("sh", 760); setv("setback", 40); code = pg.input_value("#ccode"); reset(); pg.fill("#cin", code); pg.click("#cimp button"); pg.wait_for_timeout(500)
         ok("codice atleta: riapre sella e arretramento in mm", pg.input_value("#s-sh") == "760" and pg.input_value("#s-setback") == "40", pg.input_value("#s-sh") + " " + pg.input_value("#s-setback"))
         # migrazione da salvataggi con la sella in × cavallo
-        pg.evaluate("localStorage.clear(); localStorage.setItem('bio-cicl3', JSON.stringify({h:178,ins:84,mass:70,ratio:1.15,crank:170,saddle:0.89,trunk:45,sta:74,thigh:19,mito:6,slow:50,age:35,vo2:50,cad:95}))")
+        pg.evaluate("localStorage.clear(); localStorage.setItem('bio-lang', 'it'); localStorage.setItem('bio-cicl3', JSON.stringify({h:178,ins:84,mass:70,ratio:1.15,crank:170,saddle:0.89,trunk:45,sta:74,thigh:19,mito:6,slow:50,age:35,vo2:50,cad:95}))")
         pg.goto(URL); pg.wait_for_timeout(4000)
         ok("migrazione: sella 0,89 × 84 a 74° → circa 750 mm e 56 mm", abs(float(pg.input_value("#s-sh")) - 750) <= 2 and abs(float(pg.input_value("#s-setback")) - 56) <= 2, pg.input_value("#s-sh") + " " + pg.input_value("#s-setback"))
+        pg.click(".langsel [data-lang=en]"); pg.wait_for_timeout(500); en = pg.inner_text("h1"); pg.click(".langsel [data-lang=es]"); pg.wait_for_timeout(500); es = pg.inner_text("h1"); pg.click(".langsel [data-lang=ca]"); pg.wait_for_timeout(500); ca = pg.inner_text("h1"); pg.click(".langsel [data-lang=it]"); pg.wait_for_timeout(500)
+        ok("lingue EN, ES, CA e ritorno in italiano", "Biomechanics" in en and "Banco biomecánico" in es and "Banc biomecànic" in ca and "Banco biomeccanico" in pg.inner_text("h1"), f"{en} | {es} | {ca}")
         ok("nessun errore JavaScript in tutta la prova", not errs, errs)
         pg.close()
     b.close()

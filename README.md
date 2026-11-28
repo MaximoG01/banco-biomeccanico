@@ -64,6 +64,7 @@ Dettagli completi nella pagina **Teoria e modello** (`teoria.html`).
 - **Curva di potenza** da 1 s a 60 min (modello omni-dominio) con i percentili di 372 ciclisti di GoldenCheetah OpenData (`test/gc_*.py`).
 - **Bici reale:** misure di bike fit in mm (altezza sella, arretramento della punta, telaio, attacco, manubrio con reach e drop, posizione delle mani); il busto si calcola dalla bici; il pulsante **Trova l'assetto più efficiente** cerca sella, arretramento, pedivella e tacchetta entro i limiti di bike fit (`test/bikefit-ottimo.js`).
 - **I tuoi dati:** dalla soglia e dallo sprint misurati il banco ricava intervalli compatibili di fibre lente, mitocondri e VO₂max.
+- **Lingue:** italiano, español, English, català (selettore in alto; la pagina Teoria è in italiano).
 - **Test della pagina:** `test/ui_test.py` (Playwright, 35 controlli su desktop e telefono).
 
 ### Limiti noti

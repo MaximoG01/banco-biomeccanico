@@ -33,7 +33,8 @@ Prima di ogni passo dire in una riga cosa si fa; alla fine dire cosa è sicuro, 
 ## File (dal 28/11/2026 la versione di riferimento è quella GitHub)
 - `index.html`: pagina completa, contiene il nucleo di calcolo `const MODEL = (() => {…})()` (usato anche dai test in Node tramite `test/load-model.js`). Si modifica direttamente: non c'è più un passo di costruzione.
 - `bike3d.js`: ciclista e bici in 3D (Three.js 0.160 da jsDelivr).
-- `teoria.html`: teoria, metodo, validazione, bibliografia.
+- `teoria.html`: teoria, metodo, validazione, bibliografia (solo in italiano).
+- `i18n.js`: lingue IT/ES/EN/CA della pagina principale. Dizionario di frasi e di modelli con numeri ({}), applicato anche ai testi creati dopo dai calcoli (MutationObserver). Un testo nuovo in italiano va aggiunto qui, altrimenti resta in italiano. Lingua salvata in localStorage `bio-lang`, altrimenti quella del browser.
 - `test/`: test del modello in Node (profili-pro, taratura, sprint-validazione, bikefit-ottimo, allena, …), analisi Python (DoWhy, GoldenCheetah, OpenSim), e `test/ui_test.py`: test Playwright della pagina (35 controlli, desktop e telefono). Per lanciarlo: `python -m http.server 8765 --bind 127.0.0.1` nella cartella del progetto, poi `.venv/Scripts/python test/ui_test.py` (Chrome in `C:/Program Files/Google/Chrome/Application/chrome.exe`, oppure passare il percorso come secondo argomento).
 - `archivio-v05/`: la v0.5 costruita nella chat di claude.ai (`template.html`, `model.js`, `fulltest2.py`), conservata solo come riferimento. Il suo modello è più vecchio: le sue funzioni utili sono state portate in `index.html`.
 - `SPECS.md`, `OBIETTIVI.md`: specifiche e obiettivi.
@@ -57,7 +58,7 @@ Prima di ogni passo dire in una riga cosa si fa; alla fine dire cosa è sicuro, 
 
 ## Stato (28/11/2026)
 - **Unione fatta** (su richiesta di Jean): le funzioni della v0.5 (misure bici in mm, mani e drop, LeMond, guida alle misure, calibrazione sui dati) sono nella versione GitHub, sul modello validato e con il 3D. Il confronto A/B resta quello della pagina ("Fissa A", poi B = assetto attuale). La v0.5 è in `archivio-v05/`.
-- **Test**: `test/ui_test.py` 35/35; test del modello in Node invariati (profili 5/5).
+- **Lingue** IT/ES/EN/CA sulla pagina principale (i18n.js). **Test**: `test/ui_test.py` 36/36; test del modello in Node invariati (profili 5/5).
 - **Prova con i dati di Jean** sul modello attuale (corpo predefinito: 178 cm, cavallo 84, 72 kg, coscia 55 cm, NON sono le sue misure; FTP 273, sprint 1356 in piedi): fibre lente 10–30%; con così poche fibre lente la soglia si raggiunge solo con VO2max 81–90, e con mitocondri 4,5% non si raggiunge (limite muscolare). Il risultato non è credibile finché mancano le sue misure vere: è la prova che la coscia e la massa contano.
 - **Stimato, non misurato**: ossa ischiatiche 150 mm dietro la punta, braccio e busto da Winter, fattore in piedi 1,03–1,07, costanti della soglia, parametri dei singoli muscoli.
 - **Non funziona ancora bene**: vasti troppo carichi (55% contro 32% in OpenSim); ischiocrurali, retto femorale e tibiale nel verso sbagliato con la cadenza; sprint in piedi non meccanicistico.
@@ -67,7 +68,7 @@ Prima di ogni passo dire in una riga cosa si fa; alla fine dire cosa è sicuro, 
 2. Gruppi muscolari in più (capo breve del bicipite femorale, grande adduttore) per vasti e ischiocrurali.
 3. Sprint in piedi calcolato davvero: peso del corpo, trazione delle braccia.
 4. Caricamento di file FIT/CSV nel browser per la curva di potenza personale.
-5. Lingue ES/EN/CA/IT.
+5. Lingue: fatte per la pagina principale (i18n.js); manca teoria.html. Traduzioni ES/CA da rileggere da chi conosce il lessico ciclistico. Numeri sempre con la virgola.
 6. Fase 3: potenziale in base al volume di allenamento, grafo causale e DoWhy su GoldenCheetah.
 
 Domanda aperta per Jean: un preset "Pro da grandi giri" (fibre lente 70–80%, mitocondri 9–10%)?
