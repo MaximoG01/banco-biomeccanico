@@ -47,7 +47,16 @@ for g, ms in GROUP.items():
     print(f"  attivazione {g:5s}: errore {100 * np.mean(er):3.0f}% · forma r {np.mean(rr):.2f}")
 # coefficienti finali su tutti i 16 ciclisti, per la pagina
 res = {"muscles": muscles, "T": {p: round(T[p], 2) for p in riders}, "act": {}, "mom": {}, "share": {m: round(float(np.mean([SH[p][m] for p in riders])), 2) for m in muscles}}
-for m in muscles: co = affine(riders, {p: A[p][m] for p in riders}); res["act"][m] = {"a": (co[0] * 1000).round().astype(int).tolist(), "b": (co[1] * 1e5).round().astype(int).tolist()}
+# variabilità tra ciclisti spiegata (verifica "lascia fuori uno", test/variabilita_opensim.py): gluteo ← angolo del ginocchio in basso, ischiocrurali ← angolo medio dell'anca
+COV = {"glmax1": "knee", "glmax2": "knee", "glmax3": "knee", "bflh140": "hip", "semimem": "hip", "semiten": "hip"}
+XV = {p: {"knee": float(np.min(OS[p]["series"]["knee"])), "hip": float(np.mean(OS[p]["series"]["hip"]))} for p in riders}
+res["xrange"] = {k: [round(min(XV[p][k] for p in riders), 1), round(max(XV[p][k] for p in riders), 1)] for k in ("knee", "hip")}
+for m in muscles:
+    if m in COV:
+        k = COV[m]; Z = np.array([[1, T[p], XV[p][k]] for p in riders]); co = np.linalg.lstsq(Z, np.array([A[p][m] for p in riders]), rcond=None)[0]
+        res["act"][m] = {"a": (co[0] * 1000).round().astype(int).tolist(), "b": (co[1] * 1e5).round().astype(int).tolist(), "c": (co[2] * 1e5).round().astype(int).tolist(), "x": k}
+    else:
+        co = affine(riders, {p: A[p][m] for p in riders}); res["act"][m] = {"a": (co[0] * 1000).round().astype(int).tolist(), "b": (co[1] * 1e5).round().astype(int).tolist()}
 for j in ("hip", "knee", "ankle"): co = affine(riders, {p: M[p][j] for p in riders}); res["mom"][j] = {"a": co[0].round(2).tolist(), "b": co[1].round(4).tolist()}
 json.dump(res, open(out, "w", encoding="utf-8"), separators=(",", ":"))
 print("quote del lavoro (16 ciclisti):", " · ".join(f"{m} {v:.1f}%" for m, v in sorted(res["share"].items(), key=lambda kv: -kv[1])[:12]))

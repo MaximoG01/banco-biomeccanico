@@ -1,0 +1,151 @@
+{
+ "X": {
+  "P01": {
+   "cadenza": 77.57660869610261,
+   "ginocchio in basso": 39.09,
+   "anca media": 70.83905908096281,
+   "caviglia (escursione)": 27.2
+  },
+  "P02": {
+   "cadenza": 80.1827909229718,
+   "ginocchio in basso": 28.79,
+   "anca media": 52.450446247464505,
+   "caviglia (escursione)": 33.71
+  },
+  "P03": {
+   "cadenza": 83.91784498213158,
+   "ginocchio in basso": 43.69,
+   "anca media": 36.19326963906582,
+   "caviglia (escursione)": 21.04
+  },
+  "P04": {
+   "cadenza": 93.6686058834513,
+   "ginocchio in basso": 34.25,
+   "anca media": 56.78722090261282,
+   "caviglia (escursione)": 25.46
+  },
+  "P05": {
+   "cadenza": 81.80178705624937,
+   "ginocchio in basso": 29.43,
+   "anca media": 64.06261954261954,
+   "caviglia (escursione)": 29.93
+  },
+  "P06": {
+   "cadenza": 89.23740636456246,
+   "ginocchio in basso": 27.96,
+   "anca media": 70.56684759916492,
+   "caviglia (escursione)": 11.97
+  },
+  "P07": {
+   "cadenza": 93.29667148478327,
+   "ginocchio in basso": 26.58,
+   "anca media": 64.01147268408552,
+   "caviglia (escursione)": 27.45
+  },
+  "P08": {
+   "cadenza": 91.45549914837429,
+   "ginocchio in basso": 35.3,
+   "anca media": 53.849689578713964,
+   "caviglia (escursione)": 20.3
+  },
+  "P09": {
+   "cadenza": 76.51768896494332,
+   "ginocchio in basso": 32.65,
+   "anca media": 62.680330097087385,
+   "caviglia (escursione)": 27.22
+  },
+  "P10": {
+   "cadenza": 85.95107385338376,
+   "ginocchio in basso": 34.6,
+   "anca media": 58.51095032397408,
+   "caviglia (escursione)": 18.880000000000003
+  },
+  "P11": {
+   "cadenza": 77.8649231824324,
+   "ginocchio in basso": 42.42,
+   "anca media": 59.12468559837728,
+   "caviglia (escursione)": 18.16
+  },
+  "P12": {
+   "cadenza": 80.85020757328199,
+   "ginocchio in basso": 30.61,
+   "anca media": 56.86705882352941,
+   "caviglia (escursione)": 10.47
+  },
+  "P13": {
+   "cadenza": 84.401582685476,
+   "ginocchio in basso": 19.32,
+   "anca media": 62.28119825708061,
+   "caviglia (escursione)": 39.19
+  },
+  "P14": {
+   "cadenza": 88.34944677249736,
+   "ginocchio in basso": 37.54,
+   "anca media": 57.852570194384455,
+   "caviglia (escursione)": 27.88
+  },
+  "P15": {
+   "cadenza": 86.27095373628946,
+   "ginocchio in basso": 36.21,
+   "anca media": 68.02560975609757,
+   "caviglia (escursione)": 12.14
+  },
+  "P16": {
+   "cadenza": 90.05044141421156,
+   "ginocchio in basso": 33.94,
+   "anca media": 75.74259079903149,
+   "caviglia (escursione)": 24.67
+  }
+ },
+ "res": {
+  "glut": {
+   "base": 0.51,
+   "covs": [
+    "ginocchio in basso"
+   ],
+   "err": 0.404
+  },
+  "hams": {
+   "base": 0.711,
+   "covs": [
+    "anca media"
+   ],
+   "err": 0.57
+  },
+  "vast": {
+   "base": 0.605,
+   "covs": [],
+   "err": 0.605
+  },
+  "rf": {
+   "base": 0.671,
+   "covs": [],
+   "err": 0.671
+  },
+  "ilio": {
+   "base": 0.297,
+   "covs": [],
+   "err": 0.297
+  },
+  "sart": {
+   "base": 0.332,
+   "covs": [],
+   "err": 0.332
+  },
+  "gast": {
+   "base": 0.364,
+   "covs": [],
+   "err": 0.364
+  },
+  "sol": {
+   "base": 0.556,
+   "covs": [],
+   "err": 0.556
+  },
+  "ta": {
+   "base": 0.419,
+   "covs": [],
+   "err": 0.419
+  }
+ }
+}
