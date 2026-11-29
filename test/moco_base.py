@@ -1,7 +1,7 @@
 """Base Moco (Clancy et al. 2023, gold standard): i 40 muscoli della gamba destra in 72 punti del giro (0° = punto morto superiore).
 Per ciclista (1–6), carico (10/30/50) e cadenza (60–120 rpm): angoli di anca, ginocchio e caviglia; per ogni muscolo attivazione,
 lunghezza normalizzata delle fibre, forza delle fibre, potenza meccanica (forza × velocità di accorciamento) e costo metabolico (probe di Moco).
-Forza delle fibre dai parametri del modello scalato (Millard 2012: F0, l0, pennazione): F = F0 · (a · fl · fv + fpe), curve standard di Hill.
+Forza delle fibre dai parametri del modello scalato (F0, l0, vmax): F = F0 · (a · fl · fv + fpe), curve di DeGroote e Fregly 2016 come in Moco.
 Totali: potenza meccanica netta dei muscoli, costo metabolico (TOTAL, con il basale) ed efficienza lorda = lavoro / energia.
 Uso: python -I test/moco_base.py <cartella SimulationData> <uscita.json>"""
 import sys, os, re, glob, json
@@ -24,10 +24,14 @@ def params(osim):
         g = lambda tag, dflt=None: float(re.search(rf"<{tag}>\s*([0-9.eE+-]+)\s*</{tag}>", m.group(2)).group(1)) if re.search(rf"<{tag}>", m.group(2)) else dflt
         P[m.group(1)] = {"F0": g("max_isometric_force"), "l0": g("optimal_fiber_length"), "lts": g("tendon_slack_length"), "a0": g("pennation_angle_at_optimal", 0.0), "vmax": g("max_contraction_velocity", 10.0)}
     mass = sum(float(x) for x in re.findall(r"<mass>\s*([0-9.eE+-]+)\s*</mass>", s)); return P, mass
-fl = lambda l: np.exp(-((l - 1) / 0.45) ** 2)                                   # forza-lunghezza attiva
-fpe = lambda l: np.where(l > 1, (np.exp(4 * (l - 1) / 0.6) - 1) / (np.exp(4) - 1), 0)   # passiva (0,6 di deformazione → F0)
-def fv(v):                                                                      # v = velocità di allungamento / (vmax·l0); negativa = accorciamento
-    return np.where(v < 0, (1 + v) / (1 - v / 0.25), 1.8 - 0.8 * (1 + v) / (1 + 7.56 * v / 0.25)).clip(0, 1.8)
+# curve muscolari di DeGroote e Fregly 2016, come in Moco (Clancy: ModOpReplaceMusclesWithDeGrooteFregly2016, larghezza della curva attiva ×1,5)
+B1 = [(0.8150671134243542, 1.055033428970575, 0.162384573599574, 0.063303448465465), (0.433004984392647, 0.716775413397760, -0.029947116970696, 0.200356847296188), (0.1, 1.0, 0.353553390593274, 0.0)]
+def fl(l):                                                                       # forza-lunghezza attiva (somma di 3 gaussiane), allargata ×1,5 attorno a l = 1
+    l = (l - 1) / 1.5 + 1; return sum(b1 * np.exp(-0.5 * (l - b2) ** 2 / (b3 + b4 * l) ** 2) for b1, b2, b3, b4 in B1)
+fpe = lambda l: np.clip((np.exp(4 * (l - 1) / 0.6) - 1) / (np.exp(4) - 1), 0, None)   # passiva (kPE = 4, deformazione 0,6)
+def fv(v):                                                                        # v = velocità di allungamento / (vmax·l0); negativa = accorciamento
+    d1, d2, d3, d4 = -0.3211346127989808, -8.149, -0.374, 0.8825327733249912
+    x = d2 * v + d3; return d1 * np.log(x + np.sqrt(x * x + 1)) + d4
 res = {"cad": CADS, "loads": LOADS, "riders": {}}
 for pdir in sorted(glob.glob(os.path.join(root, "Participant_*"))):
     pid = os.path.basename(pdir).split("_")[1]; osim = glob.glob(os.path.join(pdir, "Scaled_model", "*.osim"))[0]; P, mass = params(osim)
