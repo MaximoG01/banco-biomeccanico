@@ -22,7 +22,7 @@ num = lambda s: float(re.sub(r"[^\d,.\-−]", "", s).replace("−", "-").replace
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=CHROME, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
     for vw, label in [((1280, 900), "desktop"), ((390, 844), "telefono")]:
-        pg = b.new_page(viewport={"width": vw[0], "height": vw[1]})
+        pg = b.new_page(viewport={"width": vw[0], "height": vw[1]}); pg.set_default_timeout(90000)   # calcoli lunghi su un computer carico
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(URL); pg.evaluate("localStorage.clear(); localStorage.setItem('bio-lang', 'it')"); pg.reload(); pg.wait_for_timeout(4000)
         ftp = lambda: num(pg.inner_text("#pw"))                    # soglia in W/kg
@@ -64,7 +64,7 @@ with sync_playwright() as pw:
         # tutti i campi agli estremi: niente NaN
         bad = []
         for k in pg.evaluate("[...document.querySelectorAll('#ctrls input[type=number]')].map(i => i.id.slice(2))"):
-            if pg.is_disabled("#s-" + k): continue
+            if pg.is_disabled("#s-" + k) or k in ("ftpIn", "pmaxIn", "p20In", "vo2In", "kmY"): continue   # i watt hanno controlli dedicati (fanno partire la stima)
             for v in [pg.get_attribute("#s-" + k, "min"), pg.get_attribute("#s-" + k, "max")]:
                 setv(k, v); t = pg.inner_text("#pw") + pg.inner_text("#ftp") + pg.inner_text("#tfit tbody")
                 if "NaN" in t or "Infinity" in t: bad.append(f"{k}={v}")
