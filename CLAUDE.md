@@ -15,7 +15,8 @@ Aggiornalo alla fine di ogni sessione di lavoro, sezione "Stato", così si può 
 - Un dato che sembra anomalo si segnala e si chiede, non si scarta.
 - Nelle analisi potenza-cadenza si escludono i dati senza cadenza. Il 1375 W del 28/05/2021 è vero ma senza cadenza, quindi escluso. Sprint di riferimento: 1356 W del 13/07/2026 (in piedi, partenza quasi da fermo, picco 1412 W a 99–109 rpm).
 - I suoi sprint da ~1350 W sono in piedi: non confrontarli con lo sprint da seduto del modello senza dirlo. Negli studi in piedi si fa il 3–7% in più.
-- Altri dati di Jean: ora 274 W (16/05/2026), FTP circa 273 W. Circonferenza della coscia, VO2max reale ed età precisa non ancora forniti.
+- Altri dati di Jean: ora 274 W (16/05/2026), FTP circa 273 W. Misure (29/11/2026): altezza 174 cm, cavallo 82,5 cm, massa 73 kg, età 38 anni, circonferenza coscia 58 cm. VO2max reale non ancora fornito.
+- Riferimento per muscoli e correzioni del modello: sempre OpenSim e lo studio di Clancy 2023 (EMG e cinematica) — deciso da Jean il 29/11/2026.
 - Licenza Strava API (dall'11/11/2024): i dati si mostrano solo all'utente stesso; vietato usarli per addestrare modelli di IA/ML. I modelli di popolazione si addestrano su GoldenCheetah OpenData.
 - Dati sanitari (GDPR art. 9): finché i calcoli restano nel browser non si conserva nulla.
 - Niente marchi, livree o loghi reali: solo loghi caricati dall'utente. (Le geometrie pubblicate dei telai, es. Canyon, sono dati tecnici, non loghi.)
@@ -54,12 +55,21 @@ Prima di ogni passo dire in una riga cosa si fa; alla fine dire cosa è sicuro, 
 - **Curva di potenza** 1 s – 60 min: modello omni-dominio (Puchowicz 2020), percentili di 372 ciclisti GoldenCheetah; W′ dalla popolazione (poco prevedibile, R² 0,12).
 - **Validazione su Clancy 2023**: coppia sul pedale nei 5 ciclisti di test errore 20%, forma r 0,98–0,99, ginocchio 3,2° RMS; DoWhy sulla cadenza: 5 muscoli su 8 nel verso giusto.
 - **Bike fit**: "Trova l'assetto più efficiente" cerca altezza sella e arretramento (mm), pedivella e tacchetta entro i limiti (ginocchio in basso 30–40°, in alto ≤122°, anca ≥45°, caviglia 15–35°, ginocchio sul pedale ±2 cm, pedivella 19–21% della gamba) e ricalcola attacco e spessori per mantenere il busto. Più pulsante "Sella da formula LeMond" e guida alle misure.
+- **FTP nota** (campo "La tua FTP" nella pagina): il VO₂max si ricava dalla FTP (SPECS §2) e si ricalcola solo se cambiano FTP, corpo, fisiologia o cadenza, non la bici; con FTP 0 la soglia si stima dal VO₂max.
+- **File** ("Carica i tuoi file"): FIT (anche .gz), CSV secondo per secondo, activities.csv di Strava, letti nel browser → curva personale (1 s–60 min), valori per la calibrazione, volume (solo se ≥ 4 settimane); picchi oltre 2500 W segnalati, non scartati. Km anche al mese e all'anno.
 - **Allenamento e potenziale** (GoldenCheetah, 802 anni-atleta di 307 uomini): percentile della propria curva al proprio volume (ore o km/settimana, 25 km/h) e valore atteso con più ore dentro lo stesso ciclista: raddoppiando le ore 20 min +0,33 W/kg (0,26–0,41), 5 min +0,41, 1 min +0,55, 5 s +0,73. È un'associazione, non un esperimento.
 - **Calibrazione sui dati dell'atleta** ("I tuoi dati"): se mancano, FTP = 0,905 × migliori 20 min (0,86–0,95) e VO₂max = 10,8 × W/kg dei 5 min + 7 (ACSM, ±10%); fibre lente dallo sprint (da seduto del modello entro ±5%; sprint in piedi ÷ 1,03–1,07); con VO2max misurato i mitocondri dalla soglia (±5%); senza, il VO2max necessario per mitocondri 4,5/6/7,5/9% (non separabili); se la soglia non si raggiunge lo dice. Si mostrano sempre intervalli.
   - Sprint dichiarato: in piedi (÷ 1,03–1,07), da seduto, "non so" (÷ 1,00–1,07); si mostrano anche le fibre dell'altro caso. Fibre lente come intervallo + profilo indicativo (veloce < 40%, mista 40–60%, endurance > 60%, o "tra" due). Con VO₂max noto il risultato principale è la frazione sostenibile del VO₂max (soglia ÷ potenza al VO₂max); "capacità aerobica del muscolo" (ex densità mitocondriale, chiave `mito`) è l'indice che riassume mitocondri, capillari, lattato, calcolato su tutte le fibre compatibili. Deciso con Jean il 29/11/2026.
   - Lo sprint del modello è sempre da seduto: in pagina si scrive "da seduto" con la stima in piedi (×1,03–1,07).
 
-## Stato (29/11/2026)
+## Stato (29/11/2026, sera)
+- **Test fissato prima con le misure di Jean** (`test/jean-test.js`, resto predefinito): sprint da seduto 1141 W contro 1267–1317 attesi (−10,0%, al limite: passa); soglia 238 W contro 273 (−12,9%: fuori) perché il VO2max predefinito è 50; con VO2max 55–62 rientra. Calibrazione: fibre lente 20–40% (in piedi); il quadro coerente è fibre ~40% e VO2max ~56–63 (con fibre 20% servirebbe VO2max 77–90 e frazione 61–72%). Serve un VO2max misurato.
+- **Tipo di allenamento** (`test/gc_intensita.py`, 532 anni-atleta): con le sole CP aggiornate, il tempo sopra soglia (L5+) non ha effetto robusto sui 20 min (−0,05 W/kg per +10 punti); L4 +0,14 (0,01–0,32), debole. Robusto solo il volume.
+- **DoWhy sul potenziale** (`test/gc_dowhy.py`): raddoppio ore +0,42 W/kg sui 20 min dentro lo stesso ciclista; regge a placebo, causa casuale, sottocampione; un confondente nascosto di 0,2 DS lo annulla (0,1 → +0,21).
+- **Muscoli in più** (`test/muscoli-extra.js`, bicipite capo breve + grande adduttore): vasti 55 → 48%, sprint più vicino agli studi (scarto medio 1,6 → 0,75 DS) ma Tmax 301 contro 266, coppia Clancy nel test 20 → 24% e fasi peggiori: NON adottati.
+- **Fasi muscolari riviste con Jean**: ischiocrurali, gluteo, tibiale e retto femorale vanno "come OpenSim" (il modello è in ritardo di 30–90°); in risalita "tira un poco" (i pedali di Clancy, a 111 W medi, danno −16 N·m). Ritaratura dei pesi di sforzo (`node test/allena.js 300`): test coppia 20 → 14%, fasi r medio 0,52 → 0,61, vasti 31% (OpenSim 32%), MA soglia −20% (profili tutti bassi) e ischiocrurali 0% del lavoro: NON adottata. Prossimo passo: ritarare insieme pesi muscolari e le 5 costanti della soglia, con la quota di lavoro per muscolo di OpenSim nell'obiettivo.
+
+## Stato precedente (29/11/2026)
 - **Unione fatta** (su richiesta di Jean): le funzioni della v0.5 (misure bici in mm, mani e drop, LeMond, guida alle misure, calibrazione sui dati) sono nella versione GitHub, sul modello validato e con il 3D. Il confronto A/B resta quello della pagina ("Fissa A", poi B = assetto attuale). La v0.5 è in `archivio-v05/`.
 - **Lingue** IT/ES/EN/CA sulla pagina principale (i18n.js, controllo automatico: nessun testo resta in italiano) e sulla teoria (teoria-en/es/ca.html). **Test**: `test/ui_test.py` (vedi sotto per il numero di controlli); test del modello in Node invariati (profili 5/5).
 - **Nuovo (29/11)**: pannello "Allenamento e potenziale" (GoldenCheetah) e stime di VO₂max (5 min) e FTP (20 min) nella calibrazione; nella teoria la sezione "Volume di allenamento e potenziale" e le fonti ACSM e Coggan.
@@ -68,10 +78,10 @@ Prima di ogni passo dire in una riga cosa si fa; alla fine dire cosa è sicuro, 
 - **Non funziona ancora bene**: vasti troppo carichi (55% contro 32% in OpenSim); ischiocrurali, retto femorale e tibiale nel verso sbagliato con la cadenza; sprint in piedi non meccanicistico.
 
 ## Prossimi passi
-1. Misure vere di Jean (altezza, cavallo, massa, età, circonferenza della coscia) e calibrazione. Test fissato prima: senza ritoccare altro, il banco deve stare entro ±10% dei suoi watt (sprint da seduto stimato dai 1356 W in piedi; ora 273 W).
-2. Gruppi muscolari in più (capo breve del bicipite femorale, grande adduttore) per vasti e ischiocrurali.
+1. Fatto il test con le misure di Jean (vedi Stato). Manca il VO2max misurato per chiudere il test sulla soglia.
+2. Ritaratura congiunta pesi di sforzo + costanti della soglia sulle fasi e quote di lavoro di OpenSim (Clancy); poi rivalutare i gruppi in più con bracci di leva da OpenSim/Arnold 2010.
 3. Sprint in piedi calcolato davvero: peso del corpo, trazione delle braccia.
-4. Caricamento di file FIT/CSV nel browser per la curva di potenza personale.
+4. Fatto: caricamento FIT/CSV nel browser.
 5. Lingue: fatte (pagina principale e teoria). Traduzioni ES/CA da rileggere da chi conosce il lessico ciclistico. Numeri sempre con la virgola, in tutte le lingue.
 6. Fase 3: prima versione del potenziale fatta (volume → curva, dentro lo stesso ciclista). Mancano: tipo di allenamento (intensità), donne, grafo causale e DoWhy su GoldenCheetah.
 

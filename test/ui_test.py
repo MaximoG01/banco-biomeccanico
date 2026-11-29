@@ -3,7 +3,14 @@ interfaccia, direzione degli effetti, misure della bici in mm, A/B, assetto più
 Uso: python -m http.server 8765 --bind 127.0.0.1   (nella cartella del progetto, in un altro terminale)
      python test/ui_test.py [url] [percorso di chrome]
 """
-import sys, re
+import sys, re, os, struct, tempfile
+def make_fit(path):  # FIT sintetico: 1200 s a 300 W con 10 s a 900 W (atteso: 1 s 900, 5 min 320, 20 min 305 W), 10 m/s
+    t0 = 1000000000; recs = []
+    for i in range(1200):
+        recs.append(b"\x00" + struct.pack("<IHI", t0 + i, 900 if 100 <= i < 110 else 300, i * 1000))
+    d = b"\x40\x00\x00" + struct.pack("<HB", 20, 3) + bytes([253, 4, 0x86, 7, 2, 0x84, 5, 4, 0x86]) + b"".join(recs)
+    d += b"\x41\x00\x00" + struct.pack("<HB", 18, 4) + bytes([5, 1, 0x00, 8, 4, 0x86, 9, 4, 0x86, 2, 4, 0x86]) + b"\x01" + struct.pack("<BIII", 2, 1200000, 1200000, t0)
+    open(path, "wb").write(struct.pack("<BBHI4sH", 14, 0x10, 2132, len(d), b".FIT", 0) + d + b"\x00\x00")
 from playwright.sync_api import sync_playwright
 sys.stdout.reconfigure(encoding="utf-8")
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8765/index.html"
@@ -97,6 +104,22 @@ with sync_playwright() as pw:
         pg.evaluate("localStorage.clear(); localStorage.setItem('bio-lang', 'it'); localStorage.setItem('bio-cicl3', JSON.stringify({h:178,ins:84,mass:70,ratio:1.15,crank:170,saddle:0.89,trunk:45,sta:74,thigh:19,mito:6,slow:50,age:35,vo2:50,cad:95}))")
         pg.goto(URL); pg.wait_for_timeout(4000)
         ok("migrazione: sella 0,89 × 84 a 74° → circa 750 mm e 56 mm", abs(float(pg.input_value("#s-sh")) - 750) <= 2 and abs(float(pg.input_value("#s-setback")) - 56) <= 2, pg.input_value("#s-sh") + " " + pg.input_value("#s-setback"))
+        # FTP nota → VO2max ricavato; la bici poi sposta la soglia
+        setv("ftpIn", 273); pg.wait_for_timeout(300)
+        ok("FTP nota 273 W → soglia 273 W e VO₂max ricavato (campo bloccato)", abs(ftpw() - 273) <= 3 and pg.is_disabled("#s-vo2") and "stimato" in pg.inner_text("#o-vo2"), f"{ftpw()} W, VO₂max {pg.input_value('#s-vo2')}")
+        setv("sh", 772); f2 = ftpw(); setv("sh", 742)
+        ok("con la FTP nota la bici sposta ancora la soglia (VO₂max fisso)", abs(f2 - 273) > 1, f"sella +30 mm → {f2} W")
+        setv("ftpIn", 0); ok("FTP 0 → VO₂max di nuovo modificabile", not pg.is_disabled("#s-vo2"))
+        # file: FIT sintetico e activities.csv di Strava
+        tmp = tempfile.mkdtemp(); fit = os.path.join(tmp, "prova.fit"); make_fit(fit)
+        pg.set_input_files("#ffile", fit); pg.wait_for_function("() => /Curva di potenza personale|Non letti/.test(document.querySelector('#fres').textContent)", timeout=30000)
+        ok("file FIT: curva personale (1 s 900, 5 min 320, 20 min 305 W)", pg.input_value("#m-pmax") == "900" and pg.input_value("#m-p5") == "320" and pg.input_value("#m-p20") == "305", pg.inner_text("#fres")[:200].replace("\n", " | "))
+        csv = os.path.join(tmp, "activities.csv")
+        open(csv, "w", encoding="utf-8").write('Activity ID,Activity Date,Activity Name,Activity Type,Elapsed Time,Distance,Moving Time\n' + "\n".join(f'{i},"Nov {1 + 2 * i}, 2026, 9:00:00 AM",Giro,Ride,7300,{50 + i},7200' for i in range(15)) + '\n99,"Nov 2, 2026, 9:00:00 AM",Corsa,Run,3000,10,3000\n')
+        pg.set_input_files("#ffile", csv); pg.wait_for_function("() => /Volume/.test(document.querySelector('#fres').textContent)", timeout=30000)
+        ok("activities.csv di Strava: volume dalle sole uscite in bici", "15 uscite" in pg.inner_text("#fres") and pg.input_value("#v-h") != "", pg.inner_text("#fres")[:160].replace("\n", " | "))
+        for k in ("m-pmax", "m-p5", "m-p20"): pg.fill("#" + k, "")
+        pg.evaluate("localStorage.removeItem('bio-rec')"); pg.reload(); pg.wait_for_timeout(4000); pg.evaluate("document.querySelectorAll('details.adv').forEach(d => d.open = true)")
         # allenamento e potenziale (GoldenCheetah)
         rows = pg.eval_on_selector_all("#vtab tbody tr", "t => t.map(r => [...r.cells].map(c => c.textContent))")
         ok("allenamento: 4 durate con percentile e mediana", len(rows) == 4 and all(r[2] and r[3] for r in rows), rows[:1])
@@ -105,6 +128,8 @@ with sync_playwright() as pw:
         ok("allenamento: raddoppiando le ore, 20 min +0,33 W/kg", "+0,33" in last[3], last[3])
         pg.fill("#v-km", "250"); pg.dispatch_event("#v-km", "change"); pg.wait_for_timeout(200)
         ok("allenamento: 250 km a settimana → 10 ore", pg.input_value("#v-h") == "10", pg.input_value("#v-h"))
+        pg.fill("#v-kmy", "6500"); pg.dispatch_event("#v-kmy", "change"); pg.wait_for_timeout(200)
+        ok("allenamento: 6500 km all'anno → 5 ore a settimana", pg.input_value("#v-h") == "5", pg.input_value("#v-h"))
         # valori mancanti: VO2max dai 5 minuti, soglia dai 20 minuti
         for k in ("m-ftp", "m-pmax", "m-vo2"): pg.fill("#" + k, "")
         pg.fill("#m-p5", "330"); pg.fill("#m-p20", "300"); pg.click("#calib"); pg.wait_for_function("() => !document.querySelector('#calib').disabled", timeout=180000); t = pg.inner_text("#cres")

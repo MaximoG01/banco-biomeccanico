@@ -1,6 +1,6 @@
 # Memo degli obiettivi — Banco biomeccanico ciclista
 
-28/11/2026 · Jean
+28/11/2026 · Jean · aggiornato il 29/11/2026
 
 Questo memo raccoglie **tutti** gli obiettivi dichiarati, anche quelli non ancora fattibili, con lo stato di fattibilità e cosa servirebbe. Le specifiche tecniche sono in SPECS.md.
 
@@ -21,11 +21,11 @@ Uno strumento che, partendo da ciò che un ciclista conosce (dati Garmin/Strava,
 | A1 | Inserire FTP, potenza massima, VO₂max (anche stimato) | ✅ | input manuale |
 | A2 | Inserire antropometria e misure bici standard con riferimenti chiari | ✅ | vedi SPECS §3 |
 | A3 | Ottimizzazione biomeccanica con confronto in watt | ✅ | il guadagno in watt dipende da un modello ancora da validare |
-| A4 | Stima dei valori mancanti (VO₂max, FTP) | 🟡 | equazioni pubblicate con errore noto; la potenza massima non è stimabile in modo affidabile |
-| A5 | Fibre lente e mitocondri del singolo atleta | 🟡 | solo come intervalli; con FTP, VO₂max, potenza massima e coscia si restringono ma non si determinano |
-| A6 | Potenziale in base al volume di allenamento | 🟡 | serve un modello su dati di molti ciclisti (GoldenCheetah OpenData) |
-| A7 | Indicazioni sul tipo di allenamento | 🟡 | generali e basate su evidenza; non personalizzate in senso medico |
-| A8 | Import automatico da Strava/Garmin | 🔴/🟠 | Strava vieta l'uso dei dati API per modelli IA/ML; Garmin richiede approvazione. Alternativa: caricamento dei propri file FIT/CSV nel browser ✅ |
+| A4 | Stima dei valori mancanti (VO₂max, FTP) | ✅ | FTP da 20 min (0,905 × P20, 0,86–0,95), VO₂max da 5 min (ACSM, ±10%), VO₂max ricavato dalla FTP nella pagina; la potenza massima non è stimabile in modo affidabile |
+| A5 | Fibre lente e capacità aerobica del singolo atleta | 🟡 | intervalli + profilo (veloce/mista/endurance); con VO₂max noto la frazione sostenibile; sprint in piedi/seduto dichiarato |
+| A6 | Potenziale in base al volume di allenamento | ✅ prima versione | GoldenCheetah: percentile al proprio volume e atteso con più ore (dentro lo stesso ciclista); DoWhy +0,42 W/kg sui 20 min per raddoppio delle ore |
+| A7 | Indicazioni sul tipo di allenamento | 🟡 | analisi fatta (zone di Coggan, GoldenCheetah): nessun effetto robusto dell'intensità con CP aggiornata, solo il volume; indicazioni generali, non mediche |
+| A8 | Import automatico da Strava/Garmin | ✅ alternativa | API vietate per IA/ML (Strava) o da approvare (Garmin); fatto il caricamento dei propri file FIT/CSV/activities.csv nel browser |
 
 ## Obiettivi di metodo
 
@@ -33,8 +33,8 @@ Uno strumento che, partendo da ciò che un ciclista conosce (dati Garmin/Strava,
 |---|---|---|
 | M1 | Modello muscolare e fisiologico corretto e testato | 🟡 in corso |
 | M2 | Ogni parametro con fonte o etichetta "stimato" | ✅ fatto per la versione attuale |
-| M3 | Calibrazione inversa (dai dati agli intervalli dei parametri) | 🟡 |
-| M4 | Grafo causale e DoWhy sul modello del potenziale | 🟡 fase 3 |
+| M3 | Calibrazione inversa (dai dati agli intervalli dei parametri) | ✅ |
+| M4 | Grafo causale e DoWhy sul modello del potenziale | 🟡 prima versione (test/gc_dowhy.py) |
 | M5 | Metodo riutilizzabile come skill generica per altri studi biomeccanici | 🟡 dopo M1–M3 |
 
 ## Obiettivi di prodotto
