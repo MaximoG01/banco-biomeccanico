@@ -583,7 +583,7 @@ if (renderer && window.BIO && host) {
       R.ms.forEach((m, q) => { const x = rig.muscles[j][q], [a0, a1] = att[m.id];
         const A = a0.isVector3 ? a0 : V(a0[0], a0[1], zl), B = a1.isVector3 ? a1 : V(a1[0], a1[1], zl);
         const Lm = orient(x.me, A, B); x.me.scale.set(x.r, Lm, x.r);
-        const act = Math.min(1, leg.mf[q].a / Math.max(R.al, 0.05)); x.me.material.opacity = 0.3 + 0.7 * act; x.me.material.emissiveIntensity = 0.1 + 0.9 * act; });
+        const act = Math.min(1, window.OSCG ? window.OSCG(q, leg.idx) : leg.mf[q].a / Math.max(R.al, 0.05)); x.me.material.opacity = 0.3 + 0.7 * act; x.me.material.emissiveIntensity = 0.1 + 0.9 * act; });   // attivazione copiata da OpenSim
     });
     rig.wheels.forEach(g => { g.rotation.z = -run / 0.335; });
     const P = R.P[i], fv = R.leg[i].f, fm = Math.hypot(fv[0], fv[1]), fmax = Math.max(...R.leg.map(l => Math.hypot(...l.f)), 1);
