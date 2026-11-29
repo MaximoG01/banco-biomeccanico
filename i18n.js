@@ -5,8 +5,8 @@
   // [italiano, english, español, català]
   const T = [
     ['Simulatore', 'Simulator', 'Simulador', 'Simulador'],
-    ['Teoria e modello', 'Theory and model (Italian)', 'Teoría y modelo (en italiano)', 'Teoria i model (en italià)'],
-    ['Teoria e modello →', 'Theory and model (Italian) →', 'Teoría y modelo (en italiano) →', 'Teoria i model (en italià) →'],
+    ['Teoria e modello', 'Theory and model', 'Teoría y modelo', 'Teoria i model'],
+    ['Teoria e modello →', 'Theory and model →', 'Teoría y modelo →', 'Teoria i model →'],
     ['Pagine', 'Pages', 'Páginas', 'Pàgines'],
     ['Banco biomeccanico: da dove nasce la tua soglia', 'Biomechanics bench: where your threshold comes from', 'Banco biomecánico: de dónde nace tu umbral', 'Banc biomecànic: d’on neix el teu llindar'],
     ['Dal corpo, dalla bici e dalla fisiologia alla tua soglia (FTP) in W/kg, con un modello muscolare della pedalata.', 'From your body, bike and physiology to your threshold (FTP) in W/kg, with a muscle model of pedalling.', 'Del cuerpo, la bici y la fisiología a tu umbral (FTP) en W/kg, con un modelo muscular del pedaleo.', 'Del cos, la bici i la fisiologia al teu llindar (FTP) en W/kg, amb un model muscular de la pedalada.'],
@@ -156,6 +156,43 @@
     ['Codice non valido: deve iniziare con cfg1-.', 'Invalid code: it must start with cfg1-.', 'Código no válido: debe empezar por cfg1-.', 'Codi no vàlid: ha de començar per cfg1-.'],
     ['Salvataggio non riuscito, riprova.', 'Saving failed, try again.', 'No se pudo guardar, inténtalo de nuevo.', 'No s’ha pogut desar, torna-ho a provar.'],
     ['L’assetto attuale è già il migliore che il modello trova.', 'The current setup is already the best the model finds.', 'La posición actual ya es la mejor que encuentra el modelo.', 'La posició actual ja és la millor que troba el model.'],
+    // allenamento e potenziale; valori mancanti stimati (5 e 20 minuti)
+    ['Allenamento e potenziale', 'Training and potential', 'Entrenamiento y potencial', 'Entrenament i potencial'],
+    ['Dai dati GoldenCheetah (802 anni-atleta di 307 ciclisti uomini): dove ti colloca il tuo volume di allenamento e quanto cambia, in media, la potenza dello stesso ciclista quando si allena di più. È un\'associazione osservata, non una promessa: conta anche come ti alleni.',
+     'From GoldenCheetah data (802 athlete-years from 307 male cyclists): where your training volume places you, and how much, on average, the same cyclist’s power changes when he trains more. It is an observed association, not a promise: how you train matters too.',
+     'Con datos de GoldenCheetah (802 años-atleta de 307 ciclistas hombres): dónde te sitúa tu volumen de entrenamiento y cuánto cambia, de media, la potencia del mismo ciclista cuando entrena más. Es una asociación observada, no una promesa: también cuenta cómo entrenas.',
+     'Amb dades de GoldenCheetah (802 anys-atleta de 307 ciclistes homes): on et situa el teu volum d’entrenament i quant canvia, de mitjana, la potència del mateix ciclista quan entrena més. És una associació observada, no una promesa: també compta com entrenes.'],
+    ['Ore in bici a settimana', 'Hours on the bike per week', 'Horas en bici por semana', 'Hores en bici per setmana'],
+    ['oppure km a settimana', 'or km per week', 'o km por semana', 'o km per setmana'],
+    ['Ore che potresti fare', 'Hours you could ride', 'Horas que podrías hacer', 'Hores que podries fer'],
+    ['Tu (W/kg)', 'You (W/kg)', 'Tú (W/kg)', 'Tu (W/kg)'],
+    ['Percentile al tuo volume', 'Percentile at your volume', 'Percentil a tu volumen', 'Percentil al teu volum'],
+    ['Mediana al tuo volume', 'Median at your volume', 'Mediana a tu volumen', 'Mediana al teu volum'],
+    ['Atteso con più ore', 'Expected with more hours', 'Esperado con más horas', 'Esperat amb més hores'],
+    ['(modello)', '(model)', '(modelo)', '(model)'], ['anni', 'years', 'años', 'anys'],
+    ['· ○ tuoi record', '· ○ your records', '· ○ tus récords', '· ○ els teus rècords'],
+    ['Migliori 5 minuti (W)', 'Best 5 minutes (W)', 'Mejores 5 minutos (W)', 'Millors 5 minuts (W)'],
+    ['Migliori 20 minuti (W)', 'Best 20 minutes (W)', 'Mejores 20 minutos (W)', 'Millors 20 minuts (W)'],
+    ['per stimare il VO₂max', 'to estimate VO₂max', 'para estimar el VO₂max', 'per estimar el VO₂max'],
+    ['se non sai la FTP', 'if you don’t know your FTP', 'si no sabes tu FTP', 'si no saps el teu FTP'],
+    ['Inserisci almeno la soglia (FTP), i migliori 20 minuti o la potenza massima di sprint.', 'Enter at least the threshold (FTP), your best 20 minutes or peak sprint power.', 'Introduce al menos el umbral (FTP), tus mejores 20 minutos o la potencia máxima de sprint.', 'Introdueix com a mínim el llindar (FTP), els teus millors 20 minuts o la potència màxima d’esprint.'],
+    ['con nessuna combinazione (', 'with any combination (', 'con ninguna combinación (', 'amb cap combinació ('],
+    [', a seconda dei mitocondri (', ', depending on mitochondria (', ', según las mitocondrias (', ', segons els mitocondris ('],
+    // sprint in piedi / da seduto
+    ['Come hai fatto lo sprint', 'How you did the sprint', 'Cómo hiciste el sprint', 'Com vas fer l’esprint'],
+    ['In piedi (di solito su strada)', 'Standing (usual on the road)', 'De pie (lo habitual en carretera)', 'Dret (l’habitual en carretera)'],
+    ['Da seduto', 'Seated', 'Sentado', 'Assegut'], ['Non so', 'Don’t know', 'No lo sé', 'No ho sé'],
+    ['Per le fibre conta sapere come è stato fatto lo sprint; per i mitocondri molto meno (vedi sotto).', 'For fibres it matters how the sprint was done; for mitochondria much less (see below).', 'Para las fibras importa cómo se hizo el sprint; para las mitocondrias mucho menos (mira abajo).', 'Per a les fibres importa com es va fer l’esprint; per als mitocondris molt menys (mira a sota).'],
+    ['Se lo stesso sprint fosse stato da seduto, le fibre lente sarebbero nessun valore compatibile.', 'If the same sprint had been seated, no slow-fibre value would be compatible.', 'Si el mismo sprint hubiera sido sentado, ningún valor de fibras lentas sería compatible.', 'Si el mateix esprint hagués estat assegut, cap valor de fibres lentes seria compatible.'],
+    ['Se lo stesso sprint fosse stato in piedi, le fibre lente sarebbero nessun valore compatibile.', 'If the same sprint had been standing, no slow-fibre value would be compatible.', 'Si el mismo sprint hubiera sido de pie, ningún valor de fibras lentas sería compatible.', 'Si el mateix esprint hagués estat dret, cap valor de fibres lentes seria compatible.'],
+    // frazione sostenibile e profilo delle fibre
+    ['Capacità aerobica del muscolo (mitocondri equivalenti)', 'Muscle aerobic capacity (mitochondria equivalent)', 'Capacidad aeróbica del músculo (mitocondrias equivalentes)', 'Capacitat aeròbica del múscul (mitocondris equivalents)'],
+    ['Capacità aerobica del muscolo', 'Muscle aerobic capacity', 'Capacidad aeróbica del músculo', 'Capacitat aeròbica del múscul'],
+    ['Capacità aerobica del muscolo: nessun valore compatibile.', 'Muscle aerobic capacity: no compatible value.', 'Capacidad aeróbica del músculo: ningún valor compatible.', 'Capacitat aeròbica del múscul: cap valor compatible.'],
+    ['È il dato che i tuoi watt determinano davvero: dentro ci sono mitocondri, capillari, smaltimento del lattato (cuore, fegato, fibre lente) e tipo di fibre, che con i soli watt non si separano.', 'This is what your watts really determine: it contains mitochondria, capillaries, lactate clearance (heart, liver, slow fibres) and fibre type, which watts alone cannot separate.', 'Es el dato que tus vatios determinan de verdad: dentro están mitocondrias, capilares, eliminación del lactato (corazón, hígado, fibras lentas) y tipo de fibras, que solo con los vatios no se separan.', 'És la dada que els teus watts determinen de veritat: a dins hi ha mitocondris, capil·lars, eliminació del lactat (cor, fetge, fibres lentes) i tipus de fibres, que només amb els watts no se separen.'],
+    ['profilo veloce', 'fast profile', 'perfil rápido', 'perfil ràpid'], ['profilo mista', 'mixed profile', 'perfil mixto', 'perfil mixt'], ['profilo endurance', 'endurance profile', 'perfil de resistencia', 'perfil de resistència'],
+    ['profilo tra veloce e mista', 'between fast and mixed profile', 'perfil entre rápido y mixto', 'perfil entre ràpid i mixt'], ['profilo tra mista e endurance', 'between mixed and endurance profile', 'perfil entre mixto y de resistencia', 'perfil entre mixt i de resistència'],
+    ['profilo tra veloce e endurance', 'between fast and endurance profile', 'perfil entre rápido y de resistencia', 'perfil entre ràpid i de resistència'],
   ];
   // modelli con numeri: {} = un numero (stesso ordine nelle traduzioni)
   const P = [
@@ -168,7 +205,7 @@
     ['Alla soglia · freccia fucsia: forza sul pedale destro · {} N · trascina per ruotare', 'At threshold · pink arrow: force on the right pedal · {} N · drag to rotate', 'En el umbral · flecha fucsia: fuerza en el pedal derecho · {} N · arrastra para girar', 'Al llindar · fletxa fúcsia: força al pedal dret · {} N · arrossega per girar'],
     ['Busto {}° · dislivello sella–manubrio {} cm · sella–manubrio {} cm', 'Torso {}° · saddle–bar drop {} cm · saddle–bar {} cm', 'Tronco {}° · desnivel sillín–manillar {} cm · sillín–manillar {} cm', 'Tronc {}° · desnivell selló–manillar {} cm · selló–manillar {} cm'],
     ['Curva di potenza: da {} secondo a un’ora', 'Power curve: from {} second to an hour', 'Curva de potencia: de {} segundo a una hora', 'Corba de potència: d’{} segon a una hora'],
-    ['Dal modello: potenza massima (muscoli) e soglia a {} minuti (fisiologia); in mezzo la capacità anaerobica W′, stimata dalla popolazione. In grigio {} ciclisti di GoldenCheetah OpenData (uomini, record personali: fascia {}–{}° e {}–{}° percentile).', 'From the model: peak power (muscles) and threshold at {} minutes (physiology); in between the anaerobic capacity W′, estimated from the population. In grey {} GoldenCheetah OpenData riders (men, personal bests: {}–{}th and {}–{}th percentile bands).', 'Del modelo: potencia máxima (músculos) y umbral a {} minutos (fisiología); en medio la capacidad anaeróbica W′, estimada de la población. En gris {} ciclistas de GoldenCheetah OpenData (hombres, récords personales: franja del percentil {}–{} y {}–{}).', 'Del model: potència màxima (músculs) i llindar a {} minuts (fisiologia); al mig la capacitat anaeròbica W′, estimada de la població. En gris {} ciclistes de GoldenCheetah OpenData (homes, rècords personals: franja del percentil {}–{} i {}–{}).'],
+    ['Dal modello: potenza massima da seduto (muscoli; in piedi si fa il {}–{}% in più, e i record su strada di solito sono in piedi) e soglia a {} minuti (fisiologia); in mezzo la capacità anaerobica W′, stimata dalla popolazione. In grigio {} ciclisti di GoldenCheetah OpenData (uomini, record personali: fascia {}–{}° e {}–{}° percentile).', 'From the model: seated peak power (muscles; standing gives {}–{}% more, and road records are usually standing) and threshold at {} minutes (physiology); in between the anaerobic capacity W′, estimated from the population. In grey {} GoldenCheetah OpenData riders (men, personal bests: {}–{}th and {}–{}th percentile bands).', 'Del modelo: potencia máxima sentado (músculos; de pie se hace un {}–{}% más, y los récords en carretera suelen ser de pie) y umbral a {} minutos (fisiología); en medio la capacidad anaeróbica W′, estimada de la población. En gris {} ciclistas de GoldenCheetah OpenData (hombres, récords personales: franja del percentil {}–{} y {}–{}).', 'Del model: potència màxima asseguda (músculs; dret es fa un {}–{}% més, i els rècords en carretera solen ser drets) i llindar a {} minuts (fisiologia); al mig la capacitat anaeròbica W′, estimada de la població. En gris {} ciclistes de GoldenCheetah OpenData (homes, rècords personals: franja del percentil {}–{} i {}–{}).'],
     ['Attivazione lungo il giro alla soglia ({}° = punto morto superiore).', 'Activation over the revolution at threshold ({}° = top dead centre).', 'Activación a lo largo de la vuelta en el umbral ({}° = punto muerto superior).', 'Activació al llarg de la volta al llindar ({}° = punt mort superior).'],
     ['{}° = punto morto superiore, {}° = inferiore', '{}° = top dead centre, {}° = bottom', '{}° = punto muerto superior, {}° = inferior', '{}° = punt mort superior, {}° = inferior'],
     ['Ginocchio {}° = gamba tesa; caviglia + = punta in su.', 'Knee {}° = straight leg; ankle + = toes up.', 'Rodilla {}° = pierna estirada; tobillo + = punta hacia arriba.', 'Genoll {}° = cama estirada; turmell + = punta amunt.'],
@@ -202,6 +239,58 @@
     ['Banco biomeccanico · scheda atleta · {}/{}/{}', 'Biomechanics bench · athlete sheet · {}/{}/{}', 'Banco biomecánico · ficha del atleta · {}/{}/{}', 'Banc biomecànic · fitxa de l’atleta · {}/{}/{}'],
     ['{} mm (LeMond {})', '{} mm (LeMond {})', '{} mm (LeMond {})', '{} mm (LeMond {})'],
     ['{} W a {} rpm', '{} W at {} rpm', '{} W a {} rpm', '{} W a {} rpm'], ['{} W · {} W/kg a {} rpm', '{} W · {} W/kg at {} rpm', '{} W · {} W/kg a {} rpm', '{} W · {} W/kg a {} rpm'],
+    // allenamento e potenziale; calibrazione con 5 e 20 minuti
+    ['Fascia di {}–{} ore a settimana: {} anni-atleta, circa {} km a settimana. La colonna a destra viene dallo stesso ciclista negli anni in cui si allenava di più o di meno: in media +{} W/kg sui {} minuti a ogni raddoppio delle ore, con rendimenti decrescenti (tra parentesi l\'intervallo di confidenza al {}%). È un\'associazione, non una garanzia; mancano le donne (pochi dati).',
+     '{}–{} hours per week band: {} athlete-years, about {} km per week. The right-hand column comes from the same cyclist in years when he trained more or less: on average +{} W/kg over {} minutes for each doubling of hours, with diminishing returns ({}% confidence interval in brackets). It is an association, not a guarantee; women are missing (too few data).',
+     'Franja de {}–{} horas por semana: {} años-atleta, unos {} km por semana. La columna de la derecha viene del mismo ciclista en los años en que entrenaba más o menos: de media +{} W/kg en {} minutos por cada duplicación de las horas, con rendimientos decrecientes (entre paréntesis el intervalo de confianza al {}%). Es una asociación, no una garantía; faltan las mujeres (pocos datos).',
+     'Franja de {}–{} hores per setmana: {} anys-atleta, uns {} km per setmana. La columna de la dreta ve del mateix ciclista en els anys en què entrenava més o menys: de mitjana +{} W/kg en {} minuts per cada duplicació de les hores, amb rendiments decreixents (entre parèntesis l’interval de confiança al {}%). És una associació, no una garantia; hi falten les dones (poques dades).'],
+    ['VO₂max stimato dai {} minuti: {} mL/kg/min', 'VO₂max estimated from {} minutes: {} mL/kg/min', 'VO₂max estimado con {} minutos: {} mL/kg/min', 'VO₂max estimat amb {} minuts: {} mL/kg/min'],
+    ['(equazione dell\'ACSM per il cicloergometro, {} × lavoro / massa + {}; i migliori {} minuti sono vicini alla potenza al VO₂max). Errore tipico circa ±{}%: un test in laboratorio è più affidabile.',
+     '(ACSM cycle ergometer equation, {} × work / mass + {}; your best {} minutes are close to power at VO₂max). Typical error about ±{}%: a lab test is more reliable.',
+     '(ecuación del ACSM para cicloergómetro, {} × trabajo / masa + {}; tus mejores {} minutos están cerca de la potencia al VO₂max). Error típico de ±{}%: una prueba de laboratorio es más fiable.',
+     '(equació de l’ACSM per al cicloergòmetre, {} × treball / massa + {}; els teus millors {} minuts són a prop de la potència al VO₂max). Error típic d’uns ±{}%: una prova de laboratori és més fiable.'],
+    ['Soglia stimata dai {} minuti: {}–{} W', 'Threshold estimated from {} minutes: {}–{} W', 'Umbral estimado con {} minutos: {}–{} W', 'Llindar estimat amb {} minuts: {}–{} W'],
+    ['({} × {} minuti è la convenzione di Coggan; {} è il rapporto mediano tra {} e {} minuti nei dati GoldenCheetah). Si usa {} W.',
+     '({} × {} minutes is Coggan’s convention; {} is the median ratio between {} and {} minutes in GoldenCheetah data). Using {} W.',
+     '({} × {} minutos es la convención de Coggan; {} es la relación mediana entre {} y {} minutos en los datos de GoldenCheetah). Se usa {} W.',
+     '({} × {} minuts és la convenció de Coggan; {} és la relació mediana entre {} i {} minuts a les dades de GoldenCheetah). S’usa {} W.'],
+    ['. Con questi valori lo sprint da seduto del modello è entro ±{}% del tuo. Si applica {}%.', '. With these values the model’s seated sprint is within ±{}% of yours. Applying {}%.', '. Con estos valores el sprint sentado del modelo está dentro de ±{}% del tuyo. Se aplica {}%.', '. Amb aquests valors l’esprint assegut del model és dins de ±{}% del teu. S’aplica {}%.'],
+    ['Il modello va da {} a {} W, il tuo sprint da seduto è circa {}–{} W. La causa più probabile è la circonferenza della coscia: misurala (vedi la guida nella sezione bike fit).',
+     'The model ranges from {} to {} W, your seated sprint is about {}–{} W. The most likely cause is thigh circumference: measure it (see the guide in the bike fit section).',
+     'El modelo va de {} a {} W, tu sprint sentado es de unos {}–{} W. La causa más probable es la circunferencia del muslo: mídela (mira la guía en la sección de bike fit).',
+     'El model va de {} a {} W, el teu esprint assegut és d’uns {}–{} W. La causa més probable és la circumferència de la cuixa: mesura-la (mira la guia a la secció de bike fit).'],
+    ['con il tuo VO₂max di {}: la soglia del modello è entro ±{}% della tua. Si applica il valore più basso compatibile ({}%).', 'with your VO₂max of {}: the model’s threshold is within ±{}% of yours. Applying the lowest compatible value ({}%).', 'con tu VO₂max de {}: el umbral del modelo está dentro de ±{}% del tuyo. Se aplica el valor compatible más bajo ({}%).', 'amb el teu VO₂max de {}: el llindar del model és dins de ±{}% del teu. S’aplica el valor compatible més baix ({}%).'],
+    ['Con VO₂max {} il modello dà {}–{} W di soglia, la tua è {} W. Controlla massa e VO₂max (le stime dei dispositivi hanno spesso errori del {}–{}%).',
+     'With VO₂max {} the model gives a threshold of {}–{} W, yours is {} W. Check mass and VO₂max (device estimates are often off by {}–{}%).',
+     'Con VO₂max {} el modelo da {}–{} W de umbral, el tuyo es {} W. Revisa masa y VO₂max (las estimaciones de los dispositivos suelen tener errores del {}–{}%).',
+     'Amb VO₂max {} el model dona {}–{} W de llindar, el teu és {} W. Revisa massa i VO₂max (les estimacions dels dispositius sovint tenen errors del {}–{}%).'],
+    ['{}% → non raggiunta (massimo {} W)', '{}% → not reached (maximum {} W)', '{}% → no alcanzado (máximo {} W)', '{}% → no assolit (màxim {} W)'],
+    ['): il limite è nei muscoli. Con questa coscia e queste fibre lente il modello non arriva ai tuoi {} W. Misura la circonferenza della coscia e controlla massa e altezza: sono la causa più probabile.',
+     '): the limit is in the muscles. With this thigh and these slow fibres the model does not reach your {} W. Measure your thigh circumference and check mass and height: they are the most likely cause.',
+     '): el límite está en los músculos. Con este muslo y estas fibras lentas el modelo no llega a tus {} W. Mide la circunferencia del muslo y revisa masa y altura: son la causa más probable.',
+     '): el límit és als músculs. Amb aquesta cuixa i aquestes fibres lentes el model no arriba als teus {} W. Mesura la circumferència de la cuixa i revisa massa i alçada: són la causa més probable.'],
+    ['). Con i soli watt i due non si separano: un VO₂max misurato restringe il risultato. Si applicano VO₂max {} e mitocondri {}%.',
+     '). From watts alone the two cannot be separated: a measured VO₂max narrows the result. Applying VO₂max {} and mitochondria {}%.',
+     '). Solo con los vatios los dos no se separan: un VO₂max medido acota el resultado. Se aplican VO₂max {} y mitocondrias {}%.',
+     '). Només amb els watts els dos no se separen: un VO₂max mesurat acota el resultat. S’apliquen VO₂max {} i mitocondris {}%.'],
+    ['(tuo {})', '(yours {})', '(tuyo {})', '(teu {})'], ['(tuo < {})', '(yours < {})', '(tuyo < {})', '(teu < {})'], ['(tuo > {})', '(yours > {})', '(tuyo > {})', '(teu > {})'],
+    ['Tuo record {} min: {} W · {} W/kg', 'Your record {} min: {} W · {} W/kg', 'Tu récord {} min: {} W · {} W/kg', 'El teu rècord {} min: {} W · {} W/kg'],
+    ['Tuo record {} s: {} W · {} W/kg', 'Your record {} s: {} W · {} W/kg', 'Tu récord {} s: {} W · {} W/kg', 'El teu rècord {} s: {} W · {} W/kg'],
+    // sprint in piedi / da seduto
+    ['Sprint da seduto ({}–{} rpm)', 'Seated sprint ({}–{} rpm)', 'Sprint sentado ({}–{} rpm)', 'Esprint assegut ({}–{} rpm)'],
+    ['in piedi circa {}–{} W', 'standing about {}–{} W', 'de pie unos {}–{} W', 'dret uns {}–{} W'],
+    ['Sprint da seduto · {} W/kg a {} rpm (in piedi circa {}–{} W)', 'Seated sprint · {} W/kg at {} rpm (standing about {}–{} W)', 'Sprint sentado · {} W/kg a {} rpm (de pie unos {}–{} W)', 'Esprint assegut · {} W/kg a {} rpm (dret uns {}–{} W)'],
+    ['(sprint in piedi): lo sprint da seduto del modello è entro ±{}% del tuo diviso per {}–{}, perché in piedi negli studi si fa il {}–{}% in più.', '(standing sprint): the model’s seated sprint is within ±{}% of yours divided by {}–{}, because standing riders produce {}–{}% more in studies.', '(sprint de pie): el sprint sentado del modelo está dentro de ±{}% del tuyo dividido por {}–{}, porque de pie en los estudios se hace un {}–{}% más.', '(esprint dret): l’esprint assegut del model és dins de ±{}% del teu dividit per {}–{}, perquè dret als estudis es fa un {}–{}% més.'],
+    ['(sprint da seduto): lo sprint da seduto del modello è entro ±{}% del tuo.', '(seated sprint): the model’s seated sprint is within ±{}% of yours.', '(sprint sentado): el sprint sentado del modelo está dentro de ±{}% del tuyo.', '(esprint assegut): l’esprint assegut del model és dins de ±{}% del teu.'],
+    ['(non sai se in piedi o da seduto): il tuo sprint diviso per {}–{} copre entrambi i casi, per questo l\'intervallo è più largo.', '(you don’t know whether standing or seated): your sprint divided by {}–{} covers both cases, which is why the range is wider.', '(no sabes si de pie o sentado): tu sprint dividido por {}–{} cubre los dos casos, por eso el intervalo es más ancho.', '(no saps si dret o assegut): el teu esprint dividit per {}–{} cobreix els dos casos, per això l’interval és més ample.'],
+    ['Si applica {}%.', 'Applying {}%.', 'Se aplica {}%.', 'S’aplica {}%.'],
+    ['Se lo stesso sprint fosse stato da seduto, le fibre lente sarebbero {}–{}%.', 'If the same sprint had been seated, slow fibres would be {}–{}%.', 'Si el mismo sprint hubiera sido sentado, las fibras lentas serían {}–{}%.', 'Si el mateix esprint hagués estat assegut, les fibres lentes serien {}–{}%.'],
+    ['Se lo stesso sprint fosse stato in piedi, le fibre lente sarebbero {}–{}%.', 'If the same sprint had been standing, slow fibres would be {}–{}%.', 'Si el mismo sprint hubiera sido de pie, las fibras lentas serían {}–{}%.', 'Si el mateix esprint hagués estat dret, les fibres lentes serien {}–{}%.'],
+    ['L\'intervallo vale per tutte le fibre lente compatibili con lo sprint ({}–{}%): i mitocondri si ricavano soprattutto da FTP, VO₂max, massa e coscia.', 'The range holds for all slow-fibre values compatible with the sprint ({}–{}%): mitochondria come mainly from FTP, VO₂max, mass and thigh.', 'El intervalo vale para todas las fibras lentas compatibles con el sprint ({}–{}%): las mitocondrias se deducen sobre todo de FTP, VO₂max, masa y muslo.', 'L’interval val per a totes les fibres lentes compatibles amb l’esprint ({}–{}%): els mitocondris es dedueixen sobretot de FTP, VO₂max, massa i cuixa.'],
+    // frazione sostenibile
+    ['Frazione sostenibile del VO₂max: {}%', 'Sustainable fraction of VO₂max: {}%', 'Fracción sostenible del VO₂max: {}%', 'Fracció sostenible del VO₂max: {}%'],
+    ['(la tua soglia divisa per la potenza al VO₂max, con l\'efficienza lorda del modello di {}%; tipico {}–{}% negli amatori, {}–{}% nei professionisti).', '(your threshold divided by power at VO₂max, with the model’s gross efficiency of {}%; typically {}–{}% in amateurs, {}–{}% in professionals).', '(tu umbral dividido por la potencia al VO₂max, con la eficiencia bruta del modelo del {}%; típico {}–{}% en aficionados, {}–{}% en profesionales).', '(el teu llindar dividit per la potència al VO₂max, amb l’eficiència bruta del model del {}%; típic {}–{}% en aficionats, {}–{}% en professionals).'],
+    ['Capacità aerobica del muscolo: {}–{}%', 'Muscle aerobic capacity: {}–{}%', 'Capacidad aeróbica del músculo: {}–{}%', 'Capacitat aeròbica del múscul: {}–{}%'],
   ];
   // muscoli nella mappa di attivazione: "Nome: attivo da X° a Y°, picco Z% del massimo"
   for (const m of [['Grande gluteo', 'Gluteus maximus', 'Glúteo mayor', 'Gluti major'], ['Ischiocrurali', 'Hamstrings', 'Isquiotibiales', 'Isquiotibials'], ['Vasti (quadricipite)', 'Vasti (quadriceps)', 'Vastos (cuádriceps)', 'Vasts (quàdriceps)'], ['Retto femorale', 'Rectus femoris', 'Recto femoral', 'Recte femoral'], ['Ileopsoas', 'Iliopsoas', 'Iliopsoas', 'Iliopsoes'], ['Gastrocnemio', 'Gastrocnemius', 'Gastrocnemio', 'Gastrocnemi'], ['Soleo', 'Soleus', 'Sóleo', 'Soli'], ['Tibiale anteriore', 'Tibialis anterior', 'Tibial anterior', 'Tibial anterior']])
@@ -232,7 +321,10 @@
   let busy = false;
   const mo = new MutationObserver(list => { if (busy) return; busy = true;
     try { for (const m of list) { if (m.type === 'characterData') doText(m.target); else if (m.type === 'attributes') doAttr(m.target); else m.addedNodes.forEach(walk); } } finally { busy = false; } });
-  const apply = () => { build(); document.documentElement.lang = lang; busy = true; try { walk(document.body); } finally { busy = false; }
+    // il link alla teoria punta alla pagina nella stessa lingua
+  const apply = () => { build(); document.documentElement.lang = lang;
+    document.querySelectorAll('a[href^="teoria"]').forEach(a => a.setAttribute('href', lang === 'it' ? 'teoria.html' : `teoria-${lang}.html`));
+    busy = true; try { walk(document.body); } finally { busy = false; }
     document.querySelectorAll('.langsel button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang)); };
   const start = () => {
     const nav = document.querySelector('nav[aria-label="Pagine"]') || document.querySelector('nav');

@@ -2,7 +2,7 @@
 
 Simulatore della pedalata che parte dal corpo, dalla bici e dalla fisiologia e arriva alla **soglia (FTP) in W/kg**. Lo sprint è la potenza massimale alla cadenza migliore.
 
-**Apri la pagina:** https://maximog01.github.io/banco-biomeccanico/ · **Teoria e modello:** https://maximog01.github.io/banco-biomeccanico/teoria.html
+**Apri la pagina:** https://maximog01.github.io/banco-biomeccanico/ · **Teoria e modello:** https://maximog01.github.io/banco-biomeccanico/teoria.html (anche [EN](https://maximog01.github.io/banco-biomeccanico/teoria-en.html), [ES](https://maximog01.github.io/banco-biomeccanico/teoria-es.html), [CA](https://maximog01.github.io/banco-biomeccanico/teoria-ca.html))
 
 È uno strumento didattico e di esplorazione, non un bike fit né una diagnosi.
 
@@ -63,9 +63,10 @@ Dettagli completi nella pagina **Teoria e modello** (`teoria.html`).
 - **Sprint:** cadenza ottimale entro ±2 rpm da 4 studi di laboratorio (Martin 1997 e 2001, Dorel 2005, Gardner 2007).
 - **Curva di potenza** da 1 s a 60 min (modello omni-dominio) con i percentili di 372 ciclisti di GoldenCheetah OpenData (`test/gc_*.py`).
 - **Bici reale:** misure di bike fit in mm (altezza sella, arretramento della punta, telaio, attacco, manubrio con reach e drop, posizione delle mani); il busto si calcola dalla bici; il pulsante **Trova l'assetto più efficiente** cerca sella, arretramento, pedivella e tacchetta entro i limiti di bike fit (`test/bikefit-ottimo.js`).
-- **I tuoi dati:** dalla soglia e dallo sprint misurati il banco ricava intervalli compatibili di fibre lente, mitocondri e VO₂max.
-- **Lingue:** italiano, español, English, català (selettore in alto; la pagina Teoria è in italiano).
-- **Test della pagina:** `test/ui_test.py` (Playwright, 35 controlli su desktop e telefono).
+- **I tuoi dati:** dalla soglia e dallo sprint misurati il banco ricava intervalli compatibili di fibre lente, mitocondri e VO₂max; se mancano, stima la soglia dai migliori 20 minuti e il VO₂max dai migliori 5 (con l'errore).
+- **Allenamento e potenziale:** ore o km a settimana → dove ti colloca la curva di potenza tra 802 anni-atleta di GoldenCheetah e quanto cambia in media, nello stesso ciclista, con più ore (`test/gc_volume.py`).
+- **Lingue:** italiano, español, English, català (selettore in alto), anche nella pagina Teoria.
+- **Test della pagina:** `test/ui_test.py` (Playwright, controlli su desktop e telefono, teoria nelle 4 lingue).
 
 ### Limiti noti
 

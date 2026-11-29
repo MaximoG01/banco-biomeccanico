@@ -19,6 +19,9 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:30px;margin-bottom:8px}h3{font-si
 .nav{display:flex;gap:18px;margin-bottom:14px;font:600 15px Barlow,sans-serif;flex-wrap:wrap}
 .nav a{color:var(--mut);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .nav a[aria-current=page],.nav a:hover{color:var(--ink);border-bottom-color:var(--acc)}
+.nav .langs{margin-left:auto;display:inline-flex;gap:4px;align-items:center}
+.nav .langs a{padding:3px 9px;border:1px solid var(--line);border-radius:15px;font-size:13px;line-height:22px}
+.nav .langs a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .toc{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:14px;font-size:15px}
 .lede{color:var(--mut);max-width:72ch;margin:8px 0 0}
 p,li{max-width:74ch}
@@ -62,7 +65,7 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 </head>
 <body>
 <section class="band"><div class="wrap">
-<nav class="nav" aria-label="Pagine"><a href="./">Simulatore</a><a href="teoria.html" aria-current="page">Teoria e modello</a></nav>
+<nav class="nav" aria-label="Pagine"><a href="./">Simulatore</a><a href="teoria.html" aria-current="page">Teoria e modello</a><span class="langs" role="group" aria-label="Lingua · Language"><a href="teoria.html" hreflang="it" aria-current="true">IT</a><a href="teoria-en.html" hreflang="en">EN</a><a href="teoria-es.html" hreflang="es">ES</a><a href="teoria-ca.html" hreflang="ca">CA</a></span></nav>
 <h1>Teoria e modello</h1>
 <p class="lede">Come il simulatore passa dal corpo e dalla bici alla soglia e alla curva di potenza, come è stato verificato su dati reali e quanto sbaglia. Ogni numero viene dagli script nella cartella <code>test/</code> del repository.</p>
 <div class="kpis">
@@ -137,7 +140,7 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 <tr><td>Clancy et al. 2023, sperimentali<sup><a href="#r1">[1]</a></sup></td><td class="t">16 ciclisti, forze sui pedali a 450 Hz, 89 marker, modelli scalati; 40–216 W, 75–99 rpm</td><td class="t">coppia, Power Phase, misure individuali, cinematica del piede</td></tr>
 <tr><td>Clancy et al. 2023, Moco</td><td class="t">attivazioni e costo metabolico di 40 muscoli; 6 ciclisti a 60–120 rpm e 3 carichi</td><td class="t">tempi dei muscoli, interventi sulla cadenza, tallone con la cadenza</td></tr>
 <tr><td>Studi di sprint<sup><a href="#r24">[24]</a><a href="#r25">[25]</a><a href="#r26">[26]</a><a href="#r23">[23]</a></sup></td><td class="t">potenza massima e cadenza ottimale con ergometro inerziale o isocinetico</td><td class="t">verifica dello sprint</td></tr>
-<tr><td>GoldenCheetah OpenData<sup><a href="#r30">[30]</a></sup></td><td class="t">record di potenza da 1 s a 60 min di 380 atleti (372 uomini)</td><td class="t">curva di potenza, W′, percentili</td></tr>
+<tr><td>GoldenCheetah OpenData<sup><a href="#r30">[30]</a></sup></td><td class="t">record di potenza da 1 s a 60 min di 380 atleti (372 uomini)</td><td class="t">curva di potenza, W′, percentili, volume di allenamento</td></tr>
 <tr><td>Letteratura fisiologica</td><td class="t">VO₂max, FTP ed efficienza di amatori e professionisti</td><td class="t">taratura e verifica della soglia</td></tr>
 </tbody></table></div>
 <h3>Come sono state ricavate le misure individuali</h3>
@@ -273,6 +276,19 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 <li>Oltre i 30 minuti la potenza cala del 16,9% della CP per ogni fattore e (logaritmo naturale): la soglia del modello è il punto a 60 minuti, pari all'88% della CP.</li>
 <li>I record sono "migliori di sempre" su strada, quindi non sempre sforzi massimali: i percentili sono indicativi.</li>
 </ul>
+<h3>Volume di allenamento e potenziale</h3>
+<p>Dagli stessi dati GoldenCheetah si sono ricavati, per ogni atleta e ogni anno con almeno sei mesi registrati e 30 uscite, le ore e i km a settimana e i migliori valori dell'anno (la seconda uscita migliore, per robustezza) in W/kg: 802 anni-atleta di 307 uomini (script <code>test/gc_volume.py</code>). Le donne sono troppo poche per una stima separata.</p>
+<div class="scroll"><table>
+<thead><tr><th>Ore a settimana</th><th>Anni-atleta</th><th>km a settimana (mediana)</th><th>20 min, mediana (W/kg)</th><th>5 s, mediana (W/kg)</th></tr></thead>
+<tbody>
+<tr><td>meno di 3</td><td>143</td><td>53</td><td>3,07</td><td>10,6</td></tr>
+<tr><td>3–5</td><td>232</td><td>103</td><td>3,47</td><td>11,9</td></tr>
+<tr><td>5–7</td><td>179</td><td>153</td><td>3,78</td><td>12,7</td></tr>
+<tr><td>7–10</td><td>166</td><td>212</td><td>4,07</td><td>13,0</td></tr>
+<tr><td>10 e più</td><td>82</td><td>286</td><td>4,35</td><td>14,5</td></tr>
+</tbody></table></div>
+<p>Il confronto tra ciclisti diversi mescola il volume con il talento e l'età. Per questo il margine potenziale viene da un confronto <b>dentro lo stesso ciclista</b> (effetti fissi: si toglie la media di ogni atleta e si guarda come cambia la potenza negli anni in cui si allenava di più o di meno), con il logaritmo delle ore, cioè rendimenti decrescenti. Raddoppiando le ore: 20 minuti +0,33 W/kg (IC 95% 0,26–0,41), 5 minuti +0,41, 1 minuto +0,55, 5 secondi +0,73 (0,28–1,09). Tra ciclisti diversi la pendenza sui 20 minuti è più alta (+0,46): una parte della differenza tra chi si allena tanto e chi poco non viene dalle ore.</p>
+<p class="note">È un'associazione osservata, non un esperimento: negli anni con più ore possono cambiare anche il tipo di allenamento, il peso e le gare. Il simulatore la mostra come "atteso con più ore" con l'intervallo di confidenza, non come una promessa. I km si convertono in ore con la media dei dati (circa 25 km/h).</p>
 </div></section>
 
 <section class="band" id="bici"><div class="wrap">
@@ -289,6 +305,8 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 </ul>
 <h3>Calibrazione sui dati dell'atleta</h3>
 <p>Dalla soglia e dallo sprint misurati il banco cerca i valori interni compatibili. Le fibre lente vengono dallo sprint: lo sprint da seduto del modello deve stare entro ±5% del tuo, e uno sprint in piedi si divide per 1,03–1,07. I mitocondri vengono dalla soglia se il VO₂max è misurato. Senza VO₂max misurato si mostra il VO₂max necessario per alcune densità mitocondriali, perché con i soli watt i due non si separano. Se la soglia non si raggiunge con nessuna combinazione, il banco lo dice: di solito mancano le misure vere di coscia e massa. Sono sempre intervalli, non misure.</p>
+<p>Se mancano dei valori si stimano con equazioni pubblicate, dichiarando l'errore. Il VO₂max viene dai migliori 5 minuti con l'equazione dell'ACSM per il cicloergometro (VO₂ = 1,8 × lavoro in kg·m/min / massa + 7, cioè circa 10,8 × W/kg + 7)<sup><a href="#r33">[33]</a></sup>, perché 5 minuti massimali sono vicini alla potenza al VO₂max: errore tipico ±10%. La soglia viene dai migliori 20 minuti: 0,95 × P20 è la convenzione di Coggan<sup><a href="#r34">[34]</a></sup>, 0,86 è il rapporto mediano tra 60 e 20 minuti nei dati GoldenCheetah; il banco usa il valore medio (0,905) e mostra l'intervallo.</p>
+<p>Lo sprint va dichiarato: in piedi (diviso per 1,03–1,07), da seduto (com'è nel modello) o "non so" (diviso per 1,00–1,07, intervallo più largo); il banco mostra anche le fibre che risulterebbero nell'altro caso. Le fibre lente si danno come intervallo con un profilo indicativo, veloce sotto il 40%, mista 40–60%, endurance sopra il 60%, o "a cavallo" quando l'intervallo attraversa una soglia: con un margine di ±10–20 punti un numero preciso sarebbe falso. Con il VO₂max noto, il risultato principale è la <b>frazione sostenibile del VO₂max</b> (soglia ÷ potenza al VO₂max), perché è ciò che i watt determinano davvero; mitocondri, capillari, smaltimento del lattato e tipo di fibre ci stanno tutti dentro e non si separano. Nel modello la riassume un solo indice, la "capacità aerobica del muscolo" in mitocondri equivalenti, calcolata su tutte le fibre lente compatibili con lo sprint.</p>
 </div></section>
 
 <section class="band soft" id="limiti"><div class="wrap">
@@ -338,7 +356,10 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 <li id="r30">GoldenCheetah OpenData Project, <a href="https://osf.io/6hfpz/">osf.io/6hfpz</a> (dati anonimi di atleti; riepiloghi letti per 500 atleti).</li>
 <li id="r31">Martin JC, Farrar RP, Wagner BM, Spirduso WW. Maximal power across the lifespan. <i>J Gerontol A</i> 55 (2000) M311–M316. doi:10.1093/gerona/55.6.m311</li>
 <li id="r32">Geometrie Canyon Ultimate CF SLX e Endurace CF, da <a href="https://bikeinsights.com/bikes/627a5aa5a5a028001d40b496-canyon-bicycles-ultimate">bikeinsights.com</a> (dati del costruttore).</li>
+<li id="r33">American College of Sports Medicine. <i>ACSM's Guidelines for Exercise Testing and Prescription</i>, 11ª ed. Wolters Kluwer (2021): equazioni metaboliche per il cicloergometro.</li>
+<li id="r34">Allen H, Coggan AR, McGregor S. <i>Training and Racing with a Power Meter</i>, 3ª ed. VeloPress (2019).</li>
 </ol>
 </div></section>
+<script>document.querySelectorAll('.langs a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('bio-lang', a.hreflang); } catch (e) {} }));</script>
 </body>
 </html>

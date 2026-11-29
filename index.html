@@ -30,6 +30,7 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px;margin-bottom:6px}
 .big small{font-size:.4em;color:var(--mut);font-weight:600;margin-left:6px}
 .kv{display:grid;grid-template-columns:1fr auto;gap:6px 14px;border-top:1px solid var(--line);padding-top:12px}
 .kv span:nth-child(even){text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kv .stand{display:block;font-size:13px;font-weight:400;color:var(--mut)}
 .note{font-size:14px;color:var(--mut)}
 .warn{color:var(--warn);font-weight:600;font-size:14px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
@@ -41,7 +42,7 @@ fieldset{border:0;border-top:2px solid var(--ink);margin:0;padding:10px 0 0}
 legend{font:600 20px "Barlow Condensed",sans-serif;padding:0 8px 0 0}
 .sl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;margin:3px 0;min-height:36px;border-bottom:1px solid var(--line)}
 .sl label{font-size:15px}.sl output{margin-left:6px;font-size:13px}.sl .num{display:flex;align-items:center;gap:5px}.sl .u{font-size:13px;color:var(--mut);min-width:3.2em}
-.sl input[type=number]{width:5.6em;font:600 15px Barlow,sans-serif;font-variant-numeric:tabular-nums;text-align:right;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}.sl input[type=number]:focus{outline:2px solid var(--acc);outline-offset:1px}.sl input[type=number]:disabled{opacity:.6}.mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 24px;align-items:end;margin:12px 0}.mf label{display:grid;gap:4px;font-size:15px}.mf input[type=number]{font:600 16px Barlow,sans-serif;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}.mf .chk{display:flex;align-items:center;gap:10px;min-height:44px}.mf .chk input{width:22px;height:22px;accent-color:var(--acc)}.cres{border:1.5px solid var(--line);border-radius:12px;padding:6px 16px;margin-top:12px}.cres:empty{display:none}.cres h3{font:600 20px "Barlow Condensed",sans-serif;margin:10px 0 4px}.cres li,.cres p{max-width:76ch}.hsel{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:15px}.hsel select{font:15px Barlow,sans-serif;min-height:36px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sl input[type=number]{width:5.6em;font:600 15px Barlow,sans-serif;font-variant-numeric:tabular-nums;text-align:right;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}.sl input[type=number]:focus{outline:2px solid var(--acc);outline-offset:1px}.sl input[type=number]:disabled{opacity:.6}.mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 24px;align-items:end;margin:12px 0}.mf label{display:grid;gap:4px;font-size:15px}.mf input[type=number]{font:600 16px Barlow,sans-serif;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}.mf select{font:600 16px Barlow,sans-serif;min-height:40px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.mf .chk{display:flex;align-items:center;gap:10px;min-height:44px}.mf .chk input{width:22px;height:22px;accent-color:var(--acc)}.cres{border:1.5px solid var(--line);border-radius:12px;padding:6px 16px;margin-top:12px}.cres:empty{display:none}.cres h3{font:600 20px "Barlow Condensed",sans-serif;margin:10px 0 4px}.cres li,.cres p{max-width:76ch}.hsel{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:15px}.hsel select{font:15px Barlow,sans-serif;min-height:36px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
 .charts .fig{min-height:260px}
 .pdwrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:24px;align-items:start;margin-top:8px}
@@ -137,7 +138,7 @@ fieldset .cb{display:flex;align-items:center;gap:10px;min-height:40px;font-size:
 button:disabled{opacity:.45;cursor:default;border-color:var(--line);color:var(--ink)}
 details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
 .method p,.method li{max-width:72ch}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+#vtab td,#vtab th{white-space:normal}#vtab .meta{display:block}pre,.scroll{max-width:100%;overflow-x:auto}code{overflow-wrap:anywhere}
 @media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)}}@media(max-width:900px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#bike{height:320px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
@@ -152,7 +153,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <div class="read">
     <div class="res"><div class="note">Soglia (FTP) pedalando a <b id="cadl">90</b> rpm</div><div class="big" id="pw">–</div><div class="big" style="font-size:clamp(34px,5vw,48px)" id="wkg">–</div></div>
     <div class="kv">
-      <span>Sprint (100–130 rpm)</span><span id="ftp">–</span>
+      <span>Sprint da seduto (100–130 rpm)</span><span id="ftp">–</span>
       <span>Efficienza lorda</span><span id="ge">–</span>
       <span>VO₂max (O₂ dal cuore)</span><span id="vc">–</span>
       <span>Frazione sostenibile</span><span id="fth">–</span>
@@ -225,7 +226,9 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <div class="mf">
     <label>Soglia o FTP (W)<input type="number" id="m-ftp" min="50" max="600" step="1" inputmode="numeric" placeholder="es. 273"></label>
     <label>Potenza massima di sprint (W)<input type="number" id="m-pmax" min="200" max="2500" step="1" inputmode="numeric" placeholder="es. 1350"></label>
-    <label class="chk"><input type="checkbox" id="m-stand"> Sprint fatto in piedi</label>
+    <label>Come hai fatto lo sprint<select id="m-stand"><option value="s">In piedi (di solito su strada)</option><option value="z">Da seduto</option><option value="u">Non so</option></select></label>
+    <label>Migliori 5 minuti (W)<input type="number" id="m-p5" min="80" max="700" step="1" inputmode="numeric" placeholder="per stimare il VO₂max"></label>
+    <label>Migliori 20 minuti (W)<input type="number" id="m-p20" min="60" max="650" step="1" inputmode="numeric" placeholder="se non sai la FTP"></label>
     <label>VO₂max misurato (mL/kg/min)<input type="number" id="m-vo2" min="25" max="95" step="0.5" inputmode="decimal" placeholder="se lo conosci"></label>
   </div>
   <div class="btns"><button type="button" id="calib" class="cta2">Calibra sui miei dati</button><button type="button" id="capply" disabled>Applica al modello</button></div>
@@ -257,12 +260,17 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <p class="lede" style="margin-bottom:16px">Coppia sulla pedivella alla soglia, e come cambiano soglia e sprint con la cadenza.</p>
 <div class="charts"><div class="fig" id="ctq"><svg></svg></div><div class="fig" id="cftp"><svg></svg></div><div class="fig" id="ccad"><svg></svg></div></div>
 <h2 style="margin-top:32px">Curva di potenza: da 1 secondo a un’ora</h2>
-<p class="note">Dal modello: potenza massima (muscoli) e soglia a 60 minuti (fisiologia); in mezzo la capacità anaerobica W′, stimata dalla popolazione. In grigio 372 ciclisti di GoldenCheetah OpenData (uomini, record personali: fascia 10–90° e 25–75° percentile).</p>
+<p class="note">Dal modello: potenza massima da seduto (muscoli; in piedi si fa il 3–7% in più, e i record su strada di solito sono in piedi) e soglia a 60 minuti (fisiologia); in mezzo la capacità anaerobica W′, stimata dalla popolazione. In grigio 372 ciclisti di GoldenCheetah OpenData (uomini, record personali: fascia 10–90° e 25–75° percentile).</p>
 <div class="pdwrap"><div class="fig" id="cpd"><svg role="img" aria-label="Curva di potenza del modello confrontata con i ciclisti di GoldenCheetah"></svg></div>
 <div><table class="pdt" id="pdtab"><thead><tr><th>Durata</th><th>Modello</th><th>Percentile</th></tr></thead><tbody></tbody></table>
 <details class="rec"><summary>I tuoi record (facoltativi)</summary>
 <div class="recg"><label>5 s<input id="rec5" type="number" min="0" max="3000" inputmode="numeric" placeholder="W"></label><label>1 min<input id="rec60" type="number" min="0" max="2000" inputmode="numeric" placeholder="W"></label><label>5 min<input id="rec300" type="number" min="0" max="1000" inputmode="numeric" placeholder="W"></label><label>20 min<input id="rec1200" type="number" min="0" max="800" inputmode="numeric" placeholder="W"></label><label>60 min<input id="rec3600" type="number" min="0" max="700" inputmode="numeric" placeholder="W"></label></div>
 <p class="note">Compaiono come punti sul grafico, con il percentile. Restano solo in questo browser.</p></details></div></div>
+<h2 style="margin-top:32px">Allenamento e potenziale</h2>
+<p class="note">Dai dati GoldenCheetah (802 anni-atleta di 307 ciclisti uomini): dove ti colloca il tuo volume di allenamento e quanto cambia, in media, la potenza dello stesso ciclista quando si allena di più. È un'associazione osservata, non una promessa: conta anche come ti alleni.</p>
+<div class="mf"><label>Ore in bici a settimana<input type="number" id="v-h" min="0.5" max="30" step="0.5" inputmode="decimal"></label><label>oppure km a settimana<input type="number" id="v-km" min="10" max="800" step="5" inputmode="numeric"></label><label>Ore che potresti fare<input type="number" id="v-h2" min="0.5" max="30" step="0.5" inputmode="decimal"></label></div>
+<div class="scroll"><table class="pdt" id="vtab"><thead><tr><th>Durata</th><th>Tu (W/kg)</th><th>Percentile al tuo volume</th><th>Mediana al tuo volume</th><th>Atteso con più ore</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="vnote"></p>
 <h2 style="margin-top:32px">Quando si accendono i muscoli</h2>
 <p class="note">Attivazione lungo il giro alla soglia (0° = punto morto superiore).</p>
 <div class="fig" id="cact" style="min-height:330px;margin-top:8px"><svg></svg></div>
@@ -629,7 +637,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SL = [
  ['Atleta', [['h','Altezza',150,205,1,'cm'],['ins','Cavallo',65,100,0.5,'cm'],['mass','Massa corporea',45,140,0.5,'kg'],['age','Età',18,80,1,'anni']]],
- ['Fisiologia', [['vo2','VO₂max',25,90,1,'mL/kg/min'],['mito','Densità mitocondriale',3,10,0.5,'%'],['slow','Fibre lente (tipo I)',10,90,1,'%'],['thigh','Circonferenza a metà coscia',38,75,0.5,'cm']]],
+ ['Fisiologia', [['vo2','VO₂max',25,90,1,'mL/kg/min'],['mito','Capacità aerobica del muscolo (mitocondri equivalenti)',3,10,0.5,'%'],['slow','Fibre lente (tipo I)',10,90,1,'%'],['thigh','Circonferenza a metà coscia',38,75,0.5,'cm']]],
  ['Bici e pedalata', [['sh','Altezza sella (dal movimento centrale)',550,950,1,'mm'],['setback','Arretramento punta sella',-30,150,1,'mm'],['crank','Pedivella',150,185,2.5,'mm'],['trunk','Inclinazione busto',10,80,1,'°'],['cad','Cadenza',50,130,1,'rpm']]],
  ['La tua bici', [['fstack','Stack del telaio',480,680,1,'mm'],['freach','Reach del telaio',340,440,1,'mm'],['hta','Angolo di sterzo',70,75,0.25,'°'],['spc','Spessori sotto l’attacco',0,50,5,'mm'],['stem','Lunghezza attacco',60,140,10,'mm'],['stema','Angolo attacco',-17,17,1,'°'],['barr','Reach del manubrio',60,100,5,'mm'],['bard','Drop del manubrio',100,150,1,'mm'],['staF','Angolo tubo sella del telaio',70,78,0.1,'°']]],
  ['Avanzate', [['ratio','Rapporto femore/tibia',0.9,1.4,0.01,''],['stack','Stack pedale + suola',12,40,1,'mm'],['cleat','Tacchetta arretrata',-5,40,1,'mm'],['ankl','Ankling',0,25,1,'°'],['cc','Co-contrazione muscoli',0,20,1,'%']]],
@@ -683,13 +691,14 @@ let VIEW = 'muscoli'; try { VIEW = localStorage.getItem('bio-vista') || 'muscoli
 let R = null, CUR = null, SP = [90, 0], CURT = null, th = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0;
 let RA = null, PA = null, SPA = null, CURTA = null; // assetto A fissato per il confronto
 const nf = (v, d) => (+v).toLocaleString('it', {minimumFractionDigits: d, maximumFractionDigits: d});
+const n1 = v => nf(v, Math.abs(v % 1) > 1e-9 ? 1 : 0);   // intero o un decimale, con la virgola
 const calf = r => { const t = r.mpow.reduce((a, b) => a + b, 0); return t ? (r.mpow[5] + r.mpow[6]) / t * 100 : 0; };
 // righe del confronto: etichetta, valore, decimali, unità, riferimento [min, max, testo], verso migliore (+1 = più alto è meglio)
 const FITR = [
   ['Soglia (FTP)', (r, q) => r.Pthr / q.mass, 2, 'W/kg', null, 1],
   ['Soglia in watt', r => r.Pthr, 0, 'W', null, 1],
   ['Efficienza lorda alla soglia', r => r.GE * 100, 1, '%', [18, 24, '18–24%'], 1],
-  ['Sprint (100–130 rpm)', (r, q, sp) => sp[1], 0, 'W', null, 1],
+  ['Sprint da seduto (100–130 rpm)', (r, q, sp) => sp[1], 0, 'W', null, 1],
   ['Ginocchio al punto morto inferiore', r => r.fit.kneeBDC, 0, '°', [30, 40, '30–40° (dinamico)'], 0],
   ['Ginocchio al punto morto superiore', r => r.fit.kneeTDC, 0, '°', [null, 122, '≤ 122°'], 0],
   ['Angolo busto–coscia più chiuso', r => r.fit.hipMin, 0, '°', [45, null, '≥ 45°'], 0],
@@ -733,9 +742,9 @@ function compute() {
   $('#cadl').textContent = p.cad;
   $('#pw').innerHTML = `${nf(f / p.mass, 2)}<small>W/kg</small>`;
   $('#wkg').innerHTML = `${Math.round(f)}<small>W</small>`;
-  $('#ftp').textContent = `${Math.round(SP[1])} W · ${nf(SP[1] / p.mass, 1)} W/kg a ${SP[0]} rpm`;
+  $('#ftp').innerHTML = `${Math.round(SP[1])} W · ${nf(SP[1] / p.mass, 1)} W/kg a ${SP[0]} rpm<small class="stand">in piedi circa ${Math.round(SP[1] * 1.03)}–${Math.round(SP[1] * 1.07)} W</small>`;
   $('#ge').textContent = `${nf(R.GE * 100, 1)}%`;
-  $('#vc').textContent = `${R.VO2cen.toFixed(1)} L/min`;
+  $('#vc').textContent = `${nf(R.VO2cen, 1)} L/min`;
   $('#lim').textContent = R.lim === 'centrale' ? 'trasporto di O₂ (cuore)' : 'muscolo (mitocondri)';
   $('#fth').textContent = `${Math.round(R.fthr * 100)}%${R.wII > 0.01 ? ` (fibre veloci ${Math.round(R.wII * 100)}% del lavoro)` : ''}`;
   $('#ie').textContent = `${Math.round(R.IE * 100)}%`;
@@ -1040,6 +1049,29 @@ let REC = {}; try { REC = JSON.parse(localStorage.getItem('bio-rec') || '{}') ||
 const dlab = t => t < 60 ? t + ' s' : t / 60 + ' min';
 [5, 60, 300, 1200, 3600].forEach(t => { const el = $('#rec' + t); if (!el) return; if (REC[t]) el.value = REC[t];
   el.addEventListener('input', () => { const v = +el.value; if (v > 0) REC[t] = v; else delete REC[t]; try { localStorage.setItem('bio-rec', JSON.stringify(REC)); } catch (e) {} drawPd(); }); });
+// ---- allenamento e potenziale (GoldenCheetah: test/gc_volume.py) ----
+const GV = {n: 802, bins: [{h: [0, 3], n: 143, km: 53, p5s: [8.71, 10.58, 12.61, 14.93], p1m: [4.43, 5.36, 6.01, 7.02], p5m: [3.18, 3.7, 4.19, 4.58], p20m: [2.61, 3.07, 3.61, 4.04]},
+  {h: [3, 5], n: 232, km: 103, p5s: [9.89, 11.85, 13.69, 16.26], p1m: [4.95, 5.78, 6.93, 7.89], p5m: [3.45, 4.11, 4.61, 5.27], p20m: [3.01, 3.47, 3.92, 4.34]},
+  {h: [5, 7], n: 179, km: 153, p5s: [11.05, 12.67, 14.62, 16.7], p1m: [5.49, 6.4, 7.35, 8.52], p5m: [3.93, 4.39, 5.04, 5.82], p20m: [3.36, 3.78, 4.18, 4.66]},
+  {h: [7, 10], n: 166, km: 212, p5s: [11.56, 13.02, 15.28, 16.5], p1m: [6.04, 6.71, 7.53, 8.26], p5m: [4.37, 4.69, 5.18, 5.43], p20m: [3.63, 4.07, 4.37, 4.66]},
+  {h: [10, 30], n: 82, km: 286, p5s: [12.31, 14.54, 16.17, 16.92], p1m: [6.32, 7.51, 8.1, 9.01], p5m: [4.64, 5.14, 5.72, 6.28], p20m: [3.99, 4.35, 4.82, 5.29]}],
+  within: {p5s: {b: 1.055, ci: [0.399, 1.567]}, p1m: {b: 0.8, ci: [0.597, 1.017]}, p5m: {b: 0.595, ci: [0.464, 0.734]}, p20m: {b: 0.481, ci: [0.38, 0.597]}}}; // b: W/kg per unità di log(ore), dentro lo stesso ciclista
+const VD = [[5, 'p5s'], [60, 'p1m'], [300, 'p5m'], [1200, 'p20m']], KMH = 25; // km/h medi nei dati (km a settimana / ore)
+let VOL = {h: 6, h2: 8}; try { Object.assign(VOL, JSON.parse(localStorage.getItem('bio-vol') || '{}')); } catch (e) {}
+const volBin = hh => GV.bins.find(b => hh >= b.h[0] && hh < b.h[1]) || GV.bins[GV.bins.length - 1];
+const volPct = (q, v) => { const P = [25, 50, 75, 90]; if (v <= q[0]) return '< 25'; if (v >= q[3]) return '> 90'; for (let i = 0; i < 3; i++) if (v <= q[i + 1]) return String(Math.round(P[i] + (P[i + 1] - P[i]) * (v - q[i]) / (q[i + 1] - q[i]))); };
+function drawVol() {
+  const tb = $('#vtab tbody'); if (!tb || !R || !CUR) return;
+  const mass = p.mass, M = pdModel(Math.max(...CUR.map(x => x[1])), R.Pthr, mass), hh = Math.max(0.5, VOL.h), h2 = Math.max(0.5, VOL.h2), B = volBin(hh), L = Math.log(h2 / hh);
+  for (const [id, v] of [['v-h', hh], ['v-km', Math.round(hh * KMH / 5) * 5], ['v-h2', h2]]) { const el = $('#' + id); if (el && document.activeElement !== el) el.value = v; }
+  tb.innerHTML = VD.map(([t, k]) => { const own = REC[t] ? REC[t] / mass : M.P(t) / mass, w = GV.within[k], d = w.b * L, a = w.ci[0] * L, b = w.ci[1] * L;
+    const more = Math.abs(L) < 1e-9 ? '–' : `${nf(own + d, 2)} <span class="meta">(${d >= 0 ? '+' : '−'}${nf(Math.abs(d), 2)}; ${nf(Math.min(a, b), 2).replace("-", "−")}…${nf(Math.max(a, b), 2).replace("-", "−")})</span>`;
+    return `<tr><td>${dlab(t)}</td><td>${nf(own, 2)}${REC[t] ? '' : ' <span class="meta">(modello)</span>'}</td><td>${volPct(B[k], own)}</td><td>${nf(B[k][1], 2)}</td><td>${more}</td></tr>`; }).join('');
+  $('#vnote').textContent = `Fascia di ${B.h[0]}–${B.h[1]} ore a settimana: ${B.n} anni-atleta, circa ${B.km} km a settimana. La colonna a destra viene dallo stesso ciclista negli anni in cui si allenava di più o di meno: in media +${nf(GV.within.p20m.b * Math.log(2), 2)} W/kg sui 20 minuti a ogni raddoppio delle ore, con rendimenti decrescenti (tra parentesi l'intervallo di confidenza al 95%). È un'associazione, non una garanzia; mancano le donne (pochi dati).`;
+}
+['v-h', 'v-km', 'v-h2'].forEach(id => { const el = $('#' + id); if (!el) return; el.addEventListener('change', () => { const v = +el.value; if (!(v > 0)) return;
+  if (id === 'v-h') VOL.h = Math.min(30, Math.max(0.5, v)); if (id === 'v-km') VOL.h = Math.min(30, Math.max(0.5, v / KMH)); if (id === 'v-h2') VOL.h2 = Math.min(30, Math.max(0.5, v));
+  try { localStorage.setItem('bio-vol', JSON.stringify(VOL)); } catch (e) {} drawVol(); }); });
 function drawPd() {
   const s = $('#cpd svg'); if (!s || !R || !CUR) return; const W = s.clientWidth, H = s.clientHeight; if (!W) return;
   const mass = p.mass, pmax = Math.max(...CUR.map(x => x[1])), M = pdModel(pmax, R.Pthr, mass), lo = pdModel(pmax, R.Pthr, mass, -GC.wpSD), hi = pdModel(pmax, R.Pthr, mass, GC.wpSD);
@@ -1060,6 +1092,7 @@ function drawPd() {
   $('#pdtab tbody').innerHTML = [5, 60, 300, 1200, 3600].map(t => { const w = M.P(t), r = REC[t];
     return `<tr><td>${dlab(t)}</td><td>${Math.round(w)} W · ${nf(w / mass, 1)}</td><td>${gcPct(t, w / mass)}${r ? ` <span class="meta">(tuo ${gcPct(t, r / mass)})</span>` : ''}</td></tr>`; }).join('')
     + `<tr><td>W′</td><td colspan="2">${nf(M.wp / 1000, 1)} kJ · ${Math.round(M.wp / mass)} J/kg <span class="meta">(± ${Math.round(GC.wpSD)})</span></td></tr>`;
+  drawVol();
 }
 const SHORT = {glut: 'Gluteo', hams: 'Ischiocrurali', vast: 'Vasti', rf: 'Retto femorale', ilio: 'Ileopsoas', gast: 'Gastrocnemio', sol: 'Soleo', ta: 'Tibiale ant.'};
 function drawAct() {
@@ -1171,39 +1204,63 @@ $('#lemond').addEventListener('click', () => { p.sh = Math.round(8.83 * p.ins); 
 // Sprint → fibre lente: il picco da seduto del modello (100–130 rpm) deve stare entro ±5% del tuo (in piedi ÷ 1,03–1,07).
 // Soglia → con il VO2max misurato si cercano i mitocondri; senza, il VO2max necessario per alcune densità mitocondriali (non si separano: stesso effetto).
 let CALQ = null;
+// profilo indicativo delle fibre lente: veloce < 40%, mista 40–60%, endurance > 60% (velocisti circa 40–50%, stradisti pro 60–80%: indicativo)
+const fcat = x => x < 40 ? 'veloce' : x <= 60 ? 'mista' : 'endurance';
+const fprof = (a, b) => fcat(a) === fcat(b) ? `profilo ${fcat(a)}` : `profilo tra ${fcat(a)} e ${fcat(b)}`;
 const pause = () => new Promise(r => setTimeout(r, 0));
 async function calibrate() {
-  const ftp = +$('#m-ftp').value || 0, pmax = +$('#m-pmax').value || 0, stand = $('#m-stand').checked, vm = +$('#m-vo2').value || 0, box = $('#cres');
+  let ftp = +$('#m-ftp').value || 0, vm = +$('#m-vo2').value || 0;
+  const pmax = +$('#m-pmax').value || 0, stand = $('#m-stand').value || 's', p5 = +$('#m-p5').value || 0, p20 = +$('#m-p20').value || 0, box = $('#cres');
   CALQ = null; $('#capply').disabled = true;
-  if (!ftp && !pmax) { box.innerHTML = '<p>Inserisci almeno la soglia (FTP) o la potenza massima di sprint.</p>'; return; }
+  // i migliori 5 e 20 minuti vanno anche sulla curva di potenza (record personali)
+  if (p5 || p20) { if (p5) REC[300] = p5; if (p20) REC[1200] = p20; try { localStorage.setItem('bio-rec', JSON.stringify(REC)); } catch (e) {} [[300, p5], [1200, p20]].forEach(([t, v]) => { const el = $('#rec' + t); if (el && v) el.value = v; }); drawPd(); }
+  if (!ftp && !pmax && !p20) { box.innerHTML = '<p>Inserisci almeno la soglia (FTP), i migliori 20 minuti o la potenza massima di sprint.</p>'; return; }
   const q = {...p}, li = [], btn = $('#calib'); btn.disabled = true;
+  // valori mancanti stimati con equazioni pubblicate, con il loro errore
+  if (!vm && p5) { vm = Math.round((11 * p5 / q.mass + 7) * 2) / 2;
+    li.push(`<li><b>VO₂max stimato dai 5 minuti: ${n1(vm)} mL/kg/min</b> (equazione dell'ACSM per il cicloergometro, 1,8 × lavoro / massa + 7; i migliori 5 minuti sono vicini alla potenza al VO₂max). Errore tipico circa ±10%: un test in laboratorio è più affidabile.</li>`); }
+  if (!ftp && p20) { ftp = Math.round(0.905 * p20);
+    li.push(`<li><b>Soglia stimata dai 20 minuti: ${Math.round(0.86 * p20)}–${Math.round(0.95 * p20)} W</b> (0,95 × 20 minuti è la convenzione di Coggan; 0,86 è il rapporto mediano tra 60 e 20 minuti nei dati GoldenCheetah). Si usa ${ftp} W.</li>`); }
   const say = t => { box.innerHTML = `<p>${t}</p>`; };
   try {
+    let slowR = null;
     if (pmax) {
-      const lo = (stand ? pmax / 1.07 : pmax) * 0.95, hi = (stand ? pmax / 1.03 : pmax) * 1.05, ok = [], all = [];
-      for (let s = 10; s <= 90; s += 5) { say(`Sprint: provo fibre lente ${s}%…`); await pause(); const w = MODEL.sprint({...q, slow: s})[1]; all.push([s, w]); if (w >= lo && w <= hi) ok.push(s); }
-      if (ok.length) { q.slow = Math.round((ok[0] + ok[ok.length - 1]) / 2);
-        li.push(`<li><b>Fibre lente: ${ok[0]}–${ok[ok.length - 1]}%</b>. Con questi valori lo sprint da seduto del modello è entro ±5% del tuo${stand ? ' (sprint in piedi diviso per 1,03–1,07: in piedi negli studi si fa il 3–7% in più)' : ''}. Si applica ${q.slow}%.</li>`); }
+      // fattore in piedi/seduto: in piedi negli studi si fa il 3–7% in più; "non so" copre entrambi i casi
+      const FAC = {s: [1.03, 1.07], z: [1, 1], u: [1, 1.07]}, [fa, fb] = FAC[stand] || FAC.s, all = [];
+      const lo = pmax / fb * 0.95, hi = pmax / fa * 1.05;
+      for (let s = 10; s <= 90; s += 5) { say(`Sprint: provo fibre lente ${s}%…`); await pause(); all.push([s, MODEL.sprint({...q, slow: s})[1]]); }
+      const fib = (a, b) => all.filter(x => x[1] >= pmax / b * 0.95 && x[1] <= pmax / a * 1.05).map(x => x[0]), ok = fib(fa, fb);
+      const rtxt = r => r.length ? `${r[0]}–${r[r.length - 1]}%` : 'nessun valore compatibile';
+      if (ok.length) { slowR = [ok[0], ok[ok.length - 1]]; q.slow = Math.round((ok[0] + ok[ok.length - 1]) / 2 / 5) * 5;
+        const why = stand === 's' ? '(sprint in piedi): lo sprint da seduto del modello è entro ±5% del tuo diviso per 1,03–1,07, perché in piedi negli studi si fa il 3–7% in più.'
+          : stand === 'z' ? '(sprint da seduto): lo sprint da seduto del modello è entro ±5% del tuo.'
+          : '(non sai se in piedi o da seduto): il tuo sprint diviso per 1,00–1,07 copre entrambi i casi, per questo l\'intervallo è più largo.';
+        li.push(`<li><b>Fibre lente: ${ok[0]}–${ok[ok.length - 1]}%</b> · <b>${fprof(ok[0], ok[ok.length - 1])}</b> <span>${why}</span> <span>Si applica ${q.slow}%.</span></li>`);
+        if (stand !== 'u') li.push(`<li><span>${stand === 's' ? 'Se lo stesso sprint fosse stato da seduto' : 'Se lo stesso sprint fosse stato in piedi'}, le fibre lente sarebbero ${rtxt(stand === 's' ? fib(1, 1) : fib(1.03, 1.07))}.</span> <span>Per le fibre conta sapere come è stato fatto lo sprint; per i mitocondri molto meno (vedi sotto).</span></li>`); }
       else { const mx = Math.max(...all.map(x => x[1])), mn = Math.min(...all.map(x => x[1]));
         li.push(`<li><b>Fibre lente: nessun valore compatibile.</b> Il modello va da ${Math.round(mn)} a ${Math.round(mx)} W, il tuo sprint da seduto è circa ${Math.round(lo / 0.95)}–${Math.round(hi / 1.05)} W. La causa più probabile è la circonferenza della coscia: misurala (vedi la guida nella sezione bike fit).</li>`); }
     }
     if (ftp) {
-      if (vm) { q.vo2 = vm; const ok = [];
-        for (let m = 3; m <= 10; m += 0.5) { say(`Soglia: provo mitocondri ${m}%…`); await pause(); const f = MODEL.run({...q, mito: m}).Pthr; if (Math.abs(f / ftp - 1) <= 0.05) ok.push(m); }
-        if (ok.length) { q.mito = ok[0]; li.push(`<li><b>Mitocondri: ${ok[0]}–${ok[ok.length - 1]}%</b> con il tuo VO₂max di ${vm}: la soglia del modello è entro ±5% della tua. Si applica il valore più basso compatibile (${q.mito}%).</li>`); }
+      if (vm) { q.vo2 = vm; const ok = [], okMid = [], SL = [...new Set(slowR ? [slowR[0], q.slow, slowR[1]] : [q.slow])];
+        for (const s of SL) for (let m = 3; m <= 10; m += 0.5) { say(`Soglia: provo mitocondri ${n1(m)}%…`); await pause(); const f = MODEL.run({...q, slow: s, mito: m}).Pthr; if (Math.abs(f / ftp - 1) <= 0.05) { ok.push(m); if (s === q.slow) okMid.push(m); } }
+        ok.sort((a, b) => a - b);
+        if (ok.length) { q.mito = okMid.length ? Math.min(...okMid) : ok[0];
+          const Rq = MODEL.run(q), fr = ftp / Rq.Paer;
+          li.push(`<li><b>Frazione sostenibile del VO₂max: ${Math.round(fr * 100)}%</b> <span>(la tua soglia divisa per la potenza al VO₂max, con l'efficienza lorda del modello di ${Math.round(Rq.GE * 100)}%; tipico 65–80% negli amatori, 80–90% nei professionisti).</span> <span>È il dato che i tuoi watt determinano davvero: dentro ci sono mitocondri, capillari, smaltimento del lattato (cuore, fegato, fibre lente) e tipo di fibre, che con i soli watt non si separano.</span></li>`);
+          li.push(`<li><b>Capacità aerobica del muscolo: ${n1(ok[0])}–${n1(ok[ok.length - 1])}%</b> con il tuo VO₂max di ${n1(vm)}: la soglia del modello è entro ±5% della tua. Si applica il valore più basso compatibile (${n1(q.mito)}%).${SL.length > 1 ? ` <span>L'intervallo vale per tutte le fibre lente compatibili con lo sprint (${slowR[0]}–${slowR[1]}%): i mitocondri si ricavano soprattutto da FTP, VO₂max, massa e coscia.</span>` : ''}</li>`); }
         else { const fa = MODEL.run({...q, mito: 3}).Pthr, fb = MODEL.run({...q, mito: 10}).Pthr;
-          li.push(`<li><b>Mitocondri: nessun valore compatibile.</b> Con VO₂max ${vm} il modello dà ${Math.round(fa)}–${Math.round(fb)} W di soglia, la tua è ${ftp} W. Controlla massa e VO₂max (le stime dei dispositivi hanno spesso errori del 10–15%).</li>`); }
+          li.push(`<li><b>Capacità aerobica del muscolo: nessun valore compatibile.</b> Con VO₂max ${n1(vm)} il modello dà ${Math.round(fa)}–${Math.round(fb)} W di soglia, la tua è ${ftp} W. Controlla massa e VO₂max (le stime dei dispositivi hanno spesso errori del 10–15%).</li>`); }
       } else { const rows = [];
-        for (const m of [4.5, 6, 7.5, 9]) { say(`Soglia: mitocondri ${m}%…`); await pause(); let v = q.vo2;
+        for (const m of [4.5, 6, 7.5, 9]) { say(`Soglia: mitocondri ${n1(m)}%…`); await pause(); let v = q.vo2;
           for (let k = 0; k < 3; k++) { const f = MODEL.run({...q, mito: m, vo2: v}).Pthr; v = Math.min(90, Math.max(25, v * ftp / f)); }
           const fF = MODEL.run({...q, mito: m, vo2: v}).Pthr; rows.push([m, v, Math.abs(fF / ftp - 1) <= 0.05, fF]); }
-        const okR = rows.filter(r => r[2]), lab = rows.map(r => r[2] ? `${r[0]}% → ${Math.round(r[1])}` : `${r[0]}% → non raggiunta (massimo ${Math.round(r[3])} W)`).join(', ');
+        const okR = rows.filter(r => r[2]), lab = rows.map(r => `<span>${n1(r[0])}% → ${r[2] ? Math.round(r[1]) : `non raggiunta (massimo ${Math.round(r[3])} W)`}</span>`).join(', ');
         if (okR.length) { const cur = okR.reduce((a, r) => Math.abs(r[0] - q.mito) < Math.abs(a[0] - q.mito) ? r : a); q.mito = cur[0]; q.vo2 = Math.round(cur[1]);
-          li.push(`<li><b>VO₂max compatibile: ${Math.round(Math.min(...okR.map(r => r[1])))}–${Math.round(Math.max(...okR.map(r => r[1])))} mL/kg/min</b>, a seconda dei mitocondri (${lab}). Con i soli watt i due non si separano: un VO₂max misurato restringe il risultato. Si applicano VO₂max ${q.vo2} e mitocondri ${q.mito}%.</li>`); }
+          li.push(`<li><b>VO₂max compatibile: ${Math.round(Math.min(...okR.map(r => r[1])))}–${Math.round(Math.max(...okR.map(r => r[1])))} mL/kg/min</b>, a seconda dei mitocondri (${lab}). Con i soli watt i due non si separano: un VO₂max misurato restringe il risultato. Si applicano VO₂max ${q.vo2} e mitocondri ${n1(q.mito)}%.</li>`); }
         else li.push(`<li><b>Soglia non raggiunta</b> con nessuna combinazione (${lab}): il limite è nei muscoli. Con questa coscia e queste fibre lente il modello non arriva ai tuoi ${ftp} W. Misura la circonferenza della coscia e controlla massa e altezza: sono la causa più probabile.</li>`); }
     }
     CALQ = {slow: q.slow, mito: q.mito, vo2: q.vo2};
-    box.innerHTML = `<h3>Cosa si ricava dai tuoi dati</h3><ul>${li.join('')}</ul><p class="note">Sono intervalli compatibili, non misure: con i soli watt fibre e mitocondri non si conoscono con precisione. Errore tipico del modello: soglia circa 6% sui profili pubblicati, sprint entro 1–3 deviazioni standard dagli studi di laboratorio. Valori da applicare: fibre lente ${q.slow}%, mitocondri ${q.mito}%, VO₂max ${q.vo2}. ${Math.abs(p.thigh - 17.5) < 0.01 ? 'La circonferenza della coscia è ancora quella predefinita (55 cm): misurala, cambia molto lo sprint.' : ''}</p>`;
+    box.innerHTML = `<h3>Cosa si ricava dai tuoi dati</h3><ul>${li.join('')}</ul><p class="note">Sono intervalli compatibili, non misure: con i soli watt fibre e mitocondri non si conoscono con precisione. Errore tipico del modello: soglia circa 6% sui profili pubblicati, sprint entro 1–3 deviazioni standard dagli studi di laboratorio. Valori da applicare: fibre lente ${q.slow}%, mitocondri ${n1(q.mito)}%, VO₂max ${n1(q.vo2)}. ${Math.abs(p.thigh - 17.5) < 0.01 ? 'La circonferenza della coscia è ancora quella predefinita (55 cm): misurala, cambia molto lo sprint.' : ''}</p>`;
     $('#capply').disabled = false;
   } finally { btn.disabled = false; }
 }
@@ -1410,7 +1467,7 @@ function openScheda() {
       <div class="sch-ftp"><b>${nf(ftp / kg, 2)}</b><span>W/kg FTP</span><small>${Math.round(ftp)} W pedalando a ${p.cad} rpm</small></div></header>
     <div class="sch-row">${img ? `<img src="${img}" alt="Render del ciclista">` : '<div></div>'}
       <div class="sch-kpi">
-        <div><b>${Math.round(SP[1])} W</b><span>Sprint · ${nf(SP[1] / kg, 1)} W/kg a ${SP[0]} rpm</span></div>
+        <div><b>${Math.round(SP[1])} W</b><span>Sprint da seduto · ${nf(SP[1] / kg, 1)} W/kg a ${SP[0]} rpm (in piedi circa ${Math.round(SP[1] * 1.03)}–${Math.round(SP[1] * 1.07)} W)</span></div>
         <div><b>${p.vo2}</b><span>VO₂max (mL/kg/min) · ${nf(R.VO2cen, 1)} L/min</span></div>
         <div><b>${nf(R.GE * 100, 1)}%</b><span>GE · efficienza lorda</span></div>
         <div><b>${Math.round(R.fthr * 100)}%</b><span>Frazione di VO₂max alla soglia</span></div>
@@ -1418,7 +1475,7 @@ function openScheda() {
         <div><b>${R.lim === 'centrale' ? 'Cuore' : 'Muscolo'}</b><span>Limite dell'ossigeno</span></div>
       </div></div>
     <div class="sch-cols">
-      <section><h2>Atleta</h2><table>${tr([['Altezza', p.h + ' cm'], ['Cavallo', p.ins + ' cm'], ['Massa', kg + ' kg'], ['Età', p.age + ' anni'], ['Fibre lente (tipo I)', p.slow + '%'], ['Densità mitocondriale', p.mito + '%'], ['Circonferenza coscia', nf(p.thigh * Math.PI, 1) + ' cm']])}</table></section>
+      <section><h2>Atleta</h2><table>${tr([['Altezza', p.h + ' cm'], ['Cavallo', p.ins + ' cm'], ['Massa', kg + ' kg'], ['Età', p.age + ' anni'], ['Fibre lente (tipo I)', p.slow + '%'], ['Capacità aerobica del muscolo', p.mito + '%'], ['Circonferenza coscia', nf(p.thigh * Math.PI, 1) + ' cm']])}</table></section>
       <section><h2>Bici e scarpe</h2><table>${tr([['Altezza sella', Math.round(fz.saddleH * 10) + ' mm (LeMond ' + Math.round(8.83 * p.ins) + ')'], ['Arretramento punta sella', Math.round(fz.setback * 10) + ' mm'], ['Pedivella', p.crank + ' mm (' + nf(fz.crankPct, 1) + '% gamba)'], ['Inclinazione busto', p.trunk + '°'], ['Tubo sella', p.sta + '°'], ['Stack / tacchetta', p.stack + ' / ' + p.cleat + ' mm'], ['Cadenza', p.cad + ' rpm']])}</table></section>
       <section><h2>Bike fit</h2><table>${tr([['Ginocchio al PMI', Math.round(fz.kneeBDC) + '° (30–40)', rg(fz.kneeBDC, 30, 40)], ['Ginocchio al PMS', Math.round(fz.kneeTDC) + '° (≤ 122)', rg(fz.kneeTDC, null, 122)], ['Angolo busto–coscia', Math.round(fz.hipMin) + '° (≥ 45)', rg(fz.hipMin, 45, null)], ['Escursione caviglia', Math.round(fz.ankle) + '° (15–35)', rg(fz.ankle, 15, 35)], ['KOPS a ore 3', nf(fz.kops, 1) + ' cm (±2)', rg(fz.kops, -2, 2)], ['Ankling', p.ankl + '°'], ['Co-contrazione', p.cc + '%']])}</table></section>
     </div>

@@ -87,14 +87,14 @@ Ore/settimana di ciclismo, ore di altri sport, km/mese, anni di pratica, livello
 
 ### 4.2 Valori mancanti (fase 1–2)
 - VO₂max stimato da potenza, con equazione e errore dichiarati.
-- FTP stimata (se manca) da 20 min o VO₂max, con errore dichiarato.
+- FTP stimata (se manca) da 20 min o VO₂max, con errore dichiarato. **Fatto (29/11/2026):** FTP = 0,905 × migliori 20 min (intervallo 0,86–0,95); VO₂max dai migliori 5 min con l'equazione ACSM (±10%).
 - Se un valore non è stimabile: istruzioni per il test (es. sprint di 6 s a cadenze diverse, test a rampa).
 
 ### 4.3 Parametri interni (fase 1–2)
 - Fibre lente e densità mitocondriale come **intervalli compatibili** con i dati, mai come valori puntuali, con una nota su quanto sono incerti.
 
 ### 4.4 Potenziale e allenamento (fase 3)
-- Potenziale atteso in base a profilo e volume, da un modello addestrato su dati aperti di molti ciclisti.
+- Potenziale atteso in base a profilo e volume, da un modello addestrato su dati aperti di molti ciclisti. **Prima versione (29/11/2026):** pannello "Allenamento e potenziale" da GoldenCheetah (802 anni-atleta, 307 uomini, `test/gc_volume.py`): percentile al proprio volume e variazione attesa dentro lo stesso ciclista (effetti fissi, log delle ore). Manca il tipo di allenamento e mancano le donne.
 - Indicazioni generali, senza pretese mediche.
 
 ---
@@ -166,3 +166,4 @@ Scarti noti: con coscia 55 cm (non misurata) e i dati di Jean (FTP 273, sprint 1
 - 28/11/2026: inversione della direzione (dati noti → parametri interni come intervalli); bike fit su misure standard; obiettivi a 4 output (vedi OBIETTIVI.md).
 - 28/11/2026 (v0.5): geometria da misure di bike fit (geomFit); riferimento muscolare fisso (posizione standard, non più il primo calcolo); bike fit suggerito = griglia sella ±40 mm × arretramento ±40 mm (+ attacco se manubrio fuori portata), vincoli ginocchio 25–35° e manubrio a portata, punteggio 70% soglia + 30% sprint; se la bici A è già valida cambia solo per guadagni > 1%. Calibrazione: fibre lente dal picco potenza-cadenza (±5%), mitocondri/VO₂max dalla soglia a 90 rpm (±5%), si applicano i valori minimi compatibili. Fonte ginocchio dinamico corretta: Swart e Holliday 2019 (Curr Sports Med Rep, doi 10.1249/JSR.0000000000000665), non Bini.
 - 28/11/2026 (unione): la versione GitHub, con il modello validato (tendine implicito, sforzo minimo, Clancy, sprint, GoldenCheetah) e il 3D, diventa quella di riferimento. Dalla v0.5 si portano: sella in mm (altezza lungo il tubo sella, arretramento della punta, angolo del tubo sella del telaio, ossa ischiatiche 150 mm dietro la punta), drop del manubrio e posizione delle mani, pulsante LeMond, guida alle misure, calibrazione sui dati dell'atleta. La v0.5 resta in archivio-v05/. Test della pagina: test/ui_test.py (35 controlli).
+- 29/11/2026: lingue IT/ES/EN/CA anche per la teoria (teoria-en/es/ca.html, link dalla pagina principale nella lingua scelta); pannello "Allenamento e potenziale" (volume ↔ curva di potenza, margine atteso con più ore); stime di VO₂max (5 min) e FTP (20 min) nella calibrazione; numeri con la virgola in tutte le lingue.

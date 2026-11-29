@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teoria i model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151a);--ink:light-dark(#15191f,#eef0f3);--mut:light-dark(#5c6470,#9aa3af);--line:light-dark(#e4e6ea,#2a2f37);--soft:light-dark(#f5f6f8,#1a1e24);--acc:#e5007d;--acc2:light-dark(#b8005f,#ff5aa8);--ok:light-dark(#1f7a4d,#5fd39a);--ko:light-dark(#9a5b00,#f0b050);--gray:light-dark(#b9bec6,#4a515c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:30px;margin-bottom:8px}h3{font-size:21px;margin:24px 0 6px}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.soft{background:var(--soft)}
+.nav{display:flex;gap:18px;margin-bottom:14px;font:600 15px Barlow,sans-serif;flex-wrap:wrap}
+.nav a{color:var(--mut);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a[aria-current=page],.nav a:hover{color:var(--ink);border-bottom-color:var(--acc)}
+.nav .langs{margin-left:auto;display:inline-flex;gap:4px;align-items:center}
+.nav .langs a{padding:3px 9px;border:1px solid var(--line);border-radius:15px;font-size:13px;line-height:22px}
+.nav .langs a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toc{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:14px;font-size:15px}
+.lede{color:var(--mut);max-width:72ch;margin:8px 0 0}
+p,li{max-width:74ch}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 4px}
+.flow div{border:1.5px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.flow b{display:block;font:600 18px "Barlow Condensed",sans-serif}
+.flow span{font-size:14px;color:var(--mut)}
+.eq{font:15px/1.5 ui-monospace,Consolas,monospace;background:var(--soft);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre}
+.band.soft .eq{background:var(--bg)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:14px;color:var(--mut);font-weight:600;white-space:normal}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td.t{text-align:left;white-space:normal}
+.ok{color:var(--ok);font-weight:600}.ko{color:var(--ko);font-weight:600}
+.note{font-size:14px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.kpis div{border-left:4px solid var(--acc);padding:4px 12px}
+.kpis b{display:block;font:700 30px "Barlow Condensed",sans-serif}
+.kpis span{font-size:14px;color:var(--mut)}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:16px;border-radius:4px;background:var(--acc)}
+.bar i.g{background:var(--gray)}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.dumb{display:grid;gap:6px;margin-top:10px}
+.dumb div{display:grid;grid-template-columns:minmax(120px,1fr) 3fr 7em;gap:10px;align-items:center;font-size:15px}
+.track{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,var(--line) 0 80%,color-mix(in srgb,var(--ok) 25%,var(--line)) 80%)}
+.track .a,.track .b{position:absolute;top:3px;width:12px;height:12px;border-radius:50%;transform:translateX(-50%)}
+.track .a{background:var(--gray)}.track .b{background:var(--acc)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--gray)}
+.legend span.b::before{background:var(--acc)}.legend span.n::before{display:none}
+.refs li{margin:4px 0;font-size:15px}
+sup a{text-decoration:none}
+a{color:var(--acc2)}
+svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.bar{grid-template-columns:1fr 3.5em}.bar i{grid-column:1/-1;grid-row:2}.dumb div{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<nav class="nav" aria-label="Pàgines"><a href="./">Simulador</a><a href="teoria-ca.html" aria-current="page">Teoria i model</a><span class="langs" role="group" aria-label="Llengua · Language"><a href="teoria.html" hreflang="it">IT</a><a href="teoria-en.html" hreflang="en">EN</a><a href="teoria-es.html" hreflang="es">ES</a><a href="teoria-ca.html" hreflang="ca" aria-current="true">CA</a></span></nav>
+<h1>Teoria i model</h1>
+<p class="lede">Com passa el simulador del cos i la bici al llindar i a la corba de potència, com s'ha comprovat amb dades reals i quant s'equivoca. Cada número surt dels scripts de la carpeta <code>test/</code> del repositori.</p>
+<div class="kpis">
+  <div><b>r = 0,98</b><span>forma del parell al pedal en els 5 ciclistes de prova, mai usats per ajustar</span></div>
+  <div><b>3°</b><span>error en l'angle del genoll (RMS) davant de 16 ciclistes mesurats</span></div>
+  <div><b>268 N·m</b><span>parell màxim a l'esprint de pistards d'elit (mesurat 266)</span></div>
+  <div><b>5 de 5</b><span>perfils publicats amb el llindar del model dins del rang esperat</span></div>
+</div>
+<nav class="toc" aria-label="Índex"><a href="#biomeccanica">1 Biomecànica</a><a href="#fisiologia">2 Fisiologia</a><a href="#metodo">3 Mètode</a><a href="#errori">4 Errors abans i després</a><a href="#ml">5 Machine learning</a><a href="#dowhy">6 DoWhy</a><a href="#sprint">7 Esprint i corba de potència</a><a href="#bici">8 Bici real i bike fit</a><a href="#limiti">9 Límits</a><a href="#fonti">Bibliografia</a></nav>
+</div></section>
+
+<section class="band soft" id="biomeccanica"><div class="wrap">
+<h2>1 · Biomecànica: del cos a la força al pedal</h2>
+<div class="flow">
+  <div><b>Cos i bici</b><span>cama, peu, selló, bieles, quadre i manillar</span></div>
+  <div><b>Cinemàtica</b><span>72 posicions de la biela, angles de maluc, genoll i turmell</span></div>
+  <div><b>Músculs</b><span>8 grups de Hill: braços de palanca variables, tendons, fibres per múscul</span></div>
+  <div><b>Control</b><span>activacions d'esforç mínim</span></div>
+  <div><b>Pedal</b><span>força i parell, amb pes i inèrcia de les cames</span></div>
+</div>
+<h3>Geometria i cinemàtica, mesurades en ciclistes</h3>
+<p>Cuixa, cama i peu formen una cadena del maluc al pedal. El peu segueix la sola mesurada en 16 ciclistes amb marcadors al taló i al primer metatarsià: de mitjana 27° amb la punta avall, ±21° al llarg de la volta, amb el taló més baix poc després de les 3. A cadència alta el taló puja 1,3° cada 10 rpm, com a les simulacions d'OpenSim a 60–120 rpm<sup><a href="#r1">[1]</a></sup>. Amb aquest peu i el selló de LeMond (0,883 × entrecuix) el genoll a baix està flexionat 38°, com la mediana mesurada (38,7°).</p>
+<p class="note">Els marcadors dels pedals instrumentats són uns 3 cm per sota de l'eix: per això el cercle dels marcadors posa el pedalier una mica més avall del real. En la comparació ciclista per ciclista s'usa la geometria bruta dels marcadors, que és coherent amb si mateixa.</p>
+<h3>Músculs (model de Hill)</h3>
+<p>Vuit grups: gluti major, isquiotibials, vasts, recte femoral, iliopsoes, gastrocnemi, soli i tibial anterior. La força depèn de l'activació, la longitud i la velocitat de la fibra<sup><a href="#r3">[3]</a></sup>, amb braç de palanca variable i tendó elàstic en sèrie (4% a la força màxima). L'activació segueix l'ordre amb 10 ms de pujada i 40 ms de baixada<sup><a href="#r2">[2]</a></sup>. Cada grup té la seva proporció de fibres lentes, com al model OpenSim de Clancy<sup><a href="#r28">[28]</a></sup>: soli 80%, tibial 70%, gastrocnemi 54%, vasts 50%, recte femoral 39%. La velocitat màxima és de 5 longituds/s per a les fibres lentes i 15 per a les ràpides, és a dir 10 per a una fibra mixta com a OpenSim<sup><a href="#r18">[18]</a></sup>.</p>
+<div class="eq">F = a · F0 · fL(l/L0) · fV(v/vmax)        F0 = 30 N/cm² · secció · (circumferència de la cuixa / π)²</div>
+<p class="note">El tendó és una molla rígida: s'integra amb un pas implícit, perquè amb passos explícits el càlcul es tornava inestable amb activació baixa.</p>
+<h3>Control d'esforç mínim</h3>
+<p>Com a l'objectiu J1 d'OpenSim Moco<sup><a href="#r1">[1]</a><a href="#r19">[19]</a></sup>, a cada posició es trien les activacions que sostenen la força al pedal amb l'esforç mínim. A l'esprint queda una regla màxima: cada múscul és actiu mentre s'escurça.</p>
+<div class="eq">min Σ w_m · a_m²    amb   Σ a_m · τ_m = Jᵀ · f_pedal ,   a_m ≥ 0</div>
+<h3>Pes i inèrcia de les cames</h3>
+<p>Les masses i els radis de gir dels segments són els de Winter<sup><a href="#r9">[9]</a></sup>: cuixa 10% de la massa corporal, cama 4,65%, peu 1,45%. A l'empenta ajuden, a la pujada frenen, i per això el parell a la pujada és negatiu com als pedals mesurats.</p>
+</div></section>
+
+<section class="band" id="fisiologia"><div class="wrap">
+<h2>2 · Fisiologia: de la força al llindar</h2>
+<div class="eq">FTP = VO₂max · massa · 20,9 J/mL · eficiència bruta · fracció sostenible</div>
+<div class="scroll"><table>
+<thead><tr><th>Component</th><th>Com es calcula</th><th>Valors típics</th><th>Fonts</th></tr></thead>
+<tbody>
+<tr><td>Oxigen (VO₂max)</td><td class="t">dada de l'atleta; els músculs en podrien fer servir aproximadament el doble, així que el límit és el cor</td><td>45–85 mL/kg/min</td><td><a href="#r8">[8]</a> <a href="#r11">[11]</a></td></tr>
+<tr><td>Fracció sostenible</td><td class="t">creix amb els mitocondris i les fibres lentes; baixa si la força per pedalada recluta fibres ràpides, que produeixen lactat</td><td>78–94%</td><td><a href="#r4">[4]</a> <a href="#r6">[6]</a> <a href="#r7">[7]</a></td></tr>
+<tr><td>Eficiència bruta</td><td class="t">simulada a la potència de llindar: longitud i velocitat de les fibres, treball negatiu, tipus de fibres</td><td>19–23%</td><td><a href="#r5">[5]</a> <a href="#r12">[12]</a> <a href="#r15">[15]</a> <a href="#r21">[21]</a></td></tr>
+<tr><td>Edat</td><td class="t">fibres més lentes; la pèrdua de múscul ja és a la circumferència de la cuixa, així que sobre la força només queda un petit residu</td><td>−0,15%/any</td><td><a href="#r31">[31]</a></td></tr>
+</tbody></table></div>
+<p class="note">Cinc constants globals estan ajustades sobre 13 objectius de la literatura: FTP de 5 perfils, eficiència i fracció típiques, cadència de llindar, més les restriccions "VO₂max ×2 → FTP gairebé ×2" i "cuixa gairebé irrellevant per al llindar". Error mitjà d'un 6%, amb els 5 perfils dins del rang.</p>
+<div class="scroll"><table>
+<thead><tr><th>Perfil publicat</th><th>FTP del model</th><th>Esperat</th><th>Font</th></tr></thead>
+<tbody>
+<tr><td>Aficionat recreatiu</td><td class="ok">2,72 W/kg</td><td>2,3–2,9</td><td>valors d'aficionats</td></tr>
+<tr><td>Aficionat entrenat</td><td class="ok">3,78 W/kg</td><td>3,2–3,9</td><td>corredor típic</td></tr>
+<tr><td>ProTeam</td><td class="ok">5,43 W/kg</td><td>5,1–5,7</td><td><a href="#r20">[20]</a></td></tr>
+<tr><td>Escalador WorldTour</td><td class="ok">6,04 W/kg</td><td>5,8–6,4</td><td><a href="#r11">[11]</a> <a href="#r20">[20]</a></td></tr>
+<tr><td>Velocista professional</td><td class="ok">4,88 W/kg</td><td>4,8–5,5</td><td>estimació</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band soft" id="metodo"><div class="wrap">
+<h2>3 · Mètode: estimació amb el model, comprovació amb les dades</h2>
+<p>El simulador és un <b>model físic predictiu</b>: no aprèn de les dades, calcula a partir d'equacions. Per això cal comprovar-lo amb mesures independents, en sis passos.</p>
+<div class="flow">
+  <div><b>1 · Literatura</b><span>paràmetres de músculs, segments i fisiologia; constants ajustades sobre perfils publicats</span></div>
+  <div><b>2 · Dades reals</b><span>16 ciclistes: forces als pedals i marcadors; simulacions OpenSim Moco</span></div>
+  <div><b>3 · Mesures individuals</b><span>cada ciclista amb les seves longituds, selló, tronc, peu, massa, cadència i potència</span></div>
+  <div><b>4 · Entrenament i prova</b><span>paràmetres estimats en 11 ciclistes, comprovats en 5 mai vistos</span></div>
+  <div><b>5 · Intervencions</b><span>DoWhy: l'efecte de la cadència a les dades davant del previst</span></div>
+  <div><b>6 · Població</b><span>esprint davant de 4 estudis de laboratori; corba de potència davant de 372 ciclistes</span></div>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Dades usades</th><th>Què contenen</th><th>Per a què serveixen</th></tr></thead>
+<tbody>
+<tr><td>Clancy et al. 2023, experimentals<sup><a href="#r1">[1]</a></sup></td><td class="t">16 ciclistes, forces als pedals a 450 Hz, 89 marcadors, models escalats; 40–216 W, 75–99 rpm</td><td class="t">parell, Power Phase, mesures individuals, cinemàtica del peu</td></tr>
+<tr><td>Clancy et al. 2023, Moco</td><td class="t">activacions i cost metabòlic de 40 músculs; 6 ciclistes a 60–120 rpm i 3 càrregues</td><td class="t">temps dels músculs, intervencions sobre la cadència, taló amb la cadència</td></tr>
+<tr><td>Estudis d'esprint<sup><a href="#r24">[24]</a><a href="#r25">[25]</a><a href="#r26">[26]</a><a href="#r23">[23]</a></sup></td><td class="t">potència màxima i cadència òptima amb ergòmetre inercial o isocinètic</td><td class="t">comprovació de l'esprint</td></tr>
+<tr><td>GoldenCheetah OpenData<sup><a href="#r30">[30]</a></sup></td><td class="t">rècords de potència d'1 s a 60 min de 380 atletes (372 homes)</td><td class="t">corba de potència, W′, percentils, volum d'entrenament</td></tr>
+<tr><td>Literatura fisiològica</td><td class="t">VO₂max, FTP i eficiència d'aficionats i professionals</td><td class="t">ajust i comprovació del llindar</td></tr>
+</tbody></table></div>
+<h3>Com es van obtenir les mesures individuals</h3>
+<ul>
+<li><b>Centre del maluc:</b> regressió de Harrington a partir dels marcadors de la pelvis<sup><a href="#r10">[10]</a></sup>.</li>
+<li><b>Genoll i turmell:</b> punts mitjans entre els còndils i entre els mal·lèols.</li>
+<li><b>Pedalier i biela:</b> cercle descrit pels marcadors del pedal; d'aquí l'alçada i el retrocés del selló.</li>
+<li><b>Peu:</b> longitud i angle de la recta turmell → pedal al llarg de la volta, és a dir l'ankling real; les medianes s'han convertit en els valors per defecte.</li>
+</ul>
+</div></section>
+
+<section class="band" id="errori"><div class="wrap">
+<h2>4 · Errors del model: abans, després, entrenament i prova</h2>
+<h3>Mitjana dels 16 ciclistes (85 rpm, 111 W)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Versió del model</th><th>Forma del parell (r)</th><th>Parell mínim (mesurat −16 N·m)</th><th>Índex d'eficàcia (24%)</th><th>Power Phase (≈355° → 190°)</th></tr></thead>
+<tbody>
+<tr><td>1 · Regla simple, cames sense massa</td><td>0,93</td><td class="ko">−1</td><td class="ko">58%</td><td class="ko">345° → 325°</td></tr>
+<tr><td>2 · + esforç mínim i pes de les cames</td><td>0,96</td><td>−10</td><td>34%</td><td class="ok">5° → 180°</td></tr>
+<tr><td>3 · + inèrcia de les cames</td><td class="ok">0,97</td><td>−11</td><td>33%</td><td class="ok">350° → 185°</td></tr>
+</tbody></table></div>
+<h3>Cada ciclista amb les seves mesures: entrenament P01–P11, prova P12–P16</h3>
+<div class="bars" role="img" aria-label="Error en el parell a la prova: geometria estàndard 38%, mesures individuals 30%, amb entrenament 32%, versió actual 20%">
+  <div class="bar"><span>Geometria estàndard</span><i class="g" style="width:76%"></i><b>38%</b></div>
+  <div class="bar"><span>Mesures individuals</span><i class="g" style="width:60%"></i><b>30%</b></div>
+  <div class="bar"><span>Mesures + entrenament</span><i class="g" style="width:64%"></i><b>32%</b></div>
+  <div class="bar"><span>Versió actual</span><i style="width:40%"></i><b>20%</b></div>
+</div>
+<p class="note">Error quadràtic mitjà en el parell de la cama a la prova, en % del parell mesurat: més curt és millor. La versió actual afegeix el càlcul estable del tendó, les fibres d'OpenSim i el peu mesurat.</p>
+<div class="scroll"><table>
+<thead><tr><th>Configuració</th><th>Entrenament: error · forma · genoll</th><th>Prova: error · forma · genoll</th></tr></thead>
+<tbody>
+<tr><td>Geometria estàndard</td><td>31% · 0,95 · –</td><td>38% · 0,92 · –</td></tr>
+<tr><td>Mesures individuals</td><td>33% · 0,93 · 3,4°</td><td>30% · 0,95 · 3,2°</td></tr>
+<tr><td>Mesures + entrenament de 9 paràmetres musculars</td><td>33% · 0,93 · 3,4°</td><td class="ko">32% · 0,95 · 3,2°</td></tr>
+<tr><td>Versió actual (adoptada)</td><td>22% · 0,98 · 3,4°</td><td class="ok">20% · 0,98 · 3,2°</td></tr>
+</tbody></table></div>
+<h3>Activacions davant d'OpenSim Moco a 90 rpm: abans i ara</h3>
+<div class="dumb" role="img" aria-label="Correlació de les activacions abans i ara per a vuit músculs">
+  <div><span>Soli</span><div class="track"><i class="a" style="left:62%"></i><i class="b" style="left:92.5%"></i></div><span>0,24 → 0,85</span></div>
+  <div><span>Vasts</span><div class="track"><i class="a" style="left:93.5%"></i><i class="b" style="left:93.5%"></i></div><span>0,87 → 0,87</span></div>
+  <div><span>Gastrocnemi</span><div class="track"><i class="a" style="left:36.5%"></i><i class="b" style="left:84.5%"></i></div><span>−0,27 → 0,69</span></div>
+  <div><span>Gluti major</span><div class="track"><i class="a" style="left:75.5%"></i><i class="b" style="left:84%"></i></div><span>0,51 → 0,68</span></div>
+  <div><span>Iliopsoes</span><div class="track"><i class="a" style="left:83.5%"></i><i class="b" style="left:76%"></i></div><span>0,67 → 0,52</span></div>
+  <div><span>Isquiotibials</span><div class="track"><i class="a" style="left:74.5%"></i><i class="b" style="left:72.5%"></i></div><span>0,49 → 0,45</span></div>
+  <div><span>Recte femoral</span><div class="track"><i class="a" style="left:64%"></i><i class="b" style="left:71%"></i></div><span>0,28 → 0,42</span></div>
+  <div><span>Tibial anterior</span><div class="track"><i class="a" style="left:74.5%"></i><i class="b" style="left:66%"></i></div><span>0,49 → 0,32</span></div>
+</div>
+<div class="legend"><span>abans (regla simple)</span><span class="b">ara (esforç mínim)</span><span class="n">escala de −1 a 1; en verd r ≥ 0,6</span></div>
+<p class="note">Rang articular davant d'OpenSim: genoll 76° davant de 76°, turmell 20° davant de 21 ± 5° (abans 32°), i ara també l'angle mitjà del turmell és a prop (5° de diferència). Encara per millorar: al model els vasts fan el 55% del treball davant del 32% d'OpenSim.</p>
+</div></section>
+
+<section class="band soft" id="ml"><div class="wrap">
+<h2>5 · Quin tipus de machine learning, i per què</h2>
+<ul>
+<li><b>Enfocament de "caixa grisa".</b> El model físic es manté, i de les dades només s'estimen uns pocs paràmetres interpretables: els pesos d'esforç dels 8 músculs i l'avançament de l'ordre nerviosa. No és una xarxa neuronal ni un gradient boosting.</li>
+<li><b>Optimització:</b> estratègia evolutiva (1+1) amb pas adaptatiu, dins de límits fisiològics.</li>
+<li><b>Validació:</b> divisió per persona. Entrenament amb P01–P11 i Moco 1–4, prova amb P12–P16 i Moco 5–6, mai usats per estimar.</li>
+<li><b>Resultat:</b> l'entrenament no millora la prova (30% → 32%), així que és sobreajust i els paràmetres estimats no s'adopten. La millora real va venir de la física (pes, inèrcia, tendó estable) i de les dades mesurades usades com a paràmetres (peu, maluc, fibres).</li>
+<li><b>Per què no xarxes neuronals:</b> amb 16 persones aprendrien el soroll, i no sabrien respondre a "què passa si pujo el selló", que és l'objectiu del simulador.</li>
+</ul>
+</div></section>
+
+<section class="band" id="dowhy"><div class="wrap">
+<h2>6 · DoWhy: dos usos diferents</h2>
+<h3>a) Sobre el model: quant pesa cada variable</h3>
+<p>Es van generar 1500 atletes virtuals amb paràmetres aleatoris i independents (entrecuix i massa depenen de l'alçada), i després es van simular. Per a cada paràmetre DoWhy<sup><a href="#r17">[17]</a></sup> estima la intervenció <i>do(paràmetre + 1 DE)</i>. El graf té les branques paràmetre → eficiència → llindar i paràmetre → llindar, més l'alçada com a factor de confusió per a entrecuix i massa. L'estimació és una regressió lineal i la proporció de variància un índex de Sobol de primer ordre; amb el placebo l'efecte desapareix. <b>Mesura el comportament del model, no la realitat.</b></p>
+<div class="bars" role="img" aria-label="Proporció de les diferències de llindar explicada per cada paràmetre">
+  <div class="bar"><span>VO₂max (+17,3% per DE)</span><i style="width:100.0%"></i><b>73%</b></div>
+  <div class="bar"><span>Fibres lentes (+5,7%)</span><i class="g" style="width:13.7%"></i><b>10%</b></div>
+  <div class="bar"><span>Mitocondris (+5,2%)</span><i class="g" style="width:11.0%"></i><b>8%</b></div>
+  <div class="bar"><span>Cocontracció (−2,7%)</span><i class="g" style="width:4.1%"></i><b>3%</b></div>
+  <div class="bar"><span>Circumferència de la cuixa (+2,6%)</span><i class="g" style="width:4.1%"></i><b>3%</b></div>
+  <div class="bar"><span>Entrecuix (+1,5%)</span><i class="g" style="width:4.1%"></i><b>3%</b></div>
+  <div class="bar"><span>Cadència, massa (−1,7%)</span><i class="g" style="width:2.7%"></i><b>2%</b></div>
+  <div class="bar"><span>Edat, selló, biela, tronc, cala, stack</span><i class="g" style="width:2.5%"></i><b>≤ 2%</b></div>
+</div>
+<h3>b) Sobre dades reals: són fiables les previsions del model?</h3>
+<p>A les simulacions Moco la cadència la imposa el protocol, així que és una veritable intervenció. DoWhy estima a partir de les dades l'efecte de +10 rpm sobre la proporció del cost metabòlic de cada múscul, amb ciclista i càrrega com a causes comunes.</p>
+<svg viewBox="0 0 520 150" width="100%" style="max-width:520px;display:block;margin:8px 0" role="img" aria-label="Graf causal: ciclista i càrrega influeixen en la proporció del cost metabòlic; la cadència és la intervenció">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e5007d"/></marker></defs>
+  <rect x="10" y="12" width="130" height="36" rx="8" fill="none" stroke="#9aa3af"/><text x="75" y="35" text-anchor="middle">ciclista</text>
+  <rect x="10" y="100" width="130" height="36" rx="8" fill="none" stroke="#9aa3af"/><text x="75" y="123" text-anchor="middle">càrrega</text>
+  <rect x="195" y="56" width="130" height="36" rx="8" fill="none" stroke="#e5007d" stroke-width="2"/><text x="260" y="79" text-anchor="middle">cadència (do)</text>
+  <rect x="380" y="56" width="130" height="36" rx="8" fill="none" stroke="#9aa3af"/><text x="445" y="72" text-anchor="middle">proporció cost</text><text x="445" y="87" text-anchor="middle">del múscul</text>
+  <path d="M140 30 C260 20 330 50 378 66" fill="none" stroke="#e5007d" marker-end="url(#ar)"/><path d="M140 118 C260 128 330 100 378 84" fill="none" stroke="#e5007d" marker-end="url(#ar)"/><path d="M325 74 L378 74" stroke="#e5007d" stroke-width="2" marker-end="url(#ar)"/>
+</svg>
+<div class="scroll"><table>
+<thead><tr><th>Múscul</th><th>Dades: +10 rpm (IC 95%)</th><th>Model</th><th>Resultat</th></tr></thead>
+<tbody>
+<tr><td>Iliopsoes</td><td>+0,15 (−0,06 … +0,36)</td><td>+0,30</td><td class="ok">dins de l'interval</td></tr>
+<tr><td>Gastrocnemi</td><td>+0,04 (−0,09 … +0,17)</td><td>+0,12</td><td class="ok">dins de l'interval</td></tr>
+<tr><td>Soli</td><td>−0,24 (−0,36 … −0,12)</td><td>−0,39</td><td class="ok">direcció correcta, una mica gran</td></tr>
+<tr><td>Gluti major</td><td>+1,20 (+0,58 … +1,85)</td><td>+0,51</td><td class="ok">direcció correcta, massa petit</td></tr>
+<tr><td>Vasts</td><td>−0,47 (−1,02 … +0,07)</td><td>−1,05</td><td class="ok">direcció correcta, massa gran</td></tr>
+<tr><td>Isquiotibials</td><td>−0,10 (−0,32 … +0,17)</td><td>+0,45</td><td class="ko">direcció oposada</td></tr>
+<tr><td>Recte femoral</td><td>−0,46 (−0,73 … −0,14)</td><td>+0,05</td><td class="ko">gairebé nul</td></tr>
+<tr><td>Tibial anterior</td><td>−0,12 (−0,16 … −0,04)</td><td>+0,01</td><td class="ko">gairebé nul</td></tr>
+</tbody></table></div>
+<p class="note">Punts percentuals. Refutacions: amb el placebo l'efecte va a aproximadament 0; amb una causa comuna aleatòria o el 80% de les dades l'estimació no canvia. Direcció correcta en 5 músculs de 8, dins de l'interval en 2. Una versió anterior donava 7 de 8, però en part per un error numèric del càlcul del tendó, després corregit. El taló que puja amb la cadència (dada Moco) va portar el soli a la direcció correcta.</p>
+</div></section>
+
+<section class="band soft" id="sprint"><div class="wrap">
+<h2>7 · Esprint i corba de potència</h2>
+<h3>Esprint davant d'estudis de laboratori</h3>
+<p>L'esprint del model és la potència mitjana a la volta amb els músculs actius mentre s'escurcen: la mateixa mesura que les proves amb ergòmetre inercial. La velocitat de les fibres (5/15 longituds/s) no es va ajustar amb aquestes dades: ve d'OpenSim.</p>
+<div class="scroll"><table>
+<thead><tr><th>Grup</th><th>Mesurat</th><th>Model</th><th>Diferència (DE)</th></tr></thead>
+<tbody>
+<tr><td>Homes actius<sup><a href="#r24">[24]</a></sup></td><td>1317 W a 122 rpm</td><td>1084 W a 118 rpm</td><td class="ko">−3,5</td></tr>
+<tr><td>Ciclistes entrenats<sup><a href="#r23">[23]</a></sup></td><td>1180 W a 120 rpm</td><td>1043 W a 114 rpm</td><td class="ok">−1,6</td></tr>
+<tr><td>Pistards de nivell mundial<sup><a href="#r25">[25]</a></sup></td><td>1600 W a 130 rpm</td><td>1537 W a 125 rpm</td><td class="ok">−0,5</td></tr>
+<tr><td>Pistards d'elit<sup><a href="#r26">[26]</a></sup></td><td>1791 W a 128 rpm, parell màx. 266 N·m</td><td>1635 W a 126 rpm, 268 N·m</td><td class="ok">−0,9</td></tr>
+</tbody></table></div>
+<p class="note">Les masses dels tres primers grups no són als articles i s'han suposat. La biela canvia la cadència òptima com a les dades (132 → 104 rpm de 120 a 220 mm, mesurat 136 → 110). La longitud de biela amb la potència màxima, en canvi, és més llarga que la real.</p>
+<h3>Corba de potència d'1 s a 60 min</h3>
+<p>La corba usa el model omnidomini<sup><a href="#r29">[29]</a></sup> amb tres números: potència màxima del model muscular, potència crítica (CP) del llindar i W′, la capacitat anaeròbica.</p>
+<div class="eq">P(t) = W′/t · (1 − e^(−t·(Pmax − CP)/W′)) + CP        més de 30 min: − A · ln(t / 1800)</div>
+<div class="scroll"><table>
+<thead><tr><th>GoldenCheetah, 372 homes</th><th>Perc. 10</th><th>Mediana</th><th>Perc. 90</th></tr></thead>
+<tbody>
+<tr><td>Potència màxima (W/kg)</td><td>9,6</td><td>14,0</td><td>19,1</td></tr>
+<tr><td>5 s (W/kg)</td><td>8,8</td><td>12,5</td><td>16,6</td></tr>
+<tr><td>1 min (W/kg)</td><td>4,7</td><td>6,4</td><td>8,4</td></tr>
+<tr><td>5 min (W/kg)</td><td>3,3</td><td>4,4</td><td>5,6</td></tr>
+<tr><td>20 min (W/kg)</td><td>2,8</td><td>3,8</td><td>4,7</td></tr>
+<tr><td>60 min (W/kg)</td><td>2,4</td><td>3,3</td><td>4,1</td></tr>
+<tr><td>W′ (J/kg)</td><td>104</td><td>173</td><td>271</td></tr>
+</tbody></table></div>
+<ul>
+<li>El model omnidomini descriu cada atleta amb un error medià del 3,9%.</li>
+<li>W′ depèn poc de l'esprint i del llindar (R² 0,12): és una característica individual, així que al simulador té una franja d'incertesa (± 82 J/kg) i els rècords personals de l'usuari són la millor manera de fixar-la.</li>
+<li>Més enllà de 30 minuts la potència baixa un 16,9% de la CP per cada factor e (logaritme natural): el llindar del model és el punt de 60 minuts, igual al 88% de la CP.</li>
+<li>Els rècords són els "millors de sempre" en carretera, així que no sempre esforços màxims: els percentils són orientatius.</li>
+</ul>
+<h3>Volum d'entrenament i potencial</h3>
+<p>De les mateixes dades de GoldenCheetah es van obtenir, per a cada atleta i cada any amb almenys sis mesos registrats i 30 sortides, les hores i els km per setmana i els millors valors de l'any (la segona millor sortida, per robustesa) en W/kg: 802 anys-atleta de 307 homes (script <code>test/gc_volume.py</code>). Les dones són massa poques per a una estimació separada.</p>
+<div class="scroll"><table>
+<thead><tr><th>Hores per setmana</th><th>Anys-atleta</th><th>km per setmana (mediana)</th><th>20 min, mediana (W/kg)</th><th>5 s, mediana (W/kg)</th></tr></thead>
+<tbody>
+<tr><td>menys de 3</td><td>143</td><td>53</td><td>3,07</td><td>10,6</td></tr>
+<tr><td>3–5</td><td>232</td><td>103</td><td>3,47</td><td>11,9</td></tr>
+<tr><td>5–7</td><td>179</td><td>153</td><td>3,78</td><td>12,7</td></tr>
+<tr><td>7–10</td><td>166</td><td>212</td><td>4,07</td><td>13,0</td></tr>
+<tr><td>10 o més</td><td>82</td><td>286</td><td>4,35</td><td>14,5</td></tr>
+</tbody></table></div>
+<p>La comparació entre ciclistes diferents barreja el volum amb el talent i l'edat. Per això el marge potencial ve d'una comparació <b>dins del mateix ciclista</b> (efectes fixos: es treu la mitjana de cada atleta i es mira com canvia la potència en els anys en què entrenava més o menys), amb el logaritme de les hores, és a dir rendiments decreixents. Doblant les hores: 20 minuts +0,33 W/kg (IC 95% 0,26–0,41), 5 minuts +0,41, 1 minut +0,55, 5 segons +0,73 (0,28–1,09). Entre ciclistes diferents el pendent als 20 minuts és més alt (+0,46): una part de la diferència entre qui entrena molt i qui entrena poc no ve de les hores.</p>
+<p class="note">És una associació observada, no un experiment: en els anys amb més hores també poden canviar el tipus d'entrenament, el pes i les curses. El simulador la mostra com a "esperat amb més hores" amb el seu interval de confiança, no com una promesa. Els km es converteixen en hores amb la mitjana de les dades (uns 25 km/h).</p>
+</div></section>
+
+<section class="band" id="bici"><div class="wrap">
+<h2>8 · Bici real i bike fit</h2>
+<p>A partir de la geometria publicada pel fabricant (stack, reach, angle de direcció) i del cockpit (separadors, longitud i angle de la potència, reach del manillar) es calcula on són les mans a les manetes. De l'estatura s'obtenen el tronc (0,288 × alçada) i els braços amb el colze flexionat 20° (segments de Winter<sup><a href="#r9">[9]</a></sup>). La inclinació del tronc és aquella amb què les espatlles arriben a les mans, i entra al model. Exemple: Canyon Ultimate CF SLX M<sup><a href="#r32">[32]</a></sup> (stack 560, reach 393 mm), potència de 100 mm, atleta de 178 cm: tronc 47°, desnivell selló–manillar 8,8 cm.</p>
+<p>El selló s'introdueix amb les mesures del bike fit: alçada al llarg del tub del selló des del centre del pedalier, retrocés de la punta i angle del tub del selló del quadre. Els isquis es consideren 150 mm darrere de la punta (estimació declarada). Les mans poden ser a les manetes, a la part baixa (compta el drop del manillar) o a la part alta: per a l'atleta per defecte el tronc passa de 50° a les manetes a 37° a baix i 54° a la part alta.</p>
+<h3>Posició més eficient</h3>
+<ul>
+<li><b>Què es busca:</b> alçada i retrocés del selló, biela i cala, amb una cerca coordinada (unes 50 simulacions).</li>
+<li><b>Objectiu:</b> el llindar en watts a la cadència de l'atleta.</li>
+<li><b>Restriccions:</b> genoll a baix 30–40°, a dalt ≤ 122°, angle tronc–cuixa ≥ 45°, turmell 15–35°, genoll sobre el pedal ±2 cm, biela 19–21% de la cama.</li>
+<li><b>Tronc:</b> es manté el de partida (només per eficiència el model triaria sempre la posició més alta, menys aerodinàmica); potència i separadors es recalculen per mantenir-lo.</li>
+<li><b>Quant val:</b> al model el bike fit mou el llindar pocs punts percentuals. Serveix sobretot per pedalar dins de límits segurs.</li>
+</ul>
+<h3>Calibratge amb les dades de l'atleta</h3>
+<p>A partir del llindar i de l'esprint mesurats el banc busca els valors interns compatibles. Les fibres lentes surten de l'esprint: l'esprint assegut del model ha de ser dins de ±5% del teu, i un esprint dret es divideix per 1,03–1,07. Els mitocondris surten del llindar si el VO₂max està mesurat. Sense VO₂max mesurat es mostra el VO₂max necessari per a algunes densitats mitocondrials, perquè només amb els watts els dos no se separen. Si el llindar no s'assoleix amb cap combinació, el banc ho diu: normalment falten les mesures reals de la cuixa i de la massa. Són sempre intervals, no mesures.</p>
+<p>Si falten valors s'estimen amb equacions publicades, declarant l'error. El VO₂max surt dels millors 5 minuts amb l'equació de l'ACSM per al cicloergòmetre (VO₂ = 1,8 × treball en kg·m/min / massa + 7, és a dir uns 10,8 × W/kg + 7)<sup><a href="#r33">[33]</a></sup>, perquè 5 minuts màxims són a prop de la potència al VO₂max: error típic ±10%. El llindar surt dels millors 20 minuts: 0,95 × P20 és la convenció de Coggan<sup><a href="#r34">[34]</a></sup>, 0,86 és la relació mediana entre 60 i 20 minuts a les dades de GoldenCheetah; el banc usa el valor mitjà (0,905) i mostra l'interval.</p>
+<p>Cal declarar l'esprint: dret (dividit per 1,03–1,07), assegut (com al model) o "no ho sé" (dividit per 1,00–1,07, interval més ample); el banc mostra també les fibres que sortirien en l'altre cas. Les fibres lentes es donen com a interval amb un perfil orientatiu: ràpid per sota del 40%, mixt 40–60%, resistència per sobre del 60%, o "entre dos" quan l'interval travessa un límit; amb un marge de ±10–20 punts un número precís seria fals. Amb el VO₂max conegut, el resultat principal és la <b>fracció sostenible del VO₂max</b> (llindar ÷ potència al VO₂max), perquè és el que els watts determinen de veritat; mitocondris, capil·lars, eliminació del lactat i tipus de fibres hi són tots a dins i no se separen. Al model ho resumeix un sol índex, la "capacitat aeròbica del múscul" en mitocondris equivalents, calculada sobre totes les fibres lentes compatibles amb l'esprint.</p>
+</div></section>
+
+<section class="band soft" id="limiti"><div class="wrap">
+<h2>9 · Límits</h2>
+<ul>
+<li>Model 2D sagital amb 8 grups musculars: sense moviments laterals, core, braços ni joc de la cala. L'adductor major i el cap curt del bíceps femoral no estan separats.</li>
+<li>Els vasts treballen massa (57% davant del 32% a OpenSim); isquiotibials, recte femoral i tibial reaccionen a la cadència en direcció oposada a les dades.</li>
+<li>El parell a la pujada és menys negatiu que el real (−12 davant de −16 N·m).</li>
+<li>W′ no surt del model muscular sinó de la població; la part anaeròbica no està modelada.</li>
+<li>L'optimitzador tendeix a portar el genoll al límit alt (40°) i el selló molt endarrerit: cal llegir-lo juntament amb un biomecànic.</li>
+<li>Eina didàctica i d'exploració: no és un bike fit professional ni un diagnòstic.</li>
+</ul>
+</div></section>
+
+<section class="band" id="fonti"><div class="wrap">
+<h2>Bibliografia</h2>
+<ol class="refs">
+<li id="r1">Clancy CE, Gatti AA, Ong CF, Maly MR, Delp SL. Muscle-driven simulations and experimental data of cycling. <i>Scientific Reports</i> 13 (2023). doi:10.1038/s41598-023-47945-5 · dades: <a href="https://simtk.org/projects/cycling_sim">simtk.org/projects/cycling_sim</a>, <a href="https://datadryad.org/dataset/doi:10.5061/dryad.p8cz8w9wx">Dryad</a></li>
+<li id="r2">Zajac FE. Muscle and tendon: properties, models, scaling, and application to biomechanics and motor control. <i>Crit Rev Biomed Eng</i> 17 (1989) 359–411.</li>
+<li id="r3">Hill AV. The heat of shortening and the dynamic constants of muscle. <i>Proc R Soc Lond B</i> 126 (1938) 136–195.</li>
+<li id="r4">Coyle EF et al. Determinants of endurance in well-trained cyclists. <i>J Appl Physiol</i> 64 (1988) 2622–2630.</li>
+<li id="r5">Coyle EF, Sidossis LS, Horowitz JF, Beltz JD. Cycling efficiency is related to the percentage of type I muscle fibers. <i>Med Sci Sports Exerc</i> 24 (1992) 782–788.</li>
+<li id="r6">Holloszy JO, Coyle EF. Adaptations of skeletal muscle to endurance exercise and their metabolic consequences. <i>J Appl Physiol</i> 56 (1984) 831–838.</li>
+<li id="r7">Henneman E. Relation between size of neurons and their susceptibility to discharge. <i>Science</i> 126 (1957) 1345–1347.</li>
+<li id="r8">Andersen P, Saltin B. Maximal perfusion of skeletal muscle in man. <i>J Physiol</i> 366 (1985) 233–249.</li>
+<li id="r9">Winter DA. <i>Biomechanics and Motor Control of Human Movement</i>. Wiley, 4a ed. (2009).</li>
+<li id="r10">Harrington ME et al. Prediction of the hip joint centre in adults, children, and patients with cerebral palsy based on magnetic resonance imaging. <i>J Biomech</i> 40 (2007) 595–602.</li>
+<li id="r11">Lucía A, Hoyos J, Chicharro JL. Physiology of professional road cycling. <i>Sports Med</i> 31 (2001) 325–337.</li>
+<li id="r12">Lucía A et al. Inverse relationship between VO₂max and economy/efficiency in world-class cyclists. <i>Med Sci Sports Exerc</i> 34 (2002) 2079–2084.</li>
+<li id="r13">Ericson MO. Mechanical muscular power output and work during ergometer cycling at different work loads and speeds. <i>Eur J Appl Physiol</i> 57 (1988) 382–387.</li>
+<li id="r14">Hug F, Dorel S. Electromyographic analysis of pedaling: a review. <i>J Electromyogr Kinesiol</i> 19 (2009) 182–198.</li>
+<li id="r15">Barclay CJ. Mechanical efficiency and fatigue of fast and slow muscles of the mouse. <i>J Physiol</i> 497 (1996) 781–794.</li>
+<li id="r16">Ferrer-Roca V et al. Acute effects of small changes in crank length on gross efficiency and pedalling technique during submaximal cycling. <i>J Sports Sci</i> (2017).</li>
+<li id="r17">Sharma A, Kiciman E. DoWhy: an end-to-end library for causal inference. arXiv:2011.04216 (2020).</li>
+<li id="r18">Delp SL et al. OpenSim: open-source software to create and analyze dynamic simulations of movement. <i>IEEE Trans Biomed Eng</i> 54 (2007) 1940–1950.</li>
+<li id="r19">Dembia CL et al. OpenSim Moco: musculoskeletal optimal control. <i>PLoS Comput Biol</i> 16 (2020) e1008493.</li>
+<li id="r20">Estudi sobre la Vuelta a España 2020, WorldTour davant de ProTeam (FTP mitjà 5,8 i 5,4 W/kg), publicat per <a href="https://cyclingmagazine.ca/?p=72054">Canadian Cycling Magazine</a>.</li>
+<li id="r21">He ZH et al. ATP consumption and efficiency of human single muscle fibers with different myosin isoform composition. <i>Biophys J</i> 79 (2000) 945–961.</li>
+<li id="r22">Rajagopal A et al. Full-body musculoskeletal model for muscle-driven simulation of human gait. <i>IEEE Trans Biomed Eng</i> 63 (2016) 2068–2079.</li>
+<li id="r23">Martin JC, Spirduso WW. Determinants of maximal cycling power: crank length, pedaling rate and pedal speed. <i>Eur J Appl Physiol</i> 84 (2001) 413–418. doi:10.1007/s004210100400</li>
+<li id="r24">Martin JC, Wagner BM, Coyle EF. Inertial-load method determines maximal cycling power in a single exercise bout. <i>Med Sci Sports Exerc</i> 29 (1997) 1505–1512. doi:10.1097/00005768-199711000-00018</li>
+<li id="r25">Dorel S et al. Torque and power-velocity relationships in cycling: relevance to track sprint performance in world-class cyclists. <i>Int J Sports Med</i> 26 (2005) 739–746. doi:10.1055/s-2004-830493</li>
+<li id="r26">Gardner AS et al. Maximal torque- and power-pedaling rate relationships for elite sprint cyclists in laboratory and field tests. <i>Eur J Appl Physiol</i> 101 (2007) 287–292. doi:10.1007/s00421-007-0498-4</li>
+<li id="r27">McDaniel J et al. Joint-specific power-pedaling rate relationships during maximal cycling. <i>J Appl Biomech</i> 30 (2014) 423–430. doi:10.1123/jab.2013-0246</li>
+<li id="r28">Johnson MA, Polgar J, Weightman D, Appleton D. Data on the distribution of fibre types in thirty-six human muscles. <i>J Neurol Sci</i> 18 (1973) 111–129. doi:10.1016/0022-510x(73)90023-3</li>
+<li id="r29">Puchowicz MJ, Baker J, Clarke DC. Development and field validation of an omni-domain power-duration model. <i>J Sports Sci</i> 38 (2020) 801–813.</li>
+<li id="r30">GoldenCheetah OpenData Project, <a href="https://osf.io/6hfpz/">osf.io/6hfpz</a> (dades anònimes d’atletes; resums llegits per a 500 atletes).</li>
+<li id="r31">Martin JC, Farrar RP, Wagner BM, Spirduso WW. Maximal power across the lifespan. <i>J Gerontol A</i> 55 (2000) M311–M316. doi:10.1093/gerona/55.6.m311</li>
+<li id="r32">Geometries Canyon Ultimate CF SLX i Endurace CF, de <a href="https://bikeinsights.com/bikes/627a5aa5a5a028001d40b496-canyon-bicycles-ultimate">bikeinsights.com</a> (dades del fabricant).</li>
+<li id="r33">American College of Sports Medicine. <i>ACSM's Guidelines for Exercise Testing and Prescription</i>, 11a ed. Wolters Kluwer (2021): equacions metabòliques per al cicloergòmetre.</li>
+<li id="r34">Allen H, Coggan AR, McGregor S. <i>Training and Racing with a Power Meter</i>, 3a ed. VeloPress (2019).</li>
+</ol>
+</div></section>
+<script>document.querySelectorAll('.langs a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('bio-lang', a.hreflang); } catch (e) {} }));</script>
+</body>
+</html>
