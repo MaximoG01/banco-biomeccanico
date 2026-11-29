@@ -45,7 +45,12 @@ Prima di ogni passo dire in una riga cosa si fa; alla fine dire cosa è sicuro, 
 - Documento "Metodo e validazione": https://claude.ai/artifact/JJKHGY3XwoQeyJe2JwgUHi (riferito alla v0.5).
 - Su GitHub Pages `claude.use('db')` non esiste: gli atleti si salvano in localStorage, nel codice `cfg1-…` e in file JSON/CSV.
 
-## Modello (versione GitHub, novembre 2026)
+## DECISIONE 30/11/2026: nuovo modello muscolare costruito da OpenSim (vedi SPECS §2bis)
+- Il modello muscolare a 8 gruppi scritto a mano ("il nostro modello") NON è più la base: presupposti sbagliati (forze massime fino a 2,5 volte, bracci di leva, ripartizione del lavoro). Jean l'aveva detto più volte: si COPIA OpenSim, si ALLENA su OpenSim + potenziometri, poi si TESTA. Non confrontare più il vecchio modello con OpenSim per "vedere se assomiglia".
+- Ordine: 1) copiare i 40 muscoli per gamba del modello di Clancy (parametri e bracci di leva dai modelli scalati dei 16 ciclisti); 2) allenare con MCMC gerarchico sui casi individuali OpenSim e sulle forze/potenze dei pedali, conservando la variabilità tra ciclisti; 3) testare su P12–P16 (bootstrap) e sui dati di Jean; 4) poi fisiologia e DoWhy.
+- Fatto finora per il punto 2 con il vecchio modello (solo come prova, non adottato): `test/so_mcmc.py` (verifica P12–P16: forma r 0,43 → 0,61, quote 9,9 → 6,0 punti, ma costi estremi che compensano le forze sbagliate, gluteo peggiore, una sola catena).
+
+## Modello (versione GitHub, novembre 2026) — il modello muscolare qui descritto è da sostituire
 - **Geometria**: gamba e piede rigido, 72 posizioni della pedivella.
   - Sella dalle misure di bike fit in mm: altezza lungo il tubo sella dal centro del movimento centrale, arretramento della punta, angolo del tubo sella del telaio; ossa ischiatiche 150 mm dietro la punta (stima dichiarata, presa dalla v0.5). Il centro dell'anca è 0,033 × altezza sopra l'appoggio.
   - Piede: suola media 27° punta in giù, ±21° lungo il giro (marker di calcagno e 1° metatarso, 16 ciclisti di Clancy 2023); il tallone sale di 1,3° ogni 10 rpm (Moco).

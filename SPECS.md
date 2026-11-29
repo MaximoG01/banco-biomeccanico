@@ -33,6 +33,18 @@ Motivo: i parametri del muscolo non sono noti all'atleta e, con i soli watt, non
 
 ---
 
+## 2bis. Nuovo modello muscolare costruito da OpenSim (decisione di Jean, 30/11/2026)
+
+**Perché:** il modello muscolare scritto finora (8 gruppi con forze, bracci di leva e regole decise a mano) ha presupposti che non reggono: confrontato muscolo per muscolo con OpenSim ha forze massime sbagliate fino a 2,5 volte (retto femorale, gastrocnemio), bracci di leva sbagliati (ileopsoas 25 mm contro 37) e una ripartizione del lavoro sbagliata (vasti 55% contro 24%). Non si corregge a pezzi: si sostituisce.
+
+**Ordine di lavoro (vincolante):**
+1. **Copiare.** Il modello si costruisce dal modello OpenSim di Clancy et al. 2023 (Lai et al. 2017, muscoli DeGroote-Fregly 2016): 40 muscoli per gamba, ciascuno con forza massima, lunghezza ottimale delle fibre, tendine, pennazione e bracci di leva in funzione degli angoli articolari, copiati dai modelli scalati dei 16 ciclisti e riportati sulla taglia dell'utente.
+2. **Allenare** sui dati veri: i casi individuali di OpenSim (attivazioni, forze, momenti articolari dei 16 ciclisti) e i dati dei potenziometri (forze e potenza misurate ai pedali; poi i dati di potenza dell'utente). Metodo: MCMC gerarchico, che conserva la variabilità tra ciclisti invece di ridurla a una media.
+3. **Testare** su ciclisti mai usati nell'allenamento (P12–P16), con bootstrap; poi sui dati di potenza di Jean.
+4. **Solo dopo:** fisiologia della soglia ed esperimenti sul bike fit (DoWhy) costruiti sopra questo modello.
+
+Finché il nuovo modello non è pronto e testato, nella pagina i muscoli, la forza sul pedale e la coppia vengono direttamente da OpenSim e dai pedali misurati (copia); il vecchio modello resta solo per soglia, sprint e stima dei watt del bike fit, dichiarata come non validata.
+
 ## 3. Input
 
 Ogni input ha: definizione, come si misura, unità, se è obbligatorio, e se il modello lo può stimare quando manca.
