@@ -74,7 +74,7 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
   <div><b>268 N·m</b><span>peak sprint torque of elite track sprinters (measured 266)</span></div>
   <div><b>5 of 5</b><span>published profiles with the model's threshold in the expected range</span></div>
 </div>
-<nav class="toc" aria-label="Contents"><a href="#biomeccanica">1 Biomechanics</a><a href="#fisiologia">2 Physiology</a><a href="#metodo">3 Method</a><a href="#errori">4 Errors before and after</a><a href="#ml">5 Machine learning</a><a href="#dowhy">6 DoWhy</a><a href="#sprint">7 Sprint and power curve</a><a href="#bici">8 Real bike and bike fit</a><a href="#limiti">9 Limits</a><a href="#fonti">References</a></nav>
+<nav class="toc" aria-label="Contents"><a href="#biomeccanica">1 Biomechanics</a><a href="#fisiologia">2 Physiology</a><a href="#metodo">3 Method</a><a href="#errori">4 Errors before and after</a><a href="#ml">5 Machine learning</a><a href="#dowhy">6 DoWhy</a><a href="#sprint">7 Sprint and power curve</a><a href="#bici">8 Real bike and bike fit</a><a href="#opensim">9 Muscles from OpenSim</a><a href="#limiti">10 Limits</a><a href="#fonti">References</a></nav>
 </div></section>
 
 <section class="band soft" id="biomeccanica"><div class="wrap">
@@ -313,11 +313,31 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 <p>The sprint must be declared: standing (divided by 1,03–1,07), seated (as in the model) or "don't know" (divided by 1,00–1,07, wider range); the simulator also shows the fibres that would result in the other case. Slow fibres are given as a range with an indicative profile: fast below 40%, mixed 40–60%, endurance above 60%, or "between" when the range crosses a boundary; with a margin of ±10–20 points a precise number would be false. With a known VO₂max the main result is the <b>sustainable fraction of VO₂max</b> (threshold ÷ power at VO₂max), because that is what watts really determine; mitochondria, capillaries, lactate clearance and fibre type are all inside it and cannot be separated. In the model a single index sums it up, "muscle aerobic capacity" in mitochondria equivalents, calculated over all slow-fibre values compatible with the sprint.</p>
 </div></section>
 
+<section class="band" id="opensim"><div class="wrap">
+<h2>9 · Muscles copied from OpenSim</h2>
+<p>Since 29/11/2026 the muscles on the page are no longer calculated by our model: they are copied from the simulations of Clancy et al. (2023)<sup><a href="#r1">[1]</a></sup>, the reference validated with EMG and kinematics. For the 16 measured cyclists the Moco solutions were recomputed with OpenSim 4.6<sup><a href="#r18">[18]</a></sup> (DeGroote–Fregly muscles<sup><a href="#r35">[35]</a></sup>, Lai et al. model<sup><a href="#r36">[36]</a></sup>): for each of the 80 muscles, instant by instant, tendon force, velocity, power and moment arms (script <code>test/opensim16.py</code>).</p>
+<p><b>Check:</b> the power of all muscles matches the power measured at the pedals, both legs and in the same time window: median ratio 1,02 (0,93–1,20), 13 cyclists out of 16 within ±5%.</p>
+<div class="scroll"><table>
+<thead><tr><th>Group</th><th>Share of work (OpenSim, 16 cyclists)</th><th>Our model</th><th>Moment arm (OpenSim)</th></tr></thead>
+<tbody>
+<tr><td>Vasti</td><td>24%</td><td class="ko">55%</td><td>12–60 mm at the knee, depending on angle</td></tr>
+<tr><td>Rectus femoris</td><td>13%</td><td class="ko">4%</td><td>33–53 mm at the hip, 17–65 at the knee</td></tr>
+<tr><td>Gluteus maximus</td><td>12%</td><td>20%</td><td>26–55 mm at the hip</td></tr>
+<tr><td>Iliopsoas</td><td>11%</td><td class="ko">3%</td><td>27–43 mm at the hip (25 in our model)</td></tr>
+<tr><td>Hamstrings (+ short head)</td><td>10%</td><td>7%</td><td>31–60 mm at the hip</td></tr>
+<tr><td>Sartorius</td><td>8%</td><td>–</td><td>45–77 mm at the hip</td></tr>
+<tr><td>Gastrocnemius · soleus · tibialis</td><td>7% · 3% · 3%</td><td>1% · 9% · 1%</td><td>29–55 mm at the ankle</td></tr>
+</tbody></table></div>
+<p><b>What is copied on the page</b> (<code>test/copia_opensim.py</code>): each muscle's activation degree by degree of the crank, as a fixed part plus a part proportional to the torque per leg (regression on the 16 cyclists), computed at your threshold; the shares of work; the measured pedal force and torque, with the same form (the fixed part is mainly the weight of the leg). The only differences between cyclists explained by known variables, with a leave-one-out check: gluteus with the knee angle at the bottom (saddle height; error from 51% to 40%) and hamstrings with the mean hip angle (from 71% to 57%). For the other muscles the mean is shown: out of sample the shape holds for iliopsoas (r 0,93) and gastrocnemius (0,87), less for vasti (0,37) and tibialis (0,59), because in OpenSim too each cyclist pedals in their own way.</p>
+<p><b>What remains to our model:</b> the angles of the user's bike (geometry: knee within about 5° of OpenSim cyclist by cyclist, correct shape of hip and ankle), the threshold (gross efficiency tuned on the profiles: Moco gives no reliable efficiency, because its metabolic cost counts only the legs), the sprint and the bike-fit watt estimate, declared as not validated.</p>
+<p class="note">Limits of the copy: 16 cyclists, 75–99 rpm, 29–156 W on both legs; at the threshold of a trained cyclist the part that grows with power is an extrapolation. Moco activations are the result of an optimisation, not measured EMG.</p>
+</div></section>
+
 <section class="band soft" id="limiti"><div class="wrap">
-<h2>9 · Limits</h2>
+<h2>10 · Limits</h2>
 <ul>
 <li>2D sagittal model with 8 muscle groups: no lateral movement, core, arms or cleat float. Adductor magnus and the short head of biceps femoris are not separate.</li>
-<li>The vasti work too much (57% against 32% in OpenSim); hamstrings, rectus femoris and tibialis respond to cadence in the opposite direction to the data.</li>
+<li>In our muscle model the vasti work too much (55% of the work against 24% in OpenSim): the joint moments it derives from the pedal force are wrong (at the hip even in shape, amplitudes 3–6 times OpenSim's). That is why on the page the muscles come from the OpenSim copy, and the model remains only for threshold, sprint and the bike-fit watt estimate.</li>
 <li>Upstroke torque is less negative than in reality (−12 against −16 N·m).</li>
 <li>W′ does not come from the muscle model but from the population; the anaerobic part is not modelled.</li>
 <li>The optimiser tends to push the knee to the upper limit (40°) and the saddle far back: read it together with a biomechanics professional.</li>
@@ -363,6 +383,8 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 <li id="r32">Canyon Ultimate CF SLX and Endurace CF geometries, from <a href="https://bikeinsights.com/bikes/627a5aa5a5a028001d40b496-canyon-bicycles-ultimate">bikeinsights.com</a> (manufacturer data).</li>
 <li id="r33">American College of Sports Medicine. <i>ACSM's Guidelines for Exercise Testing and Prescription</i>, 11th ed. Wolters Kluwer (2021): metabolic equations for the cycle ergometer.</li>
 <li id="r34">Allen H, Coggan AR, McGregor S. <i>Training and Racing with a Power Meter</i>, 3rd ed. VeloPress (2019).</li>
+<li id="r35">De Groote F, Kinney AL, Rao AV, Fregly BJ. Evaluation of direct collocation optimal control problem formulations for solving the muscle redundancy problem. <i>Ann Biomed Eng</i> 44 (2016) 2922–2936.</li>
+<li id="r36">Lai AKM, Arnold AS, Wakeling JM. Why are antagonist muscles co-activated in my simulation? A musculoskeletal model for analysing human locomotor tasks. <i>Ann Biomed Eng</i> 45 (2017) 2762–2774.</li>
 </ol>
 </div></section>
 <script>document.querySelectorAll('.langs a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('bio-lang', a.hreflang); } catch (e) {} }));</script>

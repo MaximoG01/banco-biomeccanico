@@ -74,7 +74,7 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
   <div><b>268 N·m</b><span>parell màxim a l'esprint de pistards d'elit (mesurat 266)</span></div>
   <div><b>5 de 5</b><span>perfils publicats amb el llindar del model dins del rang esperat</span></div>
 </div>
-<nav class="toc" aria-label="Índex"><a href="#biomeccanica">1 Biomecànica</a><a href="#fisiologia">2 Fisiologia</a><a href="#metodo">3 Mètode</a><a href="#errori">4 Errors abans i després</a><a href="#ml">5 Machine learning</a><a href="#dowhy">6 DoWhy</a><a href="#sprint">7 Esprint i corba de potència</a><a href="#bici">8 Bici real i bike fit</a><a href="#limiti">9 Límits</a><a href="#fonti">Bibliografia</a></nav>
+<nav class="toc" aria-label="Índex"><a href="#biomeccanica">1 Biomecànica</a><a href="#fisiologia">2 Fisiologia</a><a href="#metodo">3 Mètode</a><a href="#errori">4 Errors abans i després</a><a href="#ml">5 Machine learning</a><a href="#dowhy">6 DoWhy</a><a href="#sprint">7 Esprint i corba de potència</a><a href="#bici">8 Bici real i bike fit</a><a href="#opensim">9 Músculs d’OpenSim</a><a href="#limiti">10 Límits</a><a href="#fonti">Bibliografia</a></nav>
 </div></section>
 
 <section class="band soft" id="biomeccanica"><div class="wrap">
@@ -313,11 +313,31 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 <p>Cal declarar l'esprint: dret (dividit per 1,03–1,07), assegut (com al model) o "no ho sé" (dividit per 1,00–1,07, interval més ample); el banc mostra també les fibres que sortirien en l'altre cas. Les fibres lentes es donen com a interval amb un perfil orientatiu: ràpid per sota del 40%, mixt 40–60%, resistència per sobre del 60%, o "entre dos" quan l'interval travessa un límit; amb un marge de ±10–20 punts un número precís seria fals. Amb el VO₂max conegut, el resultat principal és la <b>fracció sostenible del VO₂max</b> (llindar ÷ potència al VO₂max), perquè és el que els watts determinen de veritat; mitocondris, capil·lars, eliminació del lactat i tipus de fibres hi són tots a dins i no se separen. Al model ho resumeix un sol índex, la "capacitat aeròbica del múscul" en mitocondris equivalents, calculada sobre totes les fibres lentes compatibles amb l'esprint.</p>
 </div></section>
 
+<section class="band" id="opensim"><div class="wrap">
+<h2>9 · Músculs copiats d'OpenSim</h2>
+<p>Des del 29/11/2026 els músculs de la pàgina ja no els calcula el nostre model: es copien de les simulacions de Clancy et al. (2023)<sup><a href="#r1">[1]</a></sup>, la referència validada amb EMG i cinemàtica. Per als 16 ciclistes mesurats les solucions Moco es van recalcular amb OpenSim 4.6<sup><a href="#r18">[18]</a></sup> (músculs de DeGroote i Fregly<sup><a href="#r35">[35]</a></sup>, model de Lai et al.<sup><a href="#r36">[36]</a></sup>): per a cadascun dels 80 músculs, instant a instant, força del tendó, velocitat, potència i braços de palanca (script <code>test/opensim16.py</code>).</p>
+<p><b>Comprovació:</b> la potència de tots els músculs coincideix amb la mesurada als pedals, a les dues cames i en la mateixa finestra de temps: relació mediana 1,02 (0,93–1,20), 13 ciclistes de 16 dins de ±5%.</p>
+<div class="scroll"><table>
+<thead><tr><th>Grup</th><th>Proporció del treball (OpenSim, 16 ciclistes)</th><th>El nostre model</th><th>Braç de palanca (OpenSim)</th></tr></thead>
+<tbody>
+<tr><td>Vasts</td><td>24%</td><td class="ko">55%</td><td>12–60 mm al genoll, segons l'angle</td></tr>
+<tr><td>Recte femoral</td><td>13%</td><td class="ko">4%</td><td>33–53 mm al maluc, 17–65 al genoll</td></tr>
+<tr><td>Gluti major</td><td>12%</td><td>20%</td><td>26–55 mm al maluc</td></tr>
+<tr><td>Iliopsoes</td><td>11%</td><td class="ko">3%</td><td>27–43 mm al maluc (25 al nostre model)</td></tr>
+<tr><td>Isquiotibials (+ cap curt)</td><td>10%</td><td>7%</td><td>31–60 mm al maluc</td></tr>
+<tr><td>Sartori</td><td>8%</td><td>–</td><td>45–77 mm al maluc</td></tr>
+<tr><td>Gastrocnemi · soli · tibial</td><td>7% · 3% · 3%</td><td>1% · 9% · 1%</td><td>29–55 mm al turmell</td></tr>
+</tbody></table></div>
+<p><b>Què es copia a la pàgina</b> (<code>test/copia_opensim.py</code>): l'activació de cada múscul grau a grau de la biela, com a part fixa més una part proporcional al parell per cama (regressió sobre els 16 ciclistes), calculada al teu llindar; les proporcions de treball; la força al pedal i el parell mesurats, amb la mateixa forma (la part fixa és sobretot el pes de la cama). Les úniques diferències entre ciclistes explicades per variables conegudes, amb comprovació "deixar-ne un fora": el gluti amb l'angle del genoll a baix (alçada del selló; error del 51% al 40%) i els isquiotibials amb l'angle mitjà del maluc (del 71% al 57%). Per als altres músculs es mostra la mitjana: fora de mostra la forma es manté per a l'iliopsoes (r 0,93) i el gastrocnemi (0,87), menys per als vasts (0,37) i el tibial (0,59), perquè també a OpenSim cada ciclista pedala a la seva manera.</p>
+<p><b>Què queda al nostre model:</b> els angles de la bici de l'usuari (geometria: genoll dins d'uns 5° d'OpenSim ciclista per ciclista, forma correcta de maluc i turmell), el llindar (eficiència bruta ajustada sobre els perfils: Moco no dona una eficiència fiable, perquè el seu cost metabòlic compta només les cames), l'esprint i l'estimació de watts del bike fit, declarada com a no validada.</p>
+<p class="note">Límits de la còpia: 16 ciclistes, 75–99 rpm, 29–156 W a dues cames; al llindar d'un ciclista entrenat la part que creix amb la potència és una extrapolació. Les activacions de Moco són el resultat d'una optimització, no EMG mesurades.</p>
+</div></section>
+
 <section class="band soft" id="limiti"><div class="wrap">
-<h2>9 · Límits</h2>
+<h2>10 · Límits</h2>
 <ul>
 <li>Model 2D sagital amb 8 grups musculars: sense moviments laterals, core, braços ni joc de la cala. L'adductor major i el cap curt del bíceps femoral no estan separats.</li>
-<li>Els vasts treballen massa (57% davant del 32% a OpenSim); isquiotibials, recte femoral i tibial reaccionen a la cadència en direcció oposada a les dades.</li>
+<li>Al nostre model muscular els vasts treballen massa (55% del treball davant del 24% d'OpenSim): els moments articulars que dedueix de la força al pedal són erronis (al maluc fins i tot en la forma, amplituds 3–6 vegades les d'OpenSim). Per això a la pàgina els músculs vénen de la còpia d'OpenSim, i el model queda només per al llindar, l'esprint i l'estimació de watts del bike fit.</li>
 <li>El parell a la pujada és menys negatiu que el real (−12 davant de −16 N·m).</li>
 <li>W′ no surt del model muscular sinó de la població; la part anaeròbica no està modelada.</li>
 <li>L'optimitzador tendeix a portar el genoll al límit alt (40°) i el selló molt endarrerit: cal llegir-lo juntament amb un biomecànic.</li>
@@ -363,6 +383,8 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 <li id="r32">Geometries Canyon Ultimate CF SLX i Endurace CF, de <a href="https://bikeinsights.com/bikes/627a5aa5a5a028001d40b496-canyon-bicycles-ultimate">bikeinsights.com</a> (dades del fabricant).</li>
 <li id="r33">American College of Sports Medicine. <i>ACSM's Guidelines for Exercise Testing and Prescription</i>, 11a ed. Wolters Kluwer (2021): equacions metabòliques per al cicloergòmetre.</li>
 <li id="r34">Allen H, Coggan AR, McGregor S. <i>Training and Racing with a Power Meter</i>, 3a ed. VeloPress (2019).</li>
+<li id="r35">De Groote F, Kinney AL, Rao AV, Fregly BJ. Evaluation of direct collocation optimal control problem formulations for solving the muscle redundancy problem. <i>Ann Biomed Eng</i> 44 (2016) 2922–2936.</li>
+<li id="r36">Lai AKM, Arnold AS, Wakeling JM. Why are antagonist muscles co-activated in my simulation? A musculoskeletal model for analysing human locomotor tasks. <i>Ann Biomed Eng</i> 45 (2017) 2762–2774.</li>
 </ol>
 </div></section>
 <script>document.querySelectorAll('.langs a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('bio-lang', a.hreflang); } catch (e) {} }));</script>

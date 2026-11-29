@@ -74,7 +74,7 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
   <div><b>268 N·m</b><span>par máximo en el sprint de pistards de élite (medido 266)</span></div>
   <div><b>5 de 5</b><span>perfiles publicados con el umbral del modelo en el rango esperado</span></div>
 </div>
-<nav class="toc" aria-label="Índice"><a href="#biomeccanica">1 Biomecánica</a><a href="#fisiologia">2 Fisiología</a><a href="#metodo">3 Método</a><a href="#errori">4 Errores antes y después</a><a href="#ml">5 Machine learning</a><a href="#dowhy">6 DoWhy</a><a href="#sprint">7 Sprint y curva de potencia</a><a href="#bici">8 Bici real y bike fit</a><a href="#limiti">9 Límites</a><a href="#fonti">Bibliografía</a></nav>
+<nav class="toc" aria-label="Índice"><a href="#biomeccanica">1 Biomecánica</a><a href="#fisiologia">2 Fisiología</a><a href="#metodo">3 Método</a><a href="#errori">4 Errores antes y después</a><a href="#ml">5 Machine learning</a><a href="#dowhy">6 DoWhy</a><a href="#sprint">7 Sprint y curva de potencia</a><a href="#bici">8 Bici real y bike fit</a><a href="#opensim">9 Músculos de OpenSim</a><a href="#limiti">10 Límites</a><a href="#fonti">Bibliografía</a></nav>
 </div></section>
 
 <section class="band soft" id="biomeccanica"><div class="wrap">
@@ -313,11 +313,31 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 <p>Hay que declarar el sprint: de pie (dividido por 1,03–1,07), sentado (como en el modelo) o "no lo sé" (dividido por 1,00–1,07, intervalo más ancho); el banco muestra también las fibras que saldrían en el otro caso. Las fibras lentas se dan como intervalo con un perfil orientativo: rápido por debajo del 40%, mixto 40–60%, resistencia por encima del 60%, o "entre dos" cuando el intervalo cruza un límite; con un margen de ±10–20 puntos un número preciso sería falso. Con el VO₂max conocido, el resultado principal es la <b>fracción sostenible del VO₂max</b> (umbral ÷ potencia al VO₂max), porque es lo que los vatios determinan de verdad; mitocondrias, capilares, eliminación del lactato y tipo de fibras están todos dentro y no se separan. En el modelo lo resume un solo índice, la "capacidad aeróbica del músculo" en mitocondrias equivalentes, calculada sobre todas las fibras lentas compatibles con el sprint.</p>
 </div></section>
 
+<section class="band" id="opensim"><div class="wrap">
+<h2>9 · Músculos copiados de OpenSim</h2>
+<p>Desde el 29/11/2026 los músculos de la página ya no los calcula nuestro modelo: se copian de las simulaciones de Clancy et al. (2023)<sup><a href="#r1">[1]</a></sup>, la referencia validada con EMG y cinemática. Para los 16 ciclistas medidos las soluciones Moco se recalcularon con OpenSim 4.6<sup><a href="#r18">[18]</a></sup> (músculos de DeGroote y Fregly<sup><a href="#r35">[35]</a></sup>, modelo de Lai et al.<sup><a href="#r36">[36]</a></sup>): para cada uno de los 80 músculos, instante a instante, fuerza del tendón, velocidad, potencia y brazos de palanca (script <code>test/opensim16.py</code>).</p>
+<p><b>Comprobación:</b> la potencia de todos los músculos coincide con la medida en los pedales, en las dos piernas y en la misma ventana de tiempo: relación mediana 1,02 (0,93–1,20), 13 ciclistas de 16 dentro de ±5%.</p>
+<div class="scroll"><table>
+<thead><tr><th>Grupo</th><th>Proporción del trabajo (OpenSim, 16 ciclistas)</th><th>Nuestro modelo</th><th>Brazo de palanca (OpenSim)</th></tr></thead>
+<tbody>
+<tr><td>Vastos</td><td>24%</td><td class="ko">55%</td><td>12–60 mm en la rodilla, según el ángulo</td></tr>
+<tr><td>Recto femoral</td><td>13%</td><td class="ko">4%</td><td>33–53 mm en la cadera, 17–65 en la rodilla</td></tr>
+<tr><td>Glúteo mayor</td><td>12%</td><td>20%</td><td>26–55 mm en la cadera</td></tr>
+<tr><td>Iliopsoas</td><td>11%</td><td class="ko">3%</td><td>27–43 mm en la cadera (25 en nuestro modelo)</td></tr>
+<tr><td>Isquiotibiales (+ cabeza corta)</td><td>10%</td><td>7%</td><td>31–60 mm en la cadera</td></tr>
+<tr><td>Sartorio</td><td>8%</td><td>–</td><td>45–77 mm en la cadera</td></tr>
+<tr><td>Gastrocnemio · sóleo · tibial</td><td>7% · 3% · 3%</td><td>1% · 9% · 1%</td><td>29–55 mm en el tobillo</td></tr>
+</tbody></table></div>
+<p><b>Qué se copia en la página</b> (<code>test/copia_opensim.py</code>): la activación de cada músculo grado a grado de la biela, como parte fija más una parte proporcional al par por pierna (regresión sobre los 16 ciclistas), calculada en tu umbral; las proporciones de trabajo; la fuerza en el pedal y el par medidos, con la misma forma (la parte fija es sobre todo el peso de la pierna). Las únicas diferencias entre ciclistas explicadas por variables conocidas, con comprobación "dejar uno fuera": el glúteo con el ángulo de la rodilla abajo (altura del sillín; error del 51% al 40%) y los isquiotibiales con el ángulo medio de la cadera (del 71% al 57%). Para los demás músculos se muestra la media: fuera de muestra la forma se mantiene para iliopsoas (r 0,93) y gastrocnemio (0,87), menos para vastos (0,37) y tibial (0,59), porque también en OpenSim cada ciclista pedalea a su manera.</p>
+<p><b>Qué queda a nuestro modelo:</b> los ángulos de la bici del usuario (geometría: rodilla dentro de unos 5° de OpenSim ciclista por ciclista, forma correcta de cadera y tobillo), el umbral (eficiencia bruta ajustada sobre los perfiles: Moco no da una eficiencia fiable, porque su coste metabólico cuenta solo las piernas), el sprint y la estimación de vatios del bike fit, declarada como no validada.</p>
+<p class="note">Límites de la copia: 16 ciclistas, 75–99 rpm, 29–156 W en dos piernas; en el umbral de un ciclista entrenado la parte que crece con la potencia es una extrapolación. Las activaciones de Moco son el resultado de una optimización, no EMG medidas.</p>
+</div></section>
+
 <section class="band soft" id="limiti"><div class="wrap">
-<h2>9 · Límites</h2>
+<h2>10 · Límites</h2>
 <ul>
 <li>Modelo 2D sagital con 8 grupos musculares: sin movimientos laterales, core, brazos ni juego de la cala. El aductor mayor y la cabeza corta del bíceps femoral no están separados.</li>
-<li>Los vastos trabajan demasiado (57% frente al 32% en OpenSim); isquiotibiales, recto femoral y tibial reaccionan a la cadencia en dirección opuesta a los datos.</li>
+<li>En nuestro modelo muscular los vastos trabajan demasiado (55% del trabajo frente al 24% de OpenSim): los momentos articulares que deduce de la fuerza en el pedal son erróneos (en la cadera incluso en la forma, amplitudes 3–6 veces las de OpenSim). Por eso en la página los músculos vienen de la copia de OpenSim, y el modelo queda solo para el umbral, el sprint y la estimación de vatios del bike fit.</li>
 <li>El par en la subida es menos negativo que el real (−12 frente a −16 N·m).</li>
 <li>W′ no sale del modelo muscular sino de la población; la parte anaeróbica no está modelada.</li>
 <li>El optimizador tiende a llevar la rodilla al límite alto (40°) y el sillín muy retrasado: hay que leerlo junto con un biomecánico.</li>
@@ -363,6 +383,8 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 <li id="r32">Geometrías Canyon Ultimate CF SLX y Endurace CF, de <a href="https://bikeinsights.com/bikes/627a5aa5a5a028001d40b496-canyon-bicycles-ultimate">bikeinsights.com</a> (datos del fabricante).</li>
 <li id="r33">American College of Sports Medicine. <i>ACSM's Guidelines for Exercise Testing and Prescription</i>, 11.ª ed. Wolters Kluwer (2021): ecuaciones metabólicas para el cicloergómetro.</li>
 <li id="r34">Allen H, Coggan AR, McGregor S. <i>Training and Racing with a Power Meter</i>, 3.ª ed. VeloPress (2019).</li>
+<li id="r35">De Groote F, Kinney AL, Rao AV, Fregly BJ. Evaluation of direct collocation optimal control problem formulations for solving the muscle redundancy problem. <i>Ann Biomed Eng</i> 44 (2016) 2922–2936.</li>
+<li id="r36">Lai AKM, Arnold AS, Wakeling JM. Why are antagonist muscles co-activated in my simulation? A musculoskeletal model for analysing human locomotor tasks. <i>Ann Biomed Eng</i> 45 (2017) 2762–2774.</li>
 </ol>
 </div></section>
 <script>document.querySelectorAll('.langs a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('bio-lang', a.hreflang); } catch (e) {} }));</script>
