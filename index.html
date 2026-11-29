@@ -508,6 +508,7 @@ const MODEL = (() => {
         const th = 2 * Math.PI * i / N, t = [Math.cos(th), -Math.sin(th)], rr = [Math.sin(th), Math.cos(th)], J = jac(G, P[i]);
         // coppie articolari per unità di attivazione (tendine rigido, curve forza-lunghezza e forza-velocità dalla cinematica)
         const Aq = ms.map((m, j) => { const lf = m.L0 + m.g * MT[j].dl[i], vf = m.g * MT[j].v[i], F = m.F0 * fl(lf / m.L0) * fv(vf / (m.vx * m.L0)); return MT[j].R[i].map(r => -F * r); });
+        if (K.SOEXP) K.SOEXP[i] = ms.map((m, j) => { const lf = m.L0 + m.g * MT[j].dl[i], vf = m.g * MT[j].v[i], F = m.F0 * fl(lf / m.L0) * fv(vf / (m.vx * m.L0)); return {Aq: Aq[j], F, v: vf}; });   // per i test (MCMC): coppie per unità di attivazione, forza e velocità di accorciamento
         const Jt = J.map(r => r[0] * t[0] + r[1] * t[1]), Jr = J.map(r => r[0] * rr[0] + r[1] * rr[1]);
         if (K.FVEC) {   // vettore misurato: Q_muscoli = s·Jᵀf − (peso e inerzia), s = forza tangenziale media per la potenza attesa
           const FVV = K.FVR || FVEC_OS, Q = Jt.map((x, k) => (x * FVV.ft[i] + Jr[k] * FVV.fr[i]) * FS - K.FVG * QG[i][k]);   // K.FVR: vettore del singolo ciclista
