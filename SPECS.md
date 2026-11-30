@@ -149,10 +149,10 @@ Nella pagina, finché A non è pronto: muscoli, forza al pedale e potenza per gr
 | Dove | Cosa | Per |
 |---|---|---|
 | Clancy et al. 2023 (SimTK cycling_sim, Dryad) | 16 ciclisti: modelli OpenSim, Moco, pedali, marker; 6 ciclisti a più cadenze e carichi | A1–A4 |
-| Università del Queensland (researchdata.edu.au, 2024) | EMG e consumo energetico a più altezze di sella e cadenze | A5 |
+| Università del Queensland, Riveros-Matthey et al. 2024 (UQ eSpace, DOI 10.48610/6413ffe) | EMG e consumo energetico a più altezze di sella e cadenze (MATLAB). Accesso "aperto" ma il server blocca lo scaricamento automatico (403): da scaricare a mano dal browser | A5 |
 | Bing et al. 2024 (BioMed Eng OnLine) | 5 altezze di sella con EMG; dati da chiedere agli autori | A5 |
-| Valencia (Mendeley Data, 2025) | cinematica con più arretramenti della sella | A5 |
-| Zenodo (Trinity College Dublin, 2024) | 285 test incrementali in bici (contenuto da verificare) | B1 |
+| Valencia, Encarnación-Martínez et al. 2025 (Mendeley Data, DOI 10.17632/tvnwnzy8vm.1, CC BY 4.0) | **scaricato** in `dati/valencia-arretramento/`: 192 righe = 32 ciclisti × 3 arretramenti (codici 0/1/2) × 2 intensità; massimi/minimi e fasi di ginocchio, anca, caviglia, inclinazione del bacino, cadenza. Senza misure del corpo né mm dell'arretramento (vanno presi dall'articolo) | A5 |
+| Zenodo, Trinity College Dublin 2024 (record 10841412, CC BY 4.0) | **scaricato** in `dati/zenodo-tcd/`: 835 test incrementali, 285 in bici (ergometro). Per ciascuno: sesso, data di nascita, altezza, peso, pliche, massa magra, Hb/Hct; gradini di potenza con FC, VO₂, lattato; VO₂max, carico alla soglia del lattato e a 2 mmol. Niente potenze su strada (5 o 20 min) | B1 |
 | GoldenCheetah OpenData | curve di potenza e volume di migliaia di ciclisti | B2–B3 |
 | INEFC Barcellona | dati di laboratorio (da contattare) | A5, B1 |
 
