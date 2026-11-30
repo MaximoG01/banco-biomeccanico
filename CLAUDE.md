@@ -64,7 +64,13 @@ Prima di ogni passo dire in una riga cosa si fa; alla fine dire cosa è sicuro, 
     - Effetti bootstrap con intervallo che non comprende 0: 8 su 72, contro circa 4 attesi per caso. Il caso più chiaro è il retto femorale (+5° di ginocchio in basso −2,4 W, +10 kg +2,5 W).
     - Somma dei muscoli prevista contro il pedale: 1,9 W (forma r 0,79, solo muscoli, senza scambio della gamba).
     - Conclusione: con 16 ciclisti e intervalli stretti di assetto, la variabilità individuale resta in gran parte non spiegata.
-  - Prossimo (sospeso): copiare da Moco tendini elastici (23 muscoli) e dinamica di attivazione, ricontrollare su P12–P16; poi eventuale MCMC con priori centrate su costi uguali (criterio di Moco) e catene più lunghe.
+  - **DoWhy sull'assetto, dentro i limiti dei 16** (`test/assetto_dowhy.py` → `test/assetto-dowhy.json`). Trattamenti +5° di ginocchio in basso (19,7–44,3°), anca media (35–75°), busto (39,5–66°). Aggiustamento backdoor: carico, massa, cadenza e gli altri angoli; per il busto l'anca è un mediatore e non si aggiusta.
+    - Effetti con intervallo che non comprende 0: 4 su 39, contro circa 2 attesi per caso: ischiocrurali −3,3 W e sartorio +1,6 W per +5° di ginocchio; retto femorale +1,6 W e sartorio +0,2 W per +5° di anca.
+    - Lavoro muscolare positivo per watt al pedale (in Moco circa 3,1): nessun effetto dell'assetto.
+    - Robustezza: placebo circa 0, causa casuale e sottocampione stabili, ma con n = 16 la potenza statistica è bassa: "nessun effetto" vuol dire "non misurabile qui", non "effetto zero".
+    - Gli esiti sono potenze NETTE: la somma dei gruppi dà il pedale. I vasti hanno netto 0,8 W perché in Moco fanno molto lavoro positivo e molto negativo.
+  - Prossimo: fisiologia (decisione di Jean, 30/11).
+  - Sospeso: copiare da Moco tendini elastici (23 muscoli) e dinamica di attivazione, ricontrollare su P12–P16; poi eventuale MCMC con priori centrate su costi uguali (criterio di Moco) e catene più lunghe.
 - Fatto finora per il punto 2 con il vecchio modello (solo come prova, non adottato): `test/so_mcmc.py` (verifica P12–P16: forma r 0,43 → 0,61, quote 9,9 → 6,0 punti, ma costi estremi che compensano le forze sbagliate, gluteo peggiore, una sola catena).
 
 ## Modello (versione GitHub, novembre 2026) — il modello muscolare qui descritto è da sostituire
