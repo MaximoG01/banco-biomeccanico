@@ -52,7 +52,7 @@ for job in cfg["lavori"]:
     d = os.path.join(BASE, job["id"]); os.makedirs(d, exist_ok=True); sf = os.path.join(d, "stato.json")
     st = json.load(open(sf, encoding="utf-8")) if os.path.exists(sf) else {"blocchi": [], "iterazioni": 0, "esito": None, "errori": 0}
     if st["esito"]: continue
-    tag = f"sella{float(job.get('delta', 0)):+.0f}"
+    car = float(job.get("carico", 1)); tag = f"sella{float(job.get('delta', 0)):+.0f}" + (f"_carico{car:g}" if car != 1 else "")
     while True:
         if os.path.exists(os.path.join(BASE, "STOP")): dico("trovato STOP: mi fermo"); sys.exit(0)
         while True:                                                                  # un solo Moco alla volta: aspetta se ne gira già un altro (memoria)
@@ -63,15 +63,20 @@ for job in cfg["lavori"]:
             dico(f"aspetto: {ps} altri calcoli Moco in corso"); time.sleep(60)
         k = len(st["blocchi"]) + 1
         guess = os.path.join(d, st["blocchi"][-1]["file"]) if st["blocchi"] else job.get("partenza", "")
+        if guess.startswith("da:"):                                                  # esperimento: parte dalla soluzione finale (o dall'ultimo blocco) di un altro lavoro
+            rd_ = os.path.join(BASE, guess[3:]); fin = [x for x in os.listdir(rd_) if "_finale_" in x] if os.path.isdir(rd_) else []
+            sr = json.load(open(os.path.join(rd_, "stato.json"), encoding="utf-8")) if os.path.exists(os.path.join(rd_, "stato.json")) else {"blocchi": []}
+            guess = os.path.join(rd_, fin[0]) if fin else (os.path.join(rd_, sr["blocchi"][-1]["file"]) if sr["blocchi"] else "")
+            if not guess: st["esito"] = "fallito: manca la soluzione di partenza"; json.dump(st, open(sf, "w", encoding="utf-8"), indent=1); dico(f"{job['id']}: {st['esito']}"); break
         opt = os.path.join(d, "ipopt.opt")                                           # ripartenza fedele da una soluzione salvata (vedi sopra)
-        if guess and guess != "clancy": open(opt, "w").write(OPT_RIPARTENZA)
+        if guess: open(opt, "w").write(OPT_RIPARTENZA)                              # anche dalla soluzione di Clancy (le sue attivazioni stanno sul limite come le nostre)
         elif os.path.exists(opt): os.remove(opt)
         try: N = int(json.load(open(CODA, encoding="utf-8")).get("blocco", N))        # la grandezza del blocco si può cambiare mentre la coda gira
         except (OSError, ValueError): pass
         log = os.path.join(d, f"blocco_{k:02d}.txt"); t0 = time.time()
         dico(f"{job['id']}: blocco {k} (iterazioni fatte {st['iterazioni']}), partenza {os.path.basename(guess) if guess else 'da zero'}")
         with open(log, "w", encoding="utf-8") as fo:
-            rc = subprocess.run([PY, PILOTA, ROOT, d, job["pid"], str(job.get("delta", 0)), str(job.get("sta", 75)), guess, f"max={N}"],
+            rc = subprocess.run([PY, PILOTA, ROOT, d, job["pid"], str(job.get("delta", 0)), str(job.get("sta", 75)), guess, f"max={N}" + (f",carico={car:g}" if car != 1 else "")],
                                 stdout=fo, stderr=subprocess.STDOUT, cwd=ROOT, env=dict(os.environ, PYTHONIOENCODING="utf-8")).returncode
         r = leggi(log); out = os.path.join(d, f"{job['pid']}_moco_{tag}.sto")
         if (rc != 0 or r["stato"] is None or not os.path.exists(out)) and os.path.exists(os.path.join(BASE, "STOP")):

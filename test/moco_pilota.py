@@ -5,7 +5,7 @@ Sella spostata di Δ mm lungo il tubo sella: il bacino si sposta di Δ (verso l'
 anca (flessione e adduzione), ginocchio e caviglia di ogni gamba si ricalcolano perché il piede resti sul pedale.
 Ipotesi dichiarate: stesse forze ai pedali (stessa potenza) e stessa inclinazione del piede; il bacino non cambia inclinazione.
 Va eseguito con il Python dell'ambiente conda "opensim".
-Uso: python test/moco_pilota.py <cartella progetto con gli zip> <cartella di lavoro> <P06> <Δ mm> [<angolo tubo sella °> [<partenza: clancy | file .sto>]]
+Uso: python test/moco_pilota.py <cartella progetto con gli zip> <cartella di lavoro> <P06> <Δ mm> [<angolo tubo sella °> [<partenza: clancy | file .sto> [<opzioni: valuta | max=N,carico=X>]]]
 Verifica su P06 da zero (30/11/2026): obiettivo 104,968 contro 104,933 di Clancy, attivazioni gamba destra r mediana 0,999 (28 muscoli su 40
 con r ≥ 0,99; i più bassi sono muscoli quasi spenti, attivazione massima ~1%), 304 min, fermato a mano all'iterazione 120 (costo fermo)."""
 import sys, os, re, json, time, zipfile
@@ -17,8 +17,10 @@ import opensim as osim
 root, W, pid, delta = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]); sta = float(sys.argv[5]) if len(sys.argv) > 5 else 75.0
 guess = sys.argv[6] if len(sys.argv) > 6 else ""                                     # "clancy" = soluzione pubblicata di Clancy, oppure un file .sto di Moco
 opt = sys.argv[7] if len(sys.argv) > 7 else ""
-valuta = opt == "valuta"                                                             # solo valutare la partenza nel nostro problema (0 iterazioni)
-maxit = int(opt[4:]) if opt.startswith("max=") else -1                               # blocchi: al massimo N iterazioni, poi si salva e si riparte (test/moco_coda.py)
+tok = [t for t in opt.split(",") if t]                                               # opzioni separate da virgole, es. "max=50,carico=1.5"
+valuta = "valuta" in tok                                                             # solo valutare la partenza nel nostro problema (0 iterazioni)
+maxit = next((int(t[4:]) for t in tok if t.startswith("max=")), -1)                  # blocchi: al massimo N iterazioni, poi si salva e si riparte (test/moco_coda.py)
+carico = next((float(t[7:]) for t in tok if t.startswith("carico=")), 1.0)          # esperimento A4: forze e momenti ai pedali × carico, stesso movimento
 T = {"P01": (120.63, 122.9), "P02": (120.34, 122.8), "P03": (120.45, 122.8), "P04": (120.5, 122.6), "P05": (120.45, 122.85), "P06": (120.52, 122.9),
      "P07": (120.2, 122.3), "P08": (120.5, 122.75), "P09": (120.09, 122.65), "P10": (120.35, 122.65), "P11": (120, 122.45), "P12": (120.67, 122.95),
      "P13": (120.4, 122.68), "P14": (120.35, 122.65), "P15": (120.55, 122.8), "P16": (120.63, 122.68)}
@@ -36,6 +38,18 @@ if not os.path.exists(f"{pid}_pedali.mot"):
     m = re.sub(r"<ExternalLoads[ >].*?</ExternalLoads>", "", m, flags=re.S); m = re.sub(r"<ExternalForce[ >].*?</ExternalForce>", "", m, flags=re.S)
     open(f"{pid}_modello.osim", "w", encoding="utf-8").write(m)
     open(f"{pid}_q.sto", "wb").write(get(f"{pid}rra_cycling_Kinematics_q.sto"))
+carfile, tagc = f"{pid}_carichi.xml", ""
+if carico != 1:                                                                      # carico aumentato: stesse traiettorie e punti di applicazione, forze × carico (ipotesi dichiarata)
+    tagc = f"_carico{carico:g}"; pf, cf = f"{pid}_pedali{tagc}.mot", f"{pid}_carichi{tagc}.xml"
+    if not os.path.exists(cf):
+        TAB, NL = chr(9), chr(10)
+        L = open(f"{pid}_pedali.mot").read().splitlines(); cols = L[6].split(TAB); sc = [j for j, c in enumerate(cols) if "_force_v" in c or "_torque_" in c]
+        rows = [l.split(TAB) for l in L[7:] if l.strip()]
+        for r in rows:
+            for j in sc: r[j] = repr(float(r[j]) * carico)
+        open(pf, "w").write(NL.join(L[:7]) + NL + NL.join(TAB.join(r) for r in rows) + NL)
+        open(cf, "w").write(open(f"{pid}_carichi.xml").read().replace(f"{pid}_pedali.mot", pf))
+    carfile = cf; print(f"carico × {carico:g}: forze e momenti ai pedali moltiplicati, stesso movimento", flush=True)
 # 2) cinematica con la sella spostata
 qfile = f"{pid}_q.sto"; tag = f"sella{delta:+.0f}"
 if delta != 0 and os.path.exists(f"{pid}_q_{tag}.sto"): qfile = f"{pid}_q_{tag}.sto"   # già calcolata in un blocco precedente
@@ -83,7 +97,8 @@ elif delta != 0:
     i0 = labels.index("knee_angle_r"); kk = Q[keep, i0]
     print(f"cinematica con sella {delta:+.0f} mm: piede sul pedale entro {res[:, 0].max():.1f} mm (mediana {np.median(res[:, 0]):.2f}), inclinazione del piede cambiata al massimo di {np.abs(res[:, 1]).max():.1f}° · ginocchio destro {kk.min():.1f}–{kk.max():.1f}°", flush=True)
 # 3) MocoInverse J2 come Clancy
-mp = osim.ModelProcessor(f"{pid}_modello.osim"); mp.append(osim.ModOpAddExternalLoads(f"{pid}_carichi.xml")); mp.append(osim.ModOpIgnoreTendonCompliance())
+tag += tagc
+mp = osim.ModelProcessor(f"{pid}_modello.osim"); mp.append(osim.ModOpAddExternalLoads(carfile)); mp.append(osim.ModOpIgnoreTendonCompliance())
 mp.append(osim.ModOpReplaceMusclesWithDeGrooteFregly2016()); wj = osim.StdVectorString()
 for j in ("mtp_r", "mtp_l", "subtalar_r", "subtalar_l"): wj.append(j)
 mp.append(osim.ModOpReplaceJointsWithWelds(wj)); mp.append(osim.ModOpScaleActiveFiberForceCurveWidthDGF(1.5)); im = mp.process()
@@ -135,7 +150,7 @@ model.printToXML(f"{pid}_moco_modello.osim")
 print(f"Moco {tag}: {'convergito' if ok else 'NON convergito'} in {(time.time() - t0) / 60:.1f} min, obiettivo {sol.getObjective():.4f}", flush=True)
 print(f"stato Ipopt: {sol.getStatus()} · iterazioni {sol.getNumIterations()}", flush=True)
 # 4) confronto con la soluzione di Clancy (solo senza cambi)
-if delta == 0:
+if delta == 0 and carico == 1:
     zr = zipfile.ZipFile(os.path.join(root, "ExampleResultsAndCode.zip"))
     f = [x for x in zr.namelist() if x.endswith(f"{pid}Cycling_MocoInverse_solution_J2_{pid}_result.sto") and not x.startswith("__MACOSX")][0]
     def rd(text):
