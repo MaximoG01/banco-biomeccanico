@@ -6,7 +6,8 @@ Ogni ripartenza azzera la memoria interna di Ipopt (moltiplicatori, parametro di
 di arrivo è lo stesso di Clancy (tolleranze 1e-3), quindi la qualità della soluzione finale non cambia.
 Esiti: "convergito" (Ipopt Solve_Succeeded); "fermo" (costo cambiato meno dello 0,01% in ciascuno degli ultimi 2 blocchi e vincoli < 1e-3,
 ma Ipopt non dichiara convergenza: è il caso di P06 da zero); "limite" (oltre max_iterazioni); "fallito" (altro stato di Ipopt o errori ripetuti).
-Per fermare: creare il file STOP nella cartella della coda (si ferma a fine blocco), oppure chiudere la finestra (si perde il blocco in corso).
+Per fermare: pulsante "FERMA Moco" sul desktop (test/moco_stop.py: crea STOP e chiede a Moco di fermarsi dopo l'iterazione in corso salvando la soluzione;
+un blocco fermato così vale come blocco salvato). Chiudere la finestra invece fa perdere il blocco in corso. Il pulsante "Riprendi Moco" (e l'accesso a Windows) cancella STOP e riparte.
 Uso: python test/moco_coda.py <coda.json>
 coda.json: {"blocco": 20, "max_iterazioni": 600, "lavori": [{"id": "P01", "pid": "P01", "delta": 0, "sta": 75, "partenza": ""}, ...]}
   partenza: "" = da zero (come Clancy), "clancy" = soluzione pubblicata, oppure il percorso assoluto di una soluzione .sto"""
@@ -48,7 +49,8 @@ for job in cfg["lavori"]:
             ps = subprocess.run(["powershell", "-NoProfile", "-Command", "@(Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object { $_.CommandLine -match 'moco_pilota' }).Count"],
                                 capture_output=True, text=True).stdout.strip()
             if not ps.isdigit() or int(ps) == 0: break
-            dico(f"aspetto: {ps} altri calcoli Moco in corso"); time.sleep(300)
+            if os.path.exists(os.path.join(BASE, "STOP")): dico("trovato STOP: mi fermo"); sys.exit(0)
+            dico(f"aspetto: {ps} altri calcoli Moco in corso"); time.sleep(60)
         k = len(st["blocchi"]) + 1
         guess = os.path.join(d, st["blocchi"][-1]["file"]) if st["blocchi"] else job.get("partenza", "")
         log = os.path.join(d, f"blocco_{k:02d}.txt"); t0 = time.time()
@@ -57,6 +59,8 @@ for job in cfg["lavori"]:
             rc = subprocess.run([PY, PILOTA, ROOT, d, job["pid"], str(job.get("delta", 0)), str(job.get("sta", 75)), guess, f"max={N}"],
                                 stdout=fo, stderr=subprocess.STDOUT, cwd=ROOT, env=dict(os.environ, PYTHONIOENCODING="utf-8")).returncode
         r = leggi(log); out = os.path.join(d, f"{job['pid']}_moco_{tag}.sto")
+        if (rc != 0 or r["stato"] is None or not os.path.exists(out)) and os.path.exists(os.path.join(BASE, "STOP")):
+            dico(f"{job['id']}: blocco {k} interrotto dal pulsante FERMA durante la preparazione (l'ultimo blocco salvato resta valido)"); sys.exit(0)
         if rc != 0 or r["stato"] is None or not os.path.exists(out):
             st["errori"] += 1; dico(f"{job['id']}: blocco {k} finito con errore (codice {rc}), tentativo {st['errori']}")
             if st["errori"] >= 3: st["esito"] = "fallito: errori ripetuti"; json.dump(st, open(sf, "w", encoding="utf-8"), indent=1); break
@@ -67,7 +71,7 @@ for job in cfg["lavori"]:
              + (f" · Clancy {r['clancy']}" if r["clancy"] else ""))
         B = st["blocchi"]
         if r["stato"] in ("Solve_Succeeded", "Solved_To_Acceptable_Level"): st["esito"] = "convergito"
-        elif r["stato"] != "Maximum_Iterations_Exceeded": st["esito"] = f"fallito: {r['stato']}"
+        elif r["stato"] not in ("Maximum_Iterations_Exceeded", "User_Requested_Stop"): st["esito"] = f"fallito: {r['stato']}"
         elif len(B) >= 3 and all(abs(B[-i]["obiettivo"] - B[-i - 1]["obiettivo"]) < 1e-4 * abs(B[-i]["obiettivo"]) for i in (1, 2)) and r["inf_pr"] < 1e-3:
             st["esito"] = "fermo: costo stabile, Ipopt non dichiara convergenza"
         elif st["iterazioni"] >= MAXIT: st["esito"] = "limite di iterazioni"
