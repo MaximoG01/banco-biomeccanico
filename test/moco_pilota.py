@@ -16,6 +16,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 import opensim as osim
 root, W, pid, delta = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]); sta = float(sys.argv[5]) if len(sys.argv) > 5 else 75.0
 guess = sys.argv[6] if len(sys.argv) > 6 else ""                                     # "clancy" = soluzione pubblicata di Clancy, oppure un file .sto di Moco
+valuta = len(sys.argv) > 7 and sys.argv[7] == "valuta"                             # solo valutare la partenza nel nostro problema (0 iterazioni)
 T = {"P01": (120.63, 122.9), "P02": (120.34, 122.8), "P03": (120.45, 122.8), "P04": (120.5, 122.6), "P05": (120.45, 122.85), "P06": (120.52, 122.9),
      "P07": (120.2, 122.3), "P08": (120.5, 122.75), "P09": (120.09, 122.65), "P10": (120.35, 122.65), "P11": (120, 122.45), "P12": (120.67, 122.95),
      "P13": (120.4, 122.68), "P14": (120.35, 122.65), "P15": (120.55, 122.8), "P16": (120.63, 122.68)}
@@ -109,12 +110,22 @@ osim.MocoControlGoal.safeDownCast(problem.updGoal("excitation_effort")).setWeigh
 solver = osim.MocoCasADiSolver.safeDownCast(study.updSolver()); solver.resetProblem(problem)
 solver.set_minimize_implicit_auxiliary_derivatives(True); solver.set_implicit_auxiliary_derivatives_weight(1e-5)
 solver.set_optim_convergence_tolerance(1e-3); solver.set_optim_constraint_tolerance(1e-3)
+solver.set_output_interval(5)                                                        # salva la soluzione ogni 5 iterazioni: se il PC si spegne si riparte da lì ("ultimo")
+if guess == "ultimo":                                                                # riparte dall'ultima soluzione intermedia salvata in questa cartella
+    import glob
+    c = [f for f in glob.glob("**/*.sto", recursive=True) if "intermediate" in f.lower() or "iteration" in f.lower()]
+    guess = os.path.abspath(max(c, key=os.path.getmtime)) if c else ""; print("ultima soluzione intermedia:", guess or "nessuna", flush=True)
 if guess:                                                                            # partenza da una soluzione già nota: cambia il tempo, non la soluzione
     if guess == "clancy":
         zr = zipfile.ZipFile(os.path.join(root, "ExampleResultsAndCode.zip"))
         f = [x for x in zr.namelist() if x.endswith(f"{pid}Cycling_MocoInverse_solution_J2_{pid}_result.sto") and not x.startswith("__MACOSX")][0]
-        guess = f"{pid}_clancy_J2.sto"; open(guess, "wb").write(zr.read(f))
+        L = zr.read(f).decode().splitlines(); i = next(j for j, l in enumerate(L) if l.strip() == "endheader"); cols = L[i + 1].split("\t")
+        keep = [j for j, c in enumerate(cols) if not c.startswith("/jointset/")]           # angoli e velocità: in MocoInverse sono imposti, non incognite
+        nd = len(cols) - len(keep); head = [f"num_states={int(l.split('=')[1]) - nd}" if l.startswith("num_states=") else l for l in L[:i + 1]]
+        body = ["\t".join(r[j] for j in keep) for r in (l.split("\t") for l in L[i + 1:] if l.strip())]
+        guess = f"{pid}_clancy_J2.sto"; open(guess, "w").write("\n".join(head + body) + "\n")
     solver.setGuessFile(guess); solver.set_optim_sparsity_detection("initial-guess"); print("partenza da", guess, flush=True)
+if valuta: solver.set_optim_max_iterations(0); tag += "_valuta"                     # costo e vincoli della partenza, senza ottimizzare
 t0 = time.time(); sol = study.solve(); ok = sol.success(); sol.unseal(); sol.write(f"{pid}_moco_{tag}.sto")
 model.printToXML(f"{pid}_moco_modello.osim")
 print(f"Moco {tag}: {'convergito' if ok else 'NON convergito'} in {(time.time() - t0) / 60:.1f} min, obiettivo {sol.getObjective():.4f}", flush=True)
@@ -128,10 +139,10 @@ if delta == 0:
     t0txt = zr.read(f).decode(); c0, d0 = rd(t0txt); c1, d1 = rd(open(f"{pid}_moco_{tag}.sto").read())
     print("obiettivo di Clancy:", next((l.split("=")[1] for l in t0txt.splitlines() if l.startswith("objective=")), "?"), flush=True)
     rr, dd = [], []
-    for m in ML:
+    for m in ([] if valuta else ML):
         k = f"/forceset/{m}_r/activation"
         if k in c0 and k in c1:
             a0 = d0[:, c0.index(k)]; a1 = np.interp(d0[:, 0], d1[:, 0], d1[:, c1.index(k)])
             if a0.std() > 1e-4: rr.append(np.corrcoef(a0, a1)[0, 1])
             dd.append(np.abs(a0 - a1).mean())
-    print(f"attivazioni gamba destra contro Clancy: r mediana {np.median(rr):.3f} (min {np.min(rr):.3f}), differenza media {np.mean(dd):.4f}")
+    if rr: print(f"attivazioni gamba destra contro Clancy: r mediana {np.median(rr):.3f} (min {np.min(rr):.3f}), differenza media {np.mean(dd):.4f}")
