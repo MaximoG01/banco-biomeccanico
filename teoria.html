@@ -67,330 +67,67 @@ svg text{font:13px Barlow,sans-serif;fill:var(--ink)}
 <section class="band"><div class="wrap">
 <nav class="nav" aria-label="Pagine"><a href="./">Simulatore</a><a href="teoria.html" aria-current="page">Teoria e modello</a><span class="langs" role="group" aria-label="Lingua · Language"><a href="teoria.html" hreflang="it" aria-current="true">IT</a><a href="teoria-en.html" hreflang="en">EN</a><a href="teoria-es.html" hreflang="es">ES</a><a href="teoria-ca.html" hreflang="ca">CA</a></span></nav>
 <h1>Teoria e modello</h1>
-<p class="lede">Come il simulatore passa dal corpo e dalla bici alla soglia e alla curva di potenza, come è stato verificato su dati reali e quanto sbaglia. Ogni numero viene dagli script nella cartella <code>test/</code> del repository.</p>
-<div class="kpis">
-  <div><b>r = 0,98</b><span>forma della coppia sul pedale nei 5 ciclisti del test, mai usati per tarare</span></div>
-  <div><b>3°</b><span>errore sull'angolo del ginocchio (RMS) contro 16 ciclisti misurati</span></div>
-  <div><b>268 N·m</b><span>coppia massima nello sprint dei pistard elite (misurata 266)</span></div>
-  <div><b>5 su 5</b><span>profili pubblicati con la soglia del modello nel range atteso</span></div>
-</div>
-<nav class="toc" aria-label="Indice"><a href="#biomeccanica">1 Biomeccanica</a><a href="#fisiologia">2 Fisiologia</a><a href="#metodo">3 Metodo</a><a href="#errori">4 Errori prima e dopo</a><a href="#ml">5 Machine learning</a><a href="#dowhy">6 DoWhy</a><a href="#sprint">7 Sprint e curva di potenza</a><a href="#bici">8 Bici reale e bike fit</a><a href="#opensim">9 Muscoli da OpenSim</a><a href="#limiti">10 Limiti</a><a href="#fonti">Bibliografia</a></nav>
+<p class="lede">Come il simulatore passa dal tuo corpo e dalla tua bici alla soglia, ai muscoli lungo il giro e al bike fit; che cosa è verificato su dati reali e che cosa è ancora una stima. I numeri vengono dagli script nella cartella <code>test/</code> del repository.</p>
+<div class="kpis"><div><b>16 ciclisti</b><span>simulazioni OpenSim/Moco di Clancy 2023, copiate: 40 muscoli per gamba</span></div><div><b>r 0,99</b><span>forma della potenza al pedale, grado per grado, su un ciclista mai visto (errore 11%)</span></div><div><b>1,9 punti</b><span>errore sulle quote di lavoro dei muscoli su un ciclista mai visto (vecchio modello: 9,9)</span></div><div><b>5 su 5</b><span>profili pubblicati con la soglia del modello nel range atteso</span></div></div>
+<nav class="toc" aria-label="Bibliografia"><a href="#cosa">1 Cosa fa</a><a href="#biomeccanica">2 Biomeccanica</a><a href="#fisiologia">3 Fisiologia</a><a href="#curva">4 Curva di potenza e allenamento</a><a href="#bici">5 Bike fit</a><a href="#limiti">6 Sicuro, stimato, da fare</a><a href="#bibliografia">Bibliografia</a></nav>
 </div></section>
-
-<section class="band soft" id="biomeccanica"><div class="wrap">
-<h2>1 · Biomeccanica: dal corpo alla forza sul pedale</h2>
-<div class="flow">
-  <div><b>Corpo e bici</b><span>gamba, piede, sella, pedivelle, telaio e manubrio</span></div>
-  <div><b>Cinematica</b><span>72 posizioni della pedivella, angoli di anca, ginocchio, caviglia</span></div>
-  <div><b>Muscoli</b><span>8 gruppi di Hill: leve variabili, tendini, fibre per muscolo</span></div>
-  <div><b>Controllo</b><span>attivazioni a sforzo minimo</span></div>
-  <div><b>Pedale</b><span>forza e coppia, con peso e inerzia delle gambe</span></div>
-</div>
-<h3>Geometria e cinematica, misurate sui ciclisti</h3>
-<p>Coscia, gamba e piede formano una catena dall'anca al pedale. Il piede segue la suola misurata sui 16 ciclisti con i marker di calcagno e primo metatarso: in media 27° punta in giù, ±21° lungo il giro, con il tallone più basso poco dopo le ore 3. Ad alta cadenza il tallone sale di 1,3° ogni 10 rpm, come nelle simulazioni OpenSim a 60–120 rpm<sup><a href="#r1">[1]</a></sup>. Con questo piede e la sella di LeMond (0,883 × cavallo) il ginocchio in basso è flesso di 38°, come la mediana misurata (38,7°).</p>
-<p class="note">I marker dei pedali strumentati stanno circa 3 cm sotto l'asse: per questo il cerchio dei marker mette il movimento centrale un po' più in basso del vero. Nel confronto ciclista per ciclista si usa la geometria grezza dei marker, che è coerente con se stessa.</p>
-<h3>Muscoli (modello di Hill)</h3>
-<p>Otto gruppi: grande gluteo, ischiocrurali, vasti, retto femorale, ileopsoas, gastrocnemio, soleo e tibiale anteriore. La forza dipende da attivazione, lunghezza e velocità della fibra<sup><a href="#r3">[3]</a></sup>, con braccio di leva variabile e tendine elastico in serie (4% alla forza massima). L'attivazione segue il comando con 10 ms in salita e 40 ms in discesa<sup><a href="#r2">[2]</a></sup>. Ogni gruppo ha la sua quota di fibre lente, come nel modello OpenSim di Clancy<sup><a href="#r28">[28]</a></sup>: soleo 80%, tibiale 70%, gastrocnemio 54%, vasti 50%, retto femorale 39%. La velocità massima è 5 lunghezze/s per le fibre lente e 15 per le veloci, cioè 10 per una fibra mista come in OpenSim<sup><a href="#r18">[18]</a></sup>.</p>
-<div class="eq">F = a · F0 · fL(l/L0) · fV(v/vmax)        F0 = 30 N/cm² · sezione · (circonferenza coscia / π)²</div>
-<p class="note">Il tendine è una molla rigida: si integra con un passo implicito, perché con passi espliciti il calcolo diventava instabile a bassa attivazione.</p>
-<h3>Controllo a sforzo minimo</h3>
-<p>Come nell'obiettivo J1 di OpenSim Moco<sup><a href="#r1">[1]</a><a href="#r19">[19]</a></sup>, in ogni posizione si scelgono le attivazioni che reggono la forza sul pedale con il minimo sforzo. Nello sprint resta una regola massimale: ogni muscolo è attivo finché si accorcia.</p>
-<div class="eq">min Σ w_m · a_m²    con   Σ a_m · τ_m = Jᵀ · f_pedale ,   a_m ≥ 0</div>
-<h3>Peso e inerzia delle gambe</h3>
-<p>Masse e raggi giratori dei segmenti sono quelli di Winter<sup><a href="#r9">[9]</a></sup>: coscia 10% della massa corporea, gamba 4,65%, piede 1,45%. In spinta aiutano, in risalita frenano, e per questo la coppia in risalita è negativa come nei pedali misurati.</p>
+<section class="band soft" id="cosa"><div class="wrap">
+<h2>1 · Cosa fa la pagina</h2>
+<div class="flow"><div><b>Corpo e bici</b><span>misure, tipo e taglia della bici o le tue misure</span></div><div><b>Angoli</b><span>anca, ginocchio e caviglia lungo il giro</span></div>
+<div><b>Muscoli</b><span>copiati da OpenSim: potenza e attivazione grado per grado</span></div><div><b>Soglia</b><span>VO₂max, efficienza e frazione sostenibile</span></div><div><b>Bike fit</b><span>limiti di sicurezza e assetto consigliato</span></div></div>
+<p>Scrivi le misure del corpo e della bici e, se li hai, i tuoi watt (FTP, migliori 20 minuti, sprint) o i file FIT/CSV. La pagina calcola la soglia in W/kg, lo sprint, la curva di potenza da 1 secondo a 60 minuti, il lavoro dei muscoli lungo il giro e un assetto consigliato. Tutti i calcoli restano nel browser: nessun dato viene inviato o conservato.</p>
 </div></section>
-
-<section class="band" id="fisiologia"><div class="wrap">
-<h2>2 · Fisiologia: dalla forza alla soglia</h2>
-<div class="eq">FTP = VO₂max · massa · 20,9 J/mL · efficienza lorda · frazione sostenibile</div>
-<div class="scroll"><table>
-<thead><tr><th>Componente</th><th>Come è calcolata</th><th>Valori tipici</th><th>Fonti</th></tr></thead>
-<tbody>
-<tr><td>Ossigeno (VO₂max)</td><td class="t">dato dell'atleta; i muscoli possono usarne circa il doppio, quindi il limite è il cuore</td><td>45–85 mL/kg/min</td><td><a href="#r8">[8]</a> <a href="#r11">[11]</a></td></tr>
-<tr><td>Frazione sostenibile</td><td class="t">cresce con mitocondri e fibre lente; cala se la forza per pedalata recluta fibre veloci, che producono lattato</td><td>78–94%</td><td><a href="#r4">[4]</a> <a href="#r6">[6]</a> <a href="#r7">[7]</a></td></tr>
-<tr><td>Efficienza lorda</td><td class="t">simulata alla potenza di soglia: lunghezza e velocità delle fibre, lavoro negativo, tipo di fibre</td><td>19–23%</td><td><a href="#r5">[5]</a> <a href="#r12">[12]</a> <a href="#r15">[15]</a> <a href="#r21">[21]</a></td></tr>
-<tr><td>Età</td><td class="t">fibre più lente; la perdita di muscolo è già nella circonferenza della coscia, quindi sulla forza resta solo un piccolo residuo</td><td>−0,15%/anno</td><td><a href="#r31">[31]</a></td></tr>
-</tbody></table></div>
-<p class="note">Cinque costanti globali sono tarate su 13 obiettivi di letteratura: FTP di 5 profili, efficienza e frazione tipiche, cadenza di soglia, più i vincoli "VO₂max ×2 → FTP quasi ×2" e "coscia quasi ininfluente sulla soglia". Errore medio circa 6%, con tutti e 5 i profili nel range.</p>
-<div class="scroll"><table>
-<thead><tr><th>Profilo pubblicato</th><th>FTP modello</th><th>Atteso</th><th>Fonte</th></tr></thead>
-<tbody>
-<tr><td>Amatore ricreativo</td><td class="ok">2,72 W/kg</td><td>2,3–2,9</td><td>valori amatoriali</td></tr>
-<tr><td>Amatore allenato</td><td class="ok">3,78 W/kg</td><td>3,2–3,9</td><td>tipico agonista</td></tr>
-<tr><td>ProTeam</td><td class="ok">5,43 W/kg</td><td>5,1–5,7</td><td><a href="#r20">[20]</a></td></tr>
-<tr><td>WorldTour scalatore</td><td class="ok">6,04 W/kg</td><td>5,8–6,4</td><td><a href="#r11">[11]</a> <a href="#r20">[20]</a></td></tr>
-<tr><td>Velocista pro</td><td class="ok">4,88 W/kg</td><td>4,8–5,5</td><td>stima</td></tr>
-</tbody></table></div>
+<section class="band" id="biomeccanica"><div class="wrap">
+<h2>2 · Biomeccanica</h2>
+<h3>Dalla bici agli angoli</h3>
+<p>Dalle misure della bici (altezza e arretramento della sella, pedivella, stack e reach, attacco, manubrio) la pagina ricava la posizione di anca, ginocchio e piede a ogni grado della pedivella. Il piede segue l'inclinazione misurata sui 16 ciclisti di Clancy<sup><a href="#r1">[1]</a></sup> (suola 27° punta in giù, ±21° lungo il giro); il busto è l'inclinazione con cui le spalle arrivano alle mani, con le proporzioni dei segmenti di Winter<sup><a href="#r6">[6]</a></sup>. Verifica sui 16 ciclisti con le loro misure: ginocchio entro circa 5° da OpenSim. L'inclinazione del bacino invece è individuale (±13°) e non si ricava dalla bici: la pagina usa la media.</p>
+<h3>Muscoli copiati da OpenSim</h3>
+<p>I muscoli non sono più un modello scritto a mano. La base sono le simulazioni di Clancy et al.<sup><a href="#r1">[1]</a></sup>: 16 ciclisti misurati in laboratorio (movimento e forze ai pedali), modello muscolo-scheletrico con 40 muscoli per gamba<sup><a href="#r2">[2]</a></sup><sup><a href="#r5">[5]</a></sup>, ripartizione tra i muscoli calcolata con Moco<sup><a href="#r3">[3]</a></sup><sup><a href="#r4">[4]</a></sup> (minimo sforzo più una piccola penalità sulla compressione del ginocchio). Per ognuno dei 16 e ogni 5° di pedivella la pagina conserva la potenza e l'attivazione di ogni muscolo, gli angoli e i momenti articolari. Il calcolo è stato rifatto in Python con OpenSim 4.6 e dà lo stesso risultato di Clancy (P06: costo +0,01%, attivazioni r 0,999).</p>
+<div class="eq">potenza al pedale(θ) = Σ muscoli forza · velocità di accorciamento(θ) + scambio di energia della gamba(θ)</div>
+<p><b>Verifica:</b> in media sul giro la somma dei muscoli torna con la potenza misurata al pedale entro 2 W in 10 ciclisti su 16 (massimo 6 W). Lasciando fuori un ciclista alla volta, la potenza al pedale prevista grado per grado ha forma r 0,99 ed errore 11%.</p>
+<h3>Al tuo carico</h3>
+<p>Per ogni muscolo e ogni grado la potenza è una retta sulla coppia per gamba, stimata sui 16. I 16 pedalavano da 0,6 a 10,4 N·m per gamba (42–182 W in due gambe): alla soglia di un ciclista allenato si è oltre, e la parte che cresce con la coppia è un'estrapolazione. La pagina lo scrive sotto il grafico "Potenza lungo il giro". Il gradient boosting non aiuta: non va oltre il ciclista più forte che ha visto.</p>
+<h3>Ogni ciclista divide il lavoro a modo suo</h3>
+<div class="scroll"><table><thead><tr><th>Gruppo muscolare</th><th>Quota del lavoro, media dei 16</th><th>Minimo–massimo</th></tr></thead><tbody>
+<tr><td>Vasti</td><td>23,9%</td><td>18–32%</td></tr><tr><td>Retto femorale</td><td>11,8%</td><td>7–18%</td></tr><tr><td>Grande gluteo</td><td>11,4%</td><td>6–15%</td></tr><tr><td>Ileopsoas</td><td>10,8%</td><td>6–17%</td></tr><tr><td>Sartorio</td><td>9,2%</td><td>6–13%</td></tr><tr><td>Gastrocnemio</td><td>7,7%</td><td>4–12%</td></tr><tr><td>Ischiocrurali</td><td>7,5%</td><td>5–13%</td></tr></tbody></table></div>
+<p>A parità di carico, su un ciclista mai visto la potenza dei muscoli principali grado per grado si prevede con errore del 21–49%. Le misure del ciclista, la forma della spinta sul pedale, un modello non lineare (gradient boosting) e il ciclista più simile non migliorano; non è un problema di tempi, e anche conoscendo le potenze di anca, ginocchio e caviglia l'errore resta 19–51%. La differenza è nel modo in cui ognuno ripartisce il lavoro tra muscoli che muovono la stessa articolazione. Per questo la pagina mostra la media e, nella tabella dei muscoli, il minimo e il massimo dei 16 (script <code>test/confronto_regressioni.py</code>).</p>
 </div></section>
-
-<section class="band soft" id="metodo"><div class="wrap">
-<h2>3 · Metodo: stima dal modello, verifica sui dati</h2>
-<p>Il simulatore è un <b>modello fisico predittivo</b>: non impara dai dati, calcola dalle equazioni. Per questo va verificato su misure indipendenti, in sei passi.</p>
-<div class="flow">
-  <div><b>1 · Letteratura</b><span>parametri di muscoli, segmenti e fisiologia; costanti tarate su profili pubblicati</span></div>
-  <div><b>2 · Dati reali</b><span>16 ciclisti: forze sui pedali e marker; simulazioni OpenSim Moco</span></div>
-  <div><b>3 · Misure individuali</b><span>ogni ciclista con le sue lunghezze, sella, busto, piede, massa, cadenza e potenza</span></div>
-  <div><b>4 · Training e test</b><span>stima di parametri su 11 ciclisti, verifica su 5 mai visti</span></div>
-  <div><b>5 · Interventi</b><span>DoWhy: l'effetto della cadenza nei dati contro quello previsto</span></div>
-  <div><b>6 · Popolazione</b><span>sprint contro 4 studi di laboratorio; curva di potenza contro 372 ciclisti</span></div>
-</div>
-<div class="scroll"><table>
-<thead><tr><th>Dati usati</th><th>Cosa contengono</th><th>A cosa servono</th></tr></thead>
-<tbody>
-<tr><td>Clancy et al. 2023, sperimentali<sup><a href="#r1">[1]</a></sup></td><td class="t">16 ciclisti, forze sui pedali a 450 Hz, 89 marker, modelli scalati; 40–216 W, 75–99 rpm</td><td class="t">coppia, Power Phase, misure individuali, cinematica del piede</td></tr>
-<tr><td>Clancy et al. 2023, Moco</td><td class="t">attivazioni e costo metabolico di 40 muscoli; 6 ciclisti a 60–120 rpm e 3 carichi</td><td class="t">tempi dei muscoli, interventi sulla cadenza, tallone con la cadenza</td></tr>
-<tr><td>Studi di sprint<sup><a href="#r24">[24]</a><a href="#r25">[25]</a><a href="#r26">[26]</a><a href="#r23">[23]</a></sup></td><td class="t">potenza massima e cadenza ottimale con ergometro inerziale o isocinetico</td><td class="t">verifica dello sprint</td></tr>
-<tr><td>GoldenCheetah OpenData<sup><a href="#r30">[30]</a></sup></td><td class="t">record di potenza da 1 s a 60 min di 380 atleti (372 uomini)</td><td class="t">curva di potenza, W′, percentili, volume di allenamento</td></tr>
-<tr><td>Letteratura fisiologica</td><td class="t">VO₂max, FTP ed efficienza di amatori e professionisti</td><td class="t">taratura e verifica della soglia</td></tr>
-</tbody></table></div>
-<h3>Come sono state ricavate le misure individuali</h3>
-<ul>
-<li><b>Centro dell'anca:</b> regressione di Harrington dai marker del bacino<sup><a href="#r10">[10]</a></sup>.</li>
-<li><b>Ginocchio e caviglia:</b> punti medi tra condili e tra malleoli.</li>
-<li><b>Movimento centrale e pedivella:</b> cerchio descritto dai marker del pedale; da qui altezza e arretramento della sella.</li>
-<li><b>Piede:</b> lunghezza e angolo della retta caviglia → pedale lungo il giro, cioè l'ankling reale; le mediane sono diventate i valori predefiniti.</li>
-</ul>
+<section class="band soft" id="fisiologia"><div class="wrap">
+<h2>3 · Fisiologia</h2>
+<div class="eq">soglia (W) = VO₂max · massa · 20,9 J/mL · efficienza lorda · frazione sostenibile</div>
+<div class="scroll"><table><thead><tr><th>Parte</th><th>Come si calcola</th><th>Valori tipici</th></tr></thead><tbody>
+<tr><td>VO₂max</td><td class="t">tuo dato, oppure ricavato dalla tua FTP o dai migliori 5 minuti; i muscoli possono usare circa il doppio dell'ossigeno<sup><a href="#r11">[11]</a></sup>, quindi il limite è il cuore</td><td>45–85 mL/kg/min</td></tr>
+<tr><td>Efficienza lorda</td><td class="t">dal modello muscolare a 8 gruppi (curve di Hill<sup><a href="#r7">[7]</a></sup>, fibre lente per muscolo<sup><a href="#r13">[13]</a></sup>), tarato sui profili</td><td>19–23%<sup><a href="#r9">[9]</a></sup></td></tr>
+<tr><td>Frazione sostenibile</td><td class="t">cresce con la capacità aerobica del muscolo e le fibre lente; cala se la forza per pedalata recluta le fibre veloci<sup><a href="#r8">[8]</a></sup><sup><a href="#r10">[10]</a></sup></td><td>78–94%</td></tr></tbody></table></div>
+<p>Cinque costanti sono tarate su 13 obiettivi di letteratura<sup><a href="#r12">[12]</a></sup>: la soglia di 5 profili pubblicati (dall'amatore al WorldTour) cade nel range atteso in tutti e 5.</p>
+<h3>Calibrazione sui tuoi dati</h3>
+<p>Con la tua FTP il VO₂max si ricava dalla FTP: non è una misura indipendente e non vale come prova della soglia. Senza FTP: FTP = 0,905 × migliori 20 minuti (0,86–0,95)<sup><a href="#r21">[21]</a></sup>; VO₂max = 10,8 × W/kg dei 5 minuti + 7 (±10%)<sup><a href="#r20">[20]</a></sup>. Dallo sprint si stimano le fibre lente: lo sprint del modello è da seduto, quello in piedi è il 3–7% più alto. Tutti i risultati sono intervalli, non numeri esatti.</p>
+<h3>Sprint</h3>
+<p>Potenza massima sul giro tra 100 e 130 rpm. Confronto con gli studi di laboratorio<sup><a href="#r14">[14]</a></sup><sup><a href="#r15">[15]</a></sup><sup><a href="#r16">[16]</a></sup><sup><a href="#r17">[17]</a></sup>: cadenza ottimale entro pochi rpm, coppia massima dei pistard elite 268 contro 266 N·m misurati.</p>
 </div></section>
-
-<section class="band" id="errori"><div class="wrap">
-<h2>4 · Errori del modello: prima, dopo, training e test</h2>
-<h3>Media dei 16 ciclisti (85 rpm, 111 W)</h3>
-<div class="scroll"><table>
-<thead><tr><th>Versione del modello</th><th>Forma coppia (r)</th><th>Coppia min (misurata −16 N·m)</th><th>Indice di efficacia (24%)</th><th>Power Phase (≈355° → 190°)</th></tr></thead>
-<tbody>
-<tr><td>1 · Regola semplice, gambe senza massa</td><td>0,93</td><td class="ko">−1</td><td class="ko">58%</td><td class="ko">345° → 325°</td></tr>
-<tr><td>2 · + sforzo minimo e peso delle gambe</td><td>0,96</td><td>−10</td><td>34%</td><td class="ok">5° → 180°</td></tr>
-<tr><td>3 · + inerzia delle gambe</td><td class="ok">0,97</td><td>−11</td><td>33%</td><td class="ok">350° → 185°</td></tr>
-</tbody></table></div>
-<h3>Ogni ciclista con le sue misure: training P01–P11, test P12–P16</h3>
-<div class="bars" role="img" aria-label="Errore sulla coppia nel test: geometria standard 38%, misure individuali 30%, con training 32%, versione attuale 20%">
-  <div class="bar"><span>Geometria standard</span><i class="g" style="width:76%"></i><b>38%</b></div>
-  <div class="bar"><span>Misure individuali</span><i class="g" style="width:60%"></i><b>30%</b></div>
-  <div class="bar"><span>Misure + training</span><i class="g" style="width:64%"></i><b>32%</b></div>
-  <div class="bar"><span>Versione attuale</span><i style="width:40%"></i><b>20%</b></div>
-</div>
-<p class="note">Errore quadratico medio sulla coppia della gamba nel test, in % della coppia misurata: più corto è meglio. La versione attuale aggiunge il calcolo stabile del tendine, le fibre di OpenSim e il piede misurato.</p>
-<div class="scroll"><table>
-<thead><tr><th>Configurazione</th><th>Training: errore · forma · ginocchio</th><th>Test: errore · forma · ginocchio</th></tr></thead>
-<tbody>
-<tr><td>Geometria standard</td><td>31% · 0,95 · –</td><td>38% · 0,92 · –</td></tr>
-<tr><td>Misure individuali</td><td>33% · 0,93 · 3,4°</td><td>30% · 0,95 · 3,2°</td></tr>
-<tr><td>Misure + training di 9 parametri muscolari</td><td>33% · 0,93 · 3,4°</td><td class="ko">32% · 0,95 · 3,2°</td></tr>
-<tr><td>Versione attuale (adottata)</td><td>22% · 0,98 · 3,4°</td><td class="ok">20% · 0,98 · 3,2°</td></tr>
-</tbody></table></div>
-<h3>Attivazioni contro OpenSim Moco a 90 rpm: prima e ora</h3>
-<div class="dumb" role="img" aria-label="Correlazione delle attivazioni prima e ora per otto muscoli">
-  <div><span>Soleo</span><div class="track"><i class="a" style="left:62%"></i><i class="b" style="left:92.5%"></i></div><span>0,24 → 0,85</span></div>
-  <div><span>Vasti</span><div class="track"><i class="a" style="left:93.5%"></i><i class="b" style="left:93.5%"></i></div><span>0,87 → 0,87</span></div>
-  <div><span>Gastrocnemio</span><div class="track"><i class="a" style="left:36.5%"></i><i class="b" style="left:84.5%"></i></div><span>−0,27 → 0,69</span></div>
-  <div><span>Grande gluteo</span><div class="track"><i class="a" style="left:75.5%"></i><i class="b" style="left:84%"></i></div><span>0,51 → 0,68</span></div>
-  <div><span>Ileopsoas</span><div class="track"><i class="a" style="left:83.5%"></i><i class="b" style="left:76%"></i></div><span>0,67 → 0,52</span></div>
-  <div><span>Ischiocrurali</span><div class="track"><i class="a" style="left:74.5%"></i><i class="b" style="left:72.5%"></i></div><span>0,49 → 0,45</span></div>
-  <div><span>Retto femorale</span><div class="track"><i class="a" style="left:64%"></i><i class="b" style="left:71%"></i></div><span>0,28 → 0,42</span></div>
-  <div><span>Tibiale anteriore</span><div class="track"><i class="a" style="left:74.5%"></i><i class="b" style="left:66%"></i></div><span>0,49 → 0,32</span></div>
-</div>
-<div class="legend"><span>prima (regola semplice)</span><span class="b">ora (sforzo minimo)</span><span class="n">scala da −1 a 1; in verde r ≥ 0,6</span></div>
-<p class="note">Escursione articolare contro OpenSim: ginocchio 76° contro 76°, caviglia 20° contro 21 ± 5° (prima 32°), e ora anche l'angolo medio della caviglia è vicino (5° di differenza). Ancora da migliorare: nel modello i vasti fanno il 55% del lavoro contro il 32% di OpenSim.</p>
+<section class="band" id="curva"><div class="wrap">
+<h2>4 · Curva di potenza e allenamento</h2>
+<p>La curva da 1 secondo a 60 minuti usa il modello omni-dominio<sup><a href="#r18">[18]</a></sup>: la soglia è il punto a 60 minuti, lo sprint quello a 1 secondo, W′ dai dati di popolazione (poco prevedibile: R² 0,12). I percentili vengono da 372 ciclisti di GoldenCheetah OpenData<sup><a href="#r19">[19]</a></sup>.</p>
+<p><b>Allenamento.</b> Su 802 anni-atleta di 307 uomini, dentro lo stesso ciclista, raddoppiare le ore si associa a +0,33 W/kg sui 20 minuti (0,26–0,41), +0,41 sui 5 minuti, +0,55 su 1 minuto, +0,73 sui 5 secondi. Con DoWhy<sup><a href="#r22">[22]</a></sup> l'effetto regge a placebo, causa casuale e sottocampione, ma un confondente nascosto di 0,2 deviazioni standard lo annulla: è un'associazione, non un esperimento. Il tipo di allenamento (tempo sopra soglia) non mostra un effetto robusto.</p>
+<p><b>Cadenza.</b> Il grafico della soglia in W/kg al variare della cadenza ha il massimo dove il modello trova il costo energetico per watt più basso (circa 80 rpm). Manca la fatica legata alla forza per pedalata, che porta chi pedala liberamente verso 90–100 rpm: verrà dal modello fisiologico (vedi parte 6).</p>
 </div></section>
-
-<section class="band soft" id="ml"><div class="wrap">
-<h2>5 · Che tipo di machine learning, e perché</h2>
-<ul>
-<li><b>Approccio a "scatola grigia".</b> Il modello fisico resta, e dai dati si stimano solo pochi parametri interpretabili: i pesi di sforzo degli 8 muscoli e l'anticipo del comando nervoso. Non è una rete neurale né un gradient boosting.</li>
-<li><b>Ottimizzazione:</b> strategia evolutiva (1+1) con passo adattivo, entro limiti fisiologici.</li>
-<li><b>Validazione:</b> divisione per persona. Training su P01–P11 e Moco 1–4, test su P12–P16 e Moco 5–6, mai usati per stimare.</li>
-<li><b>Risultato:</b> il training non migliora il test (30% → 32%), quindi è overfitting e i parametri stimati non sono adottati. Il miglioramento vero è venuto dalla fisica (peso, inerzia, tendine stabile) e dai dati misurati usati come parametri (piede, anca, fibre).</li>
-<li><b>Perché niente reti neurali:</b> con 16 persone imparerebbero il rumore, e non saprebbero rispondere a "cosa succede se alzo la sella", che è lo scopo del simulatore.</li>
-</ul>
+<section class="band soft" id="bici"><div class="wrap">
+<h2>5 · Bike fit</h2>
+<p><b>Bici per tipo e taglia.</b> Aero, endurance e MTB hardtail in taglia S, M e L con le geometrie pubblicate dai costruttori<sup><a href="#r24">[24]</a></sup>, attacco e pedivella di serie; la taglia per la tua altezza è evidenziata. Reach e drop del manubrio e spessori sono valori tipici. Ogni misura si può cambiare con quelle della tua bici.</p>
+<div class="scroll"><table><thead><tr><th>Misura</th><th>Intervallo usato</th></tr></thead><tbody>
+<tr><td>Ginocchio al punto morto inferiore</td><td>30–40°</td></tr><tr><td>Ginocchio al punto morto superiore</td><td>≤ 122°</td></tr><tr><td>Angolo busto–coscia più chiuso</td><td>≥ 45°</td></tr>
+<tr><td>Escursione della caviglia</td><td>15–35°</td></tr><tr><td>Ginocchio sul pedale a ore 3</td><td>−2 … +2 cm</td></tr><tr><td>Pedivella / gamba</td><td>19–21%</td></tr></tbody></table></div>
+<p><b>Assetto consigliato.</b> Porta il ginocchio in basso al centro dell'intervallo (35°), il ginocchio sul pedale vicino a 0 e la caviglia verso 25°, rispettando tutti i limiti; pedivella e tacchetta cambiano solo se servono, attacco e spessori solo se il busto si sposta di più di 1°. I watt del modello non decidono, perché sull'assetto il modello non è validato: entro questi limiti gli studi trovano effetti piccoli sulla soglia (per esempio la pedivella<sup><a href="#r23">[23]</a></sup>).</p>
+<p><b>Cosa arriva.</b> Nei 16 ciclisti, a parità di carico, l'effetto dell'assetto sui muscoli non si riesce a misurare (DoWhy: 4 effetti su 39, circa 2 attesi per caso). Per questo sono in corso esperimenti virtuali con Moco sullo stesso ciclista: sella ±20 e ±40 mm, carico ×1,5 e ×2. Quando saranno finiti e confrontati con gli studi veri, l'assetto si sceglierà sulla soglia.</p>
 </div></section>
-
-<section class="band" id="dowhy"><div class="wrap">
-<h2>6 · DoWhy: due usi diversi</h2>
-<h3>a) Sul modello: quanto pesa ogni variabile</h3>
-<p>Sono stati generati 1500 atleti virtuali con parametri estratti a caso e indipendenti (cavallo e massa dipendono dall'altezza), poi simulati. Per ogni parametro DoWhy<sup><a href="#r17">[17]</a></sup> stima l'intervento <i>do(parametro + 1 DS)</i>. Il grafo ha i rami parametro → efficienza → soglia e parametro → soglia, più l'altezza come confondente per cavallo e massa. La stima è una regressione lineare e la quota di varianza un indice di Sobol del primo ordine; col placebo l'effetto sparisce. <b>Misura il comportamento del modello, non la realtà.</b></p>
-<div class="bars" role="img" aria-label="Quota delle differenze di soglia spiegata da ogni parametro">
-  <div class="bar"><span>VO₂max (+17,3% per DS)</span><i style="width:100.0%"></i><b>73%</b></div>
-  <div class="bar"><span>Fibre lente (+5,7%)</span><i class="g" style="width:13.7%"></i><b>10%</b></div>
-  <div class="bar"><span>Mitocondri (+5,2%)</span><i class="g" style="width:11.0%"></i><b>8%</b></div>
-  <div class="bar"><span>Co-contrazione (−2,7%)</span><i class="g" style="width:4.1%"></i><b>3%</b></div>
-  <div class="bar"><span>Circonferenza coscia (+2,6%)</span><i class="g" style="width:4.1%"></i><b>3%</b></div>
-  <div class="bar"><span>Cavallo (+1,5%)</span><i class="g" style="width:4.1%"></i><b>3%</b></div>
-  <div class="bar"><span>Cadenza, massa (−1,7%)</span><i class="g" style="width:2.7%"></i><b>2%</b></div>
-  <div class="bar"><span>Età, sella, pedivella, busto, tacchetta, stack</span><i class="g" style="width:2.5%"></i><b>≤ 2%</b></div>
-</div>
-<h3>b) Sui dati reali: le previsioni del modello sono attendibili?</h3>
-<p>Nelle simulazioni Moco la cadenza è imposta dal protocollo, quindi è un vero intervento. DoWhy stima dai dati l'effetto di +10 rpm sulla quota del costo metabolico di ogni muscolo, con ciclista e carico come cause comuni.</p>
-<svg viewBox="0 0 520 150" width="100%" style="max-width:520px;display:block;margin:8px 0" role="img" aria-label="Grafo causale: ciclista e carico influenzano la quota del costo metabolico; la cadenza è l'intervento">
-  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e5007d"/></marker></defs>
-  <rect x="10" y="12" width="130" height="36" rx="8" fill="none" stroke="#9aa3af"/><text x="75" y="35" text-anchor="middle">ciclista</text>
-  <rect x="10" y="100" width="130" height="36" rx="8" fill="none" stroke="#9aa3af"/><text x="75" y="123" text-anchor="middle">carico</text>
-  <rect x="195" y="56" width="130" height="36" rx="8" fill="none" stroke="#e5007d" stroke-width="2"/><text x="260" y="79" text-anchor="middle">cadenza (do)</text>
-  <rect x="380" y="56" width="130" height="36" rx="8" fill="none" stroke="#9aa3af"/><text x="445" y="72" text-anchor="middle">quota costo</text><text x="445" y="87" text-anchor="middle">del muscolo</text>
-  <path d="M140 30 C260 20 330 50 378 66" fill="none" stroke="#e5007d" marker-end="url(#ar)"/><path d="M140 118 C260 128 330 100 378 84" fill="none" stroke="#e5007d" marker-end="url(#ar)"/><path d="M325 74 L378 74" stroke="#e5007d" stroke-width="2" marker-end="url(#ar)"/>
-</svg>
-<div class="scroll"><table>
-<thead><tr><th>Muscolo</th><th>Dati: +10 rpm (IC 95%)</th><th>Modello</th><th>Esito</th></tr></thead>
-<tbody>
-<tr><td>Ileopsoas</td><td>+0,15 (−0,06 … +0,36)</td><td>+0,30</td><td class="ok">nell'intervallo</td></tr>
-<tr><td>Gastrocnemio</td><td>+0,04 (−0,09 … +0,17)</td><td>+0,12</td><td class="ok">nell'intervallo</td></tr>
-<tr><td>Soleo</td><td>−0,24 (−0,36 … −0,12)</td><td>−0,39</td><td class="ok">verso giusto, un po' troppo grande</td></tr>
-<tr><td>Grande gluteo</td><td>+1,20 (+0,58 … +1,85)</td><td>+0,51</td><td class="ok">verso giusto, troppo piccolo</td></tr>
-<tr><td>Vasti</td><td>−0,47 (−1,02 … +0,07)</td><td>−1,05</td><td class="ok">verso giusto, troppo grande</td></tr>
-<tr><td>Ischiocrurali</td><td>−0,10 (−0,32 … +0,17)</td><td>+0,45</td><td class="ko">verso opposto</td></tr>
-<tr><td>Retto femorale</td><td>−0,46 (−0,73 … −0,14)</td><td>+0,05</td><td class="ko">quasi nullo</td></tr>
-<tr><td>Tibiale anteriore</td><td>−0,12 (−0,16 … −0,04)</td><td>+0,01</td><td class="ko">quasi nullo</td></tr>
-</tbody></table></div>
-<p class="note">Punti percentuali. Refutazioni: col placebo l'effetto va a circa 0; con una causa comune casuale o l'80% dei dati la stima non cambia. Verso giusto in 5 muscoli su 8, nell'intervallo in 2. Una versione precedente dava 7 su 8, ma in parte per un errore numerico del calcolo del tendine, poi corretto. Il tallone che sale con la cadenza (dato Moco) ha portato il soleo nel verso giusto.</p>
+<section class="band" id="limiti"><div class="wrap">
+<h2>6 · Sicuro, stimato, da fare</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px"><div style="border-top:4px solid var(--ok);padding-top:6px"><h3 style="margin:4px 0">Verificato</h3><ul style="margin:0;padding-left:18px"><li>Angoli dalla bici (ginocchio entro circa 5°)</li><li>Muscoli copiati da OpenSim; il nostro Moco ritrova Clancy</li><li>Potenza al pedale grado per grado (r 0,99, errore 11%)</li><li>Sprint contro gli studi di laboratorio</li><li>Soglia di 5 profili pubblicati nel range</li></ul></div><div style="border-top:4px solid var(--gray);padding-top:6px"><h3 style="margin:4px 0">Stimato</h3><ul style="margin:0;padding-left:18px"><li>Costanti della soglia ed efficienza lorda</li><li>VO₂max ricavato dalla FTP</li><li>Muscoli oltre il carico dei 16</li><li>Ossa ischiatiche 150 mm dietro la punta della sella; braccio e busto da Winter</li><li>Fattore in piedi 3–7%; reach e drop del manubrio tipici</li></ul></div><div style="border-top:4px solid var(--ko);padding-top:6px"><h3 style="margin:4px 0">Non funziona ancora</h3><ul style="margin:0;padding-left:18px"><li>Effetto dell'assetto sulla soglia (esperimenti Moco in corso)</li><li>Inclinazione individuale del bacino</li><li>Ripartizione del lavoro tra i muscoli del singolo ciclista</li><li>Cadenza ottimale con la fatica; sprint in piedi calcolato</li><li>Donne: i dati di allenamento sono di uomini</li></ul></div></div>
+<p><b>Prossimo passo: il modello fisiologico.</b> Due modelli accoppiati: A biomeccanico (Moco, sopra) e B di fisiologia dello sport, che dal lavoro dei muscoli ricava reclutamento delle fibre, consumo di ossigeno, lattato e fatica. Servirà, per esempio, a spiegare la cadenza ottimale e la differenza tra soglia e potenza al VO₂max. Dati già scaricati: 285 test incrementali in bici con VO₂, lattato e frequenza cardiaca a ogni gradino.</p>
 </div></section>
-
-<section class="band soft" id="sprint"><div class="wrap">
-<h2>7 · Sprint e curva di potenza</h2>
-<h3>Sprint contro studi di laboratorio</h3>
-<p>Lo sprint del modello è la potenza media sul giro con i muscoli attivi mentre si accorciano: la stessa misura dei test con ergometro inerziale. La velocità delle fibre (5/15 lunghezze/s) non è stata tarata su questi dati: viene da OpenSim.</p>
-<div class="scroll"><table>
-<thead><tr><th>Gruppo</th><th>Misurato</th><th>Modello</th><th>Scarto (DS)</th></tr></thead>
-<tbody>
-<tr><td>Uomini attivi<sup><a href="#r24">[24]</a></sup></td><td>1317 W a 122 rpm</td><td>1084 W a 118 rpm</td><td class="ko">−3,5</td></tr>
-<tr><td>Ciclisti allenati<sup><a href="#r23">[23]</a></sup></td><td>1180 W a 120 rpm</td><td>1043 W a 114 rpm</td><td class="ok">−1,6</td></tr>
-<tr><td>Pistard di livello mondiale<sup><a href="#r25">[25]</a></sup></td><td>1600 W a 130 rpm</td><td>1537 W a 125 rpm</td><td class="ok">−0,5</td></tr>
-<tr><td>Pistard elite<sup><a href="#r26">[26]</a></sup></td><td>1791 W a 128 rpm, coppia max 266 N·m</td><td>1635 W a 126 rpm, 268 N·m</td><td class="ok">−0,9</td></tr>
-</tbody></table></div>
-<p class="note">Le masse dei primi tre gruppi non sono negli articoli e sono ipotizzate. La pedivella cambia la cadenza ottimale come nei dati (132 → 104 rpm da 120 a 220 mm, misurato 136 → 110). La lunghezza di pedivella con la potenza massima invece è più lunga del reale.</p>
-<h3>Curva di potenza da 1 s a 60 min</h3>
-<p>La curva usa il modello omni-dominio<sup><a href="#r29">[29]</a></sup> con tre numeri: potenza massima dal modello muscolare, potenza critica (CP) dalla soglia e W′, la capacità anaerobica.</p>
-<div class="eq">P(t) = W′/t · (1 − e^(−t·(Pmax − CP)/W′)) + CP        oltre 30 min: − A · ln(t / 1800)</div>
-<div class="scroll"><table>
-<thead><tr><th>GoldenCheetah, 372 uomini</th><th>10° perc.</th><th>Mediana</th><th>90° perc.</th></tr></thead>
-<tbody>
-<tr><td>Potenza massima (W/kg)</td><td>9,6</td><td>14,0</td><td>19,1</td></tr>
-<tr><td>5 s (W/kg)</td><td>8,8</td><td>12,5</td><td>16,6</td></tr>
-<tr><td>1 min (W/kg)</td><td>4,7</td><td>6,4</td><td>8,4</td></tr>
-<tr><td>5 min (W/kg)</td><td>3,3</td><td>4,4</td><td>5,6</td></tr>
-<tr><td>20 min (W/kg)</td><td>2,8</td><td>3,8</td><td>4,7</td></tr>
-<tr><td>60 min (W/kg)</td><td>2,4</td><td>3,3</td><td>4,1</td></tr>
-<tr><td>W′ (J/kg)</td><td>104</td><td>173</td><td>271</td></tr>
-</tbody></table></div>
-<ul>
-<li>Il modello omni-dominio descrive ogni atleta con un errore mediano del 3,9%.</li>
-<li>W′ dipende poco da sprint e soglia (R² 0,12): è una caratteristica individuale, quindi nel simulatore ha una fascia di incertezza (± 82 J/kg) e i record personali dell'utente sono il modo migliore per fissarla.</li>
-<li>Oltre i 30 minuti la potenza cala del 16,9% della CP per ogni fattore e (logaritmo naturale): la soglia del modello è il punto a 60 minuti, pari all'88% della CP.</li>
-<li>I record sono "migliori di sempre" su strada, quindi non sempre sforzi massimali: i percentili sono indicativi.</li>
-</ul>
-<h3>Volume di allenamento e potenziale</h3>
-<p>Dagli stessi dati GoldenCheetah si sono ricavati, per ogni atleta e ogni anno con almeno sei mesi registrati e 30 uscite, le ore e i km a settimana e i migliori valori dell'anno (la seconda uscita migliore, per robustezza) in W/kg: 802 anni-atleta di 307 uomini (script <code>test/gc_volume.py</code>). Le donne sono troppo poche per una stima separata.</p>
-<div class="scroll"><table>
-<thead><tr><th>Ore a settimana</th><th>Anni-atleta</th><th>km a settimana (mediana)</th><th>20 min, mediana (W/kg)</th><th>5 s, mediana (W/kg)</th></tr></thead>
-<tbody>
-<tr><td>meno di 3</td><td>143</td><td>53</td><td>3,07</td><td>10,6</td></tr>
-<tr><td>3–5</td><td>232</td><td>103</td><td>3,47</td><td>11,9</td></tr>
-<tr><td>5–7</td><td>179</td><td>153</td><td>3,78</td><td>12,7</td></tr>
-<tr><td>7–10</td><td>166</td><td>212</td><td>4,07</td><td>13,0</td></tr>
-<tr><td>10 e più</td><td>82</td><td>286</td><td>4,35</td><td>14,5</td></tr>
-</tbody></table></div>
-<p>Il confronto tra ciclisti diversi mescola il volume con il talento e l'età. Per questo il margine potenziale viene da un confronto <b>dentro lo stesso ciclista</b> (effetti fissi: si toglie la media di ogni atleta e si guarda come cambia la potenza negli anni in cui si allenava di più o di meno), con il logaritmo delle ore, cioè rendimenti decrescenti. Raddoppiando le ore: 20 minuti +0,33 W/kg (IC 95% 0,26–0,41), 5 minuti +0,41, 1 minuto +0,55, 5 secondi +0,73 (0,28–1,09). Tra ciclisti diversi la pendenza sui 20 minuti è più alta (+0,46): una parte della differenza tra chi si allena tanto e chi poco non viene dalle ore.</p>
-<p class="note">È un'associazione osservata, non un esperimento: negli anni con più ore possono cambiare anche il tipo di allenamento, il peso e le gare. Il simulatore la mostra come "atteso con più ore" con l'intervallo di confidenza, non come una promessa. I km si convertono in ore con la media dei dati (circa 25 km/h).</p>
-<h3>Tipo di allenamento e analisi causale (DoWhy)</h3>
-<p>Le zone di potenza di Coggan registrate da GoldenCheetah (532 anni-atleta di 225 uomini, script <code>test/gc_intensita.py</code>) permettono di aggiungere l'intensità al confronto dentro lo stesso ciclista. A prima vista più tempo sopra la soglia (L5+) si associa a più potenza, ma le zone sono calcolate sulla CP impostata dall'atleta: se migliora e non la aggiorna, più tempo cade in "L5" proprio perché è più forte. Tenendo solo gli anni con la CP aggiornata (entro ±15% di 0,95 × miglior 20 minuti) l'effetto sparisce (−0,05 W/kg sui 20 minuti ogni +10 punti di tempo in L5+); resta un segnale debole per la zona di soglia L4 (+0,14, IC 95% 0,01–0,32). L'effetto robusto sono le ore.</p>
-<p>Con DoWhy (script <code>test/gc_dowhy.py</code>) il grafo ha età → ore, età → potenza, intensità → potenza e ore → potenza; talento e tratti fissi si tolgono con gli effetti fissi. Raddoppiare le ore: +0,42 W/kg sui 20 minuti; col placebo l'effetto va a 0, con una causa casuale o l'80% dei dati non cambia. Un fattore nascosto che sposti ore e potenza di 0,05 deviazioni standard lo riduce a +0,36, di 0,1 a +0,21, di 0,2 lo annulla: è una stima plausibile, non una prova. Sui 5 secondi il confronto tra ciclisti diversi dà il doppio di quello dentro lo stesso ciclista (+1,32 contro +0,68): tra persone diverse conta il talento.</p>
-<p class="note">Nella pagina principale la FTP si può scrivere direttamente: il banco ricava il VO₂max che la riproduce e lo ricalcola solo quando cambiano corpo, fisiologia o cadenza, non la bici, così il confronto tra assetti mostra quanto la bici sposta la tua soglia. I file FIT o CSV (e l'activities.csv di Strava) si leggono nel browser: danno la curva di potenza personale, i valori per la calibrazione e il volume (solo se coprono almeno 4 settimane).</p>
-</div></section>
-
-<section class="band" id="bici"><div class="wrap">
-<h2>8 · Bici reale e bike fit</h2>
-<p>Dalla geometria pubblicata dal costruttore (stack, reach, angolo di sterzo) e dal cockpit (spessori, lunghezza e angolo dell'attacco, reach del manubrio) si calcola dove stanno le mani sulle leve. Dalla statura si ricavano busto (0,288 × altezza) e braccia con il gomito piegato di 20° (segmenti di Winter<sup><a href="#r9">[9]</a></sup>). L'inclinazione del busto è quella per cui le spalle arrivano alle mani, ed entra nel modello. Esempio: Canyon Ultimate CF SLX M<sup><a href="#r32">[32]</a></sup> (stack 560, reach 393 mm), attacco 100 mm, atleta di 178 cm: busto 47°, dislivello sella–manubrio 8,8 cm.</p>
-<p>La sella si inserisce con le misure del bike fit: altezza lungo il tubo sella dal centro del movimento centrale, arretramento della punta e angolo del tubo sella del telaio. Le ossa ischiatiche si considerano 150 mm dietro la punta (stima dichiarata). Le mani possono stare sulle leve, in presa bassa (conta il drop del manubrio) o sulla parte alta: per l'atleta predefinito il busto passa da 50° sulle leve a 37° in presa bassa e 54° sulla parte alta.</p>
-<h3>Assetto più efficiente</h3>
-<ul>
-<li><b>Cosa si cerca:</b> altezza e arretramento della sella, pedivella e tacchetta, con una ricerca coordinata (circa 50 simulazioni).</li>
-<li><b>Obiettivo:</b> la soglia in watt alla cadenza dell'atleta.</li>
-<li><b>Vincoli:</b> ginocchio in basso 30–40°, in alto ≤ 122°, angolo busto–coscia ≥ 45°, caviglia 15–35°, ginocchio sul pedale ±2 cm, pedivella 19–21% della gamba.</li>
-<li><b>Busto:</b> resta quello di partenza (per la sola efficienza il modello sceglierebbe sempre la posizione più alta, meno aerodinamica); attacco e spessori vengono ricalcolati per mantenerlo.</li>
-<li><b>Quanto vale:</b> nel modello il bike fit sposta la soglia di pochi punti percentuali. Serve soprattutto a pedalare nei limiti sicuri.</li>
-</ul>
-<h3>Calibrazione sui dati dell'atleta</h3>
-<p>Dalla soglia e dallo sprint misurati il banco cerca i valori interni compatibili. Le fibre lente vengono dallo sprint: lo sprint da seduto del modello deve stare entro ±5% del tuo, e uno sprint in piedi si divide per 1,03–1,07. I mitocondri vengono dalla soglia se il VO₂max è misurato. Senza VO₂max misurato si mostra il VO₂max necessario per alcune densità mitocondriali, perché con i soli watt i due non si separano. Se la soglia non si raggiunge con nessuna combinazione, il banco lo dice: di solito mancano le misure vere di coscia e massa. Sono sempre intervalli, non misure.</p>
-<p>Se mancano dei valori si stimano con equazioni pubblicate, dichiarando l'errore. Il VO₂max viene dai migliori 5 minuti con l'equazione dell'ACSM per il cicloergometro (VO₂ = 1,8 × lavoro in kg·m/min / massa + 7, cioè circa 10,8 × W/kg + 7)<sup><a href="#r33">[33]</a></sup>, perché 5 minuti massimali sono vicini alla potenza al VO₂max: errore tipico ±10%. La soglia viene dai migliori 20 minuti: 0,95 × P20 è la convenzione di Coggan<sup><a href="#r34">[34]</a></sup>, 0,86 è il rapporto mediano tra 60 e 20 minuti nei dati GoldenCheetah; il banco usa il valore medio (0,905) e mostra l'intervallo.</p>
-<p>Lo sprint va dichiarato: in piedi (diviso per 1,03–1,07), da seduto (com'è nel modello) o "non so" (diviso per 1,00–1,07, intervallo più largo); il banco mostra anche le fibre che risulterebbero nell'altro caso. Le fibre lente si danno come intervallo con un profilo indicativo, veloce sotto il 40%, mista 40–60%, endurance sopra il 60%, o "a cavallo" quando l'intervallo attraversa una soglia: con un margine di ±10–20 punti un numero preciso sarebbe falso. Con il VO₂max noto, il risultato principale è la <b>frazione sostenibile del VO₂max</b> (soglia ÷ potenza al VO₂max), perché è ciò che i watt determinano davvero; mitocondri, capillari, smaltimento del lattato e tipo di fibre ci stanno tutti dentro e non si separano. Nel modello la riassume un solo indice, la "capacità aerobica del muscolo" in mitocondri equivalenti, calcolata su tutte le fibre lente compatibili con lo sprint.</p>
-</div></section>
-
-<section class="band" id="opensim"><div class="wrap">
-<h2>9 · Muscoli copiati da OpenSim</h2>
-<p>Dal 29/11/2026 i muscoli della pagina non sono più calcolati dal nostro modello: si copiano dalle simulazioni di Clancy et al. (2023)<sup><a href="#r1">[1]</a></sup>, che sono il riferimento validato con EMG e cinematica. Per i 16 ciclisti misurati le soluzioni Moco sono state ricalcolate con OpenSim 4.6<sup><a href="#r18">[18]</a></sup> (muscoli di DeGroote e Fregly<sup><a href="#r35">[35]</a></sup>, modello di Lai et al.<sup><a href="#r36">[36]</a></sup>): per ognuno degli 80 muscoli, istante per istante, forza del tendine, velocità, potenza e bracci di leva (script <code>test/opensim16.py</code>).</p>
-<p><b>Verifica:</b> la potenza di tutti i muscoli torna con quella misurata ai pedali, nelle due gambe e nella stessa finestra di tempo: rapporto mediano 1,02 (0,93–1,20), 13 ciclisti su 16 entro ±5%.</p>
-<div class="scroll"><table>
-<thead><tr><th>Gruppo</th><th>Quota del lavoro (OpenSim, 16 ciclisti)</th><th>Nostro modello</th><th>Braccio di leva (OpenSim)</th></tr></thead>
-<tbody>
-<tr><td>Vasti</td><td>24%</td><td class="ko">55%</td><td>12–60 mm sul ginocchio, secondo l'angolo</td></tr>
-<tr><td>Retto femorale</td><td>13%</td><td class="ko">4%</td><td>33–53 mm sull'anca, 17–65 sul ginocchio</td></tr>
-<tr><td>Grande gluteo</td><td>12%</td><td>20%</td><td>26–55 mm sull'anca</td></tr>
-<tr><td>Ileopsoas</td><td>11%</td><td class="ko">3%</td><td>27–43 mm sull'anca (nel nostro modello 25)</td></tr>
-<tr><td>Ischiocrurali (+ capo breve)</td><td>10%</td><td>7%</td><td>31–60 mm sull'anca</td></tr>
-<tr><td>Sartorio</td><td>8%</td><td>–</td><td>45–77 mm sull'anca</td></tr>
-<tr><td>Gastrocnemio · soleo · tibiale</td><td>7% · 3% · 3%</td><td>1% · 9% · 1%</td><td>29–55 mm sulla caviglia</td></tr>
-</tbody></table></div>
-<p><b>Cosa si copia nella pagina</b> (<code>test/copia_opensim.py</code>): l'attivazione di ogni muscolo grado per grado della pedivella, come parte fissa più una parte proporzionale alla coppia per gamba (regressione sui 16 ciclisti), calcolata alla tua soglia; le quote di lavoro; la forza sul pedale e la coppia misurate, con la stessa forma (la parte fissa è soprattutto il peso della gamba). Le uniche differenze tra ciclisti spiegate da variabili note, con verifica "lascia fuori uno": il gluteo con l'angolo del ginocchio in basso (altezza sella; errore da 51% a 40%) e gli ischiocrurali con l'angolo medio dell'anca (da 71% a 57%). Per gli altri muscoli si mostra la media: fuori campione la forma regge per ileopsoas (r 0,93) e gastrocnemio (0,87), meno per vasti (0,37) e tibiale (0,59), perché anche in OpenSim ogni ciclista pedala a modo suo.</p>
-<p><b>Cosa resta al nostro modello:</b> gli angoli della bici dell'utente (geometria: ginocchio entro circa 5° da OpenSim ciclista per ciclista, forma di anca e caviglia giusta), la soglia (efficienza lorda tarata sui profili: Moco non dà un'efficienza affidabile, perché il suo costo metabolico conta solo le gambe), lo sprint e la stima dei watt del bike fit, dichiarata come non validata.</p>
-<h3>Potenza a ogni grado della pedivella</h3>
-<p>Il modello lavora così: a ogni grado della pedivella la potenza al pedale è la somma della potenza dei 40 muscoli della gamba più lo scambio di energia della gamba stessa. La potenza di ogni muscolo è forza × velocità di accorciamento, con la velocità data da braccio di leva × velocità articolare, tutto da OpenSim; tendini elastici e tempi di attivazione sono già dentro le forze di Moco. Lo scambio della gamba è il peso e lo slancio: in spinta la gamba che scende cede energia al pedale, in risalita i muscoli la sollevano; dipende da massa e cadenza ed è stimato per ogni grado sui 16 ciclisti (script <code>test/potenza_per_grado.py</code>).</p>
-<div class="eq">P_pedale(θ) = Σ_muscoli F_m(θ) · v_m(θ) + scambio_gamba(θ)        v_m = Σ_articolazioni braccio · velocità angolare</div>
-<p><b>Verifica:</b> in media sul giro la potenza dei muscoli coincide con quella del pedale entro pochi watt in tutti i 16 ciclisti; grado per grado, lasciando fuori un ciclista alla volta, la potenza al pedale prevista ha forma r 0,99 (0,79 con i soli muscoli) ed errore medio 11%. Nella pagina il grafico "Potenza lungo il giro" mostra questa scomposizione alla soglia dell'utente.</p>
-<p class="note">Limiti della copia: 16 ciclisti, 75–99 rpm, 29–156 W in due gambe; alla soglia di un ciclista allenato la parte che cresce con la potenza è un'estrapolazione. Le attivazioni di Moco sono il risultato di un'ottimizzazione, non EMG misurate.</p>
-<p><b>Differenze tra ciclisti</b> (script <code>test/confronto_regressioni.py</code>): a parità di carico ogni ciclista divide il lavoro tra i muscoli a modo suo (quota dei vasti dal 18 al 32%, del grande gluteo dal 6 al 15%). Lasciando fuori un ciclista alla volta, la potenza dei muscoli principali grado per grado si prevede con il solo carico con errore dal 21% (vasti) al 49% (gastrocnemio). Non migliorano le misure del ciclista (cadenza, angoli, busto, massa, pedivella), la forma della spinta sul pedale, un modello non lineare (gradient boosting) né il ciclista più simile, che anzi peggiora (54–81%). Non è un problema di tempi: spostando la curva del ritardo migliore l'errore scende solo di 1–2 punti. Anche conoscendo le potenze di anca, ginocchio e caviglia del ciclista l'errore resta del 19–46%: la differenza sta nel modo in cui ognuno ripartisce il lavoro tra i muscoli che muovono la stessa articolazione. Nella pagina si mostrano quindi la media dei 16 e, nella tabella dei muscoli, il loro minimo e massimo.</p>
-</div></section>
-
-<section class="band soft" id="limiti"><div class="wrap">
-<h2>10 · Limiti</h2>
-<ul>
-<li>Modello 2D sagittale con 8 gruppi muscolari: niente movimenti laterali, core, braccia né float della tacchetta. Il grande adduttore e il capo breve del bicipite femorale non sono separati.</li>
-<li>Nel nostro modello muscolare i vasti lavorano troppo (55% del lavoro contro il 24% di OpenSim): i momenti articolari che ricava dalla forza sul pedale sono sbagliati (all'anca anche nella forma, ampiezze 3–6 volte quelle di OpenSim). Per questo nella pagina i muscoli vengono dalla copia di OpenSim, e il modello resta solo per soglia, sprint e stima dei watt del bike fit.</li>
-<li>La coppia in risalita è meno negativa del reale (−12 contro −16 N·m).</li>
-<li>W′ non viene dal modello muscolare ma dalla popolazione; la parte anaerobica non è modellata.</li>
-<li>L'ottimizzatore tende a portare il ginocchio al limite alto (40°) e la sella molto arretrata: va letto insieme a un biomeccanico.</li>
-<li>Provati due gruppi in più (capo breve del bicipite femorale, grande adduttore, parametri di Ward 2009): vasti dal 55% al 48% del lavoro e sprint più vicino agli studi, ma coppia sul pedale nel test peggiore (20% → 24%) e fasi di attivazione meno simili a OpenSim. Non adottati (<code>test/muscoli-extra.js</code>).</li>
-<li>Strumento didattico e di esplorazione: non è un bike fit professionale né una diagnosi.</li>
-</ul>
-</div></section>
-
-<section class="band" id="fonti"><div class="wrap">
+<section class="band" id="bibliografia"><div class="wrap">
 <h2>Bibliografia</h2>
-<ol class="refs">
-<li id="r1">Clancy CE, Gatti AA, Ong CF, Maly MR, Delp SL. Muscle-driven simulations and experimental data of cycling. <i>Scientific Reports</i> 13 (2023). doi:10.1038/s41598-023-47945-5 · dati: <a href="https://simtk.org/projects/cycling_sim">simtk.org/projects/cycling_sim</a>, <a href="https://datadryad.org/dataset/doi:10.5061/dryad.p8cz8w9wx">Dryad</a></li>
-<li id="r2">Zajac FE. Muscle and tendon: properties, models, scaling, and application to biomechanics and motor control. <i>Crit Rev Biomed Eng</i> 17 (1989) 359–411.</li>
-<li id="r3">Hill AV. The heat of shortening and the dynamic constants of muscle. <i>Proc R Soc Lond B</i> 126 (1938) 136–195.</li>
-<li id="r4">Coyle EF et al. Determinants of endurance in well-trained cyclists. <i>J Appl Physiol</i> 64 (1988) 2622–2630.</li>
-<li id="r5">Coyle EF, Sidossis LS, Horowitz JF, Beltz JD. Cycling efficiency is related to the percentage of type I muscle fibers. <i>Med Sci Sports Exerc</i> 24 (1992) 782–788.</li>
-<li id="r6">Holloszy JO, Coyle EF. Adaptations of skeletal muscle to endurance exercise and their metabolic consequences. <i>J Appl Physiol</i> 56 (1984) 831–838.</li>
-<li id="r7">Henneman E. Relation between size of neurons and their susceptibility to discharge. <i>Science</i> 126 (1957) 1345–1347.</li>
-<li id="r8">Andersen P, Saltin B. Maximal perfusion of skeletal muscle in man. <i>J Physiol</i> 366 (1985) 233–249.</li>
-<li id="r9">Winter DA. <i>Biomechanics and Motor Control of Human Movement</i>. Wiley, 4ª ed. (2009).</li>
-<li id="r10">Harrington ME et al. Prediction of the hip joint centre in adults, children, and patients with cerebral palsy based on magnetic resonance imaging. <i>J Biomech</i> 40 (2007) 595–602.</li>
-<li id="r11">Lucía A, Hoyos J, Chicharro JL. Physiology of professional road cycling. <i>Sports Med</i> 31 (2001) 325–337.</li>
-<li id="r12">Lucía A et al. Inverse relationship between VO₂max and economy/efficiency in world-class cyclists. <i>Med Sci Sports Exerc</i> 34 (2002) 2079–2084.</li>
-<li id="r13">Ericson MO. Mechanical muscular power output and work during ergometer cycling at different work loads and speeds. <i>Eur J Appl Physiol</i> 57 (1988) 382–387.</li>
-<li id="r14">Hug F, Dorel S. Electromyographic analysis of pedaling: a review. <i>J Electromyogr Kinesiol</i> 19 (2009) 182–198.</li>
-<li id="r15">Barclay CJ. Mechanical efficiency and fatigue of fast and slow muscles of the mouse. <i>J Physiol</i> 497 (1996) 781–794.</li>
-<li id="r16">Ferrer-Roca V et al. Acute effects of small changes in crank length on gross efficiency and pedalling technique during submaximal cycling. <i>J Sports Sci</i> (2017).</li>
-<li id="r17">Sharma A, Kiciman E. DoWhy: an end-to-end library for causal inference. arXiv:2011.04216 (2020).</li>
-<li id="r18">Delp SL et al. OpenSim: open-source software to create and analyze dynamic simulations of movement. <i>IEEE Trans Biomed Eng</i> 54 (2007) 1940–1950.</li>
-<li id="r19">Dembia CL et al. OpenSim Moco: musculoskeletal optimal control. <i>PLoS Comput Biol</i> 16 (2020) e1008493.</li>
-<li id="r20">Studio sulla Vuelta a España 2020, WorldTour contro ProTeam (FTP media 5,8 e 5,4 W/kg), riportato da <a href="https://cyclingmagazine.ca/?p=72054">Canadian Cycling Magazine</a>.</li>
-<li id="r21">He ZH et al. ATP consumption and efficiency of human single muscle fibers with different myosin isoform composition. <i>Biophys J</i> 79 (2000) 945–961.</li>
-<li id="r22">Rajagopal A et al. Full-body musculoskeletal model for muscle-driven simulation of human gait. <i>IEEE Trans Biomed Eng</i> 63 (2016) 2068–2079.</li>
-<li id="r23">Martin JC, Spirduso WW. Determinants of maximal cycling power: crank length, pedaling rate and pedal speed. <i>Eur J Appl Physiol</i> 84 (2001) 413–418. doi:10.1007/s004210100400</li>
-<li id="r24">Martin JC, Wagner BM, Coyle EF. Inertial-load method determines maximal cycling power in a single exercise bout. <i>Med Sci Sports Exerc</i> 29 (1997) 1505–1512. doi:10.1097/00005768-199711000-00018</li>
-<li id="r25">Dorel S et al. Torque and power-velocity relationships in cycling: relevance to track sprint performance in world-class cyclists. <i>Int J Sports Med</i> 26 (2005) 739–746. doi:10.1055/s-2004-830493</li>
-<li id="r26">Gardner AS et al. Maximal torque- and power-pedaling rate relationships for elite sprint cyclists in laboratory and field tests. <i>Eur J Appl Physiol</i> 101 (2007) 287–292. doi:10.1007/s00421-007-0498-4</li>
-<li id="r27">McDaniel J et al. Joint-specific power-pedaling rate relationships during maximal cycling. <i>J Appl Biomech</i> 30 (2014) 423–430. doi:10.1123/jab.2013-0246</li>
-<li id="r28">Johnson MA, Polgar J, Weightman D, Appleton D. Data on the distribution of fibre types in thirty-six human muscles. <i>J Neurol Sci</i> 18 (1973) 111–129. doi:10.1016/0022-510x(73)90023-3</li>
-<li id="r29">Puchowicz MJ, Baker J, Clarke DC. Development and field validation of an omni-domain power-duration model. <i>J Sports Sci</i> 38 (2020) 801–813.</li>
-<li id="r30">GoldenCheetah OpenData Project, <a href="https://osf.io/6hfpz/">osf.io/6hfpz</a> (dati anonimi di atleti; riepiloghi letti per 500 atleti).</li>
-<li id="r31">Martin JC, Farrar RP, Wagner BM, Spirduso WW. Maximal power across the lifespan. <i>J Gerontol A</i> 55 (2000) M311–M316. doi:10.1093/gerona/55.6.m311</li>
-<li id="r32">Geometrie Canyon Ultimate CF SLX e Endurace CF, da <a href="https://bikeinsights.com/bikes/627a5aa5a5a028001d40b496-canyon-bicycles-ultimate">bikeinsights.com</a> (dati del costruttore).</li>
-<li id="r33">American College of Sports Medicine. <i>ACSM's Guidelines for Exercise Testing and Prescription</i>, 11ª ed. Wolters Kluwer (2021): equazioni metaboliche per il cicloergometro.</li>
-<li id="r34">Allen H, Coggan AR, McGregor S. <i>Training and Racing with a Power Meter</i>, 3ª ed. VeloPress (2019).</li>
-<li id="r35">De Groote F, Kinney AL, Rao AV, Fregly BJ. Evaluation of direct collocation optimal control problem formulations for solving the muscle redundancy problem. <i>Ann Biomed Eng</i> 44 (2016) 2922–2936.</li>
-<li id="r36">Lai AKM, Arnold AS, Wakeling JM. Why are antagonist muscles co-activated in my simulation? A musculoskeletal model for analysing human locomotor tasks. <i>Ann Biomed Eng</i> 45 (2017) 2762–2774.</li>
-</ol>
+<ol class="refs"><li id="r1">Clancy CE, Gatti AA, Ong CF, Maly MR, Delp SL. Muscle-driven simulations and experimental data of cycling. <i>Scientific Reports</i> 13 (2023). doi:10.1038/s41598-023-47945-5 · dati: <a href="https://simtk.org/projects/cycling_sim">simtk.org/projects/cycling_sim</a></li><li id="r2">Delp SL et al. OpenSim: open-source software to create and analyze dynamic simulations of movement. <i>IEEE Trans Biomed Eng</i> 54 (2007) 1940–1950.</li><li id="r3">Dembia CL et al. OpenSim Moco: musculoskeletal optimal control. <i>PLoS Comput Biol</i> 16 (2020) e1008493.</li><li id="r4">De Groote F, Kinney AL, Rao AV, Fregly BJ. Evaluation of direct collocation optimal control problem formulations for solving the muscle redundancy problem. <i>Ann Biomed Eng</i> 44 (2016) 2922–2936.</li><li id="r5">Lai AKM, Arnold AS, Wakeling JM. Why are antagonist muscles co-activated in my simulation? A musculoskeletal model for analysing human locomotor tasks. <i>Ann Biomed Eng</i> 45 (2017) 2762–2774.</li><li id="r6">Winter DA. <i>Biomechanics and Motor Control of Human Movement</i>. Wiley, 4ª ed. (2009).</li><li id="r7">Hill AV. The heat of shortening and the dynamic constants of muscle. <i>Proc R Soc Lond B</i> 126 (1938) 136–195.</li><li id="r8">Coyle EF et al. Determinants of endurance in well-trained cyclists. <i>J Appl Physiol</i> 64 (1988) 2622–2630.</li><li id="r9">Coyle EF, Sidossis LS, Horowitz JF, Beltz JD. Cycling efficiency is related to the percentage of type I muscle fibers. <i>Med Sci Sports Exerc</i> 24 (1992) 782–788.</li><li id="r10">Holloszy JO, Coyle EF. Adaptations of skeletal muscle to endurance exercise and their metabolic consequences. <i>J Appl Physiol</i> 56 (1984) 831–838.</li><li id="r11">Andersen P, Saltin B. Maximal perfusion of skeletal muscle in man. <i>J Physiol</i> 366 (1985) 233–249.</li><li id="r12">Lucía A, Hoyos J, Chicharro JL. Physiology of professional road cycling. <i>Sports Med</i> 31 (2001) 325–337.</li><li id="r13">Johnson MA, Polgar J, Weightman D, Appleton D. Data on the distribution of fibre types in thirty-six human muscles. <i>J Neurol Sci</i> 18 (1973) 111–129.</li><li id="r14">Martin JC, Wagner BM, Coyle EF. Inertial-load method determines maximal cycling power in a single exercise bout. <i>Med Sci Sports Exerc</i> 29 (1997) 1505–1512.</li><li id="r15">Martin JC, Spirduso WW. Determinants of maximal cycling power: crank length, pedaling rate and pedal speed. <i>Eur J Appl Physiol</i> 84 (2001) 413–418.</li><li id="r16">Dorel S et al. Torque and power-velocity relationships in cycling: relevance to track sprint performance in world-class cyclists. <i>Int J Sports Med</i> 26 (2005) 739–746.</li><li id="r17">Gardner AS et al. Maximal torque- and power-pedaling rate relationships for elite sprint cyclists in laboratory and field tests. <i>Eur J Appl Physiol</i> 101 (2007) 287–292.</li><li id="r18">Puchowicz MJ, Baker J, Clarke DC. Development and field validation of an omni-domain power-duration model. <i>J Sports Sci</i> 38 (2020) 801–813.</li><li id="r19">GoldenCheetah OpenData Project, <a href="https://osf.io/6hfpz">osf.io/6hfpz</a> (dati anonimi di atleti).</li><li id="r20">American College of Sports Medicine. <i>ACSM's Guidelines for Exercise Testing and Prescription</i>, 11ª ed. Wolters Kluwer (2021).</li><li id="r21">Allen H, Coggan AR, McGregor S. <i>Training and Racing with a Power Meter</i>, 3ª ed. VeloPress (2019).</li><li id="r22">Sharma A, Kiciman E. DoWhy: an end-to-end library for causal inference. arXiv:2011.04216 (2020).</li><li id="r23">Ferrer-Roca V et al. Acute effects of small changes in crank length on gross efficiency and pedalling technique during submaximal cycling. <i>J Sports Sci</i> (2017).</li><li id="r24">Geometrie dei telai pubblicate dai costruttori (canyon.com, modelli 2027, lette il 2/12/2026): aero, endurance, MTB hardtail, taglie S/M/L.</li></ol>
 </div></section>
 <script>document.querySelectorAll('.langs a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('bio-lang', a.hreflang); } catch (e) {} }));</script>
 </body>

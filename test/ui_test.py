@@ -66,7 +66,7 @@ with sync_playwright() as pw:
         for k in pg.evaluate("[...document.querySelectorAll('#ctrls input[type=number]')].map(i => i.id.slice(2))"):
             if pg.is_disabled("#s-" + k) or k in ("ftpIn", "pmaxIn", "p20In", "vo2In", "kmY"): continue   # i watt hanno controlli dedicati (fanno partire la stima)
             for v in [pg.get_attribute("#s-" + k, "min"), pg.get_attribute("#s-" + k, "max")]:
-                setv(k, v); t = pg.inner_text("#pw") + pg.inner_text("#ftp") + pg.inner_text("#tfit tbody")
+                setv(k, v); t = pg.inner_text("#pw") + pg.inner_text("#ftp") + pg.evaluate("document.querySelector('#tfit tbody').textContent + document.querySelector('#fitab').textContent")
                 if "NaN" in t or "Infinity" in t: bad.append(f"{k}={v}")
             reset()
         ok("tutti i campi agli estremi senza NaN", not bad and not errs, bad or errs)
@@ -74,12 +74,15 @@ with sync_playwright() as pw:
         # confronto A/B
         pg.click("#fitA"); pg.wait_for_timeout(200); setv("sh", 752)
         d = pg.evaluate("() => { for (const tr of document.querySelectorAll('#tfit tbody tr')) if (tr.cells[0].textContent.startsWith('Altezza sella')) return tr.cells[3].textContent; }")
-        ok("A fissato, sella +10 mm → differenza mostrata", "+10" in d, d); pg.click("#fitOff"); reset()
+        ok("A fissato, sella +10 mm → differenza mostrata", "+10" in d, d)
+        ab = pg.inner_text("#fitab"); ok("A e B affiancati, confronto sotto", pg.locator("#fitab .abgrid .abh").count() == 3 and "Confronto" in ab and "+10 mm" in ab, ab[-160:].replace(chr(10), " | ")); pg.click("#fitOff"); reset()
         # assetto più efficiente
         pg.click("#optbtn"); pg.wait_for_function("() => !document.querySelector('#optres').hidden", timeout=120000)
-        o = pg.inner_text("#optres"); ok("assetto più efficiente: misure in mm e busto mantenuto", "Altezza sella" in o and "mm" in o and "mantenuta" in o, o[:160].replace("\n", " | "))
+        o = pg.inner_text("#optres"); ok("assetto consigliato: misure in mm e busto mantenuto", "Altezza sella" in o and "mm" in o and "mantenuta" in o, o[:160].replace("\n", " | "))
         pg.click("#optapply"); pg.wait_for_timeout(300); ok("applica e confronta → A/B in tabella", "A = assetto di partenza" in pg.inner_text("#fitn")); pg.click("#fitOff"); reset()
-        pg.click("#frames [data-f*='Endurace']"); pg.wait_for_timeout(300); ok("telaio di esempio Endurace", pg.input_value("#s-fstack") == "584", pg.input_value("#s-fstack")); reset()
+        pg.click("#frames [data-f='Endurance|M']"); pg.wait_for_timeout(300); ok("bici endurance M: geometria del costruttore", pg.input_value("#s-fstack") == "584", pg.input_value("#s-fstack")); reset()
+        pg.click("#frames [data-f='MTB|S']"); pg.wait_for_timeout(300); ok("MTB S: sterzo 67°, reach 425", float(pg.input_value("#s-hta")) == 67 and pg.input_value("#s-freach") == "425", pg.input_value("#s-hta") + " " + pg.input_value("#s-freach"))
+        ok("taglia contornata per l'altezza (178 cm → M aero)", pg.evaluate("document.querySelector(\"#frames [data-f='Aero|M']\").classList.contains('rec')")); reset()
         # stima automatica dai watt scritti in alto (dati di Jean)
         pg.click("#calib"); pg.wait_for_timeout(300); ok("ricalcolo senza dati → messaggio", "almeno" in pg.inner_text("#cres"))
         sl0 = pg.input_value("#s-slow"); clearcal()

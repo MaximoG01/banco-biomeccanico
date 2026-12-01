@@ -33,7 +33,7 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px;margin-bottom:6px}
 .kv .stand{display:block;font-size:13px;font-weight:400;color:var(--mut)}
 .note{font-size:14px;color:var(--mut)}
 .warn{color:var(--warn);font-weight:600;font-size:14px}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}#frames .ftipo{align-self:center;font-weight:600;margin-left:6px}#frames .ftipo:first-child{margin-left:0}#frames button.rec{outline:2px solid var(--acc);outline-offset:1px}.abgrid{display:grid;grid-template-columns:minmax(0,1fr) auto auto;max-width:640px;margin-top:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px}.abgrid>div{padding:4px 10px;border-top:1px solid var(--line);min-width:0}.abgrid>.abh{border-top:0;font-weight:700;font-size:15px;padding-top:8px}.abgrid .abl{color:var(--mut)}.abgrid .abv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.abgrid .abb{background:color-mix(in srgb,var(--acc) 7%,transparent)}.abgrid .big{font-size:18px;font-weight:700}#abdiff{margin-top:12px}#abdiff h3{font-size:15px;margin:0 0 4px}#abdiff ul{margin:0;padding-left:18px;font-size:14px}
 button{font:500 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button[aria-pressed=true],button:hover{border-color:var(--acc);color:var(--acc2)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -205,7 +205,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <section class="ath" aria-labelledby="fit-h">
   <h2 id="fit-h">Bike fit: assetto migliore e confronto</h2>
   <p class="note" id="fitn">Fissa A, poi cambia l'assetto: la tabella confronta A con l'attuale (B).</p>
-  <div class="btns" style="margin-bottom:10px"><button type="button" id="optbtn" class="cta2">Trova l’assetto più efficiente</button><span class="note" id="optst" aria-live="polite" style="align-self:center"></span></div>
+  <div class="btns" style="margin-bottom:10px"><button type="button" id="optbtn" class="cta2">Trova l’assetto consigliato</button><span class="note" id="optst" aria-live="polite" style="align-self:center"></span></div>
   <div id="optres" hidden></div>
   <div class="btns" style="margin-bottom:10px"><button type="button" id="lemond">Sella da formula LeMond (0,883 × cavallo)</button></div>
   <details class="guide"><summary>Come prendere le misure sulla tua bici</summary><ul>
@@ -220,7 +220,8 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
   <li><b>Stima dichiarata</b>: le ossa ischiatiche stanno 150 mm dietro la punta della sella.</li></ul></details>
   <div class="btns"><button type="button" id="fitA">Fissa questo assetto come A</button><button type="button" id="fitBack" disabled>Torna ad A</button><button type="button" id="fitOff" disabled>Togli il confronto</button></div>
   <p class="note">I watt di A e B sono una stima del nostro modello muscolare, non ancora validata su OpenSim; gli angoli vengono dalla geometria della bici (verificata: ginocchio entro circa 5°). Nei 16 ciclisti di OpenSim, a parità di carico, l’effetto dell’assetto sui muscoli non si riesce a misurare (DoWhy: 4 effetti su 39, circa 2 attesi per caso); la verifica verrà dagli esperimenti virtuali con Moco, spostando la sella sullo stesso ciclista.</p>
-  <div class="scroll" style="margin-top:12px"><table class="stack" id="tfit"><thead><tr><th>Misura</th><th>A</th><th>B (attuale)</th><th>Differenza</th><th>Riferimento</th></tr></thead><tbody></tbody></table></div>
+  <div id="fitab"></div>
+  <details class="guide" style="margin-top:12px"><summary>Tutte le misure con i riferimenti</summary><div class="scroll"><table class="stack" id="tfit"><thead><tr><th>Misura</th><th>A</th><th>B (attuale)</th><th>Differenza</th><th>Riferimento</th></tr></thead><tbody></tbody></table></div></details>
 </section>
 <section class="ath" aria-labelledby="my-h">
   <h2 id="my-h">I tuoi dati: il modello si calibra su di te</h2>
@@ -682,7 +683,7 @@ const SL = [
  ['Atleta', [['h','Altezza',150,205,1,'cm'],['ins','Cavallo',65,100,0.5,'cm'],['mass','Massa corporea',45,140,0.5,'kg'],['age','Età',18,80,1,'anni'],['thigh','Circonferenza a metà coscia',38,75,0.5,'cm']]],
  ['Stimati dal modello (dai tuoi watt)', [['vo2','VO₂max',25,90,1,'mL/kg/min'],['mito','Capacità aerobica del muscolo (mitocondri equivalenti)',3,10,0.5,'%'],['slow','Fibre lente (tipo I)',10,90,1,'%']]],
  ['Bici e pedalata', [['sh','Altezza sella (dal movimento centrale)',550,950,1,'mm'],['setback','Arretramento punta sella',-30,150,1,'mm'],['crank','Pedivella',150,185,2.5,'mm'],['trunk','Inclinazione busto',10,80,1,'°'],['cad','Cadenza',50,130,1,'rpm']]],
- ['La tua bici', [['fstack','Stack del telaio',480,680,1,'mm'],['freach','Reach del telaio',340,440,1,'mm'],['hta','Angolo di sterzo',70,75,0.25,'°'],['spc','Spessori sotto l’attacco',0,50,5,'mm'],['stem','Lunghezza attacco',60,140,10,'mm'],['stema','Angolo attacco',-17,17,1,'°'],['barr','Reach del manubrio',60,100,5,'mm'],['bard','Drop del manubrio',100,150,1,'mm'],['staF','Angolo tubo sella del telaio',70,78,0.1,'°']]],
+ ['La tua bici', [['fstack','Stack del telaio',480,680,1,'mm'],['freach','Reach del telaio',340,480,1,'mm'],['hta','Angolo di sterzo',65,75,0.25,'°'],['spc','Spessori sotto l’attacco',0,50,5,'mm'],['stem','Lunghezza attacco',60,140,10,'mm'],['stema','Angolo attacco',-17,17,1,'°'],['barr','Reach del manubrio',60,100,5,'mm'],['bard','Drop del manubrio',100,150,1,'mm'],['staF','Angolo tubo sella del telaio',70,78,0.1,'°']]],
  ['Avanzate', [['ratio','Rapporto femore/tibia',0.9,1.4,0.01,''],['stack','Stack pedale + suola',12,40,1,'mm'],['cleat','Tacchetta arretrata',-5,40,1,'mm'],['ankl','Ankling',0,25,1,'°'],['cc','Co-contrazione muscoli',0,20,1,'%']]],
 ];
 // interruttori del modello (0/1): si salvano con l'atleta come i cursori
@@ -700,17 +701,28 @@ MODEL.run(DEF); // riferimento angolare fisso
 const IMP = {ratio: '0,4%', sta: '0,6%', stack: '0,4%', cleat: '0,5%', ankl: '2%', cc: '3%'};
 const slider = ([k,l,mi,ma,st,u]) => `<div class="sl"><label for="s-${k}">${l}${IMP[k] ? ` <span class="imp">±${IMP[k]}</span>` : ''}<output id="o-${k}" class="note"></output></label><span class="num"><input type="number" id="s-${k}" min="${mi}" max="${ma}" step="${st}" inputmode="decimal" data-u="${u}"><span class="u">${u}</span></span></div>`;
 $('#ctrls').innerHTML = SL.map(([g, items]) => g === 'La tua bici'
-  ? `<details class="adv" id="bikeg"><summary>La tua bici: telaio e manubrio <span class="imp">geometria pubblicata dal costruttore</span></summary><div class="advg"><div><label class="cb"><input type="checkbox" id="s-geo"> Calcola l’inclinazione del busto da questa bici</label><div class="btns" id="frames" role="group" aria-label="Telai di esempio"></div><label class="hsel" for="s-hand">Mani <select id="s-hand"><option value="0">Sulle leve</option><option value="1">Presa bassa</option><option value="2">Parte alta</option></select></label><p class="note" id="bikeout" aria-live="polite"></p></div>${items.map(slider).join('')}</div></details>`
+  ? `<details class="adv" id="bikeg"><summary>La tua bici: telaio e manubrio <span class="imp">geometria pubblicata dal costruttore</span></summary><div class="advg"><div><label class="cb"><input type="checkbox" id="s-geo"> Calcola l’inclinazione del busto da questa bici</label><div class="btns" id="frames" role="group" aria-label="Bici per tipo e taglia"></div><p class="note" id="framen">Geometrie pubblicate dai costruttori (modelli 2027) per tipo e taglia, con attacco e pedivella di serie; contornata la taglia per la tua altezza. Reach e drop del manubrio e spessori sono valori tipici. Poi puoi cambiare ogni misura.</p><label class="hsel" for="s-hand">Mani <select id="s-hand"><option value="0">Sulle leve</option><option value="1">Presa bassa</option><option value="2">Parte alta</option></select></label><p class="note" id="bikeout" aria-live="polite"></p></div>${items.map(slider).join('')}</div></details>`
   : g === 'Avanzate'
   ? `<details class="adv"><summary>Avanzate <span class="imp">incidono poco: tra parentesi l'effetto tipico sulla soglia</span></summary><div class="advg">${items.map(slider).join('')}<div>${CB.map(([k, l]) => `<label class="cb"><input type="checkbox" id="s-${k}"><span>${l}</span></label>`).join('')}</div></div></details>`
   : `<fieldset><legend>${g}</legend>${items.map(slider).join('')}</fieldset>`).join('');
 $('#s-pmaxIn').closest('.sl').insertAdjacentHTML('afterend', '<div class="sl"><label for="s-standIn">Sprint fatto</label><span class="num"><select id="s-standIn"><option value="0">In piedi (di solito su strada)</option><option value="1">Da seduto</option><option value="2">Non so</option></select></span></div>');
 $('#s-slow').closest('fieldset').insertAdjacentHTML('beforeend', '<p class="note" id="estn">Si calcolano da soli quando scrivi FTP, potenza massima o migliori 20 minuti (dettagli in "I tuoi dati"). Puoi cambiarli a mano per provare.</p>');
-const BIKES = {'Endurance': {p: {staF: 72.5, trunk: 55, geo: 0}}, 'Scalatrice': {p: {staF: 73.5, trunk: 45, geo: 0}}, 'Aero': {p: {staF: 73.5, trunk: 36, geo: 0}, l: {wheels: 'alto'}}, 'Crono': {p: {staF: 78, trunk: 15, geo: 0}, l: {wheels: 'lenticolare', head: 'aero'}}};
-// telai di esempio: geometrie pubblicate (Canyon, via bikeinsights.com)
-const FRAMES = {'Canyon Ultimate CF SLX · M': {fstack: 560, freach: 393, hta: 73.25, staF: 73.5}, 'Canyon Endurace CF · M': {fstack: 584, freach: 392, hta: 72.5}};
-$('#frames').innerHTML = Object.keys(FRAMES).map(n => `<button type="button" data-f="${esc(n)}">${esc(n)}</button>`).join('');
-$('#frames').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; p = {...p, ...FRAMES[b.dataset.f], geo: 1}; syncInputs(); compute(); });
+// bici per tipo e taglia: geometrie pubblicate dai costruttori (canyon.com, lette il 2/12/2026, modelli 2027: aero, endurance, MTB hardtail XC; i nomi
+// dei modelli non si mostrano). Di serie: attacco e pedivella per taglia. Reach e drop del manubrio e spessori: valori tipici (non pubblicati).
+const TIPI = {
+  'Aero': {alt: {S: [172, 178], M: [178, 184], L: [184, 190]}, cp: {spc: 10, stema: -6, barr: 80, bard: 125, hand: 0},
+    S: {fstack: 539, freach: 390, hta: 72.8, staF: 73.5, stem: 90, crank: 165}, M: {fstack: 560, freach: 393, hta: 73.25, staF: 73.5, stem: 100, crank: 165}, L: {fstack: 580, freach: 401, hta: 73.3, staF: 73.5, stem: 110, crank: 170}},
+  'Endurance': {alt: {S: [171, 178], M: [178, 185], L: [185, 192]}, cp: {spc: 20, stema: -6, barr: 75, bard: 120, hand: 0},
+    S: {fstack: 563, freach: 390, hta: 71.8, staF: 73.5, stem: 90, crank: 165}, M: {fstack: 584, freach: 392, hta: 72.5, staF: 73.5, stem: 100, crank: 165}, L: {fstack: 605, freach: 401, hta: 72.5, staF: 73.5, stem: 110, crank: 170}},
+  'MTB': {alt: {S: [166, 175], M: [175, 183], L: [183, 192]}, cp: {spc: 10, stema: -6, hand: 2},
+    S: {fstack: 604, freach: 425, hta: 67, staF: 75, stem: 70, crank: 170}, M: {fstack: 613, freach: 447, hta: 67, staF: 75, stem: 70, crank: 170}, L: {fstack: 632, freach: 465, hta: 67, staF: 75, stem: 70, crank: 175}}};
+const taglia = (t, h) => ['S', 'M', 'L'].find(z => h < TIPI[t].alt[z][1]) || 'L';      // taglia consigliata dal costruttore per l'altezza
+const frameP = (t, z) => ({...TIPI[t].cp, ...TIPI[t][z], geo: 1});
+// pulsanti rapidi in "Bici e pedalata": tipo di bici nella taglia per la tua altezza (il busto si calcola dalla bici); crono senza geometria
+const BIKES = {'Aero': {t: 'Aero', l: {wheels: 'alto'}}, 'Endurance': {t: 'Endurance'}, 'MTB': {t: 'MTB'}, 'Crono': {p: {staF: 78, trunk: 15, geo: 0}, l: {wheels: 'lenticolare', head: 'aero'}}};
+$('#frames').innerHTML = Object.keys(TIPI).map(t => `<span class="ftipo">${t}</span>` + ['S', 'M', 'L'].map(z => `<button type="button" data-f="${t}|${z}" title="${TIPI[t].alt[z][0]}–${TIPI[t].alt[z][1]} cm">${z}</button>`).join('')).join('');
+function markFrames() { document.querySelectorAll('#frames [data-f]').forEach(b => { const [t, z] = b.dataset.f.split('|'); b.classList.toggle('rec', taglia(t, p.h) === z); }); }
+$('#frames').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; const [t, z] = b.dataset.f.split('|'); p = {...p, ...frameP(t, z)}; syncInputs(); compute(); });
 { const fs = [...document.querySelectorAll('#ctrls fieldset')].find(x => x.querySelector('legend').textContent === 'Bici e pedalata'); const d = document.createElement('div'); d.className = 'btns'; d.id = 'bikes'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Tipo di bici');
   d.innerHTML = Object.keys(BIKES).map(n => `<button type="button" data-b="${n}">${n}</button>`).join(''); fs.appendChild(d); }
 $('#presets').innerHTML = Object.keys(PRE).map(n => `<button data-p="${n}">${n}</button>`).join('');
@@ -766,6 +778,20 @@ function renderFit() {
       df = z ? 'uguale' : `${x > 0 ? '+' : '−'}${nf(Math.abs(x), d)} ${u}${dir ? ` <span class="${x * dir > 0 ? 'dmeg' : 'dpeg'}">${x * dir > 0 ? 'meglio' : 'peggio'}</span>` : ''}`; }
     return `<tr><td>${l}</td><td>${a == null ? '–' : cell(a)}</td><td>${cell(b)}</td><td>${df}</td><td>${rg ? rg[2] : ''}</td></tr>`;
   }).join('');
+  { // A e B affiancati (misure principali), sotto solo ciò che cambia
+    const K = ['Soglia (FTP)', 'Soglia in watt', 'Altezza sella (movimento centrale → sella)', 'Arretramento punta sella', 'Pedivella / gamba', 'Inclinazione busto', 'Dislivello sella–manubrio',
+      'Ginocchio al punto morto inferiore', 'Ginocchio al punto morto superiore', 'Angolo busto–coscia più chiuso', 'Escursione della caviglia', 'Ginocchio sul pedale a ore 3 (+ = avanti)'];
+    const rows = K.map(k => FITR.find(r => r[0] === k)).filter(Boolean);
+    const val = (r, v) => { const [, , d, u, rg] = r; if (!Number.isFinite(v)) return '–'; const o = rg && ((rg[0] != null && v < rg[0]) || (rg[1] != null && v > rg[1])); return `${nf(v, d)} ${u}${o ? ' <span class="out">fuori</span>' : ''}`; };
+    let dl = '';
+    if (RA) { const it = FITR.map(([l, f, d, u, , dir]) => { const a = f(RA, PA, SPA), b = f(R, p, SP); if (!Number.isFinite(a) || !Number.isFinite(b) || Math.abs(b - a) < 0.5 * 10 ** -d) return '';
+        const x = b - a; return `<li><span>${l}</span>: ${x > 0 ? '+' : '−'}${nf(Math.abs(x), d)} ${u}${dir ? ` <span class="${x * dir > 0 ? 'dmeg' : 'dpeg'}">${x * dir > 0 ? 'meglio' : 'peggio'}</span>` : ''}</li>`; }).join('');
+      dl = `<div id="abdiff"><h3>Confronto: B rispetto ad A</h3>${it ? `<ul>${it}</ul>` : '<p class="note">A e B sono uguali.</p>'}</div>`; }
+    const cell = (rr, qq, sp, r, k, c) => `<div class="abv${c}${k === 0 ? ' big' : ''}">${rr ? val(r, r[1](rr, qq, sp)) : '–'}</div>`;
+    $('#fitab').innerHTML = `<div class="abgrid"><div class="abh"></div><div class="abh abv">A</div><div class="abh abv abb">B (attuale)</div>`
+      + rows.map((r, k) => `<div class="abl">${r[0]}</div>${cell(RA, PA, SPA, r, k, '')}${cell(R, p, SP, r, k, ' abb')}`).join('') + '</div>'
+      + (RA ? dl : '<p class="note">Fissa un assetto come A per confrontarlo.</p>');
+  }
   $('#fitBack').disabled = $('#fitOff').disabled = !RA;
   $('#fitA').textContent = RA ? 'Fissa di nuovo come A' : 'Fissa questo assetto come A';
 }
@@ -786,7 +812,7 @@ function solveVO2() { if (p.vo2In > 0) { p.vo2 = p.vo2In; VSIG = ''; return; } c
   if (p.ftpIn > 0 && s !== VSIG) { let v = p.vo2 || 50; for (let k = 0; k < 2; k++) v = Math.min(90, Math.max(25, v * p.ftpIn / MODEL.run({...p, vo2: v}).Pthr)); p.vo2 = Math.round(v * 2) / 2; VCAP = p.vo2 >= 90 || p.vo2 <= 25; }
   VSIG = s; }
 function compute() {
-  solveVO2();
+  markFrames(); solveVO2();
   R = MODEL.run(p); R.leg.forEach((l, i) => { l.idx = i; }); oscCompute(); pedaliMisurati(); CUR = MODEL.curve(p); SP = CUR.filter(x => x[0] >= 100 && x[0] <= 130).reduce((a, x) => x[1] > a[1] ? x : a);
   if (window.BIO) window.BIO.ver++;
   try { localStorage.setItem('bio-cicl3', JSON.stringify(p)); } catch (e) {}
@@ -1255,15 +1281,17 @@ const setFrom = (el, strict) => { const k = el.id.slice(2); if (!(k in RANGES)) 
   if (!strict && (raw < mi || raw > ma)) return false; const v = Math.min(ma, Math.max(mi, raw)); p[k] = k === 'thigh' ? v / Math.PI : v; return true; };
 $('#ctrls').addEventListener('input', e => { if (e.target.type === 'checkbox') { setFrom(e.target, true); compute(); return; } if (!setFrom(e.target, false)) return; clearTimeout(typT); typT = setTimeout(compute, 350); });
 $('#ctrls').addEventListener('change', e => { if (e.target.type === 'checkbox') return; clearTimeout(typT); setFrom(e.target, true); syncInputs(true); compute(); const k = e.target.id.slice(2); if (AUTOK.has(k)) queueCal(); if (k === 'kmY') setKm(); });
-$('#bikes').addEventListener('click', e => { const b = BIKES[e.target.dataset.b]; if (!b) return; Object.assign(p, b.p); if (b.l) { LOOK = cleanLook({...LOOK, ...b.l}); try { localStorage.setItem('bio-look', JSON.stringify(LOOK)); } catch (er) {} syncLook(); } syncInputs(); compute(); });
+$('#bikes').addEventListener('click', e => { const b = BIKES[e.target.dataset.b]; if (!b) return; Object.assign(p, b.t ? frameP(b.t, taglia(b.t, p.h)) : b.p); if (b.l) { LOOK = cleanLook({...LOOK, ...b.l}); try { localStorage.setItem('bio-look', JSON.stringify(LOOK)); } catch (er) {} syncLook(); } syncInputs(); compute(); });
 $('#presets').addEventListener('click', e => { const n = e.target.dataset.p; if (!n) return; p = {...DEF, ...PRE[n]}; p.sh = Math.round(8.83 * p.ins); syncInputs(); compute(); });
 $('#reset').addEventListener('click', () => { calGen++; clearTimeout(calT); p = {...DEF}; syncInputs(); compute(); });   // annulla anche le stime in corso
 $('#play').addEventListener('click', e => { playing = !playing; last = 0; e.target.textContent = playing ? 'Pausa' : 'Avvia'; e.target.setAttribute('aria-pressed', playing); });
 $('#play').textContent = playing ? 'Pausa' : 'Avvia'; $('#play').setAttribute('aria-pressed', playing);
 const redrawAB = () => { renderFit(); drawTq(); drawFtp(); drawBike(); };
-// ---- assetto più efficiente: ricerca coordinata su sella, tubo sella (arretramento), pedivella e tacchetta ----
-// Obiettivo: soglia (W) alla cadenza dell'atleta. Vincoli: i limiti di bike fit della tabella (ginocchio, anca, caviglia, ginocchio sul pedale, pedivella/gamba).
-// Il busto resta quello scelto dall'atleta: per la sola efficienza il modello sceglierebbe sempre la posizione più alta (meno aerodinamica).
+// ---- assetto consigliato: ricerca coordinata su sella, arretramento, pedivella e tacchetta ----
+// Obiettivo (2/12/2026, dopo le osservazioni di Jean): stare al centro degli intervalli di bike fit (ginocchio in basso 35°, ginocchio sul pedale 0,
+// caviglia 25°, peso minore), rispettando tutti i limiti; pedivella e tacchetta cambiano solo se servono (costo del cambio). Prima l'obiettivo erano i
+// watt del vecchio modello, che sull'assetto non è validato e spingeva ogni misura al bordo (pedivelle corte). La scelta sulla soglia arriverà dagli
+// esperimenti con Moco. Il busto resta quello della bici.
 const OPTV = [
   ['crank', () => [160, 165, 167.5, 170, 172.5, 175, 177.5]],
   ['sh', c => { const o = []; for (let d = -30; d <= 30; d += 5) o.push(Math.round(c + d)); return o.filter(v => v >= 550 && v <= 950); }],
@@ -1273,15 +1301,19 @@ const OPTV = [
   ['setback', c => [-6, -3, 0, 3, 6].map(d => Math.round(c + d)).filter(v => v >= -30 && v <= 150)],
 ];
 const OPTC = FITR.filter(r => r[4] && !r[5]); // criteri di bike fit con un intervallo
-function optScore(r) {
-  let pen = 0; for (const [, f, , , rg] of OPTC) { const v = f(r, null, null); if (rg[0] != null && v < rg[0]) pen += rg[0] - v; if (rg[1] != null && v > rg[1]) pen += v - rg[1]; }
+const OPTW = {'Ginocchio al punto morto inferiore': 1, 'Ginocchio sul pedale a ore 3 (+ = avanti)': 1, 'Escursione della caviglia': 0.3};   // centro dell'intervallo
+function optScore(r, q, q0) {
+  let pen = 0, cen = 0;
+  for (const [l, f, , , rg] of OPTC) { const v = f(r, null, null); if (rg[0] != null && v < rg[0]) pen += rg[0] - v; if (rg[1] != null && v > rg[1]) pen += v - rg[1];
+    if (OPTW[l] && rg[0] != null && rg[1] != null) cen += OPTW[l] * ((v - (rg[0] + rg[1]) / 2) / ((rg[1] - rg[0]) / 2)) ** 2; }
   if (r.over) pen += 20;
-  return {score: r.Pthr - 50 * pen, pen};
+  const chg = q && q0 ? 0.3 * Math.abs(q.crank - q0.crank) / 2.5 + 0.1 * Math.abs((q.cleat || 0) - (q0.cleat || 0)) / 5 : 0;
+  return {score: -100 * pen - cen - chg + 1e-4 * r.Pthr, pen};
 }
 let optTok = 0;
 function runOpt() {
   const my = ++optTok, q0 = {...p}, cache = new Map(), btn = $('#optbtn'), tr0 = R.trunk;
-  const ev = q => { const k = OPTV.map(([v]) => q[v]).join('|'); if (!cache.has(k)) { const r = MODEL.run(q); cache.set(k, {r, ...optScore(r)}); } return cache.get(k); };
+  const ev = q => { const k = OPTV.map(([v]) => q[v]).join('|'); if (!cache.has(k)) { const r = MODEL.run(q); cache.set(k, {r, ...optScore(r, q, q0)}); } return cache.get(k); };
   let best = {...q0, geo: 0, trunk: tr0}, bE = ev(best), step = 0, cand = 0; const tot = 7 + 13 + 13 + 5 + 5 + 5;
   btn.disabled = true; $('#optres').hidden = true;
   const queue = OPTV.map(([k, g]) => [k, g]);
@@ -1295,9 +1327,12 @@ function runOpt() {
   };
   const done = () => {
     btn.disabled = false; $('#optst').textContent = '';
-    if (q0.geo) { let bc = null; // attacco e spessori che riportano il busto all'inclinazione di partenza
-      for (let st = 60; st <= 140; st += 10) for (let sp = 0; sp <= 40; sp += 5) { const q = {...best, geo: 1, stem: st, spc: sp}, d = Math.abs(MODEL.bikeTrunk(q).trunk - tr0) + 0.002 * Math.abs(st - q0.stem) + 0.001 * Math.abs(sp - q0.spc); if (!bc || d < bc.d) bc = {q, d}; }
-      best = bc.q; const r = MODEL.run(best); bE = {r, ...optScore(r)}; }
+    if (q0.geo) best = {...best, geo: 1, stem: q0.stem, spc: q0.spc};   // la ricerca gira a busto fisso; poi si rimette la bici vera
+    if (q0.geo && Math.abs(MODEL.bikeTrunk(best).trunk - tr0) > 1) { let bc = null; // attacco e spessori: il cambio più piccolo che riporta il busto entro 1°
+      for (let st = 60; st <= 140; st += 10) for (let sp = 0; sp <= 40; sp += 5) { const q = {...best, geo: 1, stem: st, spc: sp}, e = Math.abs(MODEL.bikeTrunk(q).trunk - tr0);
+        const d = 10 * Math.max(0, e - 1) + Math.abs(st - q0.stem) / 10 + Math.abs(sp - q0.spc) / 10; if (!bc || d < bc.d) bc = {q, d}; }
+      best = bc.q; }
+    if (q0.geo) { const r = MODEL.run(best); bE = {r, ...optScore(r, best, q0)}; }
     const r0 = {r: R}, r1 = bE, dW = r1.r.Pthr - r0.r.Pthr, f0 = r0.r.fit, f1 = r1.r.fit;
     const row = (l, a, b, u, d) => `<tr><td>${l}</td><td>${nf(a, d)} ${u}</td><td><b>${nf(b, d)} ${u}</b></td></tr>`;
     $('#optres').innerHTML = `<h3>Assetto consigliato</h3>
@@ -1307,10 +1342,8 @@ function runOpt() {
       <tr><td>Inclinazione busto</td><td>${nf(tr0, 0)}°</td><td>${nf(r1.r.trunk, 0)}° <span class="meta">(mantenuta)</span></td></tr>
       ${q0.geo ? row('Lunghezza attacco', q0.stem, best.stem, 'mm', 0) + row('Spessori sotto l’attacco', q0.spc, best.spc, 'mm', 0) + row('Dislivello sella–manubrio', R.bike.drop, r1.r.bike.drop, 'cm', 1) : ''}
       ${row('Ginocchio al punto morto inferiore', f0.kneeBDC, f1.kneeBDC, '°', 0)}${row('Ginocchio sul pedale a ore 3', f0.kops, f1.kops, 'cm', 1)}
-      ${row('Soglia', r0.r.Pthr, r1.r.Pthr, 'W', 0)}</tbody></table></div>
-      <p class="note">${Math.abs(dW) < 1 ? 'L’assetto attuale è già il migliore che il modello trova.' : `Guadagno stimato ${dW > 0 ? '+' : '−'}${nf(Math.abs(dW), 0)} W (${dW > 0 ? '+' : '−'}${nf(Math.abs(dW) / r0.r.Pthr * 100, 1)}%).`} <span>È una stima del modello muscolare, non ancora validata: conta soprattutto che l’assetto rispetti i limiti.</span>
-      ${r1.pen > 0 ? ' Nessun assetto rispetta tutti i limiti: questo è il più vicino.' : ' Tutti i limiti di bike fit sono rispettati.'}
-      Il bike fit cambia la soglia di pochi punti percentuali (VO₂max e fisiologia contano molto di più): serve soprattutto a pedalare nei limiti sicuri. Stima del modello, non sostituisce un biomeccanico.</p>
+      ${row('Soglia (stima del modello, non validata)', r0.r.Pthr, r1.r.Pthr, 'W', 0)}</tbody></table></div>
+      <p class="note">${r1.pen > 0 ? 'Criterio: ginocchio in basso al centro dell’intervallo 30–40°, ginocchio sul pedale vicino a 0, caviglia entro 15–35°; pedivella e tacchetta cambiano solo se servono e il busto resta quello della bici. I watt del modello non decidono: sull’assetto il modello non è ancora validato, la scelta sulla soglia arriverà dagli esperimenti con Moco. Nessun assetto rispetta tutti i limiti: questo è il più vicino.' : 'Criterio: ginocchio in basso al centro dell’intervallo 30–40°, ginocchio sul pedale vicino a 0, caviglia entro 15–35°; pedivella e tacchetta cambiano solo se servono e il busto resta quello della bici. I watt del modello non decidono: sull’assetto il modello non è ancora validato, la scelta sulla soglia arriverà dagli esperimenti con Moco. Tutti i limiti di bike fit sono rispettati.'}</p>
       <div class="btns"><button type="button" id="optapply" class="cta2">Applica e confronta con l’attuale</button></div>`;
     $('#optres').hidden = false;
     $('#optapply').addEventListener('click', () => { PA = {...q0}; RA = r0.r; SPA = SP; CURTA = CURT; p = {...q0, ...best}; syncInputs(); compute();
