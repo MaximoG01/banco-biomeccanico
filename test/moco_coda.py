@@ -69,8 +69,9 @@ for job in cfg["lavori"]:
             guess = os.path.join(rd_, fin[0]) if fin else (os.path.join(rd_, sr["blocchi"][-1]["file"]) if sr["blocchi"] else "")
             if not guess: st["esito"] = "fallito: manca la soluzione di partenza"; json.dump(st, open(sf, "w", encoding="utf-8"), indent=1); dico(f"{job['id']}: {st['esito']}"); break
         opt = os.path.join(d, "ipopt.opt")                                           # ripartenza fedele da una soluzione salvata (vedi sopra)
-        if guess: open(opt, "w").write(OPT_RIPARTENZA)                              # anche dalla soluzione di Clancy (le sue attivazioni stanno sul limite come le nostre)
-        elif os.path.exists(opt): os.remove(opt)
+        vicino = bool(st["blocchi"]) and (st["blocchi"][-1].get("inf_pr") or 1) < 1e-2   # si riparte dallo stesso problema già quasi risolto
+        if vicino or guess == "clancy": open(opt, "w").write(OPT_RIPARTENZA)      # ripartenza fedele; per gli esperimenti (movimento o carico nuovi, vincoli lontani)
+        elif os.path.exists(opt): os.remove(opt)                                     # servono i valori normali di Ipopt, altrimenti resta incollato ai limiti
         try: N = int(json.load(open(CODA, encoding="utf-8")).get("blocco", N))        # la grandezza del blocco si può cambiare mentre la coda gira
         except (OSError, ValueError): pass
         log = os.path.join(d, f"blocco_{k:02d}.txt"); t0 = time.time()
