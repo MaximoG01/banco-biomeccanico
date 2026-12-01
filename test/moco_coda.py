@@ -4,8 +4,14 @@ ogni lavoro si fa quindi a blocchi di N iterazioni. A fine blocco la soluzione s
 Se il PC si spegne si perde al massimo il blocco in corso; al nuovo accesso (collegamento in Esecuzione automatica) la coda riprende.
 Ogni ripartenza azzera la memoria interna di Ipopt (moltiplicatori, parametro di barriera): costa qualche iterazione in più, ma il criterio
 di arrivo è lo stesso di Clancy (tolleranze 1e-3), quindi la qualità della soluzione finale non cambia.
-Esiti: "convergito" (Ipopt Solve_Succeeded); "fermo" (costo cambiato meno dello 0,01% in ciascuno degli ultimi 2 blocchi e vincoli < 1e-3,
-ma Ipopt non dichiara convergenza: è il caso di P06 da zero); "limite" (oltre max_iterazioni); "fallito" (altro stato di Ipopt o errori ripetuti).
+Ripartenza (1/12/2026): Ipopt di norma sposta il punto di partenza di 0,01 dai limiti; metà delle attivazioni sta proprio sul limite (0,01),
+quindi ogni ripartenza le raddoppiava (costo +0,2%, vincoli violati 2,5) e il blocco rifaceva le stesse iterazioni. Per i blocchi che partono
+da una soluzione salvata si scrive ipopt.opt nella cartella di lavoro (Ipopt lo legge da solo): spinta dai limiti 1e-8, barriera iniziale 1e-4
+(solo opzioni che conosce anche il vecchio Ipopt dentro Simbody, che legge lo stesso file: slack_bound_push lo fa fallire).
+Il criterio di arrivo non cambia. I blocchi da zero restano con le impostazioni di Clancy.
+Esiti: "convergito" (Ipopt Solve_Succeeded o Solved_To_Acceptable_Level, criterio di Clancy); "limite" (oltre max_iterazioni);
+"fallito" (altro stato di Ipopt o errori ripetuti). Il costo fermo non basta più per chiudere (decisione di Jean: niente scorciatoie sulla qualità).
+Finché la coda gira il PC non va in standby da solo (SetThreadExecutionState; lo schermo può spegnersi). Chiudere il coperchio lo mette comunque in pausa.
 Per fermare: pulsante "FERMA Moco" sul desktop (test/moco_stop.py: crea STOP e chiede a Moco di fermarsi dopo l'iterazione in corso salvando la soluzione;
 un blocco fermato così vale come blocco salvato). Chiudere la finestra invece fa perdere il blocco in corso. Il pulsante "Riprendi Moco" (e l'accesso a Windows) cancella STOP e riparte.
 Uso: python test/moco_coda.py <coda.json>
@@ -13,7 +19,11 @@ coda.json: {"blocco": 20, "max_iterazioni": 600, "lavori": [{"id": "P01", "pid":
   partenza: "" = da zero (come Clancy), "clancy" = soluzione pubblicata, oppure il percorso assoluto di una soluzione .sto"""
 import sys, os, re, json, time, shutil, subprocess, atexit
 sys.stdout.reconfigure(encoding="utf-8")
-CODA = os.path.abspath(sys.argv[1]); BASE = os.path.dirname(CODA)
+try:                                                                                 # PC sveglio finché la coda gira (lo standby per inattività fermava Moco)
+    import ctypes; ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)   # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+except Exception: pass
+OPT_RIPARTENZA = "bound_push 1e-8\nbound_frac 1e-8\nmu_init 1e-4\n"                # valide anche per il vecchio Ipopt di Simbody, che legge lo stesso file
+CODA =os.path.abspath(sys.argv[1]); BASE = os.path.dirname(CODA)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PILOTA = os.path.join(ROOT, "test", "moco_pilota.py"); PY = sys.executable
 cfg = json.load(open(CODA, encoding="utf-8")); N = int(cfg.get("blocco", 20)); MAXIT = int(cfg.get("max_iterazioni", 600))
@@ -53,6 +63,11 @@ for job in cfg["lavori"]:
             dico(f"aspetto: {ps} altri calcoli Moco in corso"); time.sleep(60)
         k = len(st["blocchi"]) + 1
         guess = os.path.join(d, st["blocchi"][-1]["file"]) if st["blocchi"] else job.get("partenza", "")
+        opt = os.path.join(d, "ipopt.opt")                                           # ripartenza fedele da una soluzione salvata (vedi sopra)
+        if guess and guess != "clancy": open(opt, "w").write(OPT_RIPARTENZA)
+        elif os.path.exists(opt): os.remove(opt)
+        try: N = int(json.load(open(CODA, encoding="utf-8")).get("blocco", N))        # la grandezza del blocco si può cambiare mentre la coda gira
+        except (OSError, ValueError): pass
         log = os.path.join(d, f"blocco_{k:02d}.txt"); t0 = time.time()
         dico(f"{job['id']}: blocco {k} (iterazioni fatte {st['iterazioni']}), partenza {os.path.basename(guess) if guess else 'da zero'}")
         with open(log, "w", encoding="utf-8") as fo:
@@ -72,8 +87,6 @@ for job in cfg["lavori"]:
         B = st["blocchi"]
         if r["stato"] in ("Solve_Succeeded", "Solved_To_Acceptable_Level"): st["esito"] = "convergito"
         elif r["stato"] not in ("Maximum_Iterations_Exceeded", "User_Requested_Stop"): st["esito"] = f"fallito: {r['stato']}"
-        elif len(B) >= 3 and all(abs(B[-i]["obiettivo"] - B[-i - 1]["obiettivo"]) < 1e-4 * abs(B[-i]["obiettivo"]) for i in (1, 2)) and r["inf_pr"] < 1e-3:
-            st["esito"] = "fermo: costo stabile, Ipopt non dichiara convergenza"
         elif st["iterazioni"] >= MAXIT: st["esito"] = "limite di iterazioni"
         json.dump(st, open(sf, "w", encoding="utf-8"), indent=1)
         if st["esito"]:
