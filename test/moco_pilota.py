@@ -16,7 +16,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 import opensim as osim
 root, W, pid, delta = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]); sta = float(sys.argv[5]) if len(sys.argv) > 5 else 75.0
 guess = sys.argv[6] if len(sys.argv) > 6 else ""                                     # "clancy" = soluzione pubblicata di Clancy, oppure un file .sto di Moco
-valuta = len(sys.argv) > 7 and sys.argv[7] == "valuta"                             # solo valutare la partenza nel nostro problema (0 iterazioni)
+opt = sys.argv[7] if len(sys.argv) > 7 else ""
+valuta = opt == "valuta"                                                             # solo valutare la partenza nel nostro problema (0 iterazioni)
+maxit = int(opt[4:]) if opt.startswith("max=") else -1                               # blocchi: al massimo N iterazioni, poi si salva e si riparte (test/moco_coda.py)
 T = {"P01": (120.63, 122.9), "P02": (120.34, 122.8), "P03": (120.45, 122.8), "P04": (120.5, 122.6), "P05": (120.45, 122.85), "P06": (120.52, 122.9),
      "P07": (120.2, 122.3), "P08": (120.5, 122.75), "P09": (120.09, 122.65), "P10": (120.35, 122.65), "P11": (120, 122.45), "P12": (120.67, 122.95),
      "P13": (120.4, 122.68), "P14": (120.35, 122.65), "P15": (120.55, 122.8), "P16": (120.63, 122.68)}
@@ -36,7 +38,8 @@ if not os.path.exists(f"{pid}_pedali.mot"):
     open(f"{pid}_q.sto", "wb").write(get(f"{pid}rra_cycling_Kinematics_q.sto"))
 # 2) cinematica con la sella spostata
 qfile = f"{pid}_q.sto"; tag = f"sella{delta:+.0f}"
-if delta != 0:
+if delta != 0 and os.path.exists(f"{pid}_q_{tag}.sto"): qfile = f"{pid}_q_{tag}.sto"   # già calcolata in un blocco precedente
+elif delta != 0:
     model = osim.Model(f"{pid}_modello.osim"); s = model.initSystem(); cs = model.getCoordinateSet(); ground = model.getGround()
     tab = osim.TimeSeriesTable(qfile); labels = list(tab.getColumnLabels()); tt = np.array(tab.getIndependentColumn())
     Q = np.array([[tab.getDependentColumn(c)[k] for c in labels] for k in range(len(tt))])
@@ -126,9 +129,11 @@ if guess:                                                                       
         guess = f"{pid}_clancy_J2.sto"; open(guess, "w").write("\n".join(head + body) + "\n")
     solver.setGuessFile(guess); solver.set_optim_sparsity_detection("initial-guess"); print("partenza da", guess, flush=True)
 if valuta: solver.set_optim_max_iterations(0); tag += "_valuta"                     # costo e vincoli della partenza, senza ottimizzare
+if maxit > 0: solver.set_optim_max_iterations(maxit)
 t0 = time.time(); sol = study.solve(); ok = sol.success(); sol.unseal(); sol.write(f"{pid}_moco_{tag}.sto")
 model.printToXML(f"{pid}_moco_modello.osim")
 print(f"Moco {tag}: {'convergito' if ok else 'NON convergito'} in {(time.time() - t0) / 60:.1f} min, obiettivo {sol.getObjective():.4f}", flush=True)
+print(f"stato Ipopt: {sol.getStatus()} · iterazioni {sol.getNumIterations()}", flush=True)
 # 4) confronto con la soluzione di Clancy (solo senza cambi)
 if delta == 0:
     zr = zipfile.ZipFile(os.path.join(root, "ExampleResultsAndCode.zip"))
