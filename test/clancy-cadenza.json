@@ -1,0 +1,2882 @@
+{
+"P04_10_100": {
+"ciclista": "P04",
+"livello": 10,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.6,
+"potenza_muscoli_W": 23.4,
+"lavoro_positivo_W": 126.2,
+"metabolico_muscoli_W": 189.8,
+"metabolico_totale_W": 253.1,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0,
+"efficienza_muscoli": 0.123
+},
+"P04_10_110": {
+"ciclista": "P04",
+"livello": 10,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.545,
+"potenza_muscoli_W": 35.6,
+"lavoro_positivo_W": 147.5,
+"metabolico_muscoli_W": 216.1,
+"metabolico_totale_W": 279.5,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0,
+"efficienza_muscoli": 0.165
+},
+"P04_10_120": {
+"ciclista": "P04",
+"livello": 10,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.5,
+"potenza_muscoli_W": 43.1,
+"lavoro_positivo_W": 169.0,
+"metabolico_muscoli_W": 205.0,
+"metabolico_totale_W": 268.4,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0,
+"efficienza_muscoli": 0.21
+},
+"P04_10_60": {
+"ciclista": "P04",
+"livello": 10,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.985,
+"potenza_muscoli_W": 38.8,
+"lavoro_positivo_W": 125.0,
+"metabolico_muscoli_W": 276.2,
+"metabolico_totale_W": 339.5,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0037,
+"efficienza_muscoli": 0.141
+},
+"P04_10_70": {
+"ciclista": "P04",
+"livello": 10,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.845,
+"potenza_muscoli_W": 6.2,
+"lavoro_positivo_W": 209.5,
+"metabolico_muscoli_W": 379.9,
+"metabolico_totale_W": 443.3,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0074,
+"efficienza_muscoli": 0.016
+},
+"P04_10_80": {
+"ciclista": "P04",
+"livello": 10,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.745,
+"potenza_muscoli_W": 13.8,
+"lavoro_positivo_W": 235.7,
+"metabolico_muscoli_W": 392.6,
+"metabolico_totale_W": 455.9,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0143,
+"efficienza_muscoli": 0.035
+},
+"P04_10_90": {
+"ciclista": "P04",
+"livello": 10,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.655,
+"potenza_muscoli_W": 26.8,
+"lavoro_positivo_W": 174.8,
+"metabolico_muscoli_W": 315.7,
+"metabolico_totale_W": 379.1,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0099,
+"efficienza_muscoli": 0.085
+},
+"P04_10_SSC": {
+"ciclista": "P04",
+"livello": 10,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 110.1,
+"durata_s": 0.545,
+"potenza_muscoli_W": 16.3,
+"lavoro_positivo_W": 149.0,
+"metabolico_muscoli_W": 226.4,
+"metabolico_totale_W": 289.8,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0,
+"efficienza_muscoli": 0.072
+},
+"P04_30_100": {
+"ciclista": "P04",
+"livello": 30,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.605,
+"potenza_muscoli_W": 95.1,
+"lavoro_positivo_W": 176.6,
+"metabolico_muscoli_W": 243.1,
+"metabolico_totale_W": 306.5,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0,
+"efficienza_muscoli": 0.391
+},
+"P04_30_110": {
+"ciclista": "P04",
+"livello": 30,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.545,
+"potenza_muscoli_W": 116.1,
+"lavoro_positivo_W": 210.1,
+"metabolico_muscoli_W": 263.1,
+"metabolico_totale_W": 326.4,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0007,
+"efficienza_muscoli": 0.441
+},
+"P04_30_120": {
+"ciclista": "P04",
+"livello": 30,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.5,
+"potenza_muscoli_W": 138.7,
+"lavoro_positivo_W": 241.7,
+"metabolico_muscoli_W": 290.3,
+"metabolico_totale_W": 353.7,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0004,
+"efficienza_muscoli": 0.478
+},
+"P04_30_60": {
+"ciclista": "P04",
+"livello": 30,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 1.005,
+"potenza_muscoli_W": 89.6,
+"lavoro_positivo_W": 244.7,
+"metabolico_muscoli_W": 492.7,
+"metabolico_totale_W": 556.1,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0284,
+"efficienza_muscoli": 0.182
+},
+"P04_30_70": {
+"ciclista": "P04",
+"livello": 30,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.855,
+"potenza_muscoli_W": 100.8,
+"lavoro_positivo_W": 224.6,
+"metabolico_muscoli_W": 404.2,
+"metabolico_totale_W": 467.6,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0182,
+"efficienza_muscoli": 0.249
+},
+"P04_30_80": {
+"ciclista": "P04",
+"livello": 30,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.75,
+"potenza_muscoli_W": 77.9,
+"lavoro_positivo_W": 175.8,
+"metabolico_muscoli_W": 275.9,
+"metabolico_totale_W": 339.3,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0044,
+"efficienza_muscoli": 0.282
+},
+"P04_30_90": {
+"ciclista": "P04",
+"livello": 30,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.66,
+"potenza_muscoli_W": 113.2,
+"lavoro_positivo_W": 208.2,
+"metabolico_muscoli_W": 283.1,
+"metabolico_totale_W": 346.4,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0035,
+"efficienza_muscoli": 0.4
+},
+"P04_30_SSC": {
+"ciclista": "P04",
+"livello": 30,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 107.1,
+"durata_s": 0.56,
+"potenza_muscoli_W": 116.2,
+"lavoro_positivo_W": 202.1,
+"metabolico_muscoli_W": 242.4,
+"metabolico_totale_W": 305.8,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0018,
+"efficienza_muscoli": 0.48
+},
+"P04_50_100": {
+"ciclista": "P04",
+"livello": 50,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.595,
+"potenza_muscoli_W": 146.3,
+"lavoro_positivo_W": 280.1,
+"metabolico_muscoli_W": 385.7,
+"metabolico_totale_W": 449.1,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0147,
+"efficienza_muscoli": 0.379
+},
+"P04_50_110": {
+"ciclista": "P04",
+"livello": 50,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.54,
+"potenza_muscoli_W": 113.8,
+"lavoro_positivo_W": 221.8,
+"metabolico_muscoli_W": 280.1,
+"metabolico_totale_W": 343.5,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0,
+"efficienza_muscoli": 0.406
+},
+"P04_50_120": {
+"ciclista": "P04",
+"livello": 50,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.5,
+"potenza_muscoli_W": 156.2,
+"lavoro_positivo_W": 261.7,
+"metabolico_muscoli_W": 309.3,
+"metabolico_totale_W": 372.7,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0018,
+"efficienza_muscoli": 0.505
+},
+"P04_50_60": {
+"ciclista": "P04",
+"livello": 50,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.97,
+"potenza_muscoli_W": 195.7,
+"lavoro_positivo_W": 272.9,
+"metabolico_muscoli_W": 416.8,
+"metabolico_totale_W": 480.2,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0242,
+"efficienza_muscoli": 0.469
+},
+"P04_50_70": {
+"ciclista": "P04",
+"livello": 50,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.835,
+"potenza_muscoli_W": 163.7,
+"lavoro_positivo_W": 293.8,
+"metabolico_muscoli_W": 403.1,
+"metabolico_totale_W": 466.4,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0252,
+"efficienza_muscoli": 0.406
+},
+"P04_50_80": {
+"ciclista": "P04",
+"livello": 50,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.75,
+"potenza_muscoli_W": 164.3,
+"lavoro_positivo_W": 348.8,
+"metabolico_muscoli_W": 536.4,
+"metabolico_totale_W": 599.8,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0268,
+"efficienza_muscoli": 0.306
+},
+"P04_50_90": {
+"ciclista": "P04",
+"livello": 50,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.665,
+"potenza_muscoli_W": 187.6,
+"lavoro_positivo_W": 304.9,
+"metabolico_muscoli_W": 354.2,
+"metabolico_totale_W": 417.5,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0202,
+"efficienza_muscoli": 0.53
+},
+"P04_50_SSC": {
+"ciclista": "P04",
+"livello": 50,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 129.0,
+"durata_s": 0.465,
+"potenza_muscoli_W": 194.8,
+"lavoro_positivo_W": 295.7,
+"metabolico_muscoli_W": 331.2,
+"metabolico_totale_W": 394.6,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0059,
+"efficienza_muscoli": 0.588
+},
+"P06_10_100": {
+"ciclista": "P06",
+"livello": 10,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.595,
+"potenza_muscoli_W": 39.5,
+"lavoro_positivo_W": 172.6,
+"metabolico_muscoli_W": 229.3,
+"metabolico_totale_W": 292.7,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0005,
+"efficienza_muscoli": 0.172
+},
+"P06_10_110": {
+"ciclista": "P06",
+"livello": 10,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.54,
+"potenza_muscoli_W": 31.1,
+"lavoro_positivo_W": 183.1,
+"metabolico_muscoli_W": 254.1,
+"metabolico_totale_W": 317.5,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0006,
+"efficienza_muscoli": 0.122
+},
+"P06_10_120": {
+"ciclista": "P06",
+"livello": 10,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.495,
+"potenza_muscoli_W": 17.3,
+"lavoro_positivo_W": 193.6,
+"metabolico_muscoli_W": 242.7,
+"metabolico_totale_W": 306.1,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0011,
+"efficienza_muscoli": 0.071
+},
+"P06_10_60": {
+"ciclista": "P06",
+"livello": 10,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.95,
+"potenza_muscoli_W": 30.4,
+"lavoro_positivo_W": 121.7,
+"metabolico_muscoli_W": 263.5,
+"metabolico_totale_W": 326.8,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0007,
+"efficienza_muscoli": 0.115
+},
+"P06_10_70": {
+"ciclista": "P06",
+"livello": 10,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.835,
+"potenza_muscoli_W": 25.3,
+"lavoro_positivo_W": 119.1,
+"metabolico_muscoli_W": 190.9,
+"metabolico_totale_W": 254.3,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0,
+"efficienza_muscoli": 0.132
+},
+"P06_10_80": {
+"ciclista": "P06",
+"livello": 10,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.715,
+"potenza_muscoli_W": 31.5,
+"lavoro_positivo_W": 142.5,
+"metabolico_muscoli_W": 217.1,
+"metabolico_totale_W": 280.4,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0001,
+"efficienza_muscoli": 0.145
+},
+"P06_10_90": {
+"ciclista": "P06",
+"livello": 10,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.655,
+"potenza_muscoli_W": 23.0,
+"lavoro_positivo_W": 150.5,
+"metabolico_muscoli_W": 234.3,
+"metabolico_totale_W": 297.7,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0001,
+"efficienza_muscoli": 0.098
+},
+"P06_10_SSC": {
+"ciclista": "P06",
+"livello": 10,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 94.5,
+"durata_s": 0.635,
+"potenza_muscoli_W": 34.9,
+"lavoro_positivo_W": 156.3,
+"metabolico_muscoli_W": 210.6,
+"metabolico_totale_W": 273.9,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0004,
+"efficienza_muscoli": 0.166
+},
+"P06_30_100": {
+"ciclista": "P06",
+"livello": 30,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.605,
+"potenza_muscoli_W": 87.4,
+"lavoro_positivo_W": 219.9,
+"metabolico_muscoli_W": 335.9,
+"metabolico_totale_W": 399.3,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0008,
+"efficienza_muscoli": 0.26
+},
+"P06_30_110": {
+"ciclista": "P06",
+"livello": 30,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.545,
+"potenza_muscoli_W": 70.0,
+"lavoro_positivo_W": 218.3,
+"metabolico_muscoli_W": 278.4,
+"metabolico_totale_W": 341.8,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0012,
+"efficienza_muscoli": 0.252
+},
+"P06_30_120": {
+"ciclista": "P06",
+"livello": 30,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.5,
+"potenza_muscoli_W": 99.0,
+"lavoro_positivo_W": 268.5,
+"metabolico_muscoli_W": 352.2,
+"metabolico_totale_W": 415.5,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0036,
+"efficienza_muscoli": 0.281
+},
+"P06_30_60": {
+"ciclista": "P06",
+"livello": 30,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 1.005,
+"potenza_muscoli_W": 75.7,
+"lavoro_positivo_W": 172.0,
+"metabolico_muscoli_W": 322.9,
+"metabolico_totale_W": 386.2,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.009,
+"efficienza_muscoli": 0.234
+},
+"P06_30_70": {
+"ciclista": "P06",
+"livello": 30,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.85,
+"potenza_muscoli_W": 89.4,
+"lavoro_positivo_W": 203.3,
+"metabolico_muscoli_W": 397.0,
+"metabolico_totale_W": 460.4,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0092,
+"efficienza_muscoli": 0.225
+},
+"P06_30_80": {
+"ciclista": "P06",
+"livello": 30,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.75,
+"potenza_muscoli_W": 78.7,
+"lavoro_positivo_W": 204.1,
+"metabolico_muscoli_W": 334.2,
+"metabolico_totale_W": 397.5,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.005,
+"efficienza_muscoli": 0.235
+},
+"P06_30_90": {
+"ciclista": "P06",
+"livello": 30,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.67,
+"potenza_muscoli_W": 70.7,
+"lavoro_positivo_W": 202.8,
+"metabolico_muscoli_W": 303.7,
+"metabolico_totale_W": 367.0,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0019,
+"efficienza_muscoli": 0.233
+},
+"P06_30_SSC": {
+"ciclista": "P06",
+"livello": 30,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 90.9,
+"durata_s": 0.66,
+"potenza_muscoli_W": 86.3,
+"lavoro_positivo_W": 219.7,
+"metabolico_muscoli_W": 320.5,
+"metabolico_totale_W": 383.8,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0013,
+"efficienza_muscoli": 0.269
+},
+"P06_50_100": {
+"ciclista": "P06",
+"livello": 50,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.62,
+"potenza_muscoli_W": 165.4,
+"lavoro_positivo_W": 319.1,
+"metabolico_muscoli_W": 443.2,
+"metabolico_totale_W": 506.6,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0186,
+"efficienza_muscoli": 0.373
+},
+"P06_50_110": {
+"ciclista": "P06",
+"livello": 50,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.55,
+"potenza_muscoli_W": 148.7,
+"lavoro_positivo_W": 321.3,
+"metabolico_muscoli_W": 430.9,
+"metabolico_totale_W": 494.3,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.015,
+"efficienza_muscoli": 0.345
+},
+"P06_50_120": {
+"ciclista": "P06",
+"livello": 50,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.51,
+"potenza_muscoli_W": 119.4,
+"lavoro_positivo_W": 281.4,
+"metabolico_muscoli_W": 355.3,
+"metabolico_totale_W": 418.6,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.003,
+"efficienza_muscoli": 0.336
+},
+"P06_50_60": {
+"ciclista": "P06",
+"livello": 50,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.985,
+"potenza_muscoli_W": 145.7,
+"lavoro_positivo_W": 283.0,
+"metabolico_muscoli_W": 515.1,
+"metabolico_totale_W": 578.4,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0502,
+"efficienza_muscoli": 0.283
+},
+"P06_50_70": {
+"ciclista": "P06",
+"livello": 50,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.87,
+"potenza_muscoli_W": 130.3,
+"lavoro_positivo_W": 265.1,
+"metabolico_muscoli_W": 444.9,
+"metabolico_totale_W": 508.2,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0283,
+"efficienza_muscoli": 0.293
+},
+"P06_50_80": {
+"ciclista": "P06",
+"livello": 50,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.765,
+"potenza_muscoli_W": 139.9,
+"lavoro_positivo_W": 285.9,
+"metabolico_muscoli_W": 436.7,
+"metabolico_totale_W": 500.1,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0284,
+"efficienza_muscoli": 0.32
+},
+"P06_50_90": {
+"ciclista": "P06",
+"livello": 50,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.67,
+"potenza_muscoli_W": 141.8,
+"lavoro_positivo_W": 291.5,
+"metabolico_muscoli_W": 420.2,
+"metabolico_totale_W": 483.5,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0184,
+"efficienza_muscoli": 0.337
+},
+"P06_50_SSC": {
+"ciclista": "P06",
+"livello": 50,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 97.6,
+"durata_s": 0.615,
+"potenza_muscoli_W": 131.8,
+"lavoro_positivo_W": 282.1,
+"metabolico_muscoli_W": 377.9,
+"metabolico_totale_W": 441.3,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.012,
+"efficienza_muscoli": 0.349
+},
+"P10_10_100": {
+"ciclista": "P10",
+"livello": 10,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.59,
+"potenza_muscoli_W": 17.6,
+"lavoro_positivo_W": 178.3,
+"metabolico_muscoli_W": 239.1,
+"metabolico_totale_W": 299.1,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0008,
+"efficienza_muscoli": 0.074
+},
+"P10_10_110": {
+"ciclista": "P10",
+"livello": 10,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.54,
+"potenza_muscoli_W": 8.9,
+"lavoro_positivo_W": 223.1,
+"metabolico_muscoli_W": 317.1,
+"metabolico_totale_W": 377.1,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0019,
+"efficienza_muscoli": 0.028
+},
+"P10_10_120": {
+"ciclista": "P10",
+"livello": 10,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.505,
+"potenza_muscoli_W": 36.0,
+"lavoro_positivo_W": 236.5,
+"metabolico_muscoli_W": 289.2,
+"metabolico_totale_W": 349.2,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0031,
+"efficienza_muscoli": 0.125
+},
+"P10_10_60": {
+"ciclista": "P10",
+"livello": 10,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.965,
+"potenza_muscoli_W": 18.9,
+"lavoro_positivo_W": 128.5,
+"metabolico_muscoli_W": 199.5,
+"metabolico_totale_W": 259.5,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0,
+"efficienza_muscoli": 0.095
+},
+"P10_10_70": {
+"ciclista": "P10",
+"livello": 10,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.84,
+"potenza_muscoli_W": 20.3,
+"lavoro_positivo_W": 135.1,
+"metabolico_muscoli_W": 171.0,
+"metabolico_totale_W": 231.0,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0,
+"efficienza_muscoli": 0.119
+},
+"P10_10_80": {
+"ciclista": "P10",
+"livello": 10,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.735,
+"potenza_muscoli_W": 23.4,
+"lavoro_positivo_W": 149.7,
+"metabolico_muscoli_W": 179.9,
+"metabolico_totale_W": 239.9,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0001,
+"efficienza_muscoli": 0.13
+},
+"P10_10_90": {
+"ciclista": "P10",
+"livello": 10,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.655,
+"potenza_muscoli_W": 21.0,
+"lavoro_positivo_W": 175.9,
+"metabolico_muscoli_W": 217.1,
+"metabolico_totale_W": 277.1,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0002,
+"efficienza_muscoli": 0.097
+},
+"P10_10_SSC": {
+"ciclista": "P10",
+"livello": 10,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 88.2,
+"durata_s": 0.68,
+"potenza_muscoli_W": 22.2,
+"lavoro_positivo_W": 162.0,
+"metabolico_muscoli_W": 220.5,
+"metabolico_totale_W": 280.5,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0,
+"efficienza_muscoli": 0.1
+},
+"P10_30_100": {
+"ciclista": "P10",
+"livello": 30,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.605,
+"potenza_muscoli_W": 41.8,
+"lavoro_positivo_W": 208.6,
+"metabolico_muscoli_W": 234.3,
+"metabolico_totale_W": 294.3,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0004,
+"efficienza_muscoli": 0.179
+},
+"P10_30_110": {
+"ciclista": "P10",
+"livello": 30,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.55,
+"potenza_muscoli_W": 83.4,
+"lavoro_positivo_W": 329.9,
+"metabolico_muscoli_W": 416.0,
+"metabolico_totale_W": 476.0,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0063,
+"efficienza_muscoli": 0.2
+},
+"P10_30_120": {
+"ciclista": "P10",
+"livello": 30,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.5,
+"potenza_muscoli_W": 42.9,
+"lavoro_positivo_W": 264.3,
+"metabolico_muscoli_W": 342.6,
+"metabolico_totale_W": 402.6,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0023,
+"efficienza_muscoli": 0.125
+},
+"P10_30_60": {
+"ciclista": "P10",
+"livello": 30,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.985,
+"potenza_muscoli_W": 50.8,
+"lavoro_positivo_W": 191.1,
+"metabolico_muscoli_W": 306.0,
+"metabolico_totale_W": 366.0,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0056,
+"efficienza_muscoli": 0.166
+},
+"P10_30_70": {
+"ciclista": "P10",
+"livello": 30,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.82,
+"potenza_muscoli_W": 76.6,
+"lavoro_positivo_W": 234.8,
+"metabolico_muscoli_W": 320.9,
+"metabolico_totale_W": 380.9,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0078,
+"efficienza_muscoli": 0.239
+},
+"P10_30_80": {
+"ciclista": "P10",
+"livello": 30,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.75,
+"potenza_muscoli_W": 79.3,
+"lavoro_positivo_W": 255.0,
+"metabolico_muscoli_W": 322.3,
+"metabolico_totale_W": 382.3,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0046,
+"efficienza_muscoli": 0.246
+},
+"P10_30_90": {
+"ciclista": "P10",
+"livello": 30,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.665,
+"potenza_muscoli_W": 87.8,
+"lavoro_positivo_W": 315.3,
+"metabolico_muscoli_W": 450.9,
+"metabolico_totale_W": 510.9,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.02,
+"efficienza_muscoli": 0.195
+},
+"P10_30_SSC": {
+"ciclista": "P10",
+"livello": 30,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 102.6,
+"durata_s": 0.585,
+"potenza_muscoli_W": 67.2,
+"lavoro_positivo_W": 266.2,
+"metabolico_muscoli_W": 308.5,
+"metabolico_totale_W": 368.5,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0041,
+"efficienza_muscoli": 0.218
+},
+"P10_50_100": {
+"ciclista": "P10",
+"livello": 50,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.595,
+"potenza_muscoli_W": 190.2,
+"lavoro_positivo_W": 437.2,
+"metabolico_muscoli_W": 518.8,
+"metabolico_totale_W": 578.8,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0419,
+"efficienza_muscoli": 0.367
+},
+"P10_50_110": {
+"ciclista": "P10",
+"livello": 50,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.545,
+"potenza_muscoli_W": 151.8,
+"lavoro_positivo_W": 397.6,
+"metabolico_muscoli_W": 465.5,
+"metabolico_totale_W": 525.5,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0197,
+"efficienza_muscoli": 0.326
+},
+"P10_50_120": {
+"ciclista": "P10",
+"livello": 50,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.49,
+"potenza_muscoli_W": 229.8,
+"lavoro_positivo_W": 484.0,
+"metabolico_muscoli_W": 525.6,
+"metabolico_totale_W": 585.6,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0387,
+"efficienza_muscoli": 0.437
+},
+"P10_50_60": {
+"ciclista": "P10",
+"livello": 50,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.95,
+"potenza_muscoli_W": 111.3,
+"lavoro_positivo_W": 330.8,
+"metabolico_muscoli_W": 462.0,
+"metabolico_totale_W": 522.0,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0736,
+"efficienza_muscoli": 0.241
+},
+"P10_50_70": {
+"ciclista": "P10",
+"livello": 50,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.82,
+"potenza_muscoli_W": 150.4,
+"lavoro_positivo_W": 388.8,
+"metabolico_muscoli_W": 538.5,
+"metabolico_totale_W": 598.5,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0844,
+"efficienza_muscoli": 0.279
+},
+"P10_50_80": {
+"ciclista": "P10",
+"livello": 50,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.71,
+"potenza_muscoli_W": 153.0,
+"lavoro_positivo_W": 431.8,
+"metabolico_muscoli_W": 574.0,
+"metabolico_totale_W": 634.0,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0755,
+"efficienza_muscoli": 0.267
+},
+"P10_50_90": {
+"ciclista": "P10",
+"livello": 50,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.685,
+"potenza_muscoli_W": 108.3,
+"lavoro_positivo_W": 297.1,
+"metabolico_muscoli_W": 346.6,
+"metabolico_totale_W": 406.6,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0092,
+"efficienza_muscoli": 0.312
+},
+"P10_50_SSC": {
+"ciclista": "P10",
+"livello": 50,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 127.7,
+"durata_s": 0.47,
+"potenza_muscoli_W": 229.2,
+"lavoro_positivo_W": 514.9,
+"metabolico_muscoli_W": 566.6,
+"metabolico_totale_W": 626.6,
+"basale_W": 60.0,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0434,
+"efficienza_muscoli": 0.405
+},
+"P11_10_100": {
+"ciclista": "P11",
+"livello": 10,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.595,
+"potenza_muscoli_W": 18.8,
+"lavoro_positivo_W": 148.7,
+"metabolico_muscoli_W": 263.1,
+"metabolico_totale_W": 327.4,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0036,
+"efficienza_muscoli": 0.072
+},
+"P11_10_110": {
+"ciclista": "P11",
+"livello": 10,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.535,
+"potenza_muscoli_W": 0.2,
+"lavoro_positivo_W": 159.2,
+"metabolico_muscoli_W": 285.8,
+"metabolico_totale_W": 350.1,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0046,
+"efficienza_muscoli": 0.001
+},
+"P11_10_120": {
+"ciclista": "P11",
+"livello": 10,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.495,
+"potenza_muscoli_W": 24.1,
+"lavoro_positivo_W": 202.8,
+"metabolico_muscoli_W": 319.8,
+"metabolico_totale_W": 384.1,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0055,
+"efficienza_muscoli": 0.075
+},
+"P11_10_60": {
+"ciclista": "P11",
+"livello": 10,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.955,
+"potenza_muscoli_W": 28.0,
+"lavoro_positivo_W": 115.9,
+"metabolico_muscoli_W": 259.3,
+"metabolico_totale_W": 323.6,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0044,
+"efficienza_muscoli": 0.108
+},
+"P11_10_70": {
+"ciclista": "P11",
+"livello": 10,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.84,
+"potenza_muscoli_W": 16.8,
+"lavoro_positivo_W": 122.0,
+"metabolico_muscoli_W": 271.1,
+"metabolico_totale_W": 335.5,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.003,
+"efficienza_muscoli": 0.062
+},
+"P11_10_80": {
+"ciclista": "P11",
+"livello": 10,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.725,
+"potenza_muscoli_W": 16.8,
+"lavoro_positivo_W": 113.6,
+"metabolico_muscoli_W": 211.9,
+"metabolico_totale_W": 276.2,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0022,
+"efficienza_muscoli": 0.079
+},
+"P11_10_90": {
+"ciclista": "P11",
+"livello": 10,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.655,
+"potenza_muscoli_W": 14.1,
+"lavoro_positivo_W": 139.1,
+"metabolico_muscoli_W": 270.1,
+"metabolico_totale_W": 334.4,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0038,
+"efficienza_muscoli": 0.052
+},
+"P11_10_SSC": {
+"ciclista": "P11",
+"livello": 10,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 82.8,
+"durata_s": 0.725,
+"potenza_muscoli_W": 26.5,
+"lavoro_positivo_W": 141.8,
+"metabolico_muscoli_W": 277.2,
+"metabolico_totale_W": 341.6,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0046,
+"efficienza_muscoli": 0.096
+},
+"P11_30_100": {
+"ciclista": "P11",
+"livello": 30,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.605,
+"potenza_muscoli_W": 82.6,
+"lavoro_positivo_W": 228.3,
+"metabolico_muscoli_W": 438.5,
+"metabolico_totale_W": 502.9,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.028,
+"efficienza_muscoli": 0.188
+},
+"P11_30_110": {
+"ciclista": "P11",
+"livello": 30,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.55,
+"potenza_muscoli_W": 50.8,
+"lavoro_positivo_W": 205.0,
+"metabolico_muscoli_W": 374.2,
+"metabolico_totale_W": 438.6,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0101,
+"efficienza_muscoli": 0.136
+},
+"P11_30_120": {
+"ciclista": "P11",
+"livello": 30,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.505,
+"potenza_muscoli_W": 67.2,
+"lavoro_positivo_W": 227.9,
+"metabolico_muscoli_W": 388.2,
+"metabolico_totale_W": 452.5,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0154,
+"efficienza_muscoli": 0.173
+},
+"P11_30_60": {
+"ciclista": "P11",
+"livello": 30,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.96,
+"potenza_muscoli_W": 90.1,
+"lavoro_positivo_W": 184.0,
+"metabolico_muscoli_W": 371.4,
+"metabolico_totale_W": 435.7,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0291,
+"efficienza_muscoli": 0.243
+},
+"P11_30_70": {
+"ciclista": "P11",
+"livello": 30,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.835,
+"potenza_muscoli_W": 78.8,
+"lavoro_positivo_W": 172.3,
+"metabolico_muscoli_W": 316.3,
+"metabolico_totale_W": 380.6,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0127,
+"efficienza_muscoli": 0.249
+},
+"P11_30_80": {
+"ciclista": "P11",
+"livello": 30,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.745,
+"potenza_muscoli_W": 83.6,
+"lavoro_positivo_W": 183.9,
+"metabolico_muscoli_W": 312.7,
+"metabolico_totale_W": 377.0,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0082,
+"efficienza_muscoli": 0.267
+},
+"P11_30_90": {
+"ciclista": "P11",
+"livello": 30,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.675,
+"potenza_muscoli_W": 95.3,
+"lavoro_positivo_W": 194.5,
+"metabolico_muscoli_W": 330.2,
+"metabolico_totale_W": 394.5,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.007,
+"efficienza_muscoli": 0.289
+},
+"P11_30_SSC": {
+"ciclista": "P11",
+"livello": 30,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 80.0,
+"durata_s": 0.75,
+"potenza_muscoli_W": 81.0,
+"lavoro_positivo_W": 191.4,
+"metabolico_muscoli_W": 436.0,
+"metabolico_totale_W": 500.4,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0385,
+"efficienza_muscoli": 0.186
+},
+"P11_50_100": {
+"ciclista": "P11",
+"livello": 50,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.645,
+"potenza_muscoli_W": 157.4,
+"lavoro_positivo_W": 324.1,
+"metabolico_muscoli_W": 576.7,
+"metabolico_totale_W": 641.0,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0633,
+"efficienza_muscoli": 0.273
+},
+"P11_50_110": {
+"ciclista": "P11",
+"livello": 50,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.54,
+"potenza_muscoli_W": 152.7,
+"lavoro_positivo_W": 370.5,
+"metabolico_muscoli_W": 697.5,
+"metabolico_totale_W": 761.8,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0474,
+"efficienza_muscoli": 0.219
+},
+"P11_50_120": {
+"ciclista": "P11",
+"livello": 50,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.515,
+"potenza_muscoli_W": 77.4,
+"lavoro_positivo_W": 250.4,
+"metabolico_muscoli_W": 422.3,
+"metabolico_totale_W": 486.7,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0208,
+"efficienza_muscoli": 0.183
+},
+"P11_50_60": {
+"ciclista": "P11",
+"livello": 50,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.985,
+"potenza_muscoli_W": 130.5,
+"lavoro_positivo_W": 254.5,
+"metabolico_muscoli_W": 553.9,
+"metabolico_totale_W": 618.2,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.07,
+"efficienza_muscoli": 0.236
+},
+"P11_50_70": {
+"ciclista": "P11",
+"livello": 50,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.855,
+"potenza_muscoli_W": 88.5,
+"lavoro_positivo_W": 183.8,
+"metabolico_muscoli_W": 378.4,
+"metabolico_totale_W": 442.8,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0179,
+"efficienza_muscoli": 0.234
+},
+"P11_50_80": {
+"ciclista": "P11",
+"livello": 50,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.755,
+"potenza_muscoli_W": 147.1,
+"lavoro_positivo_W": 329.2,
+"metabolico_muscoli_W": 618.0,
+"metabolico_totale_W": 682.3,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0925,
+"efficienza_muscoli": 0.238
+},
+"P11_50_90": {
+"ciclista": "P11",
+"livello": 50,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.66,
+"potenza_muscoli_W": 181.6,
+"lavoro_positivo_W": 318.0,
+"metabolico_muscoli_W": 523.2,
+"metabolico_totale_W": 587.5,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0472,
+"efficienza_muscoli": 0.347
+},
+"P11_50_SSC": {
+"ciclista": "P11",
+"livello": 50,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 99.2,
+"durata_s": 0.605,
+"potenza_muscoli_W": 125.6,
+"lavoro_positivo_W": 275.1,
+"metabolico_muscoli_W": 460.4,
+"metabolico_totale_W": 524.7,
+"basale_W": 64.3,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0347,
+"efficienza_muscoli": 0.273
+},
+"P14_10_100": {
+"ciclista": "P14",
+"livello": 10,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.595,
+"potenza_muscoli_W": -2.4,
+"lavoro_positivo_W": 158.7,
+"metabolico_muscoli_W": 263.5,
+"metabolico_totale_W": 326.8,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0025,
+"efficienza_muscoli": -0.009
+},
+"P14_10_110": {
+"ciclista": "P14",
+"livello": 10,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.54,
+"potenza_muscoli_W": -6.3,
+"lavoro_positivo_W": 159.8,
+"metabolico_muscoli_W": 253.5,
+"metabolico_totale_W": 316.9,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0012,
+"efficienza_muscoli": -0.025
+},
+"P14_10_120": {
+"ciclista": "P14",
+"livello": 10,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.5,
+"potenza_muscoli_W": 18.9,
+"lavoro_positivo_W": 216.6,
+"metabolico_muscoli_W": 341.0,
+"metabolico_totale_W": 404.3,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0053,
+"efficienza_muscoli": 0.055
+},
+"P14_10_60": {
+"ciclista": "P14",
+"livello": 10,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.985,
+"potenza_muscoli_W": 28.3,
+"lavoro_positivo_W": 109.4,
+"metabolico_muscoli_W": 202.5,
+"metabolico_totale_W": 265.8,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0018,
+"efficienza_muscoli": 0.14
+},
+"P14_10_70": {
+"ciclista": "P14",
+"livello": 10,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.84,
+"potenza_muscoli_W": 23.0,
+"lavoro_positivo_W": 128.9,
+"metabolico_muscoli_W": 259.7,
+"metabolico_totale_W": 323.1,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.003,
+"efficienza_muscoli": 0.089
+},
+"P14_10_80": {
+"ciclista": "P14",
+"livello": 10,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.745,
+"potenza_muscoli_W": 14.2,
+"lavoro_positivo_W": 135.8,
+"metabolico_muscoli_W": 250.4,
+"metabolico_totale_W": 313.7,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0016,
+"efficienza_muscoli": 0.057
+},
+"P14_10_90": {
+"ciclista": "P14",
+"livello": 10,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.65,
+"potenza_muscoli_W": 16.3,
+"lavoro_positivo_W": 141.0,
+"metabolico_muscoli_W": 222.4,
+"metabolico_totale_W": 285.8,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0012,
+"efficienza_muscoli": 0.073
+},
+"P14_10_SSC": {
+"ciclista": "P14",
+"livello": 10,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 106.2,
+"durata_s": 0.565,
+"potenza_muscoli_W": 29.8,
+"lavoro_positivo_W": 197.1,
+"metabolico_muscoli_W": 274.7,
+"metabolico_totale_W": 338.1,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.004,
+"efficienza_muscoli": 0.108
+},
+"P14_30_100": {
+"ciclista": "P14",
+"livello": 30,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.6,
+"potenza_muscoli_W": 91.1,
+"lavoro_positivo_W": 242.2,
+"metabolico_muscoli_W": 358.1,
+"metabolico_totale_W": 421.4,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0124,
+"efficienza_muscoli": 0.255
+},
+"P14_30_110": {
+"ciclista": "P14",
+"livello": 30,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.545,
+"potenza_muscoli_W": 63.0,
+"lavoro_positivo_W": 224.7,
+"metabolico_muscoli_W": 344.7,
+"metabolico_totale_W": 408.1,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0066,
+"efficienza_muscoli": 0.183
+},
+"P14_30_120": {
+"ciclista": "P14",
+"livello": 30,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.505,
+"potenza_muscoli_W": 70.4,
+"lavoro_positivo_W": 256.6,
+"metabolico_muscoli_W": 328.0,
+"metabolico_totale_W": 391.4,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0075,
+"efficienza_muscoli": 0.215
+},
+"P14_30_60": {
+"ciclista": "P14",
+"livello": 30,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 1.01,
+"potenza_muscoli_W": 71.8,
+"lavoro_positivo_W": 206.3,
+"metabolico_muscoli_W": 465.3,
+"metabolico_totale_W": 528.7,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0621,
+"efficienza_muscoli": 0.154
+},
+"P14_30_70": {
+"ciclista": "P14",
+"livello": 30,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.845,
+"potenza_muscoli_W": 80.1,
+"lavoro_positivo_W": 211.9,
+"metabolico_muscoli_W": 392.9,
+"metabolico_totale_W": 456.3,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.037,
+"efficienza_muscoli": 0.204
+},
+"P14_30_80": {
+"ciclista": "P14",
+"livello": 30,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.745,
+"potenza_muscoli_W": 80.1,
+"lavoro_positivo_W": 216.6,
+"metabolico_muscoli_W": 359.0,
+"metabolico_totale_W": 422.4,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0274,
+"efficienza_muscoli": 0.223
+},
+"P14_30_90": {
+"ciclista": "P14",
+"livello": 30,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.66,
+"potenza_muscoli_W": 84.9,
+"lavoro_positivo_W": 237.0,
+"metabolico_muscoli_W": 367.3,
+"metabolico_totale_W": 430.6,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.026,
+"efficienza_muscoli": 0.231
+},
+"P14_30_SSC": {
+"ciclista": "P14",
+"livello": 30,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 115.4,
+"durata_s": 0.52,
+"potenza_muscoli_W": 72.9,
+"lavoro_positivo_W": 248.1,
+"metabolico_muscoli_W": 369.2,
+"metabolico_totale_W": 432.5,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0117,
+"efficienza_muscoli": 0.197
+},
+"P14_50_100": {
+"ciclista": "P14",
+"livello": 50,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.595,
+"potenza_muscoli_W": 117.4,
+"lavoro_positivo_W": 289.2,
+"metabolico_muscoli_W": 457.3,
+"metabolico_totale_W": 520.7,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0351,
+"efficienza_muscoli": 0.257
+},
+"P14_50_110": {
+"ciclista": "P14",
+"livello": 50,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.55,
+"potenza_muscoli_W": 127.2,
+"lavoro_positivo_W": 339.6,
+"metabolico_muscoli_W": 514.0,
+"metabolico_totale_W": 577.3,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0433,
+"efficienza_muscoli": 0.248
+},
+"P14_50_120": {
+"ciclista": "P14",
+"livello": 50,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.495,
+"potenza_muscoli_W": 198.6,
+"lavoro_positivo_W": 442.4,
+"metabolico_muscoli_W": 629.9,
+"metabolico_totale_W": 693.2,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0689,
+"efficienza_muscoli": 0.315
+},
+"P14_50_60": {
+"ciclista": "P14",
+"livello": 50,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.95,
+"potenza_muscoli_W": 201.8,
+"lavoro_positivo_W": 395.9,
+"metabolico_muscoli_W": 834.2,
+"metabolico_totale_W": 897.5,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.174,
+"efficienza_muscoli": 0.242
+},
+"P14_50_70": {
+"ciclista": "P14",
+"livello": 50,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.85,
+"potenza_muscoli_W": 160.5,
+"lavoro_positivo_W": 310.2,
+"metabolico_muscoli_W": 580.9,
+"metabolico_totale_W": 644.2,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0753,
+"efficienza_muscoli": 0.276
+},
+"P14_50_80": {
+"ciclista": "P14",
+"livello": 50,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.74,
+"potenza_muscoli_W": 181.7,
+"lavoro_positivo_W": 372.3,
+"metabolico_muscoli_W": 622.0,
+"metabolico_totale_W": 685.4,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0938,
+"efficienza_muscoli": 0.292
+},
+"P14_50_90": {
+"ciclista": "P14",
+"livello": 50,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.64,
+"potenza_muscoli_W": 142.8,
+"lavoro_positivo_W": 371.8,
+"metabolico_muscoli_W": 599.2,
+"metabolico_totale_W": 662.6,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0819,
+"efficienza_muscoli": 0.238
+},
+"P14_50_SSC": {
+"ciclista": "P14",
+"livello": 50,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 131.9,
+"durata_s": 0.455,
+"potenza_muscoli_W": 170.8,
+"lavoro_positivo_W": 401.6,
+"metabolico_muscoli_W": 530.3,
+"metabolico_totale_W": 593.7,
+"basale_W": 63.4,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0437,
+"efficienza_muscoli": 0.322
+},
+"P16_10_100": {
+"ciclista": "P16",
+"livello": 10,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.585,
+"potenza_muscoli_W": -102.5,
+"lavoro_positivo_W": 137.4,
+"metabolico_muscoli_W": 199.2,
+"metabolico_totale_W": 261.3,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0042,
+"efficienza_muscoli": -0.515
+},
+"P16_10_110": {
+"ciclista": "P16",
+"livello": 10,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.54,
+"potenza_muscoli_W": -110.4,
+"lavoro_positivo_W": 155.5,
+"metabolico_muscoli_W": 233.5,
+"metabolico_totale_W": 295.6,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0046,
+"efficienza_muscoli": -0.473
+},
+"P16_10_120": {
+"ciclista": "P16",
+"livello": 10,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.49,
+"potenza_muscoli_W": -106.9,
+"lavoro_positivo_W": 142.1,
+"metabolico_muscoli_W": 204.9,
+"metabolico_totale_W": 267.1,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0023,
+"efficienza_muscoli": -0.522
+},
+"P16_10_60": {
+"ciclista": "P16",
+"livello": 10,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.96,
+"potenza_muscoli_W": -50.3,
+"lavoro_positivo_W": 96.8,
+"metabolico_muscoli_W": 182.9,
+"metabolico_totale_W": 245.1,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0019,
+"efficienza_muscoli": -0.275
+},
+"P16_10_70": {
+"ciclista": "P16",
+"livello": 10,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.825,
+"potenza_muscoli_W": -67.6,
+"lavoro_positivo_W": 120.1,
+"metabolico_muscoli_W": 191.2,
+"metabolico_totale_W": 253.3,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0037,
+"efficienza_muscoli": -0.354
+},
+"P16_10_80": {
+"ciclista": "P16",
+"livello": 10,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.735,
+"potenza_muscoli_W": -71.8,
+"lavoro_positivo_W": 104.8,
+"metabolico_muscoli_W": 169.9,
+"metabolico_totale_W": 232.0,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0021,
+"efficienza_muscoli": -0.423
+},
+"P16_10_90": {
+"ciclista": "P16",
+"livello": 10,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.66,
+"potenza_muscoli_W": -98.3,
+"lavoro_positivo_W": 123.2,
+"metabolico_muscoli_W": 193.2,
+"metabolico_totale_W": 255.3,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0031,
+"efficienza_muscoli": -0.509
+},
+"P16_10_SSC": {
+"ciclista": "P16",
+"livello": 10,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 100.8,
+"durata_s": 0.595,
+"potenza_muscoli_W": -101.8,
+"lavoro_positivo_W": 134.7,
+"metabolico_muscoli_W": 228.2,
+"metabolico_totale_W": 290.3,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0037,
+"efficienza_muscoli": -0.446
+},
+"P16_30_100": {
+"ciclista": "P16",
+"livello": 30,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.59,
+"potenza_muscoli_W": -30.5,
+"lavoro_positivo_W": 200.2,
+"metabolico_muscoli_W": 274.3,
+"metabolico_totale_W": 336.4,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0058,
+"efficienza_muscoli": -0.111
+},
+"P16_30_110": {
+"ciclista": "P16",
+"livello": 30,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.55,
+"potenza_muscoli_W": -47.4,
+"lavoro_positivo_W": 158.5,
+"metabolico_muscoli_W": 222.4,
+"metabolico_totale_W": 284.5,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0025,
+"efficienza_muscoli": -0.213
+},
+"P16_30_120": {
+"ciclista": "P16",
+"livello": 30,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.5,
+"potenza_muscoli_W": -59.2,
+"lavoro_positivo_W": 188.1,
+"metabolico_muscoli_W": 272.8,
+"metabolico_totale_W": 334.9,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0049,
+"efficienza_muscoli": -0.217
+},
+"P16_30_60": {
+"ciclista": "P16",
+"livello": 30,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.95,
+"potenza_muscoli_W": 12.7,
+"lavoro_positivo_W": 172.1,
+"metabolico_muscoli_W": 290.3,
+"metabolico_totale_W": 352.4,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0136,
+"efficienza_muscoli": 0.044
+},
+"P16_30_70": {
+"ciclista": "P16",
+"livello": 30,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.825,
+"potenza_muscoli_W": -10.7,
+"lavoro_positivo_W": 151.4,
+"metabolico_muscoli_W": 243.0,
+"metabolico_totale_W": 305.1,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0055,
+"efficienza_muscoli": -0.044
+},
+"P16_30_80": {
+"ciclista": "P16",
+"livello": 30,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.74,
+"potenza_muscoli_W": -3.0,
+"lavoro_positivo_W": 174.5,
+"metabolico_muscoli_W": 251.6,
+"metabolico_totale_W": 313.7,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0052,
+"efficienza_muscoli": -0.012
+},
+"P16_30_90": {
+"ciclista": "P16",
+"livello": 30,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.66,
+"potenza_muscoli_W": -36.8,
+"lavoro_positivo_W": 184.0,
+"metabolico_muscoli_W": 269.8,
+"metabolico_totale_W": 331.9,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0089,
+"efficienza_muscoli": -0.137
+},
+"P16_30_SSC": {
+"ciclista": "P16",
+"livello": 30,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 103.4,
+"durata_s": 0.58,
+"potenza_muscoli_W": -41.3,
+"lavoro_positivo_W": 197.7,
+"metabolico_muscoli_W": 256.5,
+"metabolico_totale_W": 318.6,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0071,
+"efficienza_muscoli": -0.161
+},
+"P16_50_100": {
+"ciclista": "P16",
+"livello": 50,
+"cadenza_nominale": "100",
+"cadenza_rpm": 100.0,
+"durata_s": 0.605,
+"potenza_muscoli_W": 41.4,
+"lavoro_positivo_W": 267.6,
+"metabolico_muscoli_W": 321.8,
+"metabolico_totale_W": 383.9,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0194,
+"efficienza_muscoli": 0.129
+},
+"P16_50_110": {
+"ciclista": "P16",
+"livello": 50,
+"cadenza_nominale": "110",
+"cadenza_rpm": 110.0,
+"durata_s": 0.545,
+"potenza_muscoli_W": 33.2,
+"lavoro_positivo_W": 264.4,
+"metabolico_muscoli_W": 311.7,
+"metabolico_totale_W": 373.9,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0185,
+"efficienza_muscoli": 0.106
+},
+"P16_50_120": {
+"ciclista": "P16",
+"livello": 50,
+"cadenza_nominale": "120",
+"cadenza_rpm": 120.0,
+"durata_s": 0.5,
+"potenza_muscoli_W": 57.9,
+"lavoro_positivo_W": 289.8,
+"metabolico_muscoli_W": 343.2,
+"metabolico_totale_W": 405.3,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0188,
+"efficienza_muscoli": 0.169
+},
+"P16_50_60": {
+"ciclista": "P16",
+"livello": 50,
+"cadenza_nominale": "60",
+"cadenza_rpm": 60.0,
+"durata_s": 0.965,
+"potenza_muscoli_W": 65.4,
+"lavoro_positivo_W": 220.3,
+"metabolico_muscoli_W": 383.4,
+"metabolico_totale_W": 445.5,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0434,
+"efficienza_muscoli": 0.171
+},
+"P16_50_70": {
+"ciclista": "P16",
+"livello": 50,
+"cadenza_nominale": "70",
+"cadenza_rpm": 70.0,
+"durata_s": 0.865,
+"potenza_muscoli_W": 46.6,
+"lavoro_positivo_W": 233.0,
+"metabolico_muscoli_W": 383.8,
+"metabolico_totale_W": 445.9,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.032,
+"efficienza_muscoli": 0.122
+},
+"P16_50_80": {
+"ciclista": "P16",
+"livello": 50,
+"cadenza_nominale": "80",
+"cadenza_rpm": 80.0,
+"durata_s": 0.745,
+"potenza_muscoli_W": 56.6,
+"lavoro_positivo_W": 242.3,
+"metabolico_muscoli_W": 335.0,
+"metabolico_totale_W": 397.1,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0295,
+"efficienza_muscoli": 0.169
+},
+"P16_50_90": {
+"ciclista": "P16",
+"livello": 50,
+"cadenza_nominale": "90",
+"cadenza_rpm": 90.0,
+"durata_s": 0.67,
+"potenza_muscoli_W": 15.3,
+"lavoro_positivo_W": 249.6,
+"metabolico_muscoli_W": 318.4,
+"metabolico_totale_W": 380.6,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0186,
+"efficienza_muscoli": 0.048
+},
+"P16_50_SSC": {
+"ciclista": "P16",
+"livello": 50,
+"cadenza_nominale": "SSC",
+"cadenza_rpm": 109.1,
+"durata_s": 0.55,
+"potenza_muscoli_W": 55.5,
+"lavoro_positivo_W": 263.0,
+"metabolico_muscoli_W": 328.7,
+"metabolico_totale_W": 390.8,
+"basale_W": 62.1,
+"muscoli_esclusi": [
+"edl_r",
+"ehl_r",
+"fdl_r",
+"fhl_r"
+],
+"indice_fibre_veloci": 0.0141,
+"efficienza_muscoli": 0.169
+}
+}
