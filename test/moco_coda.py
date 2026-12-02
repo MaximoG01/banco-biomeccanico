@@ -22,7 +22,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 try:                                                                                 # PC sveglio finché la coda gira (lo standby per inattività fermava Moco)
     import ctypes; ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001 | 0x00000002)   # ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED: con lo standby moderno lo schermo spento per inattività ferma comunque i processi (2/12)
 except Exception: pass
-OPT_RIPARTENZA = "bound_push 1e-8\nbound_frac 1e-8\nmu_init 1e-4\n"                # valide anche per il vecchio Ipopt di Simbody, che legge lo stesso file
+OPT_RIPARTENZA = chr(10).join(["bound_push 1e-8", "bound_frac 1e-8", "mu_strategy monotone", "mu_init 1e-5", ""])   # valide anche per il vecchio Ipopt di Simbody; monotone (3/12): con la strategia adattiva Ipopt alzava di colpo la barriera a 1 dopo poche iterazioni e la soluzione divergeva (P02 da Clancy: 202,6 → 190000)
 CODA =os.path.abspath(sys.argv[1]); BASE = os.path.dirname(CODA)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PILOTA = os.path.join(ROOT, "test", "moco_pilota.py"); PY = sys.executable
