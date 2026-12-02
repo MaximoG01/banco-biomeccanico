@@ -11,7 +11,7 @@ da una soluzione salvata si scrive ipopt.opt nella cartella di lavoro (Ipopt lo 
 Il criterio di arrivo non cambia. I blocchi da zero restano con le impostazioni di Clancy.
 Esiti: "convergito" (Ipopt Solve_Succeeded o Solved_To_Acceptable_Level, criterio di Clancy); "limite" (oltre max_iterazioni);
 "fallito" (altro stato di Ipopt o errori ripetuti). Il costo fermo non basta più per chiudere (decisione di Jean: niente scorciatoie sulla qualità).
-Finché la coda gira il PC non va in standby da solo (SetThreadExecutionState; lo schermo può spegnersi). Chiudere il coperchio lo mette comunque in pausa.
+Finché la coda gira il PC non va in standby da solo e lo schermo resta acceso (SetThreadExecutionState: con lo standby moderno di Windows lo schermo spento per inattività fermava i calcoli). Chiudere il coperchio lo mette comunque in pausa.
 Per fermare: pulsante "FERMA Moco" sul desktop (test/moco_stop.py: crea STOP e chiede a Moco di fermarsi dopo l'iterazione in corso salvando la soluzione;
 un blocco fermato così vale come blocco salvato). Chiudere la finestra invece fa perdere il blocco in corso. Il pulsante "Riprendi Moco" (e l'accesso a Windows) cancella STOP e riparte.
 Uso: python test/moco_coda.py <coda.json>
@@ -20,7 +20,7 @@ coda.json: {"blocco": 20, "max_iterazioni": 600, "lavori": [{"id": "P01", "pid":
 import sys, os, re, json, time, shutil, subprocess, atexit
 sys.stdout.reconfigure(encoding="utf-8")
 try:                                                                                 # PC sveglio finché la coda gira (lo standby per inattività fermava Moco)
-    import ctypes; ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)   # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+    import ctypes; ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001 | 0x00000002)   # ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED: con lo standby moderno lo schermo spento per inattività ferma comunque i processi (2/12)
 except Exception: pass
 OPT_RIPARTENZA = "bound_push 1e-8\nbound_frac 1e-8\nmu_init 1e-4\n"                # valide anche per il vecchio Ipopt di Simbody, che legge lo stesso file
 CODA =os.path.abspath(sys.argv[1]); BASE = os.path.dirname(CODA)
