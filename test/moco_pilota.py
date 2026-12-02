@@ -88,7 +88,8 @@ elif delta != 0:
                 step = np.linalg.lstsq(J, -r0, rcond=None)[0]; v = v + np.clip(step, -5, 5)
                 if np.abs(step).max() < 1e-3: break
             row[var] = v; r_end = resid(v); res.append((np.linalg.norm(r_end[:3]), np.degrees(r_end[3] / 50)))
-        setq(row); row[labels.index(f"knee_angle_r_beta")] = np.degrees(cs.get("knee_angle_r_beta").getValue(s)); row[labels.index(f"knee_angle_l_beta")] = np.degrees(cs.get("knee_angle_l_beta").getValue(s))
+        setq(row)   # rotula (coordinata accoppiata al ginocchio): nel file di Clancy è in radianti anche se il file dice gradi, e OpenSim non la converte;
+        row[labels.index("knee_angle_r_beta")] = cs.get("knee_angle_r_beta").getValue(s); row[labels.index("knee_angle_l_beta")] = cs.get("knee_angle_l_beta").getValue(s)   # errore corretto il 2/12: prima np.degrees
         Q[k] = row
     for j, c in enumerate(labels):
         col = tab.updDependentColumn(c)

@@ -106,7 +106,8 @@ Prima di ogni passo dire in una riga cosa si fa; alla fine dire cosa è sicuro, 
   5. fibre veloci reclutate + capacità mitocondriale → lattato → frazione sostenibile → soglia: verifica sulle curve del lattato di Zenodo;
   6. PROVA DIRETTA DEL PONTE: Δassetto → ΔVO₂ a pari potenza previsto contro misurato negli studi con la sella cambiata (Queensland; Price e Donne 1997; Peveler; pedivella: Ferrer-Roca). Solo se regge, il bike fit si sceglie sulla FTP.
   Formula del ponte (ipotesi da verificare): a VO₂ di soglia invariato nel breve periodo, ΔFTP/FTP ≈ Δefficienza/efficienza + effetto delle fibre veloci sulla frazione sostenibile.
-- ULTIMO AGGIORNAMENTO: 2/12/2026, 19:40.
+- ERRORE MIO TROVATO E CORRETTO (2/12, 21:30): nel movimento ricalcolato per la sella (`moco_pilota.py`) la coordinata della rotula `knee_angle_*_beta` era convertita in gradi (`np.degrees`), ma nel file di Clancy è in radianti (accoppiata al ginocchio: beta = angolo del ginocchio in radianti) e OpenSim non la converte perché non è "rotazionale": Moco ha simulato una rotula ruotata di ~100 rad. Effetti: il +20 non convergeva (costo 109–112) e l'analisi dava 4472 W di muscoli contro 67 W al pedale. Corretto (beta letta in radianti); i risultati sbagliati sono in `dati/moco/completo/_errore_rotula/`; il +20 si rifà da capo dopo P02 (è primo nell'elenco). Le simulazioni senza sella spostata (base P06, P02 da Clancy, carico) non sono toccate. Lezione: controllare sempre la somma dei muscoli contro il pedale (esperimenti_moco.py) dopo il primo blocco di ogni esperimento.
+- ULTIMO AGGIORNAMENTO: 2/12/2026, 21:30.
 
 ## Stato (2/12/2026, notte)
 - **Pubblicato** (8e0b208, su richiesta di Jean): minimo–massimo dei 16 nella tabella dei muscoli, nota sulla coppia oltre i 16, nota DoWhy nel bike fit.

@@ -37,7 +37,7 @@ res = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {}
 for jid in only:
     job = JOBS[jid]; pid = job["pid"]; d = os.path.join(BASE, jid); delta = float(job.get("delta", 0)); car = float(job.get("carico", 1))
     st = json.load(open(os.path.join(d, "stato.json"), encoding="utf-8"))
-    fin = [x for x in os.listdir(d) if "_finale_" in x]; sol = os.path.join(d, fin[0] if fin else st["blocchi"][-1]["file"])
+    fin = [x for x in os.listdir(d) if "_finale_" in x] or [x for x in os.listdir(d) if "_provvisorio_" in x]; sol = os.path.join(d, fin[0] if fin else st["blocchi"][-1]["file"])
     stato = st["esito"] or f"in corso ({st['iterazioni']} iterazioni, vincoli {st['blocchi'][-1]['inf_pr']})"
     # modello di Moco del lavoro, senza carichi esterni (non servono per forze e velocità dei muscoli), tendini in modo esplicito per leggere la forza
     txt = open(os.path.join(d, f"{pid}_moco_modello.osim"), encoding="utf-8").read()
