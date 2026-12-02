@@ -108,7 +108,15 @@ Prima di ogni passo dire in una riga cosa si fa; alla fine dire cosa è sicuro, 
   Formula del ponte (ipotesi da verificare): a VO₂ di soglia invariato nel breve periodo, ΔFTP/FTP ≈ Δefficienza/efficienza + effetto delle fibre veloci sulla frazione sostenibile.
 - ERRORE MIO TROVATO E CORRETTO (2/12, 21:30): nel movimento ricalcolato per la sella (`moco_pilota.py`) la coordinata della rotula `knee_angle_*_beta` era convertita in gradi (`np.degrees`), ma nel file di Clancy è in radianti (accoppiata al ginocchio: beta = angolo del ginocchio in radianti) e OpenSim non la converte perché non è "rotazionale": Moco ha simulato una rotula ruotata di ~100 rad. Effetti: il +20 non convergeva (costo 109–112) e l'analisi dava 4472 W di muscoli contro 67 W al pedale. Corretto (beta letta in radianti); i risultati sbagliati sono in `dati/moco/completo/_errore_rotula/`; il +20 si rifà da capo dopo P02 (è primo nell'elenco). Le simulazioni senza sella spostata (base P06, P02 da Clancy, carico) non sono toccate. Lezione: controllare sempre la somma dei muscoli contro il pedale (esperimenti_moco.py) dopo il primo blocco di ogni esperimento.
 - 3/12 notte: P02 dalla soluzione di Clancy con la ripartenza fedele: costo iniziale 202,569 contro 202,5688 di Clancy (problema identico), prime 3 iterazioni buone, poi Ipopt (strategia adattiva) alza la barriera da 1e-5 a 1, passo enorme e divergenza (costo 11.900 → 190.000); stesso salto visto nel +20. Corretto: la ripartenza fedele ora usa `mu_strategy monotone` e `mu_init 1e-5` (la barriera può solo scendere). Prova archiviata in `_divergenze/P02_clancy_adattiva`. +20 rifatto con la rotula corretta (rotula 0,219–1,872 rad = ginocchio, verificato), in corso dalle 00:37; poi P02 da Clancy con la nuova ripartenza.
-- ULTIMO AGGIORNAMENTO: 3/12/2026, 00:45.
+- PROTOCOLLO CONTRO GLI ERRORI (piano approvato da Jean, 3/12; domanda: "non è che stiamo aggiungendo altri errori?" — sì, il rischio era reale):
+  1. Codice Moco congelato: nessuna modifica a `moco_pilota.py`/`moco_coda.py` senza i test 2–3; ogni modifica si registra qui con la prova fatta.
+  2. Test "ritrova Clancy" (0 iterazioni, lavori `valuta` in coda): costo iniziale = Clancy entro 0,01% (P06, P02).
+  3. Controlli automatici dopo il primo blocco di ogni esperimento (`test/moco_controlli.py`, chiamato da `moco_coda.py`): muscoli contro pedale (≤ max(5 W, 15%)), rotula = ginocchio in radianti (≤ 0,01 rad), ginocchio 0–150°, costo ≤ 1,2 × base; se no "scartato". Provato: base P06 passa (68,6 contro 66,9 W, rotula 0), il +20 con la rotula sbagliata è scartato (rotula 105 rad; 4472 contro 66,9 W).
+  4. Prova della barriera monotona su P06 base (lavoro T3, 1 blocco) prima di P02 da Clancy.
+  5. Revisione del codice dei tre script Moco.
+  6. Errori ≠ ipotesi: gli errori si correggono e si rifà; le ipotesi si dichiarano e si verificano con dati.
+  Registro modifiche: 3/12 `moco_coda.py` +campi valuta/fedele/blocchi_max, controlli dopo il primo blocco, avviso se un blocco peggiora costo e vincoli (provato con i due casi sopra).
+- ULTIMO AGGIORNAMENTO: 3/12/2026, 01:10.
 
 ## Stato (2/12/2026, notte)
 - **Pubblicato** (8e0b208, su richiesta di Jean): minimo–massimo dei 16 nella tabella dei muscoli, nota sulla coppia oltre i 16, nota DoWhy nel bike fit.

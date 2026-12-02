@@ -16,7 +16,12 @@ Per fermare: pulsante "FERMA Moco" sul desktop (test/moco_stop.py: crea STOP e c
 un blocco fermato così vale come blocco salvato). Chiudere la finestra invece fa perdere il blocco in corso. Il pulsante "Riprendi Moco" (e l'accesso a Windows) cancella STOP e riparte.
 Uso: python test/moco_coda.py <coda.json>
 coda.json: {"blocco": 20, "max_iterazioni": 600, "lavori": [{"id": "P01", "pid": "P01", "delta": 0, "sta": 75, "partenza": ""}, ...]}
-  partenza: "" = da zero (come Clancy), "clancy" = soluzione pubblicata, oppure il percorso assoluto di una soluzione .sto"""
+  partenza: "" = da zero (come Clancy), "clancy" = soluzione pubblicata, "da:ID" = soluzione di un altro lavoro, oppure il percorso di una soluzione .sto
+  campi facoltativi: "carico" (forze ai pedali × carico); "valuta": true (test 'ritrova Clancy': 0 iterazioni, ok se il costo coincide entro 0,01%);
+  "fedele": true (ripartenza fedele anche dal primo blocco); "blocchi_max": n (prova di n blocchi).
+Controlli (piano del 3/12/2026): dopo il primo blocco di ogni esperimento (sella o carico) test/moco_controlli.py verifica potenza dei muscoli
+contro pedale, rotula, ginocchio e costo; se non passa il lavoro è "scartato" e non gira per ore. Se un blocco peggiora sia costo sia vincoli
+rispetto al precedente, il registro lo segnala (ATTENZIONE)."""
 import sys, os, re, json, time, shutil, subprocess, atexit
 sys.stdout.reconfigure(encoding="utf-8")
 try:                                                                                 # PC sveglio finché la coda gira (lo standby per inattività fermava Moco)
@@ -77,12 +82,25 @@ while True:                                                                     
             guess = os.path.join(rd_, fin[0]) if fin else (os.path.join(rd_, sr["blocchi"][-1]["file"]) if sr["blocchi"] else "")
             if not guess: st["esito"] = "fallito: manca la soluzione di partenza"; json.dump(st, open(sf, "w", encoding="utf-8"), indent=1); dico(f"{job['id']}: {st['esito']}"); break
         opt = os.path.join(d, "ipopt.opt")                                           # ripartenza fedele da una soluzione salvata (vedi sopra)
-        vicino = bool(st["blocchi"]) and (st["blocchi"][-1].get("inf_pr") or 1) < 1e-2   # si riparte dallo stesso problema già quasi risolto
+        vicino = (bool(st["blocchi"]) and (st["blocchi"][-1].get("inf_pr") or 1) < 1e-2) or bool(job.get("fedele"))   # stesso problema già quasi risolto (o prova voluta)
         if vicino or guess == "clancy": open(opt, "w").write(OPT_RIPARTENZA)      # ripartenza fedele; per gli esperimenti (movimento o carico nuovi, vincoli lontani)
         elif os.path.exists(opt): os.remove(opt)                                     # servono i valori normali di Ipopt, altrimenti resta incollato ai limiti
         try: N = int(json.load(open(CODA, encoding="utf-8")).get("blocco", N))        # la grandezza del blocco si può cambiare mentre la coda gira
         except (OSError, ValueError): pass
         log = os.path.join(d, f"blocco_{k:02d}.txt"); t0 = time.time()
+        if job.get("valuta"):                                                        # test di non-regressione: costo della soluzione di Clancy nel nostro problema (0 iterazioni)
+            dico(f"{job['id']}: test 'ritrova Clancy' (0 iterazioni), partenza {guess}")
+            with open(log, "w", encoding="utf-8") as fo:
+                rc = subprocess.run([PY, PILOTA, ROOT, d, job["pid"], "0", str(job.get("sta", 75)), guess, "valuta"], stdout=fo, stderr=subprocess.STDOUT, cwd=ROOT,
+                                    env=dict(os.environ, PYTHONIOENCODING="utf-8")).returncode
+            if rc != 0 and os.path.exists(os.path.join(BASE, "STOP")): dico(f"{job['id']}: interrotto dal pulsante FERMA"); sys.exit(0)
+            r = leggi(log)
+            if r["obiettivo_iter0"] and r["clancy"]:
+                sc = r["obiettivo_iter0"] / r["clancy"] - 1
+                st["esito"] = f"valuta {'ok' if abs(sc) <= 1e-4 else 'FALLITA'}: costo {r['obiettivo_iter0']} contro Clancy {r['clancy']} ({100 * sc:+.4f}%), vincoli {r['inf_pr']}"
+            else: st["esito"] = f"valuta FALLITA: risultato non letto (codice {rc})"
+            json.dump(st, open(sf, "w", encoding="utf-8"), indent=1); dico(f"{job['id']}: {st['esito']}")
+            open(os.path.join(BASE, "riepilogo.txt"), "a", encoding="utf-8").write(f"{job['id']}: {st['esito']}\n"); break
         dico(f"{job['id']}: blocco {k} (iterazioni fatte {st['iterazioni']}), partenza {os.path.basename(guess) if guess else 'da zero'}")
         with open(log, "w", encoding="utf-8") as fo:
             rc = subprocess.run([PY, PILOTA, ROOT, d, job["pid"], str(job.get("delta", 0)), str(job.get("sta", 75)), guess, f"max={N}" + (f",carico={car:g}" if car != 1 else "")],
@@ -99,9 +117,22 @@ while True:                                                                     
         dico(f"{job['id']}: blocco {k} in {(time.time() - t0) / 60:.0f} min · {r['stato']} · costo {r['obiettivo_iter0']} → {r['obiettivo']} · vincoli {r['inf_pr']}"
              + (f" · Clancy {r['clancy']}" if r["clancy"] else ""))
         B = st["blocchi"]
+        if k == 1 and (float(job.get("delta", 0)) != 0 or car != 1):                # controlli automatici dopo il primo blocco di un esperimento (test/moco_controlli.py)
+            json.dump(st, open(sf, "w", encoding="utf-8"), indent=1)
+            try:
+                sys.path.insert(0, os.path.dirname(PILOTA)); import moco_controlli
+                okc, motivi, det = moco_controlli.controlla(ROOT, BASE, job["id"], PY)
+            except Exception as e: okc, motivi, det = False, [f"controlli non eseguiti ({str(e)[:80]})"], {}
+            dico(f"{job['id']}: controlli dopo il primo blocco " + ("superati" if okc else "NON superati: " + "; ".join(motivi)) + f" · {det}")
+            if not okc:
+                st["esito"] = "scartato: " + "; ".join(motivi); json.dump(st, open(sf, "w", encoding="utf-8"), indent=1)
+                open(os.path.join(BASE, "riepilogo.txt"), "a", encoding="utf-8").write(f"{job['id']}: {st['esito']}\n"); break
+        if len(B) >= 2 and B[-1]["obiettivo"] > 1.001 * B[-2]["obiettivo"] and B[-1]["inf_pr"] > B[-2]["inf_pr"]:
+            dico(f"{job['id']}: ATTENZIONE: il blocco {k} ha peggiorato sia il costo ({B[-2]['obiettivo']} → {B[-1]['obiettivo']}) sia i vincoli ({B[-2]['inf_pr']} → {B[-1]['inf_pr']})")
         if r["stato"] in ("Solve_Succeeded", "Solved_To_Acceptable_Level"): st["esito"] = "convergito"
         elif r["stato"] not in ("Maximum_Iterations_Exceeded", "User_Requested_Stop"): st["esito"] = f"fallito: {r['stato']}"
         elif st["iterazioni"] >= MAXIT: st["esito"] = "limite di iterazioni"
+        elif job.get("blocchi_max") and len(B) >= int(job["blocchi_max"]): st["esito"] = f"prova finita ({len(B)} blocchi)"
         json.dump(st, open(sf, "w", encoding="utf-8"), indent=1)
         if st["esito"]:
             shutil.copy(os.path.join(d, fn), os.path.join(d, f"{job['pid']}_finale_{tag}.sto"))
