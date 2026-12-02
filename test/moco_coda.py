@@ -48,7 +48,15 @@ def leggi(log):
             "obiettivo_iter0": float(it[0].group(2)) if it else None, "clancy": float(cl.group(1)) if cl else None,
             "r_mediana": float(att.group(1)) if att else None, "r_min": float(att.group(2)) if att else None, "diff_media": float(att.group(3)) if att else None}
 dico(f"coda avviata (processo {os.getpid()}), blocchi di {N} iterazioni, {len(cfg['lavori'])} lavori")
-for job in cfg["lavori"]:
+def esito_di(jid):
+    sf_ = os.path.join(BASE, jid, "stato.json")
+    try: return json.load(open(sf_, encoding="utf-8")).get("esito")
+    except (OSError, ValueError): return None
+while True:                                                                          # l'elenco si rilegge prima di ogni lavoro: si può riordinare mentre la coda gira
+    try: cfg = json.load(open(CODA, encoding="utf-8"))
+    except (OSError, ValueError): pass
+    job = next((j for j in cfg["lavori"] if not esito_di(j["id"])), None)
+    if job is None: break
     d = os.path.join(BASE, job["id"]); os.makedirs(d, exist_ok=True); sf = os.path.join(d, "stato.json")
     st = json.load(open(sf, encoding="utf-8")) if os.path.exists(sf) else {"blocchi": [], "iterazioni": 0, "esito": None, "errori": 0}
     if st["esito"]: continue
