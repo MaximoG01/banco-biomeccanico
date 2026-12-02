@@ -87,7 +87,10 @@ Prima di ogni passo dire in una riga cosa si fa; alla fine dire cosa è sicuro, 
 - PROSSIMA AZIONE: quando P06_sella+20 converge, lanciare `esperimenti_moco.py` su P06 e P06_sella+20 e guardare le differenze per gruppo muscolare.
 - BLOCCHI: tempo di PC (Moco ~2 h per 50 iterazioni; un Moco alla volta per la memoria); Windows Update e coperchio chiuso fermano i calcoli.
 - DECISIONI: 2/12 Jean: procedere e pubblicare senza chiedere conferme (per ora); prerun Moco su P06 prima della verifica dei 15; blocchi da 50; bici per tipo/taglia con geometrie dei costruttori senza nomi; teoria corta. 1/12: qualità piena di Moco (convergenza di Ipopt, niente scorciatoie).
-- ULTIMO AGGIORNAMENTO: 2/12/2026, 03:45.
+- CONTEGGIO MOCO (2/12, 17:10): nessuna simulazione nostra ancora convergita per il criterio di Ipopt. P06 base: 121 + 60 iterazioni, costo +0,01% da Clancy, attivazioni r 0,999 (riproduzione verificata). P06 sella +20: 100 iterazioni, vincoli 0,006, costo 109,1 (provvisorio). Persi: P01–P03 dalla soluzione di Clancy (riavvio della notte 30/11–1/12). "valuta": 16 controlli a 0 iterazioni, non simulazioni. Il PC è stato fermo circa 11 ore su 14 nel blocco 2 (coperchio chiuso, standby per inattività): dal 2/12 la coda tiene lo schermo acceso (ES_DISPLAY_REQUIRED).
+- GIÀ FATTE DA CLANCY e utilizzabili: 16 basi J2 (ExampleResultsAndCode, già nella libreria) e 144 simulazioni in SimulationData.zip (6 partecipanti × livelli 10/30/50 × cadenze 60–120 rpm e cadenza libera; Solve_Succeeded; con le coordinate; formulazione diversa da J2: 68 stati, costo sull'eccitazione). Usate finora solo per le fasi (FASI_OS). Da fare: potenza per grado dalle 144 (capire che carico è 10/30/50) per cadenza e carico, al posto degli esperimenti di carico nostri. La sella invece Clancy non l'ha mai simulata: quella resta da fare con Moco.
+- CODA RIORDINATA (2/12 sera): sella +20 → P02 da Clancy (se converge in fretta, le basi degli altri si prendono da Clancy) → sella −20, +40, −40 → P06 base → carico ×1,5 e ×2 → verifica da zero degli altri 15. La coda ora rilegge coda.json prima di ogni lavoro.
+- ULTIMO AGGIORNAMENTO: 2/12/2026, 17:10.
 
 ## Stato (2/12/2026, notte)
 - **Pubblicato** (8e0b208, su richiesta di Jean): minimo–massimo dei 16 nella tabella dei muscoli, nota sulla coppia oltre i 16, nota DoWhy nel bike fit.
