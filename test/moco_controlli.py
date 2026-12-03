@@ -13,6 +13,7 @@ def leggi_sto(f):
     L = open(f, encoding="utf-8", errors="ignore").read().splitlines(); i = next(j for j, l in enumerate(L) if l.strip().lower() == "endheader")
     c = L[i + 1].split("\t"); return c, np.array([[float(x) for x in l.split("\t")] for l in L[i + 2:] if l.strip()])
 def controlla(root, base, jid, py=sys.executable):
+    root, base = os.path.abspath(root), os.path.abspath(base)                     # percorsi assoluti (il 3/12 un percorso relativo dava un falso "scartato")
     job = next(j for j in json.load(open(os.path.join(base, "coda.json"), encoding="utf-8"))["lavori"] if j["id"] == jid)
     pid, delta, car = job["pid"], float(job.get("delta", 0)), float(job.get("carico", 1)); d = os.path.join(base, jid); motivi, det = [], {}
     qf = os.path.join(d, f"{pid}_q_sella{delta:+.0f}.sto" if delta != 0 else f"{pid}_q.sto")

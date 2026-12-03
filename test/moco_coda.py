@@ -84,8 +84,8 @@ while True:                                                                     
             if not guess: st["esito"] = "fallito: manca la soluzione di partenza"; json.dump(st, open(sf, "w", encoding="utf-8"), indent=1); dico(f"{job['id']}: {st['esito']}"); break
         opt = os.path.join(d, "ipopt.opt")                                           # ripartenza fedele da una soluzione salvata (vedi sopra)
         ip_ = st["blocchi"][-1].get("inf_pr") if st["blocchi"] else None
-        vicino = (ip_ is not None and ip_ < 1e-2) or bool(job.get("fedele"))   # stesso problema già quasi risolto (o prova voluta)
-        if vicino or guess == "clancy": open(opt, "w").write(OPT_RIPARTENZA)      # ripartenza fedele; per gli esperimenti (movimento o carico nuovi, vincoli lontani)
+        vicino = bool(job.get("fedele")) or bool(job.get("valuta"))                 # 3/12: la ripartenza "fedele" non regge (T3: costo +0,5%; P02 da Clancy: divergenza o deriva),
+        if vicino: open(opt, "w").write(OPT_RIPARTENZA)                             # si usa solo nei test "valuta"; le ripartenze vere usano i valori normali di Ipopt      # ripartenza fedele; per gli esperimenti (movimento o carico nuovi, vincoli lontani)
         elif os.path.exists(opt): os.remove(opt)                                     # servono i valori normali di Ipopt, altrimenti resta incollato ai limiti
         try: N = int(json.load(open(CODA, encoding="utf-8")).get("blocco", N))        # la grandezza del blocco si può cambiare mentre la coda gira
         except (OSError, ValueError): pass
