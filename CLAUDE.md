@@ -116,7 +116,8 @@ Prima di ogni passo dire in una riga cosa si fa; alla fine dire cosa è sicuro, 
   5. Revisione del codice dei tre script Moco.
   6. Errori ≠ ipotesi: gli errori si correggono e si rifà; le ipotesi si dichiarano e si verificano con dati.
   Registro modifiche: 3/12 `moco_coda.py` +campi valuta/fedele/blocchi_max, controlli dopo il primo blocco, avviso se un blocco peggiora costo e vincoli (provato con i due casi sopra).
-- ULTIMO AGGIORNAMENTO: 3/12/2026, 01:10.
+  3/12 revisione del codice (10 punti, nessuno grave come la rotula), tutti corretti: controllo del costo × carico² (altrimenti gli esperimenti di carico sarebbero stati sempre scartati); movimento con la sella rifatto se più vecchio dello script; rotula = ginocchio in radianti anche durante la ricerca del piede; file del movimento tagliato alla finestra (fuori c'era il movimento vecchio con un salto); tolti `set_output_interval` e la partenza "ultimo" (inutili); vincoli = 0 trattati come vicini; nessun blocco della coda se mancano le iterazioni nel registro; "da:" sceglie finale → provvisorio → ultimo blocco; "valuta" non si somma a "max". Prova del movimento +20 senza Moco: piede sul pedale 0,0 mm, rotula esatta (scarto 0), file 120,52–122,95 s.
+- ULTIMO AGGIORNAMENTO: 3/12/2026, 01:25.
 
 ## Stato (2/12/2026, notte)
 - **Pubblicato** (8e0b208, su richiesta di Jean): minimo–massimo dei 16 nella tabella dei muscoli, nota sulla coppia oltre i 16, nota DoWhy nel bike fit.

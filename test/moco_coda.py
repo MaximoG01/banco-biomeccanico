@@ -6,7 +6,8 @@ Ogni ripartenza azzera la memoria interna di Ipopt (moltiplicatori, parametro di
 di arrivo è lo stesso di Clancy (tolleranze 1e-3), quindi la qualità della soluzione finale non cambia.
 Ripartenza (1/12/2026): Ipopt di norma sposta il punto di partenza di 0,01 dai limiti; metà delle attivazioni sta proprio sul limite (0,01),
 quindi ogni ripartenza le raddoppiava (costo +0,2%, vincoli violati 2,5) e il blocco rifaceva le stesse iterazioni. Per i blocchi che partono
-da una soluzione salvata si scrive ipopt.opt nella cartella di lavoro (Ipopt lo legge da solo): spinta dai limiti 1e-8, barriera iniziale 1e-4
+da una soluzione salvata (vincoli < 1e-2) si scrive ipopt.opt nella cartella di lavoro (Ipopt lo legge da solo): spinta dai limiti 1e-8, barriera
+monotona da 1e-5 (3/12: con quella adattiva la barriera saltava a 1 e la soluzione divergeva)
 (solo opzioni che conosce anche il vecchio Ipopt dentro Simbody, che legge lo stesso file: slack_bound_push lo fa fallire).
 Il criterio di arrivo non cambia. I blocchi da zero restano con le impostazioni di Clancy.
 Esiti: "convergito" (Ipopt Solve_Succeeded o Solved_To_Acceptable_Level, criterio di Clancy); "limite" (oltre max_iterazioni);
@@ -77,12 +78,13 @@ while True:                                                                     
         k = len(st["blocchi"]) + 1
         guess = os.path.join(d, st["blocchi"][-1]["file"]) if st["blocchi"] else job.get("partenza", "")
         if guess.startswith("da:"):                                                  # esperimento: parte dalla soluzione finale (o dall'ultimo blocco) di un altro lavoro
-            rd_ = os.path.join(BASE, guess[3:]); fin = [x for x in os.listdir(rd_) if "_finale_" in x] if os.path.isdir(rd_) else []
+            rd_ = os.path.join(BASE, guess[3:]); fin = ([x for x in os.listdir(rd_) if "_finale_" in x] or [x for x in os.listdir(rd_) if "_provvisorio_" in x]) if os.path.isdir(rd_) else []   # stesso ordine di esperimenti_moco.py
             sr = json.load(open(os.path.join(rd_, "stato.json"), encoding="utf-8")) if os.path.exists(os.path.join(rd_, "stato.json")) else {"blocchi": []}
             guess = os.path.join(rd_, fin[0]) if fin else (os.path.join(rd_, sr["blocchi"][-1]["file"]) if sr["blocchi"] else "")
             if not guess: st["esito"] = "fallito: manca la soluzione di partenza"; json.dump(st, open(sf, "w", encoding="utf-8"), indent=1); dico(f"{job['id']}: {st['esito']}"); break
         opt = os.path.join(d, "ipopt.opt")                                           # ripartenza fedele da una soluzione salvata (vedi sopra)
-        vicino = (bool(st["blocchi"]) and (st["blocchi"][-1].get("inf_pr") or 1) < 1e-2) or bool(job.get("fedele"))   # stesso problema già quasi risolto (o prova voluta)
+        ip_ = st["blocchi"][-1].get("inf_pr") if st["blocchi"] else None
+        vicino = (ip_ is not None and ip_ < 1e-2) or bool(job.get("fedele"))   # stesso problema già quasi risolto (o prova voluta)
         if vicino or guess == "clancy": open(opt, "w").write(OPT_RIPARTENZA)      # ripartenza fedele; per gli esperimenti (movimento o carico nuovi, vincoli lontani)
         elif os.path.exists(opt): os.remove(opt)                                     # servono i valori normali di Ipopt, altrimenti resta incollato ai limiti
         try: N = int(json.load(open(CODA, encoding="utf-8")).get("blocco", N))        # la grandezza del blocco si può cambiare mentre la coda gira
@@ -127,7 +129,7 @@ while True:                                                                     
             if not okc:
                 st["esito"] = "scartato: " + "; ".join(motivi); json.dump(st, open(sf, "w", encoding="utf-8"), indent=1)
                 open(os.path.join(BASE, "riepilogo.txt"), "a", encoding="utf-8").write(f"{job['id']}: {st['esito']}\n"); break
-        if len(B) >= 2 and B[-1]["obiettivo"] > 1.001 * B[-2]["obiettivo"] and B[-1]["inf_pr"] > B[-2]["inf_pr"]:
+        if len(B) >= 2 and None not in (B[-1]["obiettivo"], B[-2]["obiettivo"], B[-1]["inf_pr"], B[-2]["inf_pr"]) and B[-1]["obiettivo"] > 1.001 * B[-2]["obiettivo"] and B[-1]["inf_pr"] > B[-2]["inf_pr"]:
             dico(f"{job['id']}: ATTENZIONE: il blocco {k} ha peggiorato sia il costo ({B[-2]['obiettivo']} → {B[-1]['obiettivo']}) sia i vincoli ({B[-2]['inf_pr']} → {B[-1]['inf_pr']})")
         if r["stato"] in ("Solve_Succeeded", "Solved_To_Acceptable_Level"): st["esito"] = "convergito"
         elif r["stato"] not in ("Maximum_Iterations_Exceeded", "User_Requested_Stop"): st["esito"] = f"fallito: {r['stato']}"

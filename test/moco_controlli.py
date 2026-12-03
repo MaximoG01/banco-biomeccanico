@@ -3,7 +3,7 @@
    (al primo blocco i vincoli non sono ancora rispettati del tutto: per questo la tolleranza non è più stretta);
 2) rotula: nel movimento del lavoro la coordinata accoppiata knee_angle_r_beta deve essere l'angolo del ginocchio in radianti (scarto ≤ 0,01 rad);
 3) ginocchio dentro 0–150°;
-4) costo ≤ 1,2 × costo dell'ultimo blocco della base dello stesso ciclista (se la base c'è).
+4) costo ≤ 1,2 × costo dell'ultimo blocco della base dello stesso ciclista × carico² (se la base c'è).
 La potenza dei muscoli viene da test/esperimenti_moco.py (verificato sulla base P06 contro Clancy: r 0,997).
 Uso (per provarlo): python test/moco_controlli.py <cartella progetto con gli zip> <cartella della coda> <lavoro>"""
 import sys, os, json, subprocess
@@ -28,7 +28,8 @@ def controlla(root, base, jid, py=sys.executable):
         bb = json.load(open(sb, encoding="utf-8"))["blocchi"]
         if bb:
             det["costo"], det["costo_base"] = costo, bb[-1]["obiettivo"]
-            if costo > 1.2 * bb[-1]["obiettivo"]: motivi.append(f"costo {costo:.1f} oltre 1,2 × base {bb[-1]['obiettivo']:.1f}")
+            lim = 1.2 * bb[-1]["obiettivo"] * car ** 2                                 # lo sforzo cresce circa col quadrato delle forze: con carico ×c la soglia è ×c²
+            if costo > lim: motivi.append(f"costo {costo:.1f} oltre il limite {lim:.1f} (1,2 × base × carico²)")
     out = os.path.join(d, "_controllo.json")
     if os.path.exists(out): os.remove(out)
     subprocess.run([py, os.path.join(HERE, "esperimenti_moco.py"), root, base, out, jid], capture_output=True, text=True, cwd=root)

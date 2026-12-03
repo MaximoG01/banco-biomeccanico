@@ -5,7 +5,7 @@ Sella spostata di Δ mm lungo il tubo sella: il bacino si sposta di Δ (verso l'
 anca (flessione e adduzione), ginocchio e caviglia di ogni gamba si ricalcolano perché il piede resti sul pedale.
 Ipotesi dichiarate: stesse forze ai pedali (stessa potenza) e stessa inclinazione del piede; il bacino non cambia inclinazione.
 Va eseguito con il Python dell'ambiente conda "opensim".
-Uso: python test/moco_pilota.py <cartella progetto con gli zip> <cartella di lavoro> <P06> <Δ mm> [<angolo tubo sella °> [<partenza: clancy | file .sto> [<opzioni: valuta | max=N,carico=X>]]]
+Uso: python test/moco_pilota.py <cartella progetto con gli zip> <cartella di lavoro> <P06> <Δ mm> [<angolo tubo sella °> [<partenza: clancy | file .sto> [<opzioni: valuta | max=N,carico=X>]]]  (ultima revisione 3/12/2026, protocollo in CLAUDE.md)
 Verifica su P06 da zero (30/11/2026): obiettivo 104,968 contro 104,933 di Clancy, attivazioni gamba destra r mediana 0,999 (28 muscoli su 40
 con r ≥ 0,99; i più bassi sono muscoli quasi spenti, attivazione massima ~1%), 304 min, fermato a mano all'iterazione 120 (costo fermo)."""
 import sys, os, re, json, time, zipfile
@@ -52,7 +52,8 @@ if carico != 1:                                                                 
     carfile = cf; print(f"carico × {carico:g}: forze e momenti ai pedali moltiplicati, stesso movimento", flush=True)
 # 2) cinematica con la sella spostata
 qfile = f"{pid}_q.sto"; tag = f"sella{delta:+.0f}"
-if delta != 0 and os.path.exists(f"{pid}_q_{tag}.sto"): qfile = f"{pid}_q_{tag}.sto"   # già calcolata in un blocco precedente
+if delta != 0 and os.path.exists(f"{pid}_q_{tag}.sto") and os.path.getmtime(f"{pid}_q_{tag}.sto") > os.path.getmtime(os.path.abspath(__file__)):
+    qfile = f"{pid}_q_{tag}.sto"   # già calcolata in un blocco precedente con questo stesso codice (se lo script è più nuovo, si rifà)
 elif delta != 0:
     model = osim.Model(f"{pid}_modello.osim"); s = model.initSystem(); cs = model.getCoordinateSet(); ground = model.getGround()
     tab = osim.TimeSeriesTable(qfile); labels = list(tab.getColumnLabels()); tt = np.array(tab.getIndependentColumn())
@@ -64,6 +65,8 @@ elif delta != 0:
     py = P["right"][:, 1]; top = py > np.percentile(py, 80); fwd = np.sign(np.median(np.gradient(P["right"][:, 0], tt)[top]))
     dx, dy = -fwd * delta / 1000 * np.cos(np.radians(sta)), delta / 1000 * np.sin(np.radians(sta))
     def setq(row):
+        row = row.copy()
+        for sd_ in ("r", "l"): row[labels.index(f"knee_angle_{sd_}_beta")] = np.radians(row[labels.index(f"knee_angle_{sd_}")])   # rotula = ginocchio in radianti (accoppiamento del modello)
         for j, c in enumerate(labels): cs.get(c).setValue(s, np.radians(row[j]) if rot[c] else row[j], False)
         model.assemble(s); model.realizePosition(s)
     def foot(side, ploc):
@@ -88,12 +91,12 @@ elif delta != 0:
                 step = np.linalg.lstsq(J, -r0, rcond=None)[0]; v = v + np.clip(step, -5, 5)
                 if np.abs(step).max() < 1e-3: break
             row[var] = v; r_end = resid(v); res.append((np.linalg.norm(r_end[:3]), np.degrees(r_end[3] / 50)))
-        setq(row)   # rotula (coordinata accoppiata al ginocchio): nel file di Clancy è in radianti anche se il file dice gradi, e OpenSim non la converte;
-        row[labels.index("knee_angle_r_beta")] = cs.get("knee_angle_r_beta").getValue(s); row[labels.index("knee_angle_l_beta")] = cs.get("knee_angle_l_beta").getValue(s)   # errore corretto il 2/12: prima np.degrees
+        for sd_ in ("r", "l"): row[labels.index(f"knee_angle_{sd_}_beta")] = np.radians(row[labels.index(f"knee_angle_{sd_}")])   # rotula in radianti (nel file di Clancy è così anche se il file dice gradi; OpenSim non la converte). Errore corretto il 2/12: prima np.degrees
         Q[k] = row
     for j, c in enumerate(labels):
         col = tab.updDependentColumn(c)
         for k in range(len(tt)): col[k] = Q[k, j]
+    tab.trim(t1 - 0.05, t2 + 0.05)                                                   # solo le righe ricalcolate (fuori resterebbe il movimento vecchio, con un salto)
     qfile = f"{pid}_q_{tag}.sto"; osim.STOFileAdapter.write(tab, qfile); res = np.array(res)
     i0 = labels.index("knee_angle_r"); kk = Q[keep, i0]
     print(f"cinematica con sella {delta:+.0f} mm: piede sul pedale entro {res[:, 0].max():.1f} mm (mediana {np.median(res[:, 0]):.2f}), inclinazione del piede cambiata al massimo di {np.abs(res[:, 1]).max():.1f}° · ginocchio destro {kk.min():.1f}–{kk.max():.1f}°", flush=True)
@@ -129,11 +132,7 @@ osim.MocoControlGoal.safeDownCast(problem.updGoal("excitation_effort")).setWeigh
 solver = osim.MocoCasADiSolver.safeDownCast(study.updSolver()); solver.resetProblem(problem)
 solver.set_minimize_implicit_auxiliary_derivatives(True); solver.set_implicit_auxiliary_derivatives_weight(1e-5)
 solver.set_optim_convergence_tolerance(1e-3); solver.set_optim_constraint_tolerance(1e-3)
-solver.set_output_interval(5)                                                        # salva la soluzione ogni 5 iterazioni: se il PC si spegne si riparte da lì ("ultimo")
-if guess == "ultimo":                                                                # riparte dall'ultima soluzione intermedia salvata in questa cartella
-    import glob
-    c = [f for f in glob.glob("**/*.sto", recursive=True) if "intermediate" in f.lower() or "iteration" in f.lower()]
-    guess = os.path.abspath(max(c, key=os.path.getmtime)) if c else ""; print("ultima soluzione intermedia:", guess or "nessuna", flush=True)
+# (tolti il 3/12: set_output_interval e la partenza "ultimo" — con la CasADi di OpenSim i file intermedi sono tutti uguali; si salva a blocchi con test/moco_coda.py)
 if guess:                                                                            # partenza da una soluzione già nota: cambia il tempo, non la soluzione
     if guess == "clancy":
         zr = zipfile.ZipFile(os.path.join(root, "ExampleResultsAndCode.zip"))
@@ -145,7 +144,7 @@ if guess:                                                                       
         guess = f"{pid}_clancy_J2.sto"; open(guess, "w").write("\n".join(head + body) + "\n")
     solver.setGuessFile(guess); solver.set_optim_sparsity_detection("initial-guess"); print("partenza da", guess, flush=True)
 if valuta: solver.set_optim_max_iterations(0); tag += "_valuta"                     # costo e vincoli della partenza, senza ottimizzare
-if maxit > 0: solver.set_optim_max_iterations(maxit)
+if maxit > 0 and not valuta: solver.set_optim_max_iterations(maxit)
 t0 = time.time(); sol = study.solve(); ok = sol.success(); sol.unseal(); sol.write(f"{pid}_moco_{tag}.sto")
 model.printToXML(f"{pid}_moco_modello.osim")
 print(f"Moco {tag}: {'convergito' if ok else 'NON convergito'} in {(time.time() - t0) / 60:.1f} min, obiettivo {sol.getObjective():.4f}", flush=True)
