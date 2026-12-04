@@ -1,0 +1,119 @@
+{
+ "n_test": 283,
+ "n_gradini": 2105,
+ "anomali": [
+  {
+   "file": "A229.xlsx",
+   "motivo": "formato diverso (fogli ['Sheet1', 'Sheet2', 'Sheet3'], colonne ['Actual Power', 'HR', 'VO2', 'Bla', 'SR/Cadence'])"
+  },
+  {
+   "file": "A218.xlsx",
+   "motivo": "VO2max nan; %VO2max alla soglia nan"
+  },
+  {
+   "file": "A3057.xlsx",
+   "motivo": "%VO2max alla soglia nan"
+  },
+  {
+   "file": "A3005.xlsx",
+   "motivo": "VO2max nan"
+  },
+  {
+   "file": "A539.xlsx",
+   "motivo": "VO2max 6.2"
+  },
+  {
+   "file": "A519.xlsx",
+   "motivo": "formato diverso (fogli ['Sheet1', 'Sheet2', 'Sheet3'], colonne ['Actual Power', 'HR', 'VO2', 'Bla', 'SR/Cadence'])"
+  },
+  {
+   "file": "A516.xlsx",
+   "motivo": "%VO2max alla soglia nan"
+  }
+ ],
+ "costo_O2_mL_min_W": {
+  "mediana": 10.82,
+  "IQR": [
+   10.03,
+   11.54
+  ],
+  "n": 278,
+  "ACSM": 10.8
+ },
+ "efficienza_lorda": {
+  "mediana": 0.1943,
+  "IQR": [
+   0.1863,
+   0.201
+  ],
+  "n": 280
+ },
+ "delta_efficienza": {
+  "mediana": 0.2653,
+  "IQR": [
+   0.2488,
+   0.2863
+  ]
+ },
+ "efficienza_per_potenza": {
+  "(100, 150]": 0.1742,
+  "(150, 200]": 0.1944,
+  "(200, 250]": 0.2068,
+  "(250, 300]": 0.2118,
+  "(300, 400]": 0.216
+ },
+ "frazione_soglia": {
+  "mediana": 0.818,
+  "IQR": [
+   0.783,
+   0.848
+  ],
+  "lattato_alla_soglia_mmol": [
+   1.8,
+   2.5,
+   3.6
+  ]
+ },
+ "campi_5_95": {
+  "GE_alla_soglia": [
+   0.1833,
+   0.2119,
+   0.2348
+  ],
+  "frazione": [
+   0.739,
+   0.818,
+   0.898
+  ],
+  "frazione_max": 0.949,
+  "soglia_W_kg": [
+   2.8,
+   3.82,
+   4.7
+  ]
+ },
+ "formula_soglia": {
+  "coerenza_valori_individuali": {
+   "errore_mediano_pct": -0.0,
+   "errore_assoluto_mediano_pct": 0.9
+  },
+  "previsione_con_medie": {
+   "GE_alla_soglia": 0.2119,
+   "frazione": 0.818,
+   "errore_mediano_pct": 0.4,
+   "errore_assoluto_mediano_pct": 6.1,
+   "P10_P90_pct": [
+    -10.1,
+    15.7
+   ],
+   "r_previsto_misurato": 0.83
+  }
+ },
+ "ACSM_vo2max": {
+  "scarto_medio": -5.3,
+  "DS": 4.8,
+  "scarto_pct_mediano": -7.4,
+  "r": 0.823
+ },
+ "frazione_vs_vo2max_r": -0.014
+}
