@@ -124,6 +124,7 @@
   },
   "A6e": {
    "titolo": "Constants copied from Clancy + elastic tendons",
+   "decisione": "Jean 5/12: Clancy's values are used (activation 10 ms, deactivation 40 ms). They are parameters of his model, not measurements; what is measured in the public archives is movement (markers) and pedal forces, not EMG. Measured coordination (EMG) is in the Queensland data, to be downloaded from the browser.",
    "risultato": "Activation 10/40 ms, passive fibres 70%, 23 elastic tendons (4,9%): tendons +1/+3,5%; optimal cadence 142 against 120–130. Cadence depends mostly on activation times (Moco default 15/60 ms → 102–113).",
    "perche": "Copying all of Clancy's constants removes arbitrary choices.",
    "confuta": "Optimal cadence or level outside the studies.",

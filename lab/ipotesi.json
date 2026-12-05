@@ -290,7 +290,8 @@
     "S6"
    ],
    "perche": "Copiare tutte le costanti di Clancy toglie scelte arbitrarie.",
-   "confuta": "Cadenza ottimale o livello fuori dagli studi."
+   "confuta": "Cadenza ottimale o livello fuori dagli studi.",
+   "decisione": "Jean 5/12: si usano i valori di Clancy (attivazione 10 ms, disattivazione 40 ms). Sono parametri del suo modello, non misure; di misurato negli archivi pubblici ci sono movimento (marker) e forze ai pedali, non l’EMG. La coordinazione misurata (EMG) è nei dati Queensland, da scaricare dal browser."
   },
   {
    "id": "A6f",

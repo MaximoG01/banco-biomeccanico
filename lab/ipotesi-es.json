@@ -124,6 +124,7 @@
   },
   "A6e": {
    "titolo": "Constantes copiadas de Clancy + tendones elásticos",
+   "decisione": "Jean 5/12: se usan los valores de Clancy (activación 10 ms, desactivación 40 ms). Son parámetros de su modelo, no medidas; lo medido en los archivos públicos es el movimiento (marcadores) y las fuerzas en los pedales, no el EMG. La coordinación medida (EMG) está en los datos de Queensland, por descargar desde el navegador.",
    "risultato": "Activación 10/40 ms, fibras pasivas 70%, 23 tendones elásticos (4,9%): tendones +1/+3,5%; cadencia óptima 142 frente a 120–130. La cadencia depende sobre todo de los tiempos de activación (Moco por defecto 15/60 ms → 102–113).",
    "perche": "Copiar todas las constantes de Clancy elimina elecciones arbitrarias.",
    "confuta": "Cadencia óptima o nivel fuera de los estudios.",

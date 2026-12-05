@@ -124,6 +124,7 @@
   },
   "A6e": {
    "titolo": "Constants copiades de Clancy + tendons elàstics",
+   "decisione": "Jean 5/12: es fan servir els valors de Clancy (activació 10 ms, desactivació 40 ms). Són paràmetres del seu model, no mesures; el que és mesurat als arxius públics és el moviment (marcadors) i les forces als pedals, no l’EMG. La coordinació mesurada (EMG) és a les dades de Queensland, per descarregar des del navegador.",
    "risultato": "Activació 10/40 ms, fibres passives 70%, 23 tendons elàstics (4,9%): tendons +1/+3,5%; cadència òptima 142 davant 120–130. La cadència depèn sobretot dels temps d’activació (Moco per defecte 15/60 ms → 102–113).",
    "perche": "Copiar totes les constants de Clancy elimina eleccions arbitràries.",
    "confuta": "Cadència òptima o nivell fora dels estudis.",
