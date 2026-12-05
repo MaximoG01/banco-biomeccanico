@@ -179,6 +179,21 @@
    "risultato": "To do. Available data: Clancy's 144 Moco simulations (6 cyclists, 3 loads, 60–120 rpm, with metabolic probes) — first analysis: muscle consumption falling with cadence, contrary to lab studies, hence suspicious; their quality must be checked before use. Studies with VO₂ measured at different cadences and cranks to be searched (PubMed).",
    "confuta": "Cost trend with cadence opposite to that measured in the studies (which generally find higher cost at high cadences at low power), or a large crank effect where studies find a small one."
   },
+  "A8a": {
+   "titolo": "Cadence of maximal economy (minimum VO₂)",
+   "domanda": "Quantity: cadence with the lowest VO₂ at fixed power. Criterion: minimum O₂ consumption (model B + muscle cost). Comparison: Foss and Hallén 2004 (60 rpm at 0 W → 80 rpm at 350 W), Brisswalter 2000 (70 → 86 rpm with duration).",
+   "confuta": "Predicted cadence off by more than 10 rpm, or not rising with power."
+  },
+  "A8b": {
+   "titolo": "Cadence of minimum muscular effort",
+   "domanda": "Quantity: cadence with the lowest sum of activations (Moco's J2 criterion) at fixed power. Criterion: minimum muscular effort. Comparison: Neptune and Hull 1999 (minimum at 90 rpm at 265 W); Clancy's 144 simulations (60–120 rpm).",
+   "confuta": "Minimum more than 10 rpm away from 90 rpm at 265 W, or a flat trend."
+  },
+  "A8c": {
+   "titolo": "Freely chosen cadence",
+   "domanda": "Quantity: the cadence the cyclist chooses by himself. Criterion: to be discovered (economy, effort, fatigue or a combination). Comparison: Brisswalter 2000 and Vercruyssen 2002 (81–83 rpm), free cadence (SSC) in Clancy's simulations, cadence in the user's files.",
+   "confuta": "No criterion among A8a and A8b reproduces it within 10 rpm."
+  },
   "B": {
    "titolo": "B · Physiology (measured incremental tests)"
   },

@@ -441,6 +441,43 @@
    ]
   },
   {
+   "id": "A8a",
+   "padre": "A8",
+   "titolo": "Cadenza di massima economia (minimo VO₂)",
+   "stato": "da_fare",
+   "scopi": [
+    "S5",
+    "S3"
+   ],
+   "domanda": "Grandezza: cadenza con il VO₂ più basso a potenza fissa. Criterio: minimo consumo di O₂ (modello B + costo dei muscoli). Confronto: Foss e Hallén 2004 (60 rpm a 0 W → 80 rpm a 350 W), Brisswalter 2000 (70 → 86 rpm con la durata).",
+   "confuta": "Cadenza prevista fuori di oltre 10 rpm, oppure che non sale con la potenza."
+  },
+  {
+   "id": "A8b",
+   "padre": "A8",
+   "titolo": "Cadenza di minimo sforzo muscolare",
+   "stato": "da_fare",
+   "scopi": [
+    "S5",
+    "S1",
+    "S3"
+   ],
+   "domanda": "Grandezza: cadenza con la somma delle attivazioni (criterio J2 di Moco) più bassa a potenza fissa. Criterio: minimo sforzo muscolare. Confronto: Neptune e Hull 1999 (minimo a 90 rpm a 265 W); 144 simulazioni di Clancy (60–120 rpm).",
+   "confuta": "Minimo lontano più di 10 rpm da 90 rpm a 265 W, o andamento piatto."
+  },
+  {
+   "id": "A8c",
+   "padre": "A8",
+   "titolo": "Cadenza scelta liberamente",
+   "stato": "da_fare",
+   "scopi": [
+    "S4",
+    "S5"
+   ],
+   "domanda": "Grandezza: la cadenza che il ciclista sceglie da solo. Criterio: da scoprire (economia, sforzo, fatica o una combinazione). Confronto: Brisswalter 2000 e Vercruyssen 2002 (81–83 rpm), cadenza libera (SSC) nelle simulazioni di Clancy, cadenza nei file dell'utente.",
+   "confuta": "Nessun criterio tra A8a e A8b la riproduce entro 10 rpm."
+  },
+  {
    "id": "B",
    "padre": "radice",
    "titolo": "B · Fisiologia (test incrementali misurati)",

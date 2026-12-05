@@ -26,6 +26,15 @@ Ogni ipotesi serve a uno o più **scopi** e lo dichiara. Gli scopi sono in `lab/
 Ogni nodo ha: `scopi` (a cosa serve), `perche` (che decisione cambia se regge o cade), `confuta` (il risultato che la confuterebbe, scritto **prima** del calcolo). Un'ipotesi senza scopo non si verifica; un'ipotesi senza criterio di confutazione non si dichiara verificata.
 **Strategia**: si lavora prima sulle ipotesi che sbloccano lo scopo più importante per Jean (ordine in `TASKS.md`); la pagina Laboratorio mostra per ogni scopo quante ipotesi sono verificate, aperte, da fare o scartate, così si vede dove manca il lavoro.
 
+## Che cosa cerchiamo: la scheda del test (Jean, 5/12: "se non sappiamo che cerchiamo, che test è?")
+Prima di ogni calcolo il nodo deve dire, in quattro righe:
+1. **Grandezza**: che cosa si cerca (es. la cadenza di massima potenza, NON "la cadenza ottimale" in generale).
+2. **Criterio**: che cosa si massimizza o minimizza (potenza massima; consumo di O₂ minimo; sforzo muscolare minimo; scelta libera del ciclista).
+3. **Dato di confronto**: lo studio o il dataset con il valore misurato e la sua incertezza.
+4. **Confutazione**: lo scarto oltre il quale l'ipotesi è respinta.
+Non si mescolano criteri: per esempio la coordinazione di Moco nasce dal minimo sforzo a carico moderato e non si usa per prevedere la potenza massima senza dichiararlo (errore di metodo trovato nella prova A6g).
+Le cadenze "ottimali" sono almeno quattro e diverse tra loro: massima potenza (120–130 rpm), massima economia (60–80 rpm, sale con potenza e durata), minimo sforzo muscolare (~90 rpm), cadenza scelta liberamente (~80–90 rpm).
+
 ## Ciclo di ogni esperimento
 1. **Domanda** scritta come nodo in `lab/ipotesi.json` (stato `da_fare` o `aperta`), con il padre giusto nell'albero.
 2. **Prima di calcolare**: in una riga cosa si fa e cosa si aspetta; se c'è un criterio di successo, si scrive prima (test fissati prima).

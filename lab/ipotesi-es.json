@@ -179,6 +179,21 @@
    "risultato": "Por hacer. Datos disponibles: 144 simulaciones Moco de Clancy (6 ciclistas, 3 cargas, 60–120 rpm, con sondas metabólicas) — primer análisis: consumo de los músculos que baja con la cadencia, contrario a los estudios de laboratorio, por tanto sospechoso; hay que controlar su calidad antes de usarlas. Por buscar (PubMed) estudios con VO₂ medido a distintas cadencias y bielas.",
    "confuta": "Tendencia del coste con la cadencia opuesta a la medida en los estudios (que en general encuentran coste más alto a cadencias altas a baja potencia), o un efecto grande de la biela donde los estudios lo encuentran pequeño."
   },
+  "A8a": {
+   "titolo": "Cadencia de máxima economía (VO₂ mínimo)",
+   "domanda": "Magnitud: cadencia con el VO₂ más bajo a potencia fija. Criterio: mínimo consumo de O₂ (modelo B + coste de los músculos). Comparación: Foss y Hallén 2004 (60 rpm a 0 W → 80 rpm a 350 W), Brisswalter 2000 (70 → 86 rpm con la duración).",
+   "confuta": "Cadencia prevista desviada más de 10 rpm, o que no sube con la potencia."
+  },
+  "A8b": {
+   "titolo": "Cadencia de mínimo esfuerzo muscular",
+   "domanda": "Magnitud: cadencia con la suma de activaciones (criterio J2 de Moco) más baja a potencia fija. Criterio: mínimo esfuerzo muscular. Comparación: Neptune y Hull 1999 (mínimo a 90 rpm a 265 W); 144 simulaciones de Clancy (60–120 rpm).",
+   "confuta": "Mínimo a más de 10 rpm de 90 rpm a 265 W, o tendencia plana."
+  },
+  "A8c": {
+   "titolo": "Cadencia elegida libremente",
+   "domanda": "Magnitud: la cadencia que el ciclista elige por sí mismo. Criterio: por descubrir (economía, esfuerzo, fatiga o una combinación). Comparación: Brisswalter 2000 y Vercruyssen 2002 (81–83 rpm), cadencia libre (SSC) en las simulaciones de Clancy, cadencia en los archivos del usuario.",
+   "confuta": "Ningún criterio entre A8a y A8b la reproduce dentro de 10 rpm."
+  },
   "B": {
    "titolo": "B · Fisiología (pruebas incrementales medidas)"
   },
