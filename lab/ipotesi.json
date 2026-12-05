@@ -341,6 +341,28 @@
    "confuta": "Angoli e forze previsti lontani da quelli misurati su P06."
   },
   {
+   "id": "A8",
+   "padre": "A",
+   "titolo": "Potenze inferiori: cadenza e pedivella cambiano il costo?",
+   "stato": "da_fare",
+   "data": "2026-12-05",
+   "scopi": [
+    "S5",
+    "S3",
+    "S1"
+   ],
+   "perche": "Sotto il massimo la domanda non è quanta potenza si fa, ma quanto costa (O₂, fibre veloci reclutate): è ciò che decide soglia e scelta di cadenza e pedivella. Oggi la pagina non dà nessun effetto di cadenza e pedivella sul costo, perché nessun dato verificato lo lega.",
+   "domanda": "A potenza submassimale, il costo in O₂ e il reclutamento delle fibre veloci cambiano con cadenza e lunghezza della pedivella come negli studi?",
+   "risultato": "Da fare. Dati disponibili: 144 simulazioni Moco di Clancy (6 ciclisti, 3 carichi, 60–120 rpm, con le sonde metaboliche) — prima analisi: consumo dei muscoli che cala con la cadenza, contrario agli studi di laboratorio, quindi sospetto; la qualità va controllata prima di usarle. Da cercare (PubMed) studi con VO₂ misurato a varie cadenze e pedivelle.",
+   "confuta": "Andamento del costo con la cadenza opposto a quello misurato negli studi (che in genere trovano costo più alto alle cadenze alte a bassa potenza), oppure effetto della pedivella grande dove gli studi lo trovano piccolo.",
+   "script": [
+    "test/clancy_cadenza.py"
+   ],
+   "dati": [
+    "test/clancy-cadenza.json"
+   ]
+  },
+  {
    "id": "B",
    "padre": "radice",
    "titolo": "B · Fisiologia (test incrementali misurati)",

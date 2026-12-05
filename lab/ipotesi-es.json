@@ -153,6 +153,13 @@
    "perche": "Moco eligiendo también el movimiento permitiría experimentos de bike fit sin hipótesis sobre el pie.",
    "confuta": "Ángulos y fuerzas previstos lejos de los medidos en P06."
   },
+  "A8": {
+   "titolo": "Potencias inferiores: ¿cadencia y biela cambian el coste?",
+   "perche": "Por debajo del máximo la pregunta no es cuánta potencia se hace sino cuánto cuesta (O₂, fibras rápidas reclutadas): es lo que decide el umbral y la elección de cadencia y biela. Hoy la página no da ningún efecto de cadencia y biela sobre el coste, porque ningún dato verificado los relaciona.",
+   "domanda": "A potencia submáxima, ¿el coste en O₂ y el reclutamiento de fibras rápidas cambian con la cadencia y la longitud de la biela como en los estudios?",
+   "risultato": "Por hacer. Datos disponibles: 144 simulaciones Moco de Clancy (6 ciclistas, 3 cargas, 60–120 rpm, con sondas metabólicas) — primer análisis: consumo de los músculos que baja con la cadencia, contrario a los estudios de laboratorio, por tanto sospechoso; hay que controlar su calidad antes de usarlas. Por buscar (PubMed) estudios con VO₂ medido a distintas cadencias y bielas.",
+   "confuta": "Tendencia del coste con la cadencia opuesta a la medida en los estudios (que en general encuentran coste más alto a cadencias altas a baja potencia), o un efecto grande de la biela donde los estudios lo encuentran pequeño."
+  },
   "B": {
    "titolo": "B · Fisiología (pruebas incrementales medidas)"
   },
