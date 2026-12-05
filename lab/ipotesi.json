@@ -401,6 +401,46 @@
    ]
   },
   {
+   "id": "A6h",
+   "padre": "A6",
+   "titolo": "Sprint con fibre lente e veloci separate (valori di Lai 2021)",
+   "stato": "scartata",
+   "data": "2026-12-05",
+   "scopi": [
+    "S2",
+    "S6",
+    "S7"
+   ],
+   "perche": "Ipotesi di Jean: a potenza massima si reclutano anche le fibre veloci (cresce la quota dei muscoli grossi e veloci) e le fibre lente limitano la cadenza per la loro attivazione più lenta: due tipi di fibra dovrebbero portare la cadenza ottimale dello sprint verso 120–130 rpm.",
+   "domanda": "Ogni muscolo con due elementi contrattili indipendenti (lente e veloci, forza divisa secondo la quota di fibre lente di Clancy), valori di Lai et al. 2021: velocità massima 5 e 10 l0/s, curvatura forza-velocità 0,18 e 0,25, attivazione 45 e 25 ms, disattivazione = attivazione/0,6. Tendini rigidi. Test: cadenza ottimale 120–130 rpm.",
+   "risultato": "Con questi valori la potenza massima si dimezza (80 rpm 692 W, 110 rpm 648, 140 rpm 552, 170 rpm 375) e il massimo scende sotto 80 rpm: verso OPPOSTO a quello atteso. Motivo: Lai dà alle fibre veloci la stessa velocità che OpenSim dà a tutte (10 l0/s) e alle lente 5, con curve più curve e attivazioni più lente: il muscolo nel complesso diventa più lento. I valori di Lai vengono dal controllo dei flessori plantari in pedalata moderata, non dallo sprint.",
+   "numeri": [
+    [
+     "potenza massima 80 / 110 / 140 / 170 rpm",
+     "692 / 648 / 552 / 375 W"
+    ],
+    [
+     "prima (un tipo di fibra)",
+     "~1300 / ~1300 / ~1200 / ~1040 W"
+    ]
+   ],
+   "confuta": "Cadenza ottimale fuori da 120–130 rpm (qui sotto 80): confutata con questi valori.",
+   "decisione": "L'idea dei due tipi di fibra resta; i valori di Lai non sono adatti allo sprint. Servono velocità delle fibre umane misurate a temperatura del corpo (lente e veloci) da fonti dirette; prima di usarli, verifica che il muscolo con quota media dia la velocità di OpenSim (10 l0/s) o quella degli studi in vivo.",
+   "fonti": [
+    {
+     "t": "Lai, Dick, Biewener, Wakeling 2021, J R Soc Interface",
+     "doi": "10.1098/rsif.2020.0765"
+    },
+    {
+     "t": "Dick, Biewener, Wakeling 2017, J Exp Biol",
+     "doi": "10.1242/jeb.154807"
+    }
+   ],
+   "script": [
+    "test/sprint40_lp.py"
+   ]
+  },
+  {
    "id": "A7",
    "padre": "A",
    "titolo": "Moco predittivo (Moco sceglie anche il movimento)",

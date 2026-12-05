@@ -142,6 +142,46 @@ def solve(t, MO, sF=1.0, iters=8):
     mus = {P["names"][j]: round(float(np.mean(F[j] * -P["vL"][j])), 1) for j in range(nm)}                  # W per gamba (linearizzato attorno alla soluzione)
     return {"id": t["id"], "cad": t["cad"], "crank": t["crank"], "P": round(best, 1), "P_rigido": round(P_rigido, 1), "residuo_vincolo_W": round(rr, 1), "storia": storia,
             "muscoli_W_gamba": mus, "attivazione_media": {P["names"][j]: round(float(best_a[j].mean()), 3) for j in range(nm)}}
+# ---- due tipi di fibra per muscolo (Lai, Dick, Biewener, Wakeling 2021, J R Soc Interface, doi 10.1098/rsif.2020.0765, §2.3) ----
+# lente: velocità massima 5 l0/s, curvatura forza-velocità 0,18, attivazione 45 ms; veloci: 10 l0/s, 0,25, 25 ms; disattivazione = attivazione / 0,6.
+# Forza massima divisa tra i due tipi secondo la quota di fibre lente del muscolo (Clancy/Umberger, spostata dalla quota del ciclista).
+# Ogni tipo ha la sua attivazione (due elementi contrattili indipendenti, come nel modello di Lai); tendini rigidi in questa versione.
+FT = {"lente": (5.0, 0.18, 0.045, 0.045 / 0.6), "veloci": (10.0, 0.25, 0.025, 0.025 / 0.6)}
+def fV_hill(v, vmax, k):
+    """forza-velocità: accorciamento con la curva di Hill (curvatura k = a/F0), allungamento con la parte eccentrica di DeGroote-Fregly"""
+    u = -v / vmax; conc = np.maximum(0, (1 - u) / (1 + u / k)); return np.where(v < 0, conc, fV(v / vmax))
+def solve2(t, MO, sF=1.0):
+    P = prepara(t, MO, sF); nm = len(P["names"]); L, lts, h = P["L"], P["lts"][:, None], P["h"][:, None]; l0 = P["l0"][:, None]
+    lm = np.hypot(np.maximum(1e-4, L - lts), h); ca = np.maximum(1e-4, L - lts) / lm; vm = (np.roll(lm, -1, 1) - np.roll(lm, 1, 1)) / (2 * P["dt"])
+    fs = P["fs"][:, None]; FAs, FAf = [], []
+    vs, ks, _, _ = FT["lente"]; vf, kf, _, _ = FT["veloci"]
+    FAs = P["F0"][:, None] * fs * fLa(lm / l0) * fV_hill(vm, vs * l0, ks) * ca
+    FAf = P["F0"][:, None] * (1 - fs) * fLa(lm / l0) * fV_hill(vm, vf * l0, kf) * ca
+    FP = P["F0"][:, None] * fP(lm / l0) * ca
+    FA = np.vstack([FAs, FAf]); FPd = np.vstack([FP, np.zeros_like(FP)])                                # passiva contata una volta
+    P2 = dict(P); P2["vL"] = np.vstack([P["vL"], P["vL"]]); P2["dLn"] = np.vstack([P["dLn"], P["dLn"]])
+    TAv = np.array([FT["lente"][2]] * nm + [FT["veloci"][2]] * nm); TDv = np.array([FT["lente"][3]] * nm + [FT["veloci"][3]] * nm)
+    a, res = lp_tempi(P2, FA, FPd, np.full((2 * nm, N), 0.0), np.ones((2 * nm, N)), TAv, TDv)
+    if a is None: return {"id": t["id"], "errore": res.message}
+    pw = 2 * float(np.sum((a * FA + FPd) * -P2["vL"])) / N
+    q = {"lente_W": round(float(np.sum(a[:nm] * FA[:nm] * -P["vL"]) * 2 / N), 1), "veloci_W": round(float(np.sum(a[nm:] * FA[nm:] * -P["vL"]) * 2 / N), 1)}
+    return {"id": t["id"], "cad": t["cad"], "crank": t["crank"], "P": round(pw, 1), "quote": q}
+def lp_tempi(P, FA, FP, lb, ub, TAv, TDv):
+    """come lp() ma con tempi di attivazione diversi per ogni riga (tipo di fibra)"""
+    nm = FA.shape[0]; nv = nm * N; idx = lambda j, i: j * N + i; PA = FA * -P["vL"]
+    Aeq = np.zeros((N, nv)); beq = np.zeros(N)
+    for i in range(N):
+        for j in range(nm): Aeq[i, idx(j, i)] = -FA[j, i] * P["dLn"][j, i]
+        beq[i] = -(np.sum(-FP[:, i] * P["dLn"][:, i]) + P["Qd"][i])
+    rows, cols, vals, b = [], [], [], []; r = 0
+    for j in range(nm):
+        ka, kd = 1 - np.exp(-P["dt"] / TAv[j]), 1 - np.exp(-P["dt"] / TDv[j])
+        for i in range(N):
+            i2 = (i + 1) % N
+            rows += [r, r]; cols += [idx(j, i2), idx(j, i)]; vals += [1, -(1 - ka)]; b.append(ka); r += 1
+            rows += [r, r]; cols += [idx(j, i), idx(j, i2)]; vals += [1 - kd, -1]; b.append(0); r += 1
+    res = linprog(-PA.ravel(), A_ub=csr_matrix((vals, (rows, cols)), shape=(r, nv)), b_ub=b, A_eq=Aeq, b_eq=beq, bounds=list(zip(lb.ravel(), ub.ravel())), method="highs")
+    return (res.x.reshape(nm, N) if res.status == 0 else None), res
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     mov, MO, out = json.load(open(sys.argv[1], encoding="utf-8")), json.load(open(sys.argv[2], encoding="utf-8")), sys.argv[3]
@@ -149,5 +189,5 @@ if __name__ == "__main__":
     if len(sys.argv) > 5: WID = float(sys.argv[5])
     R = []
     for t in mov:
-        r = solve(t, MO, sF); R.append(r); print(r["id"], r.get("cad"), r.get("crank"), "P", r.get("P"), "rigido", r.get("P_rigido"), r.get("storia", ""), r.get("errore", ""), flush=True)
+        r = solve2(t, MO, sF) if os.environ.get('FIBRE2') else solve(t, MO, sF); R.append(r); print(r["id"], r.get("cad"), r.get("crank"), "P", r.get("P"), "rigido", r.get("P_rigido"), r.get("storia", ""), r.get("errore", ""), flush=True)
     json.dump(R, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
