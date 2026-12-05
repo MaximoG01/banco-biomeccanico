@@ -10,7 +10,7 @@ Il codice tra parentesi è il nodo del laboratorio.
 2. 🔜 **Arretramento INSIEME all'altezza** = posizione dell'anca su un piano (sono legati: arretrare lungo il tubo inclinato equivale ad alzare). Verifica su Valencia (`dati/valencia-arretramento/Dataset setback SR.xlsx`: 32 ciclisti × 3 arretramenti × 2 intensità; ginocchio, anca, caviglia, inclinazione del bacino, spostamenti, cadenza): il modello deve prevedere i cambi di angoli e bacino nello stesso ciclista (margine fissato dalla variabilità di Valencia prima del calcolo). Valencia non ha consumo: il costo resta non verificato per l'arretramento.
 3. 📋 **Tacchetta** (posizione avanti/indietro, spessore): nel banco c'è (leva del piede); cercare studi con tacchetta a metà piede e EMG/VO₂ per la verifica.
 4. 📋 **Busto** (dalla geometria reale della bici: anca più chiusa con busto basso): cercare studi su posizione del busto e consumo.
-5. ⏸ **Braccia**: fuori dal modello (Clancy ha solo bacino e gambe); dichiarato.
+5. 📋 **Braccia come appendice** (Jean, 5/12): non muscoli simulati ma geometria e carico. Peso della parte superiore (busto, testa, braccia ≈ metà del corpo) diviso tra sella e mani secondo il busto; braccia come appoggio e trazione (salita, sprint: dichiarato, non simulato); angolo ottimale del gomito e braccio-busto da fonti di bike fit (oggi gomito fisso a 20° in `bikeTrunk`: diventa un intervallo con fonte). Uso: dopo sella (gambe) e busto, gli angoli delle braccia indicano reach del telaio, lunghezza dell'attacco e spessori. Verifica da cercare: studi su posizione delle mani, carico sulla sella, comfort/potenza.
 6. 📋 **Pedivella** (A6f): rifare con caviglia libera e bacino; massimo atteso 145–170 mm.
 
 ### Fase 2 — Ripetere i test
