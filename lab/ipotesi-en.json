@@ -57,9 +57,20 @@
   "A2": {
    "titolo": "OpenSim library: 16 cyclists, 40 muscles, every 5°",
    "domanda": "Does the power of the 40 muscles copied from Moco match the power measured at the pedals?",
-   "risultato": "Yes: the mean sum of the muscles matches the pedal within 2 W in 10 cyclists out of 16 (largest gaps P03 −6, P12 +6 W).",
+   "risultato": "Yes: the mean sum of the muscles matches the pedal within 2 W in 10 cyclists out of 16 (largest gaps P03 −6, P12 +6 W). Caution: this is partly by construction (MocoInverse must reproduce pedal forces), so it is a consistency check, not an independent validation; the independent validation is the comparison with EMG Clancy made in his paper (EMG not in the public archives).",
    "perche": "All of model A starts here: if the copy does not match the pedals, nothing else holds.",
    "confuta": "Sum of muscles different from measured pedal power by more than a few W."
+  },
+  "A2b": {
+   "titolo": "Was MocoInverse adjusted to 'work'? (reserves)",
+   "perche": "Jean's question: a simulation that relies heavily on helper motors (reserves) or widened muscle curves always 'works' and cannot fail: it would be overfitted. We must know whether the library we copy holds with muscles alone.",
+   "domanda": "In Clancy's 16 J2 solutions (basis of the library), how much do reserves work compared with joint moments?",
+   "risultato": "Hip (flexion), knee and ankle reserves ≤ 0,05% of the net moment in all 16: in the pedalling plane muscles alone explain movement and forces. Exception: hip rotation (reserve 2–8 N·m, optimal force 10: out of plane). The 144 simulations at various cadences instead rely heavily on reserves below 100 rpm (A8b): not the same quality. Clancy's choices that make muscles more capable than real and must be declared: force-length curve widened ×1,5, longer soleus fibres, same maximal force for all (not scaled), toes and subtalar locked; they matter little at moderate load with measured movement and forces, a lot in the sprint (A6).",
+   "confuta": "Reserves above a few % of the joint moment in one or more cyclists.",
+   "numeri": [
+    "hip/knee/ankle reserves (16 cyclists)",
+    "hip rotation reserve"
+   ]
   },
   "A3": {
    "titolo": "Can differences between cyclists be predicted from measurements?",

@@ -67,7 +67,7 @@
    "pagina": true,
    "data": "2026-11-30",
    "domanda": "La potenza dei 40 muscoli copiata da Moco torna con la potenza misurata ai pedali?",
-   "risultato": "Sì: la media della somma dei muscoli corrisponde al pedale entro 2 W in 10 ciclisti su 16 (scarti massimi P03 −6, P12 +6 W).",
+   "risultato": "Sì: la media della somma dei muscoli corrisponde al pedale entro 2 W in 10 ciclisti su 16 (scarti massimi P03 −6, P12 +6 W). Attenzione: è in parte per costruzione (MocoInverse deve riprodurre le forze ai pedali), quindi è un controllo di coerenza, non una validazione indipendente; la validazione indipendente è il confronto con l'EMG che Clancy ha fatto nel suo articolo (EMG non presente negli archivi pubblici).",
    "script": [
     "test/libreria_opensim.py"
    ],
@@ -80,6 +80,37 @@
    ],
    "perche": "Tutto il modello A parte da qui: se la copia non torna con i pedali, nient'altro regge.",
    "confuta": "Somma dei muscoli diversa dalla potenza misurata al pedale oltre pochi W."
+  },
+  {
+   "id": "A2b",
+   "padre": "A2",
+   "titolo": "MocoInverse è stato aggiustato per 'funzionare'? (riserve)",
+   "stato": "verificata",
+   "data": "2026-12-05",
+   "scopi": [
+    "S7",
+    "S1"
+   ],
+   "perche": "Domanda di Jean: una simulazione che usa molto i motori di aiuto (riserve) o curve dei muscoli allargate 'funziona' sempre e non può fallire: sarebbe sovradattata. Bisogna sapere se la libreria che copiamo regge con i soli muscoli.",
+   "domanda": "Nelle 16 soluzioni J2 di Clancy (base della libreria) quanto lavorano le riserve rispetto ai momenti articolari?",
+   "risultato": "Riserve di anca (flessione), ginocchio e caviglia ≤ 0,05% del momento netto in tutti i 16: nel piano della pedalata i muscoli spiegano da soli movimento e forze. Fa eccezione la rotazione dell'anca (riserva 2–8 N·m, forza ottimale 10: fuori dal piano). Le 144 simulazioni a varie cadenze invece sotto 100 rpm usano molto le riserve (A8b): non hanno la stessa qualità. Scelte di Clancy che rendono i muscoli più capaci del vero e vanno dichiarate: curva forza-lunghezza allargata ×1,5, fibre del soleo allungate, forza massima uguale per tutti (non scalata), dita e sottoastragalica bloccate; contano poco a carico moderato con movimento e forze misurati, molto nello sprint (A6).",
+   "numeri": [
+    [
+     "riserve anca/ginocchio/caviglia (16 ciclisti)",
+     "mediana 0,02%, massimo 0,05% del momento netto"
+    ],
+    [
+     "riserva rotazione dell'anca",
+     "2–8 N·m"
+    ]
+   ],
+   "confuta": "Riserve oltre qualche % del momento articolare in uno o più ciclisti.",
+   "script": [
+    "test/riserve_j2.py"
+   ],
+   "dati": [
+    "test/riserve-j2.json"
+   ]
   },
   {
    "id": "A3",

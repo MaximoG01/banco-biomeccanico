@@ -57,9 +57,20 @@
   "A2": {
    "titolo": "Biblioteca OpenSim: 16 ciclistes, 40 músculs, cada 5°",
    "domanda": "La potència dels 40 músculs copiada de Moco coincideix amb la potència mesurada als pedals?",
-   "risultato": "Sí: la mitjana de la suma dels músculs coincideix amb el pedal dins de 2 W en 10 ciclistes de 16 (diferències més grans P03 −6, P12 +6 W).",
+   "risultato": "Sí: la mitjana de la suma dels músculs coincideix amb el pedal dins de 2 W en 10 ciclistes de 16 (diferències més grans P03 −6, P12 +6 W). Atenció: és en part per construcció (MocoInverse ha de reproduir les forces als pedals), així que és un control de coherència, no una validació independent; la validació independent és la comparació amb l’EMG que Clancy va fer al seu article (EMG no present als arxius públics).",
    "perche": "Tot el model A parteix d’aquí: si la còpia no quadra amb els pedals, res més s’aguanta.",
    "confuta": "Suma dels músculs diferent de la potència mesurada al pedal en més d’uns quants W."
+  },
+  "A2b": {
+   "titolo": "Es va ajustar MocoInverse perquè 'funcioni'? (reserves)",
+   "perche": "Pregunta de Jean: una simulació que fa servir molt els motors d’ajuda (reserves) o corbes musculars eixamplades 'funciona' sempre i no pot fallar: estaria sobreajustada. Cal saber si la biblioteca que copiem s’aguanta només amb els músculs.",
+   "domanda": "A les 16 solucions J2 de Clancy (base de la biblioteca), quant treballen les reserves respecte als moments articulars?",
+   "risultato": "Reserves de maluc (flexió), genoll i turmell ≤ 0,05% del moment net en els 16: al pla de la pedalada els músculs sols expliquen moviment i forces. Excepció: rotació del maluc (reserva 2–8 N·m, força òptima 10: fora del pla). Les 144 simulacions a diverses cadències en canvi fan servir molt les reserves per sota de 100 rpm (A8b): no tenen la mateixa qualitat. Eleccions de Clancy que fan els músculs més capaços que en la realitat i s’han de declarar: corba força-longitud eixamplada ×1,5, fibres del soli allargades, mateixa força màxima per a tots (no escalada), dits i subastragalina bloquejats; compten poc a càrrega moderada amb moviment i forces mesurats, molt a l’esprint (A6).",
+   "confuta": "Reserves per sobre d’algun % del moment articular en un o més ciclistes.",
+   "numeri": [
+    "reserves maluc/genoll/turmell (16 ciclistes)",
+    "reserva de rotació del maluc"
+   ]
   },
   "A3": {
    "titolo": "Les diferències entre ciclistes es prediuen a partir de les mesures?",

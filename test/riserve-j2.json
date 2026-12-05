@@ -1,0 +1,450 @@
+{
+ "P01": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 6.2,
+   "quota_pct": 0.04
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 6.31,
+   "riserva_max_Nm": 11.63
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 5.0,
+   "quota_pct": 0.03
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 4.6,
+   "quota_pct": 0.01
+  }
+ },
+ "P02": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 11.9,
+   "quota_pct": 0.03
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.01,
+   "riserva_max_Nm": 0.02
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 5.05,
+   "riserva_max_Nm": 10.26
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 12.0,
+   "quota_pct": 0.02
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 6.2,
+   "quota_pct": 0.01
+  }
+ },
+ "P03": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 7.0,
+   "quota_pct": 0.02
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 2.1,
+   "riserva_max_Nm": 6.48
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 7.3,
+   "quota_pct": 0.02
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 3.8,
+   "quota_pct": 0.01
+  }
+ },
+ "P04": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 10.3,
+   "quota_pct": 0.03
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.02
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 4.06,
+   "riserva_max_Nm": 7.79
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 7.8,
+   "quota_pct": 0.02
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 5.4,
+   "quota_pct": 0.01
+  }
+ },
+ "P05": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 10.5,
+   "quota_pct": 0.04
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 7.98,
+   "riserva_max_Nm": 18.57
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 9.8,
+   "quota_pct": 0.02
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 9.2,
+   "quota_pct": 0.0
+  }
+ },
+ "P06": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 15.8,
+   "quota_pct": 0.01
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 5.56,
+   "riserva_max_Nm": 11.26
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 12.9,
+   "quota_pct": 0.01
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 6.8,
+   "quota_pct": 0.0
+  }
+ },
+ "P07": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 14.6,
+   "quota_pct": 0.03
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 5.63,
+   "riserva_max_Nm": 9.56
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 12.2,
+   "quota_pct": 0.02
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 11.6,
+   "quota_pct": 0.0
+  }
+ },
+ "P08": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 10.9,
+   "quota_pct": 0.01
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 3.76,
+   "riserva_max_Nm": 7.37
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 10.8,
+   "quota_pct": 0.02
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 7.3,
+   "quota_pct": 0.0
+  }
+ },
+ "P09": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 8.5,
+   "quota_pct": 0.03
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 3.97,
+   "riserva_max_Nm": 7.96
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 12.0,
+   "quota_pct": 0.02
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 7.1,
+   "quota_pct": 0.0
+  }
+ },
+ "P10": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 9.4,
+   "quota_pct": 0.03
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 6.23,
+   "riserva_max_Nm": 10.4
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 11.7,
+   "quota_pct": 0.01
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 5.1,
+   "quota_pct": 0.01
+  }
+ },
+ "P11": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 9.9,
+   "quota_pct": 0.02
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 3.98,
+   "riserva_max_Nm": 8.72
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 6.6,
+   "quota_pct": 0.02
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 4.4,
+   "quota_pct": 0.0
+  }
+ },
+ "P12": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 8.1,
+   "quota_pct": 0.02
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 5.82,
+   "riserva_max_Nm": 9.0
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 13.4,
+   "quota_pct": 0.02
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 7.3,
+   "quota_pct": 0.0
+  }
+ },
+ "P13": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 20.5,
+   "quota_pct": 0.0
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 5.29,
+   "riserva_max_Nm": 9.43
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 21.2,
+   "quota_pct": 0.01
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 13.9,
+   "quota_pct": 0.0
+  }
+ },
+ "P14": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 8.2,
+   "quota_pct": 0.02
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 5.1,
+   "riserva_max_Nm": 10.07
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 3.6,
+   "quota_pct": 0.05
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 5.4,
+   "quota_pct": 0.0
+  }
+ },
+ "P15": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 10.1,
+   "quota_pct": 0.03
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.02
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 5.28,
+   "riserva_max_Nm": 9.25
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 8.4,
+   "quota_pct": 0.02
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.0,
+   "momento_netto_medio_Nm": 6.3,
+   "quota_pct": 0.0
+  }
+ },
+ "P16": {
+  "hip_flexion_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 13.9,
+   "quota_pct": 0.02
+  },
+  "hip_adduction_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01
+  },
+  "hip_rotation_r": {
+   "riserva_media_Nm": 6.52,
+   "riserva_max_Nm": 10.85
+  },
+  "knee_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 14.2,
+   "quota_pct": 0.01
+  },
+  "ankle_angle_r": {
+   "riserva_media_Nm": 0.0,
+   "riserva_max_Nm": 0.01,
+   "momento_netto_medio_Nm": 7.2,
+   "quota_pct": 0.01
+  }
+ }
+}
