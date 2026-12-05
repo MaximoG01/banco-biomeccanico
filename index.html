@@ -264,6 +264,10 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <h2>La pedalata alla soglia, giro per giro</h2>
 <p class="lede" style="margin-bottom:16px">Coppia sulla pedivella alla soglia (forma misurata sui pedali dei 16 ciclisti di Clancy 2023, scalata sulla tua potenza), e come cambiano soglia e sprint con la cadenza.</p>
 <div class="charts"><div class="fig" id="ctq"><svg></svg></div><div class="fig" id="cftp"><svg></svg></div><div class="fig" id="ccad"><svg></svg></div></div>
+<h2 style="margin-top:32px">Dal consumo di ossigeno alla soglia</h2>
+<p class="note">Quanto ossigeno costa ogni watt, misurato in 275 test incrementali in bici (dataset pubblico Zenodo 10841412): VO₂ = consumo fisso + 10,8 mL/min per watt. La soglia è la potenza a cui il VO₂ arriva alla frazione sostenibile del tuo VO₂max. Fascia chiara: 5–95% dei ciclisti dei test.</p>
+<div class="fig" id="cvo2" style="margin-top:8px"><svg role="img" aria-label="Consumo di ossigeno contro potenza, con VO₂max, frazione sostenibile e soglia"></svg></div>
+<ul class="note" id="vo2x"></ul>
 <h2 style="margin-top:32px">Curva di potenza: da 1 secondo a un’ora</h2>
 <p class="note">Dal modello: potenza massima da seduto (muscoli; in piedi si fa il 3–7% in più, e i record su strada di solito sono in piedi) e soglia a 60 minuti (fisiologia); in mezzo la capacità anaerobica W′, stimata dalla popolazione. In grigio 372 ciclisti di GoldenCheetah OpenData (uomini, record personali: fascia 10–90° e 25–75° percentile).</p>
 <div class="pdwrap"><div class="fig" id="cpd"><svg role="img" aria-label="Curva di potenza del modello confrontata con i ciclisti di GoldenCheetah"></svg></div>
@@ -333,7 +337,7 @@ const MODEL = (() => {
   // anticipo del comando di accensione/spegnimento rispetto all'inizio/fine dell'accorciamento (s): SON/SOFF nello sprint
   // (massima potenza), LON/LOFF alla soglia (massima efficienza: spegnere presto evita che il muscolo frenato si allunghi attivo)
   const K = { E0: 0.04, TACT: 0.010, TDEA: 0.040, SON: 0.020, SOFF: 0.060, LON: 0.0, LOFF: 0.150,
-    EB: 0.26, F0: 0.78, FII: 1, TAU: 0.3, TW: 0.2,
+    EB: 0.26, F0: 0.78, FII: 1, GEZ: 1, TAU: 0.3, TW: 0.2,
     OPT: 1, LOPT: 0.045, INERZIA: 1, SOLE: 27, SPH: 18, W: null, FASI: 0, FA: null, FVEC: 0, FVG: 1, EVW: 1.0, VS: 5, VF: 15, SOLC: 1.3, STM: 1 }; // INERZIA = inerzia delle gambe; SOLE/SPH = media e fase della suola; W = pesi di sforzo per gruppo // OPT = controllo a sforzo minimo alla soglia; LOPT = anticipo del comando sull'attivazione desiderata (s) // EB = efficienza muscolare di base; F0 = frazione sostenibile minima; FII = lattato da fibre veloci (tarate sui profili)
 
   let HO = 0.033;  // centro dell'anca sopra l'appoggio sulla sella (× altezza)
@@ -646,16 +650,23 @@ const MODEL = (() => {
     const m6 = Math.min(1, Math.max(0, (p.mito - 3.5) / 6)), s6 = Math.min(1, Math.max(-1, (p.slow - 50) / 30));
     const f0 = Math.min(0.94, Math.max(0.65, K.F0 + 0.19 * m6 + 0.03 * s6));
     const fth = S => f0 * (1 - K.FII * S.wII);
-    const fz = S => S.Pavg - O2W * S.GE * fth(S);
+    // Modello B (K.GEZ = 1, dal 5/12/2026): consumo di O2 misurato su 275 test incrementali (Zenodo TCD, test/zenodo_b2.py):
+    // VO2 (mL/min) = a + b·P, a = 297 + 5,91·massa (consumo fisso), b = 10,82 mL/min per W (= ACSM 10,8). Riproduce l'efficienza misurata
+    // a ogni fascia di potenza (17% a 100–150 W, 21–22% a 250–400 W). Soglia: VO2 alla soglia = frazione · VO2max → P = (frazione·VO2 − a)/b.
+    // L'efficienza del vecchio modello muscolare (S.GE, quasi piatta con la potenza) resta solo con K.GEZ = 0.
+    const AZ = 297 + 5.91 * p.mass, BZ = 10.82, geZ = P => P > 0 ? P / ((AZ + BZ * P) / 60 * 20.9) : 0;
+    const fz = K.GEZ ? S => S.Pavg - (fth(S) * VO2 * 1000 - AZ) / BZ : S => S.Pavg - O2W * S.GE * fth(S);
     let lo = 0.04, hi = 1, al = 0.3, S = sim(al);
     for (let it = 0; it < 10 && Math.abs(fz(S)) > 1; it++) { if (fz(S) > 0) hi = al; else lo = al; al = (lo + hi) / 2; S = sim(al); }
-    const GE = S.GE, Paer = O2W * GE;                          // W al VO2max
-    const fthr = fth(S), Pthr = Paer * fthr;                   // soglia = frazione sostenibile della potenza al VO2max
+    const fthr = fth(S);                                        // frazione del VO2max alla soglia (come "%VO2max alla soglia" dei test)
+    const Pthr = K.GEZ ? Math.max(0, (fthr * VO2 * 1000 - AZ) / BZ) : O2W * S.GE * fthr;
+    const Paer = K.GEZ ? Math.max(0, (VO2 * 1000 - AZ) / BZ) : O2W * S.GE;   // W al VO2max (retta prolungata)
+    const GE = K.GEZ ? geZ(Pthr) : S.GE;                        // efficienza lorda alla soglia
     // misure di bike fit
     const P3 = P[N / 4];
     const fit = { kneeBDC: rom[1][0], kneeTDC: rom[1][1], hipMin: 180 - rom[0][1], ankle: rom[2][1] - rom[2][0],
       kops: (P3.knee[0] + 0.028 * sH - P3.ped[0]) * 100, saddleH: p.sh != null ? p.sh / 10 : G.S * 100, setback: p.setback != null ? p.setback / 10 : -G.sad[0] * 100, crankPct: p.crank / (G.L * 10), stack: G.st * 1000, cleat: G.cl * 1000 };
-    return { ...S, bike, trunk: p.trunk, G, P, ms, over, rom, vmax, csaT, volT, volAct, volMito, GE, VO2, VO2mus, VO2cen, lim, Paer, Pthr, fthr, al, fit };
+    return { ...S, GEmus: S.GE, bike, trunk: p.trunk, G, P, ms, over, rom, vmax, csaT, volT, volAct, volMito, GE, VO2, VO2mus, VO2cen, lim, Paer, Pthr, fthr, al, fit, AZ, BZ };
   }
 
   // potenza massimale (sprint) a ogni cadenza
@@ -850,7 +861,7 @@ function compute() {
   { const tr = $('#s-trunk'); if (tr) { tr.disabled = !!p.geo; if (R.bike) { tr.value = Math.round(R.trunk); $('#o-trunk').textContent = 'dalla bici'; } } const bo = $('#bikeout');
     if (bo) bo.textContent = R.bike ? `Busto ${nf(R.trunk, 0)}° · dislivello sella–manubrio ${nf(R.bike.drop, 1)} cm · sella–manubrio ${nf(R.bike.reach, 1)} cm${R.bike.fit === 'lontano' ? ' · manubrio troppo lontano: telaio grande o attacco lungo' : R.bike.fit === 'vicino' ? ' · manubrio troppo vicino: telaio piccolo o attacco corto' : ''}` : 'Busto impostato a mano (cursore “Inclinazione busto”).'; }
   ftpCurve(); renderFit();
-  drawTq(); drawFtp(); drawCad(); drawPd(); drawAct(); drawPow(); drawBike();
+  drawTq(); drawFtp(); drawCad(); drawPd(); drawAct(); drawPow(); drawVO2(); drawBike();
   if (onCompute) onCompute();
 }
 
@@ -1104,6 +1115,39 @@ function drawFtp() {
   } else o += `<text x="${(m.l + W - m.r) / 2}" y="${(m.t + H - m.b) / 2}" text-anchor="middle" font-size="13" fill="var(--mut)">Calcolo della curva…</text>`;
   o += `<circle cx="${xs(cur[0])}" cy="${ys(cur[1])}" r="7" fill="var(--acc)"><title>${p.cad} rpm: ${nf(cur[1], 2)} W/kg</title></circle><text x="${xs(cur[0])}" y="${ys(cur[1]) + 22}" text-anchor="middle" font-size="12" fill="var(--ink)">${nf(cur[1], 2)}</text>`;
   s.innerHTML = o;
+}
+// ---- modello B: consumo di O2 e soglia (Zenodo TCD, test/zenodo_b.py e test/zenodo_b2.py) ----
+// retta VO2 = a + b·P (a: scarto dalla mediana 5° −421, 95° +335 mL/min); frazione del VO2max alla soglia del lattato (Tlac) e a 4 mmol/L
+const ZB = {da: [-421, 335], q: [0.05, 0.25, 0.5, 0.75, 0.95], fr: [0.739, 0.783, 0.818, 0.848, 0.898], f4: [0.796, 0.854, 0.881, 0.914, 0.943], ge: [0.1833, 0.2119, 0.2348]};
+const zPct = (v, a) => { if (v <= a[0]) return 5; if (v >= a[4]) return 95; for (let i = 1; i < 5; i++) if (v <= a[i]) return Math.round(100 * (ZB.q[i - 1] + (v - a[i - 1]) / (a[i] - a[i - 1]) * (ZB.q[i] - ZB.q[i - 1]))); };
+function drawVO2() {
+  const s = $('#cvo2 svg'); if (!s || !R || !R.AZ) return; const W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const V = R.VO2, a = R.AZ, b = R.BZ, ftp = p.ftpIn > 0 ? p.ftpIn : 0, vo = P => (a + b * P) / 1000;
+  const xm = Math.ceil(Math.max(R.Paer, ftp, R.Pthr) * 1.12 / 50) * 50, ymx = Math.ceil(V * 1.12 * 2) / 2, m = {l: 50, r: 14, t: 30, b: 34};
+  const xs = P => m.l + P / xm * (W - m.l - m.r), ys = v => H - m.b - v / ymx * (H - m.t - m.b);
+  const xt = []; const sx = xm > 600 ? 200 : 100; for (let x = 0; x <= xm; x += sx) xt.push(x);
+  const yt = []; const sy = ymx > 4 ? 1 : 0.5; for (let y = 0; y <= ymx + 1e-9; y += sy) yt.push(+y.toFixed(1));
+  let o = axes(W, H, m, xs, ys, 'potenza (W)', 'VO₂ (L/min)', W < 520 ? xt.filter((_, i) => i % 2 === 0) : xt, yt);
+  const f5 = ZB.fr[0] * V, f95 = ZB.fr[4] * V;
+  o += `<rect x="${m.l}" y="${ys(f95)}" width="${W - m.l - m.r}" height="${ys(f5) - ys(f95)}" fill="var(--acc)" opacity=".10"><title>soglia del lattato nei test: 74–90% del VO₂max</title></rect>`;
+  o += `<polygon points="${[[0, a + ZB.da[0]], [xm, a + ZB.da[0] + b * xm], [xm, a + ZB.da[1] + b * xm], [0, a + ZB.da[1]]].map(([P, v]) => `${xs(P).toFixed(1)},${ys(Math.min(ymx, v / 1000)).toFixed(1)}`).join(' ')}" fill="var(--ink)" opacity=".08"/>`;
+  o += `<line x1="${xs(0)}" y1="${ys(vo(0))}" x2="${xs(xm)}" y2="${ys(Math.min(ymx, vo(xm)))}" stroke="var(--ink)" stroke-width="2.5"/>`;
+  o += `<line x1="${m.l}" x2="${W - m.r}" y1="${ys(V)}" y2="${ys(V)}" stroke="var(--ink)" stroke-dasharray="6 4"/><text x="${m.l + 6}" y="${ys(V) - 6}" font-size="12" fill="var(--ink)">VO₂max ${nf(V, 2)} L/min</text>`;
+  o += `<text x="${W - m.r - 6}" y="${ys(f95) + 14}" text-anchor="end" font-size="12" fill="var(--mut)">soglia del lattato nei test</text>`;
+  const ty = R.fthr * V;
+  o += `<line x1="${xs(R.Pthr)}" x2="${xs(R.Pthr)}" y1="${ys(ty)}" y2="${H - m.b}" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  o += `<circle cx="${xs(R.Pthr)}" cy="${ys(ty)}" r="7" fill="var(--acc)"><title>${Math.round(R.Pthr)} W · ${Math.round(R.fthr * 100)}% del VO₂max</title></circle><text x="${xs(R.Pthr) - 10}" y="${ys(ty) - 10}" text-anchor="end" font-size="12" fill="var(--ink)">soglia ${Math.round(R.Pthr)} W</text>`;
+  if (R.Paer > 0) o += `<circle cx="${xs(R.Paer)}" cy="${ys(V)}" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"><title>${Math.round(R.Paer)} W al VO₂max</title></circle>`;
+  s.innerHTML = o;
+  // testo: soglia attesa dalla popolazione, frazione e suo percentile, efficienza, assetto
+  const thr = f => Math.max(0, (f * V * 1000 - a) / b), li = [];
+  li.push(`<li>Con il tuo VO₂max e la tua massa, la soglia dei ciclisti dei test andrebbe da ${Math.round(thr(ZB.fr[0]))} a ${Math.round(thr(ZB.fr[4]))} W (mediana ${Math.round(thr(ZB.fr[2]))} W): conta quanta parte del VO₂max riesci a sostenere.</li>`);
+  const fr = ftp ? (a + b * ftp) / (V * 1000) : R.fthr;
+  li.push(ftp ? `<li>La tua FTP di ${ftp} W corrisponde al ${Math.round(fr * 100)}% del VO₂max: percentile ${zPct(fr, ZB.fr)} rispetto alla soglia del lattato dei test, ${zPct(fr, ZB.f4)} rispetto ai 4 mmol/L.</li>`
+             : `<li>Frazione del VO₂max alla soglia del modello: ${Math.round(fr * 100)}% (percentile ${zPct(fr, ZB.fr)} rispetto alla soglia del lattato dei test).</li>`);
+  li.push(`<li>Efficienza lorda alla soglia: ${nf(R.GE * 100, 1)}% (nei test 18,3–23,5% alla soglia). Sale con la potenza perché il consumo fisso pesa di meno.</li>`);
+  li.push(`<li>Assetto: nessun dato misurato lega l’assetto al consumo di ossigeno, e in Moco il lavoro dei muscoli per watt non cambia con la sella (16 ciclisti, esperimento +20 mm). Perciò qui la bici non cambia il consumo; la soglia cambia solo un poco, per le fibre veloci reclutate.</li>`);
+  $('#vo2x').innerHTML = li.join('');
 }
 function drawCad() {
   const s = $('#ccad svg'), W = s.clientWidth, H = s.clientHeight; if (!W) return;
@@ -1478,8 +1522,8 @@ async function calibrate() {
         for (const s of SL) for (let m = 3; m <= 10; m += 0.5) { say(`Soglia: provo mitocondri ${n1(m)}%…`); await pause(); const f = MODEL.run({...q, slow: s, mito: m}).Pthr; if (Math.abs(f / ftp - 1) <= 0.05) { ok.push(m); if (s === q.slow) okMid.push(m); } }
         ok.sort((a, b) => a - b);
         if (ok.length) { q.mito = okMid.length ? Math.min(...okMid) : ok[0];
-          const Rq = MODEL.run(q), fr = ftp / Rq.Paer;
-          li.push(`<li><b>Frazione sostenibile del VO₂max: ${Math.round(fr * 100)}%</b> <span>(la tua soglia divisa per la potenza al VO₂max, con l'efficienza lorda del modello di ${Math.round(Rq.GE * 100)}%; tipico 65–80% negli amatori, 80–90% nei professionisti).</span> <span>È il dato che i tuoi watt determinano davvero: dentro ci sono mitocondri, capillari, smaltimento del lattato (cuore, fegato, fibre lente) e tipo di fibre, che con i soli watt non si separano.</span></li>`);
+          const Rq = MODEL.run(q), fr = Rq.AZ ? (Rq.AZ + Rq.BZ * ftp) / (Rq.VO2 * 1000) : ftp / Rq.Paer;
+          li.push(`<li><b>Frazione sostenibile del VO₂max: ${Math.round(fr * 100)}%</b> <span>(il consumo di O₂ alla tua soglia diviso il VO₂max, con il costo dei watt misurato in 275 test; nei test, alla soglia del lattato, 74–90%).</span> <span>È il dato che i tuoi watt determinano davvero: dentro ci sono mitocondri, capillari, smaltimento del lattato (cuore, fegato, fibre lente) e tipo di fibre, che con i soli watt non si separano.</span></li>`);
           li.push(`<li><b>Capacità aerobica del muscolo: ${n1(ok[0])}–${n1(ok[ok.length - 1])}%</b> con il tuo VO₂max di ${n1(vm)}: la soglia del modello è entro ±5% della tua. Si applica il valore più basso compatibile (${n1(q.mito)}%).${SL.length > 1 ? ` <span>L'intervallo vale per tutte le fibre lente compatibili con lo sprint (${slowR[0]}–${slowR[1]}%): i mitocondri si ricavano soprattutto da FTP, VO₂max, massa e coscia.</span>` : ''}</li>`); }
         else { const fa = MODEL.run({...q, mito: 3}).Pthr, fb = MODEL.run({...q, mito: 10}).Pthr;
           li.push(`<li><b>Capacità aerobica del muscolo: nessun valore compatibile.</b> Con VO₂max ${n1(vm)} il modello dà ${Math.round(fa)}–${Math.round(fb)} W di soglia, la tua è ${ftp} W. Controlla massa e VO₂max (le stime dei dispositivi hanno spesso errori del 10–15%).</li>`); }
@@ -1518,8 +1562,8 @@ $('#capply').addEventListener('click', () => { if (!CALQ) return; Object.assign(
 $('#fitA').addEventListener('click', () => { PA = {...p}; RA = R; SPA = SP; CURTA = CURT; $('#fitn').textContent = 'A fissato: ora cambia l\'assetto (B è quello attuale).'; redrawAB(); });
 $('#fitBack').addEventListener('click', () => { if (!PA) return; p = {...PA}; syncInputs(); compute(); });
 $('#fitOff').addEventListener('click', () => { RA = PA = SPA = CURTA = null; redrawAB(); });
-const ro = new ResizeObserver(() => { if (R) { drawTq(); drawFtp(); drawCad(); drawPd(); drawAct(); drawPow(); drawBike(); } });
-['#bsvg', '#ctq svg', '#cftp svg', '#ccad svg', '#cact svg', '#cpow svg'].forEach(q => ro.observe($(q)));
+const ro = new ResizeObserver(() => { if (R) { drawTq(); drawFtp(); drawCad(); drawPd(); drawAct(); drawPow(); drawVO2(); drawBike(); } });
+['#bsvg', '#ctq svg', '#cftp svg', '#ccad svg', '#cact svg', '#cpow svg', '#cvo2 svg'].forEach(q => ro.observe($(q)));
 syncInputs(); compute(); requestAnimationFrame(frame);
 const setView = v => { VIEW = v; document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); try { localStorage.setItem('bio-vista', v); } catch (e) {} drawBike(); };
 $('#views').addEventListener('click', e => { if (e.target.dataset.v) setView(e.target.dataset.v); });

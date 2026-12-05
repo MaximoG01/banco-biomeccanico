@@ -25,6 +25,7 @@ REFS = [  # (id, testo) — una sola lista per tutte le lingue
     ("gardner", "Gardner AS et al. Maximal torque- and power-pedaling rate relationships for elite sprint cyclists in laboratory and field tests. <i>Eur J Appl Physiol</i> 101 (2007) 287–292."),
     ("puchowicz", "Puchowicz MJ, Baker J, Clarke DC. Development and field validation of an omni-domain power-duration model. <i>J Sports Sci</i> 38 (2020) 801–813."),
     ("gc", "GoldenCheetah OpenData Project, <a href=\"https://osf.io/6hfpz\">osf.io/6hfpz</a> (dati anonimi di atleti)."),
+    ("zenodo", "Test incrementali in bici con VO₂, lattato e frequenza cardiaca (836 test, 275 usati qui). Dataset pubblico, Zenodo, record 10841412."),
     ("acsm", "American College of Sports Medicine. <i>ACSM's Guidelines for Exercise Testing and Prescription</i>, 11ª ed. Wolters Kluwer (2021)."),
     ("coggan", "Allen H, Coggan AR, McGregor S. <i>Training and Racing with a Power Meter</i>, 3ª ed. VeloPress (2019)."),
     ("dowhy", "Sharma A, Kiciman E. DoWhy: an end-to-end library for causal inference. arXiv:2011.04216 (2020)."),
@@ -61,7 +62,7 @@ s3t="3 · Fisiologia",
 s3=f"""<div class="eq">soglia (W) = VO₂max · massa · 20,9 J/mL · efficienza lorda · frazione sostenibile</div>
 <div class="scroll"><table><thead><tr><th>Parte</th><th>Come si calcola</th><th>Valori tipici</th></tr></thead><tbody>
 <tr><td>VO₂max</td><td class="t">tuo dato, oppure ricavato dalla tua FTP o dai migliori 5 minuti; i muscoli possono usare circa il doppio dell'ossigeno{r('andersen')}, quindi il limite è il cuore</td><td>45–85 mL/kg/min</td></tr>
-<tr><td>Efficienza lorda</td><td class="t">dal modello muscolare a 8 gruppi (curve di Hill{r('hill')}, fibre lente per muscolo{r('johnson')}), tarato sui profili</td><td>19–23%{r('coyle92')}</td></tr>
+<tr><td>Efficienza lorda</td><td class="t">dal consumo di O₂ misurato in 275 test incrementali{r('zenodo')}: VO₂ = consumo fisso (297 + 5,91 · massa mL/min) + 10,8 mL/min per watt{r('acsm')}; riproduce l'efficienza misurata a ogni potenza (17% a 100–150 W, 21–22% a 250–400 W). Nessun dato lega l'assetto a questo costo, e in Moco il lavoro dei muscoli per watt non cambia con la sella: la bici quindi non cambia l'efficienza</td><td>18–24% alla soglia{r('zenodo', 'coyle92')}</td></tr>
 <tr><td>Frazione sostenibile</td><td class="t">cresce con la capacità aerobica del muscolo e le fibre lente; cala se la forza per pedalata recluta le fibre veloci{r('coyle88', 'holloszy')}</td><td>78–94%</td></tr></tbody></table></div>
 <p>Cinque costanti sono tarate su 13 obiettivi di letteratura{r('lucia')}: la soglia di 5 profili pubblicati (dall'amatore al WorldTour) cade nel range atteso in tutti e 5.</p>
 <h3>Calibrazione sui tuoi dati</h3>
@@ -113,7 +114,7 @@ s3t="3 · Physiology",
 s3=f"""<div class="eq">threshold (W) = VO₂max · mass · 20,9 J/mL · gross efficiency · sustainable fraction</div>
 <div class="scroll"><table><thead><tr><th>Part</th><th>How it is computed</th><th>Typical values</th></tr></thead><tbody>
 <tr><td>VO₂max</td><td class="t">your value, or derived from your FTP or your best 5 minutes; the muscles can use about twice as much oxygen{r('andersen')}, so the limit is the heart</td><td>45–85 mL/kg/min</td></tr>
-<tr><td>Gross efficiency</td><td class="t">from the 8-group muscle model (Hill curves{r('hill')}, slow fibres per muscle{r('johnson')}), tuned on the profiles</td><td>19–23%{r('coyle92')}</td></tr>
+<tr><td>Gross efficiency</td><td class="t">from the oxygen uptake measured in 275 incremental tests{r('zenodo')}: VO₂ = fixed consumption (297 + 5.91 · mass mL/min) + 10.8 mL/min per watt{r('acsm')}; it reproduces the measured efficiency at every power (17% at 100–150 W, 21–22% at 250–400 W). No data link the bike setup to this cost, and in Moco the muscle work per watt does not change with the saddle: so the bike does not change efficiency</td><td>18–24% at threshold{r('zenodo', 'coyle92')}</td></tr>
 <tr><td>Sustainable fraction</td><td class="t">grows with the aerobic capacity of the muscle and with slow fibres; falls if the force per stroke recruits fast fibres{r('coyle88', 'holloszy')}</td><td>78–94%</td></tr></tbody></table></div>
 <p>Five constants are tuned on 13 literature targets{r('lucia')}: the threshold of 5 published profiles (from amateur to WorldTour) falls in the expected range in all 5.</p>
 <h3>Calibration on your data</h3>
@@ -165,7 +166,7 @@ s3t="3 · Fisiología",
 s3=f"""<div class="eq">umbral (W) = VO₂máx · masa · 20,9 J/mL · eficiencia bruta · fracción sostenible</div>
 <div class="scroll"><table><thead><tr><th>Parte</th><th>Cómo se calcula</th><th>Valores típicos</th></tr></thead><tbody>
 <tr><td>VO₂máx</td><td class="t">tu dato, u obtenido de tu FTP o de tus mejores 5 minutos; los músculos pueden usar cerca del doble de oxígeno{r('andersen')}, así que el límite es el corazón</td><td>45–85 mL/kg/min</td></tr>
-<tr><td>Eficiencia bruta</td><td class="t">del modelo muscular de 8 grupos (curvas de Hill{r('hill')}, fibras lentas por músculo{r('johnson')}), ajustado con los perfiles</td><td>19–23%{r('coyle92')}</td></tr>
+<tr><td>Eficiencia bruta</td><td class="t">del consumo de O₂ medido en 275 pruebas incrementales{r('zenodo')}: VO₂ = consumo fijo (297 + 5,91 · masa mL/min) + 10,8 mL/min por vatio{r('acsm')}; reproduce la eficiencia medida a cada potencia (17% a 100–150 W, 21–22% a 250–400 W). Ningún dato relaciona la posición con este coste, y en Moco el trabajo de los músculos por vatio no cambia con el sillín: la bici no cambia la eficiencia</td><td>18–24% en el umbral{r('zenodo', 'coyle92')}</td></tr>
 <tr><td>Fracción sostenible</td><td class="t">crece con la capacidad aeróbica del músculo y las fibras lentas; baja si la fuerza por pedalada recluta fibras rápidas{r('coyle88', 'holloszy')}</td><td>78–94%</td></tr></tbody></table></div>
 <p>Cinco constantes están ajustadas con 13 objetivos de la literatura{r('lucia')}: el umbral de 5 perfiles publicados (del aficionado al WorldTour) cae en el rango esperado en los 5.</p>
 <h3>Calibración con tus datos</h3>
@@ -217,7 +218,7 @@ s3t="3 · Fisiologia",
 s3=f"""<div class="eq">llindar (W) = VO₂màx · massa · 20,9 J/mL · eficiència bruta · fracció sostenible</div>
 <div class="scroll"><table><thead><tr><th>Part</th><th>Com es calcula</th><th>Valors típics</th></tr></thead><tbody>
 <tr><td>VO₂màx</td><td class="t">la teva dada, o obtinguda de la teva FTP o dels teus millors 5 minuts; els músculs poden fer servir prop del doble d’oxigen{r('andersen')}, així que el límit és el cor</td><td>45–85 mL/kg/min</td></tr>
-<tr><td>Eficiència bruta</td><td class="t">del model muscular de 8 grups (corbes de Hill{r('hill')}, fibres lentes per múscul{r('johnson')}), ajustat amb els perfils</td><td>19–23%{r('coyle92')}</td></tr>
+<tr><td>Eficiència bruta</td><td class="t">del consum d’O₂ mesurat en 275 proves incrementals{r('zenodo')}: VO₂ = consum fix (297 + 5,91 · massa mL/min) + 10,8 mL/min per watt{r('acsm')}; reprodueix l’eficiència mesurada a cada potència (17% a 100–150 W, 21–22% a 250–400 W). Cap dada relaciona la posició amb aquest cost, i a Moco el treball dels músculs per watt no canvia amb el selló: la bici no canvia l’eficiència</td><td>18–24% al llindar{r('zenodo', 'coyle92')}</td></tr>
 <tr><td>Fracció sostenible</td><td class="t">creix amb la capacitat aeròbica del múscul i les fibres lentes; baixa si la força per pedalada recluta fibres ràpides{r('coyle88', 'holloszy')}</td><td>78–94%</td></tr></tbody></table></div>
 <p>Cinc constants estan ajustades amb 13 objectius de la literatura{r('lucia')}: el llindar de 5 perfils publicats (de l’aficionat al WorldTour) cau dins del rang esperat en tots 5.</p>
 <h3>Calibratge amb les teves dades</h3>

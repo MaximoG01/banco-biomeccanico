@@ -1,0 +1,104 @@
+{
+ "n_test": 283,
+ "n_con_retta": 275,
+ "anomali_esclusi_qui": 5,
+ "a_mL_min": [
+  313.051,
+  598.969,
+  733.684,
+  851.597,
+  1068.246
+ ],
+ "b_mL_min_W": [
+  8.876,
+  10.028,
+  10.824,
+  11.556,
+  13.213
+ ],
+ "a_per_kg": [
+  4.76,
+  8.459,
+  9.89,
+  11.59,
+  15.317
+ ],
+ "a_contro_massa": {
+  "r": 0.249,
+  "a = c0 + c1·massa": [
+   297.29,
+   5.91
+  ]
+ },
+ "b_contro_vo2max_r": 0.266,
+ "a_contro_b_r": -0.588,
+ "GE_per_fascia": {
+  "(100, 150]": {
+   "misurata": 0.1742,
+   "retta_individuale": 0.1749,
+   "retta_mediana": 0.1695
+  },
+  "(150, 200]": {
+   "misurata": 0.1943,
+   "retta_individuale": 0.1933,
+   "retta_mediana": 0.1927
+  },
+  "(200, 250]": {
+   "misurata": 0.2067,
+   "retta_individuale": 0.2063,
+   "retta_mediana": 0.2068
+  },
+  "(250, 300]": {
+   "misurata": 0.2117,
+   "retta_individuale": 0.2123,
+   "retta_mediana": 0.2135
+  },
+  "(300, 400]": {
+   "misurata": 0.216,
+   "retta_individuale": 0.216,
+   "retta_mediana": 0.2189
+  }
+ },
+ "errore_GE_retta_individuale_pct": 0.8,
+ "errore_GE_retta_mediana_pct": 4.52,
+ "soglia_dalla_retta": {
+  "valori_del_ciclista_abs_err_pct": 1.7,
+  "solo_VO2max_e_massa_abs_err_pct": 7.1,
+  "solo_VO2max_e_massa_P10_P90_pct": [
+   -12.7,
+   16.2
+  ],
+  "r": 0.827
+ },
+ "lattato": {
+  "pct_VO2max_a_2_mmol": [
+   0.665,
+   0.722,
+   0.765,
+   0.811,
+   0.848
+  ],
+  "pct_VO2max_a_4_mmol": [
+   0.796,
+   0.854,
+   0.881,
+   0.914,
+   0.943
+  ],
+  "n2": 272,
+  "n4": 269,
+  "Tlac_contro_2mmol_r": 0.502,
+  "Tlac_contro_4mmol_r": 0.534,
+  "lattato_a_Tlac": [
+   1.6,
+   2.1,
+   2.5,
+   3.0,
+   4.0
+  ]
+ },
+ "sesso": {
+  "M": 230,
+  "F": 53
+ }
+}

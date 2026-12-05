@@ -45,7 +45,9 @@ with sync_playwright() as pw:
         s0 = spr(); setv("thigh", 66); s1 = spr(); setv("thigh", 55); ok("coscia più grande → più sprint", s1 > s0, f"{s0} → {s1}")
         setv("age", 65); s2 = spr(); setv("age", 35); ok("età 65 → meno sprint", s2 < s0, f"{s0} → {s2}")
         f0 = ftpw(); setv("vo2", 35); f1 = ftpw(); ok("VO₂max basso → soglia più bassa", f1 < f0, f"{f0} → {f1}")
-        setv("vo2", 40); a = ftpw(); setv("vo2", 80); c = ftpw(); setv("vo2", 50); ok("VO₂max ×2 → soglia ×1,7–2,0", 1.7 < c / a < 2.0, f"×{c / a:.2f}")
+        setv("vo2", 40); a = ftpw(); setv("vo2", 80); c = ftpw(); setv("vo2", 50); ok("VO₂max ×2 → soglia ×2,0–2,5 (modello B: VO₂ = consumo fisso + 10,8·W, quindi un po' più del doppio)", 2.0 < c / a < 2.5, f"×{c / a:.2f}")
+        pg.wait_for_timeout(300); nli = pg.locator("#vo2x li").count(); ncir = pg.locator("#cvo2 svg circle").count()
+        ok("modello B: grafico consumo di O₂ → soglia (soglia e VO₂max segnati) e 4 righe di spiegazione", nli == 4 and ncir >= 2, f"{nli} righe, {ncir} punti")
         g0 = pg.evaluate("Math.max(...OSA.glut)"); h0 = pg.evaluate("Math.max(...OSA.vast)")
         k0 = num(pg.inner_text("#kbdc")); setv("sh", 772)
         g1 = pg.evaluate("Math.max(...OSA.glut)"); h1 = pg.evaluate("Math.max(...OSA.vast)")
@@ -118,7 +120,9 @@ with sync_playwright() as pw:
         clearcal(); setv("ftpIn", 273); waitcal()
         ok("FTP nota 273 W → soglia 273 W e VO₂max ricavato (campo bloccato)", abs(ftpw() - 273) <= 3 and pg.is_disabled("#s-vo2") and "stimato" in pg.inner_text("#o-vo2"), f"{ftpw()} W, VO₂max {pg.input_value('#s-vo2')}")
         setv("sh", 772); f2 = ftpw(); setv("sh", 742)
-        ok("con la FTP nota la bici sposta ancora la soglia (VO₂max fisso)", abs(f2 - 273) > 1, f"sella +30 mm → {f2} W")
+        # dal 5/12/2026 (modello B, Zenodo): il consumo di O2 per watt non dipende dall'assetto (nessun dato lo lega; Moco: lavoro dei muscoli per watt
+        # invariato), la soglia si sposta solo per le fibre veloci reclutate: con la FTP nota la sella +30 mm la cambia di meno del 2%
+        ok("con la FTP nota la sella +30 mm sposta la soglia meno del 2% (modello B)", abs(f2 - 273) <= 0.02 * 273, f"sella +30 mm → {f2} W")
         setv("ftpIn", 0); pg.wait_for_timeout(300); ok("FTP 0 → VO₂max di nuovo modificabile", not pg.is_disabled("#s-vo2"))
         # file: FIT sintetico e activities.csv di Strava
         tmp = tempfile.mkdtemp(); fit = os.path.join(tmp, "prova.fit"); make_fit(fit)
