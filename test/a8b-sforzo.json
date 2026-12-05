@@ -1,0 +1,48 @@
+{
+ "n": 126,
+ "potenza_per_gamba_W": [
+  -57.0,
+  70.2,
+  181.7
+ ],
+ "J2|tutti i carichi": {
+  "minimo_rpm": 122.0,
+  "IC95": [
+   99.5,
+   530.6
+  ],
+  "curvatura_positiva_pct": 93,
+  "R2": 0.634
+ },
+ "J2|carichi 30 e 50": {
+  "minimo_rpm": 118.7,
+  "IC95": [
+   103.3,
+   219.8
+  ],
+  "curvatura_positiva_pct": 100,
+  "R2": 0.739
+ },
+ "S1|tutti i carichi": {
+  "minimo_rpm": 129.8,
+  "IC95": [
+   89.7,
+   809.9
+  ],
+  "curvatura_positiva_pct": 86,
+  "R2": 0.582
+ },
+ "S1|carichi 30 e 50": {
+  "minimo_rpm": 120.3,
+  "IC95": [
+   99.6,
+   195.7
+  ],
+  "curvatura_positiva_pct": 100,
+  "R2": 0.72
+ },
+ "confronto": {
+  "Neptune_Hull_1999_rpm": 90,
+  "esito": "confutata"
+ }
+}

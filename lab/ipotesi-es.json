@@ -186,6 +186,13 @@
   },
   "A8b": {
    "titolo": "Cadencia de mínimo esfuerzo muscular",
+   "risultato": "Prueba hecha con las 144 simulaciones de Clancy (126 leídas): a igual potencia el esfuerzo de los músculos tiene el mínimo a 119 rpm (IC95 103–220; suma simple 120 rpm), lejos de los 90 rpm de Neptune y Hull. PERO la prueba NO ES VÁLIDA: por debajo de 100 rpm las simulaciones usan mucho las reservas de cadera, rodilla y tobillo (motores de ayuda: con carga 50, 1915 a 60 rpm frente a 0,7 a 120 rpm), es decir, los músculos solos no explican movimiento y fuerzas; el esfuerzo a cadencias bajas está por tanto falseado. No es una refutación: la hipótesis queda por verificar con datos sin reservas (nuestro Moco en P06 a varias cadencias, o EMG de Queensland).",
+   "decisione": "Las simulaciones de Clancy por debajo de 100 rpm no se usan para comparar esfuerzo o consumo (el consumo que bajaba con la cadencia, nodo A8, viene probablemente de aquí). Comprobar siempre las reservas antes de usar una simulación.",
+   "numeri": [
+    "mínimo del esfuerzo (cargas 30–50)",
+    "Neptune y Hull 1999",
+    "reservas de las articulaciones, carga 50"
+   ],
    "domanda": "Magnitud: cadencia con la suma de activaciones (criterio J2 de Moco) más baja a potencia fija. Criterio: mínimo esfuerzo muscular. Comparación: Neptune y Hull 1999 (mínimo a 90 rpm a 265 W); 144 simulaciones de Clancy (60–120 rpm).",
    "confuta": "Mínimo a más de 10 rpm de 90 rpm a 265 W, o tendencia plana."
   },

@@ -186,6 +186,13 @@
   },
   "A8b": {
    "titolo": "Cadència de mínim esforç muscular",
+   "risultato": "Prova feta amb les 144 simulacions de Clancy (126 llegides): a igual potència l’esforç dels músculs té el mínim a 119 rpm (IC95 103–220; suma simple 120 rpm), lluny dels 90 rpm de Neptune i Hull. PERÒ la prova NO ÉS VÀLIDA: per sota de 100 rpm les simulacions fan servir molt les reserves de maluc, genoll i turmell (motors d’ajuda: amb càrrega 50, 1915 a 60 rpm davant 0,7 a 120 rpm), és a dir, els músculs sols no expliquen moviment i forces; l’esforç a cadències baixes queda per tant falsejat. No és una refutació: la hipòtesi queda per verificar amb dades sense reserves (el nostre Moco a P06 a diverses cadències, o EMG de Queensland).",
+   "decisione": "Les simulacions de Clancy per sota de 100 rpm no es fan servir per comparar esforç o consum (el consum que baixava amb la cadència, node A8, probablement ve d’aquí). Comprovar sempre les reserves abans de fer servir una simulació.",
+   "numeri": [
+    "mínim de l’esforç (càrregues 30–50)",
+    "Neptune i Hull 1999",
+    "reserves de les articulacions, càrrega 50"
+   ],
    "domanda": "Magnitud: cadència amb la suma d’activacions (criteri J2 de Moco) més baixa a potència fixa. Criteri: mínim esforç muscular. Comparació: Neptune i Hull 1999 (mínim a 90 rpm a 265 W); 144 simulacions de Clancy (60–120 rpm).",
    "confuta": "Mínim a més de 10 rpm de 90 rpm a 265 W, o tendència plana."
   },

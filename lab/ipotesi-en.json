@@ -186,6 +186,13 @@
   },
   "A8b": {
    "titolo": "Cadence of minimum muscular effort",
+   "risultato": "Test done on Clancy's 144 simulations (126 read): at equal power muscle effort has its minimum at 119 rpm (CI95 103–220; simple sum 120 rpm), far from Neptune and Hull's 90 rpm. BUT the test is NOT VALID: below 100 rpm the simulations rely heavily on hip, knee and ankle reserves (helper motors: at load 50, 1915 at 60 rpm against 0,7 at 120 rpm), i.e. muscles alone do not explain movement and forces; effort at low cadences is therefore distorted. Not a refutation: the hypothesis remains to be tested with data without reserves (our Moco on P06 at several cadences, or Queensland EMG).",
+   "decisione": "Clancy's simulations below 100 rpm are not used for effort or consumption comparisons (the consumption falling with cadence, node A8, probably comes from here too). Always check reserves before using a simulation.",
+   "numeri": [
+    "effort minimum (loads 30–50)",
+    "Neptune and Hull 1999",
+    "joint reserves, load 50"
+   ],
    "domanda": "Quantity: cadence with the lowest sum of activations (Moco's J2 criterion) at fixed power. Criterion: minimum muscular effort. Comparison: Neptune and Hull 1999 (minimum at 90 rpm at 265 W); Clancy's 144 simulations (60–120 rpm).",
    "confuta": "Minimum more than 10 rpm away from 90 rpm at 265 W, or a flat trend."
   },

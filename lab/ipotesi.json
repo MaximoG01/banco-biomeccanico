@@ -456,14 +456,39 @@
    "id": "A8b",
    "padre": "A8",
    "titolo": "Cadenza di minimo sforzo muscolare",
-   "stato": "da_fare",
+   "stato": "aperta",
    "scopi": [
     "S5",
     "S1",
     "S3"
    ],
    "domanda": "Grandezza: cadenza con la somma delle attivazioni (criterio J2 di Moco) più bassa a potenza fissa. Criterio: minimo sforzo muscolare. Confronto: Neptune e Hull 1999 (minimo a 90 rpm a 265 W); 144 simulazioni di Clancy (60–120 rpm).",
-   "confuta": "Minimo lontano più di 10 rpm da 90 rpm a 265 W, o andamento piatto."
+   "confuta": "Minimo lontano più di 10 rpm da 90 rpm a 265 W, o andamento piatto.",
+   "data": "2026-12-05",
+   "risultato": "Test fatto sulle 144 simulazioni di Clancy (126 lette): a parità di potenza lo sforzo dei muscoli ha il minimo a 119 rpm (IC95 103–220; somma semplice 120 rpm), lontano dai 90 rpm di Neptune e Hull. MA il test NON È VALIDO: sotto 100 rpm le simulazioni usano molto le riserve di anca, ginocchio e caviglia (motori di aiuto: al carico 50 a 60 rpm 1915 contro 0,7 a 120 rpm), cioè i muscoli da soli non spiegano movimento e forze; lo sforzo alle cadenze basse è quindi falsato. Non è una confutazione: l'ipotesi resta da verificare con dati senza riserve (Moco nostro su P06 a varie cadenze, o EMG Queensland).",
+   "numeri": [
+    [
+     "minimo dello sforzo (carichi 30–50)",
+     "119 rpm (IC95 103–220)"
+    ],
+    [
+     "Neptune e Hull 1999",
+     "90 rpm a 265 W"
+    ],
+    [
+     "riserve delle articolazioni, carico 50",
+     "60 rpm 1915 · 90 rpm 414 · 120 rpm 0,7"
+    ]
+   ],
+   "decisione": "Le simulazioni di Clancy sotto 100 rpm non si usano per confronti di sforzo o consumo (anche il consumo che calava con la cadenza, nodo A8, viene probabilmente da qui). Controllare sempre le riserve prima di usare una simulazione.",
+   "script": [
+    "test/a8b_sforzo.py",
+    "test/a8b_riserve.py"
+   ],
+   "dati": [
+    "test/a8b-sforzo.json",
+    "test/a8b-riserve.json"
+   ]
   },
   {
    "id": "A8c",
