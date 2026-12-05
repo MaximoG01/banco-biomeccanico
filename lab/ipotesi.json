@@ -590,7 +590,7 @@
    ],
    "perche": "Proposta di Jean: senza EMG, il modello deve dire a quale cadenza (e sella) i muscoli producono i watt con il minimo costo, lavorando nel loro range di contrazione ottimale (lunghezza e velocità delle fibre), con le inerzie della gamba e il movimento della caviglia. Serve alla pagina per cadenza e sella dell'utente.",
    "domanda": "Grandezza: cadenza con costo di attivazione minimo a 2,5 W/kg. Criterio: min Σ volume·attivazione (proxy energetico degli autori Queensland) e, da fare, Σ attivazione² (fatica). Confronto: cadenza libera Queensland 95,5 ± 12 rpm (sella normale).",
-   "risultato": "Costo lineare (Σ volume·attivazione): minimo 79 rpm, confutato (−16 rpm) e non fisiologico (muscoli al 100% o spenti). Costo AL QUADRATO pesato sul volume (fatica, 5 tratti lineari esatti per la funzione convessa): minimo a 98 rpm contro la cadenza libera 95,5 ± 12 → NON confutato (entro ±10); senza peso del volume 84 rpm; attivazione massima 41–60% (lavoro distribuito tra i muscoli). Il modello a 40 muscoli copiato da OpenSim, senza EMG e senza tarare niente sulla cadenza, riproduce la cadenza scelta liberamente con il criterio della fatica, come trovano gli autori con l'EMG. Solo sella normale, tendini rigidi, bacino fermo. CON I TENDINI ELASTICI (23 muscoli di Clancy, fibre simulate con le attivazioni trovate e ricalcolo a passi): minimo a 96 rpm (pesato sul volume) e 84 rpm (senza peso); costo per cadenza quasi invariato. Limite tecnico: i passi alternano due soluzioni equivalenti che differiscono di un gradino dell'approssimazione del quadrato (0,198); il costo non cambia, il minimo è affidabile; da affinare con gradini più fini.",
+   "risultato": "Costo lineare (Σ volume·attivazione): minimo 79 rpm, confutato (−16 rpm) e non fisiologico (muscoli al 100% o spenti). Costo AL QUADRATO pesato sul volume (fatica, 5 tratti lineari esatti per la funzione convessa): minimo a 98 rpm contro la cadenza libera 95,5 ± 12 → NON confutato (entro ±10); senza peso del volume 84 rpm; attivazione massima 41–60% (lavoro distribuito tra i muscoli). Il modello a 40 muscoli copiato da OpenSim, senza EMG e senza tarare niente sulla cadenza, riproduce la cadenza scelta liberamente con il criterio della fatica, come trovano gli autori con l'EMG. Solo sella normale, tendini rigidi, bacino fermo. CON I TENDINI ELASTICI (23 muscoli di Clancy, fibre simulate con le attivazioni trovate e ricalcolo a passi): minimo a 96 rpm (pesato sul volume) e 84 rpm (senza peso); costo per cadenza quasi invariato. Limite tecnico: i passi alternano due soluzioni equivalenti che differiscono di un gradino dell'approssimazione del quadrato (0,198); il costo non cambia, il minimo è affidabile; da affinare con gradini più fini. TRE SELLE Queensland (test/a9_selle.py; caviglia regolata perché il ginocchio cambi come misurato dalla lunghezza del vasto laterale: +21 mm sella bassa, −19 mm sella alta → ginocchio più esteso 62,7° / 37,8° / 14,8°): minimo del costo 124 rpm (bassa, oltre il campo 60–120) / 96 (normale) / 92 (alta) contro la cadenza libera 101,9 / 95,5 / 78,3. Il test fissato (verso: la cadenza scende alzando la sella; normale entro ±10) PASSA. Ma le ampiezze sono lontane: sella alta +14 rpm, sella bassa oltre 120. Limite: con la sella bassa il banco a bacino fermo non riesce a flettere il ginocchio quanto misurato (45,7° contro 62,7°, piede al limite di 70°); con la sella alta a 60–70 rpm i muscoli non bastano (soluzione impossibile). Il verso è sostenuto, i valori no.",
    "numeri": [
     [
      "costo lineare: minimo",
@@ -611,10 +611,18 @@
     [
      "con tendini elastici (pesato sul volume)",
      "96 rpm"
+    ],
+    [
+     "minimo con sella bassa / normale / alta",
+     "124 (oltre 120) / 96 / 92 rpm"
+    ],
+    [
+     "cadenza libera bassa / normale / alta",
+     "101,9 / 95,5 / 78,3 rpm"
     ]
    ],
    "confuta": "Minimo a più di 10 rpm dalla cadenza libera (95,5 normale; 101,9 bassa; 78,3 alta) o verso dell'effetto della sella opposto (sella alta → cadenza più bassa).",
-   "decisione": "Criterio adottato: Σ volume·attivazione² a potenza fissa, con tendini elastici. Prossimo: le tre selle Queensland (verso atteso: sella alta → cadenza più bassa; misurato 101,9 / 95,5 / 78,3 rpm).",
+   "decisione": "Il criterio della fatica regge sulla cadenza con sella normale e sul verso dell'effetto della sella. Per i valori con selle estreme servono il bacino che si muove (sella bassa) e la caviglia misurata invece che stimata; nel bike fit reale (±1–2 cm) gli spostamenti sono molto più piccoli.",
    "fonti": [
     {
      "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
@@ -622,12 +630,14 @@
     }
    ],
    "script": [
-    "test/a9_lavoro.py"
+    "test/a9_lavoro.py",
+    "test/a9_selle.py"
    ],
    "dati": [
     "test/a9-lavoro.json",
     "test/a9-lavoro-quad.json",
-    "test/a9-lavoro-tendini.json"
+    "test/a9-lavoro-tendini.json",
+    "test/a9-selle.json"
    ]
   },
   {

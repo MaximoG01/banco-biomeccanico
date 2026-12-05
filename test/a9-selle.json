@@ -1,0 +1,62 @@
+{
+ "dL_mm": {
+  "LowSaddle": 0.021356089882484636,
+  "NormalSaddle": 0.0,
+  "HighSaddle": -0.018956171991973164
+ },
+ "ginocchio_atteso": {
+  "LowSaddle": 62.6691674390301,
+  "NormalSaddle": 37.79324212803346,
+  "HighSaddle": 14.795476882563166
+ },
+ "SOLE": {
+  "NormalSaddle": 27,
+  "LowSaddle": 69.990234375,
+  "HighSaddle": 10.029296875
+ },
+ "selle": {
+  "LowSaddle": {
+   "costo": {
+    "60": 0.02221,
+    "70": 0.01843,
+    "80": 0.01576,
+    "90": 0.01406,
+    "100": 0.01267,
+    "110": 0.01176,
+    "120": 0.01132
+   },
+   "minimo_rpm": 124.0,
+   "cadenza_libera": 101.9
+  },
+  "NormalSaddle": {
+   "costo": {
+    "60": 0.01406,
+    "70": 0.01242,
+    "80": 0.01127,
+    "90": 0.01076,
+    "100": 0.0107,
+    "110": 0.01116,
+    "120": 0.01194
+   },
+   "minimo_rpm": 96.2,
+   "cadenza_libera": 95.5
+  },
+  "HighSaddle": {
+   "costo": {
+    "60": NaN,
+    "70": NaN,
+    "80": 0.02225,
+    "90": 0.02067,
+    "100": 0.02151,
+    "110": 0.02305,
+    "120": 0.02596
+   },
+   "minimo_rpm": 91.5,
+   "cadenza_libera": 78.3
+  }
+ },
+ "esito": {
+  "verso_giusto": true,
+  "normale_entro_10": true
+ }
+}

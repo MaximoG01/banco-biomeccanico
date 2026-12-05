@@ -76,21 +76,22 @@ def costo_quad(P, FA, FP, vol, Pw, K):
     if res.status != 0: return None
     a = 0.01 + (B @ res.x).reshape(nm, N)
     return {"costo": float(np.sum(vol[:, None] * a ** 2) / N), "att_media": float(a.mean()), "att_max": float(a.max()), "muscoli_sopra_50pct": int(np.sum(a.max(1) > 0.5)), "a": a}
-CAD = [50, 60, 70, 80, 90, 100, 110, 120]; mass, h = 79.1, 178
-prove = [dict(id=f"c{c}", cad=c, mass=mass, h=h, age=35) for c in CAD]
-td = tempfile.mkdtemp(); fp, fm = os.path.join(td, "p.json"), os.path.join(td, "m.json")
-json.dump(prove, open(fp, "w")); subprocess.run(["node", os.path.join(H, "sprint40_export.js"), fp, fm], check=True, capture_output=True)
-mov = json.load(open(fm, encoding="utf-8")); Pw = 2.5 * mass; out = {"potenza_W": Pw, "risultati": {}}
-QUAD = int(os.environ.get("QUAD", 0))
-for peso in ("volume", "uguale"):
-    rows = []
-    for t in mov:
-        r = costo(t, Pw, peso, quad=QUAD); rows.append((t["cad"], r["costo"] if r else np.nan, r["att_max"] if r else np.nan))
-        if r and "tendini_passi" in r: print(f"   {t['cad']} rpm: passi dei tendini (cambio massimo di attivazione) {r['tendini_passi']}", flush=True)
-    cs = np.array([x[0] for x in rows]); y = np.array([x[1] for x in rows]); ok = np.isfinite(y)
-    k = int(np.nanargmin(y)); k = min(max(k, 1), len(cs) - 2); a2, b2, c2 = np.polyfit(cs[k - 1:k + 2], y[k - 1:k + 2], 2); cmin = -b2 / (2 * a2) if a2 > 0 else cs[k]
-    print(f"peso {peso}: costo per cadenza " + " · ".join(f"{c} rpm {v:.4f}" for c, v, _ in rows) + f"\n   minimo a {cmin:.0f} rpm (cadenza libera Queensland 95,5 ± 12) · attivazione massima " + ", ".join(f"{m_:.2f}" for _, _, m_ in rows))
-    out["risultati"][peso] = {"costo": {int(c): v for c, v, _ in rows}, "minimo_rpm": round(float(cmin), 1)}
-v = out["risultati"]["volume"]["minimo_rpm"]; out["esito"] = "non confutata" if abs(v - 95.5) <= 10 else "confutata"
-print("esito (criterio pesato sul volume, ±10 rpm da 95,5):", out["esito"])
-json.dump(out, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+if __name__ == "__main__":
+    CAD = [50, 60, 70, 80, 90, 100, 110, 120]; mass, h = 79.1, 178
+    prove = [dict(id=f"c{c}", cad=c, mass=mass, h=h, age=35) for c in CAD]
+    td = tempfile.mkdtemp(); fp, fm = os.path.join(td, "p.json"), os.path.join(td, "m.json")
+    json.dump(prove, open(fp, "w")); subprocess.run(["node", os.path.join(H, "sprint40_export.js"), fp, fm], check=True, capture_output=True)
+    mov = json.load(open(fm, encoding="utf-8")); Pw = 2.5 * mass; out = {"potenza_W": Pw, "risultati": {}}
+    QUAD = int(os.environ.get("QUAD", 0))
+    for peso in ("volume", "uguale"):
+        rows = []
+        for t in mov:
+            r = costo(t, Pw, peso, quad=QUAD); rows.append((t["cad"], r["costo"] if r else np.nan, r["att_max"] if r else np.nan))
+            if r and "tendini_passi" in r: print(f"   {t['cad']} rpm: passi dei tendini (cambio massimo di attivazione) {r['tendini_passi']}", flush=True)
+        cs = np.array([x[0] for x in rows]); y = np.array([x[1] for x in rows]); ok = np.isfinite(y)
+        k = int(np.nanargmin(y)); k = min(max(k, 1), len(cs) - 2); a2, b2, c2 = np.polyfit(cs[k - 1:k + 2], y[k - 1:k + 2], 2); cmin = -b2 / (2 * a2) if a2 > 0 else cs[k]
+        print(f"peso {peso}: costo per cadenza " + " · ".join(f"{c} rpm {v:.4f}" for c, v, _ in rows) + f"\n   minimo a {cmin:.0f} rpm (cadenza libera Queensland 95,5 ± 12) · attivazione massima " + ", ".join(f"{m_:.2f}" for _, _, m_ in rows))
+        out["risultati"][peso] = {"costo": {int(c): v for c, v, _ in rows}, "minimo_rpm": round(float(cmin), 1)}
+    v = out["risultati"]["volume"]["minimo_rpm"]; out["esito"] = "non confutata" if abs(v - 95.5) <= 10 else "confutata"
+    print("esito (criterio pesato sul volume, ±10 rpm da 95,5):", out["esito"])
+    json.dump(out, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
