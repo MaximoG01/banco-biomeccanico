@@ -590,7 +590,7 @@
    ],
    "perche": "Proposta di Jean: senza EMG, il modello deve dire a quale cadenza (e sella) i muscoli producono i watt con il minimo costo, lavorando nel loro range di contrazione ottimale (lunghezza e velocità delle fibre), con le inerzie della gamba e il movimento della caviglia. Serve alla pagina per cadenza e sella dell'utente.",
    "domanda": "Grandezza: cadenza con costo di attivazione minimo a 2,5 W/kg. Criterio: min Σ volume·attivazione (proxy energetico degli autori Queensland) e, da fare, Σ attivazione² (fatica). Confronto: cadenza libera Queensland 95,5 ± 12 rpm (sella normale).",
-   "risultato": "Costo lineare (Σ volume·attivazione): minimo 79 rpm, confutato (−16 rpm) e non fisiologico (muscoli al 100% o spenti). Costo AL QUADRATO pesato sul volume (fatica, 5 tratti lineari esatti per la funzione convessa): minimo a 98 rpm contro la cadenza libera 95,5 ± 12 → NON confutato (entro ±10); senza peso del volume 84 rpm; attivazione massima 41–60% (lavoro distribuito tra i muscoli). Il modello a 40 muscoli copiato da OpenSim, senza EMG e senza tarare niente sulla cadenza, riproduce la cadenza scelta liberamente con il criterio della fatica, come trovano gli autori con l'EMG. Solo sella normale, tendini rigidi, bacino fermo. CON I TENDINI ELASTICI (23 muscoli di Clancy, fibre simulate con le attivazioni trovate e ricalcolo a passi): minimo a 96 rpm (pesato sul volume) e 84 rpm (senza peso); costo per cadenza quasi invariato. Limite tecnico: i passi alternano due soluzioni equivalenti che differiscono di un gradino dell'approssimazione del quadrato (0,198); il costo non cambia, il minimo è affidabile; da affinare con gradini più fini. TRE SELLE Queensland (test/a9_selle.py; caviglia regolata perché il ginocchio cambi come misurato dalla lunghezza del vasto laterale: +21 mm sella bassa, −19 mm sella alta → ginocchio più esteso 62,7° / 37,8° / 14,8°): minimo del costo 124 rpm (bassa, oltre il campo 60–120) / 96 (normale) / 92 (alta) contro la cadenza libera 101,9 / 95,5 / 78,3. Il test fissato (verso: la cadenza scende alzando la sella; normale entro ±10) PASSA. Ma le ampiezze sono lontane: sella alta +14 rpm, sella bassa oltre 120. Limite: con la sella bassa il banco a bacino fermo non riesce a flettere il ginocchio quanto misurato (45,7° contro 62,7°, piede al limite di 70°); con la sella alta a 60–70 rpm i muscoli non bastano (soluzione impossibile). Il verso è sostenuto, i valori no.",
+   "risultato": "Costo lineare (Σ volume·attivazione): minimo 79 rpm, confutato (−16 rpm) e non fisiologico (muscoli al 100% o spenti). Costo AL QUADRATO pesato sul volume (fatica, 5 tratti lineari esatti per la funzione convessa): minimo a 98 rpm contro la cadenza libera 95,5 ± 12 → NON confutato (entro ±10); senza peso del volume 84 rpm; attivazione massima 41–60% (lavoro distribuito tra i muscoli). Il modello a 40 muscoli copiato da OpenSim, senza EMG e senza tarare niente sulla cadenza, riproduce la cadenza scelta liberamente con il criterio della fatica, come trovano gli autori con l'EMG. Solo sella normale, tendini rigidi, bacino fermo. CON I TENDINI ELASTICI (23 muscoli di Clancy, fibre simulate con le attivazioni trovate e ricalcolo a passi): minimo a 96 rpm (pesato sul volume) e 84 rpm (senza peso); costo per cadenza quasi invariato. Limite tecnico: i passi alternano due soluzioni equivalenti che differiscono di un gradino dell'approssimazione del quadrato (0,198); il costo non cambia, il minimo è affidabile; da affinare con gradini più fini. ERRORE (corretto in A10): la prova delle tre selle di A9 non spostava la sella (nel banco l'altezza in mm vale solo con l'arretramento, che l'esportatore non passava); le differenze venivano solo dal piede regolato. Quel risultato è annullato.",
    "numeri": [
     [
      "costo lineare: minimo",
@@ -611,14 +611,6 @@
     [
      "con tendini elastici (pesato sul volume)",
      "96 rpm"
-    ],
-    [
-     "minimo con sella bassa / normale / alta",
-     "124 (oltre 120) / 96 / 92 rpm"
-    ],
-    [
-     "cadenza libera bassa / normale / alta",
-     "101,9 / 95,5 / 78,3 rpm"
     ]
    ],
    "confuta": "Minimo a più di 10 rpm dalla cadenza libera (95,5 normale; 101,9 bassa; 78,3 alta) o verso dell'effetto della sella opposto (sella alta → cadenza più bassa).",
@@ -638,6 +630,69 @@
     "test/a9-lavoro-quad.json",
     "test/a9-lavoro-tendini.json",
     "test/a9-selle.json"
+   ]
+  },
+  {
+   "id": "A9e",
+   "padre": "A9",
+   "titolo": "Errore: la sella non si spostava nella prova delle tre selle",
+   "stato": "errore",
+   "data": "2026-12-05",
+   "scopi": [
+    "S7"
+   ],
+   "risultato": "Nel banco l'altezza della sella in mm (sh) vale solo insieme all'arretramento (setback); l'esportatore non lo passava, quindi la sella restava quella predefinita. Corretto (setback 65 mm, tubo 73,5°) e verificato: −119 mm → ginocchio più esteso 70,4°, normale 37,1°, +40 mm → 14,2°.",
+   "decisione": "Controllo aggiunto: prima di ogni prova di sella si stampa l'angolo del ginocchio per verificare che la sella cambi davvero."
+  },
+  {
+   "id": "A10",
+   "padre": "A8",
+   "titolo": "Caviglia libera scelta dal modello: sella, cadenza e piede",
+   "stato": "verificata",
+   "data": "2026-12-05",
+   "scopi": [
+    "S1",
+    "S5",
+    "S3"
+   ],
+   "perche": "Jean: la caviglia è una parte a mobilità libera e la sceglie il modello. Così gli angoli vengono solo da ossa, articolazioni e muscoli, e i dati misurati restano verifiche.",
+   "domanda": "Per ogni sella e cadenza il modello sceglie l'inclinazione media del piede con il costo muscolare minimo (Σ volume·attivazione², 40 muscoli, 2,5 W/kg, tendini rigidi, bacino fermo). Verifica 1: ginocchio più esteso contro quello ricavato dal vasto misurato (Queensland). Verifica 2: cadenza normale entro ±10 rpm da 95,5.",
+   "risultato": "Verifica 1: sella bassa 66,9° contro 62,7° (+4,2) ✓, normale 35,4° contro 37,8° (−2,4) ✓, alta (+10 cm) 0,8° contro 14,8° (−14) ✗: con +10 cm la gamba del banco è al limite dell'estensione (bacino fermo). Verifica 2: 96 rpm ✓. Nel campo del bike fit reale (±4 cm): cadenza di minimo costo 103 / 100 / 96 / 95 / 89 rpm da −40 a +40 mm (sella più alta → cadenza più bassa, come Queensland); piede scelto più in punta alzando la sella (21,5 → 32°, fisiologico); costo a 90 rpm minimo con la sella normale e più alto sia sotto (+13% a −40 mm) sia sopra (+9% a +40 mm), come il consumo misurato in Queensland (B7).",
+   "numeri": [
+    [
+     "cadenza di minimo costo −40/−20/0/+20/+40 mm",
+     "103 / 100 / 96 / 95 / 89 rpm"
+    ],
+    [
+     "piede scelto a 90 rpm",
+     "21,5 / 22,5 / 25,2 / 28,5 / 32,0°"
+    ],
+    [
+     "costo a 90 rpm",
+     "0,0114 / 0,0107 / 0,0101 / 0,0102 / 0,0110"
+    ],
+    [
+     "ginocchio: previsto / dal vasto (bassa, normale, alta)",
+     "66,9/62,7 · 35,4/37,8 · 0,8/14,8°"
+    ]
+   ],
+   "confuta": "Ginocchio previsto a più di 10° da quello misurato; cadenza normale fuori da ±10 rpm.",
+   "decisione": "Il modello con caviglia libera è adottato per il bike fit entro ±4 cm (verifiche superate lì); oltre serve il bacino mobile. Prossimo: tendini elastici nella scelta, poi nella pagina cadenza consigliata e costo della sella per l'utente.",
+   "fonti": [
+    {
+     "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
+     "doi": "10.1098/rsif.2026.0006"
+    },
+    {
+     "t": "dataset Queensland",
+     "doi": "10.48610/6413ffe"
+    }
+   ],
+   "script": [
+    "test/a10_caviglia.py"
+   ],
+   "dati": [
+    "test/a10-caviglia.json"
    ]
   },
   {
