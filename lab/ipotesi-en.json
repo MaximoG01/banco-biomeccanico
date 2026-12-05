@@ -136,7 +136,12 @@
   "A6f": {
    "titolo": "Crank length: the model gets the direction wrong",
    "domanda": "Why does power keep rising up to 220 mm in the model, while in the studies it peaks at 145–170 mm?",
-   "risultato": "The gain at 220 mm comes from hamstrings (+20 W), adductors (+12) and glutes (+8) in deep hip flexion. Ruled out: formula extrapolation (knee 133°, grid up to 130°), inertia.",
+   "risultato": "The gain at 220 mm comes from hamstrings (+20 W), adductors (+12) and glutes (+8) in deep hip flexion. Ruled out: formula extrapolation (knee 133°, grid up to 130°), inertia. The old Hill model had the same error (220 mm best): not a new problem of the 40-muscle model.",
+   "numeri": [
+    "old model (Hill, 8 groups)",
+    "new model (40 muscles)",
+    "studies (Martin and Spirduso 2001)"
+   ],
    "perche": "If the model gets the crank effect wrong, it cannot advise on cranks or setup.",
    "confuta": "Maximum at 220 mm against 145–170 measured (refuted today: needs explaining)."
   },

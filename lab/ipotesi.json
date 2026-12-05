@@ -298,7 +298,7 @@
    "titolo": "Pedivella: il modello sbaglia il verso",
    "stato": "aperta",
    "domanda": "Perché nel modello la potenza cresce fino a 220 mm, mentre negli studi è massima a 145–170 mm?",
-   "risultato": "Il guadagno a 220 mm viene da ischiocrurali (+20 W), adduttori (+12) e glutei (+8) in flessione d'anca profonda. Escluse: estrapolazione delle formule (ginocchio 133°, griglia fino a 130°), inerzia.",
+   "risultato": "Il guadagno a 220 mm viene da ischiocrurali (+20 W), adduttori (+12) e glutei (+8) in flessione d'anca profonda. Escluse: estrapolazione delle formule (ginocchio 133°, griglia fino a 130°), inerzia. Anche il vecchio modello con Hill aveva lo stesso errore (220 mm il migliore): non è un problema nuovo del modello a 40 muscoli.",
    "fonti": [
     {
      "t": "Martin e Spirduso 2001 (pedivelle 120–220 mm)"
@@ -310,7 +310,21 @@
     "S7"
    ],
    "perche": "Se il modello sbaglia l'effetto della pedivella, non può consigliare la pedivella né l'assetto.",
-   "confuta": "Massimo a 220 mm contro 145–170 misurato (oggi confutato: va spiegato)."
+   "confuta": "Massimo a 220 mm contro 145–170 misurato (oggi confutato: va spiegato).",
+   "numeri": [
+    [
+     "vecchio modello (Hill, 8 gruppi)",
+     "120 mm 93,5% · 220 mm 100% (stesso errore)"
+    ],
+    [
+     "nuovo modello (40 muscoli)",
+     "120 mm 93,2% · 220 mm 100%"
+    ],
+    [
+     "studi (Martin e Spirduso 2001)",
+     "massimo a 145–170 mm, estremi circa −4%"
+    ]
+   ]
   },
   {
    "id": "A6g",

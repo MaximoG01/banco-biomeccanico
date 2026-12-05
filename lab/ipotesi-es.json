@@ -136,7 +136,12 @@
   "A6f": {
    "titolo": "Biela: el modelo se equivoca de sentido",
    "domanda": "¿Por qué en el modelo la potencia crece hasta 220 mm, mientras que en los estudios es máxima a 145–170 mm?",
-   "risultato": "La ganancia a 220 mm viene de isquiotibiales (+20 W), aductores (+12) y glúteos (+8) en flexión profunda de cadera. Descartadas: extrapolación de las fórmulas (rodilla 133°, rejilla hasta 130°), inercia.",
+   "risultato": "La ganancia a 220 mm viene de isquiotibiales (+20 W), aductores (+12) y glúteos (+8) en flexión profunda de cadera. Descartadas: extrapolación de las fórmulas (rodilla 133°, rejilla hasta 130°), inercia. El modelo antiguo con Hill tenía el mismo error (220 mm la mejor): no es un problema nuevo del modelo de 40 músculos.",
+   "numeri": [
+    "modelo antiguo (Hill, 8 grupos)",
+    "modelo nuevo (40 músculos)",
+    "estudios (Martin y Spirduso 2001)"
+   ],
    "perche": "Si el modelo se equivoca con el efecto de la biela, no puede aconsejar biela ni posición.",
    "confuta": "Máximo a 220 mm frente a 145–170 medido (hoy refutado: hay que explicarlo)."
   },
