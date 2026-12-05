@@ -1,0 +1,32 @@
+{
+ "n": 280,
+ "Hb_g_dL": [
+  13.2,
+  15.1,
+  16.6
+ ],
+ "sesso": {
+  "M": 228,
+  "F": 52
+ },
+ "VO2max_contro_Hb": {
+  "r_semplice": 0.331,
+  "L_min_per_g_dL": -0.014,
+  "IC95": [
+   -0.093,
+   0.063
+  ],
+  "R2_con_massa_e_sesso": 0.527,
+  "elasticita": -0.05
+ },
+ "impulso_O2_max_mL": [
+  16.8,
+  24.3,
+  30.0
+ ],
+ "gittata_x_estrazione_mL": [
+  90.0,
+  122.0,
+  156.0
+ ]
+}

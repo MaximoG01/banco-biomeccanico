@@ -1,0 +1,260 @@
+{
+ "lingua": "ca",
+ "scopi": {
+  "S1": {
+   "t": "Bike fit: com es comporten els músculs quan canvia la posició",
+   "perche": "Donar regles de bike fit basades en el que fan realment els músculs, no en fórmules empíriques."
+  },
+  "S2": {
+   "t": "Estimar fibres i variables fisiològiques a partir de les dades de partida",
+   "perche": "A partir de les dades que té el ciclista (watts, rècords, mesures) inferir el que no es mesura sense laboratori, amb la incertesa correcta."
+  },
+  "S3": {
+   "t": "Una teoria que uneixi biomecànica i fisiologia",
+   "perche": "Explicar amb una cadena causal verificada com la mecànica dels músculs es converteix en consum d’O₂, fatiga i llindar."
+  },
+  "S4": {
+   "t": "Hipòtesis sobre les característiques del subjecte a partir de les dades de potència",
+   "perche": "Dir al ciclista quin perfil té (resistent, ràpid, mixt) i amb quina certesa, a partir de la seva corba de potència."
+  },
+  "S5": {
+   "t": "Rendiment a diferents cadències i posicions",
+   "perche": "Saber quant canvien eficiència i llindar en canviar cadència o bici, i quan la diferència és real."
+  },
+  "S6": {
+   "t": "Rendiment i entrenament: corba de potència i potencial",
+   "perche": "Predir la corba d’1 s a 60 min i com respon a l’entrenament."
+  },
+  "S7": {
+   "t": "Ciència: verificar o refutar hipòtesis publicables",
+   "perche": "Cada resultat ha de resistir un intent de refutació declarat abans, perquè valgui també fora del banc."
+  }
+ },
+ "nodi": {
+  "radice": {
+   "titolo": "De la bici i el cos al llindar, l’esprint i la corba de potència",
+   "domanda": "Es pot predir el rendiment d’un ciclista (llindar, esprint, corba d’1 s a 60 min) a partir de les seves dades i la seva bici, amb un model causal verificat?",
+   "risultato": "Dos models acoblats: A biomecànic (copiat d’OpenSim/Moco) i B fisiològic (proves incrementals mesurades). El pont A→B (posició → consum d’O₂) encara no està verificat.",
+   "perche": "És la pregunta de tot el projecte.",
+   "confuta": "Si la predicció en ciclistes no vistos no millora les mitjanes de població, el model no serveix."
+  },
+  "A": {
+   "titolo": "A · Biomecànica (OpenSim/Moco, Clancy 2023)",
+   "domanda": "Els músculs i articulacions de la pedalada, copiats d’OpenSim, expliquen potència, esprint i bike fit?"
+  },
+  "A1": {
+   "titolo": "Model antic de 8 grups escrit a mà",
+   "domanda": "El model muscular de 8 grups reprodueix el repartiment del treball entre músculs?",
+   "risultato": "No: vastos 55% del treball davant 24–32% d’OpenSim, iliopsoes 3% davant 11%; braços de palanca i forces erronis. Simulava bé l’esprint, però amb constants ajustades (sobreajust, Jean 5/12).",
+   "decisione": "Ja no és la base (30/11). Resta a la pàgina només per a l’esprint fins que el model de 40 músculs el substitueixi.",
+   "perche": "Era la base del bike fit i de l’eficiència.",
+   "confuta": "Quotes de treball dels músculs lluny d’OpenSim en ciclistes no vistos (resultat: 9,9 punts davant 1,9).",
+   "numeri": [
+    "vastos, quota del treball",
+    "quotes a P12–P16"
+   ]
+  },
+  "A2": {
+   "titolo": "Biblioteca OpenSim: 16 ciclistes, 40 músculs, cada 5°",
+   "domanda": "La potència dels 40 músculs copiada de Moco coincideix amb la potència mesurada als pedals?",
+   "risultato": "Sí: la mitjana de la suma dels músculs coincideix amb el pedal dins de 2 W en 10 ciclistes de 16 (diferències més grans P03 −6, P12 +6 W).",
+   "perche": "Tot el model A parteix d’aquí: si la còpia no quadra amb els pedals, res més s’aguanta.",
+   "confuta": "Suma dels músculs diferent de la potència mesurada al pedal en més d’uns quants W."
+  },
+  "A3": {
+   "titolo": "Les diferències entre ciclistes es prediuen a partir de les mesures?",
+   "domanda": "La potència per grau de cada múscul d’un ciclista no vist es prediu a partir de la càrrega i les mesures (lineal, gradient boosting, ciclista més semblant)?",
+   "risultato": "No més enllà de la càrrega: error del 21–49% en els músculs principals, cap mètode millora. Cada ciclista reparteix el treball a la seva manera.",
+   "decisione": "La pàgina mostra mitjana i mínim–màxim dels 16.",
+   "perche": "Si les diferències entre ciclistes es prediuen amb les mesures, el bike fit es pot personalitzar múscul per múscul.",
+   "confuta": "Error fora de mostra no millor que només amb la càrrega (resultat: cap mètode millora)."
+  },
+  "A4": {
+   "titolo": "DoWhy: efecte de la posició sobre els músculs (16 ciclistes)",
+   "domanda": "El genoll a baix, el maluc i el tronc canvien la potència dels músculs a igual càrrega?",
+   "risultato": "4 efectes de 39 amb interval que no inclou 0 (uns 2 esperats per atzar); treball muscular per watt al pedal sense canvis. Amb n = 16 'cap efecte' vol dir 'no mesurable aquí'.",
+   "perche": "Primera prova causal de l’efecte de la posició sobre els músculs amb dades reals.",
+   "confuta": "Efectes significatius no més nombrosos que els esperats per atzar."
+  },
+  "A5": {
+   "titolo": "Experiments Moco: selló desplaçat (P06)",
+   "domanda": "Pujant el selló 20 mm (peu i pelvis fixos), canvia el treball dels músculs?",
+   "risultato": "Dues solucions des de punts de partida diferents donen el mateix sentit en 13 músculs de 13 amb efecte > 0,5 W: menys vastos, més isquiotibials, gastrocnemi i glutis. Amplitud incerta en un factor 2 (Moco no va convergir). Suspès el 5/12.",
+   "perche": "Experiment controlat: mateixa persona, selló diferent, Moco tria els músculs.",
+   "confuta": "Solucions des de punts de partida diferents amb sentits oposats dels efectes.",
+   "numeri": [
+    "vastos",
+    "isquiotibials",
+    "gastrocnemi"
+   ]
+  },
+  "A5e": {
+   "titolo": "Error: ròtula en graus en lloc de radiants",
+   "risultato": "Moco havia simulat una ròtula girada ~100 rad (4472 W de músculs davant 67 al pedal). Corregit; des de llavors control automàtic músculs davant pedal després del primer bloc (test/moco_controlli.py).",
+   "perche": "Cada error trobat es converteix en un control automàtic."
+  },
+  "A6": {
+   "titolo": "Esprint a partir dels 40 músculs",
+   "domanda": "La potència màxima a la volta s’obté dels 40 músculs copiats, sense constants ajustades llevat d’una (força per cm²)?",
+   "perche": "L’esprint és l’altre extrem de la corba de potència i depèn de les fibres: serveix per estimar-les (S2) i predir la corba (S6).",
+   "confuta": "Nivell o cadència òptima fora dels estudis sense ajustar més d’una constant."
+  },
+  "A6a": {
+   "titolo": "Músculs optimitzats un per un",
+   "risultato": "2030 W amb les forces d’OpenSim: cada múscul al màxim sense tenir en compte que el pedal rep una sola força.",
+   "confuta": "Superat: ignorava la restricció del pedal."
+  },
+  "A6b": {
+   "titolo": "Restricció del pedal (força × velocitat del pedal)",
+   "risultato": "Els moments dels músculs han de donar una sola força al pedal: −4/−5% de potència. Efecte petit però correcte.",
+   "perche": "La potència a la biela és força × velocitat del pedal (Jean).",
+   "confuta": "Efecte nul o solució impossible amb la restricció."
+  },
+  "A6c": {
+   "titolo": "Inèrcia de cuixa, cama i peu",
+   "risultato": "< 1% fins a 170 rpm: la biela passa l’energia d’una cama a l’altra. Amb inèrcia doble −16% a 170 rpm.",
+   "perche": "La inèrcia de la cama podria limitar les cadències altes.",
+   "confuta": "Efecte gran a cadències reals (trobat < 1%)."
+  },
+  "A6d": {
+   "titolo": "Fibres lentes/ràpides a 5 i 15 longituds/s (model antic)",
+   "risultato": "Valors sense font verificada; cadència òptima 102 rpm davant 120–130 mesurada. Només com a prova (FIBRE=1).",
+   "perche": "Les fibres han de tenir efectes amb font.",
+   "confuta": "Valors sense font: descartada per mètode."
+  },
+  "A6e": {
+   "titolo": "Constants copiades de Clancy + tendons elàstics",
+   "risultato": "Activació 10/40 ms, fibres passives 70%, 23 tendons elàstics (4,9%): tendons +1/+3,5%; cadència òptima 142 davant 120–130. La cadència depèn sobretot dels temps d’activació (Moco per defecte 15/60 ms → 102–113).",
+   "perche": "Copiar totes les constants de Clancy elimina eleccions arbitràries.",
+   "confuta": "Cadència òptima o nivell fora dels estudis.",
+   "numeri": [
+    "força per cm² (k ajustada)",
+    "nivell, deixant fora un estudi",
+    "dones/homes"
+   ]
+  },
+  "A6f": {
+   "titolo": "Biela: el model s’equivoca de sentit",
+   "domanda": "Per què al model la potència creix fins a 220 mm, mentre que als estudis és màxima a 145–170 mm?",
+   "risultato": "El guany a 220 mm ve d’isquiotibials (+20 W), adductors (+12) i glutis (+8) en flexió profunda de maluc. Descartades: extrapolació de les fórmules (genoll 133°, graella fins a 130°), inèrcia.",
+   "perche": "Si el model s’equivoca amb l’efecte de la biela, no pot aconsellar biela ni posició.",
+   "confuta": "Màxim a 220 mm davant 145–170 mesurat (avui refutat: cal explicar-ho)."
+  },
+  "A6g": {
+   "titolo": "Hipòtesi de Jean: coordinació real (mínim esforç)",
+   "domanda": "Si cada múscul manté els temps d’activació de Moco (144 simulacions de Clancy, 60–120 rpm) i només pot pujar l’amplitud, torna l’efecte de la biela?",
+   "risultato": "Per provar: avui el model tria una coordinació ideal que una persona no fa servir.",
+   "perche": "Prova la hipòtesi de Jean: una persona no fa servir la coordinació ideal sinó la de mínim esforç.",
+   "confuta": "Amb els temps de Moco l’efecte de la biela continua creixent."
+  },
+  "A7": {
+   "titolo": "Moco predictiu (Moco tria també el moviment)",
+   "risultato": "Pas 1 fet (geometria de P06: biela de 177 mm, pedal gairebé fix al peu). Suspès amb Moco.",
+   "perche": "Moco triant també el moviment permetria experiments de bike fit sense hipòtesis sobre el peu.",
+   "confuta": "Angles i forces previstos lluny dels mesurats a P06."
+  },
+  "B": {
+   "titolo": "B · Fisiologia (proves incrementals mesurades)"
+  },
+  "B1": {
+   "titolo": "Cost en O₂ de la potència = ACSM",
+   "risultato": "10,82 mL/min per W (la meitat dels ciclistes 10,0–11,5) davant 10,8 d’ACSM.",
+   "perche": "El cost en O₂ per watt és la primera baula entre mecànica i fisiologia.",
+   "confuta": "Pendent lluny de 10,8 mL/min per W."
+  },
+  "B2": {
+   "titolo": "Recta VO₂ = consum fix + 10,8 · watts",
+   "risultato": "Reprodueix l’eficiència bruta mesurada a cada franja de potència dins de 0,5 punts (17,4% a 100–150 W → 21,6% a 300–400 W). Consum fix = 297 + 5,91 · massa mL/min.",
+   "decisione": "A la pàgina des del 5/12 (K.GEZ = 1).",
+   "perche": "Si la recta reprodueix l’eficiència a cada potència, pot substituir el model antic.",
+   "confuta": "Eficiència per franja lluny de la mesurada (trobat dins de 0,5 punts)."
+  },
+  "B3": {
+   "titolo": "Eficiència del model muscular antic",
+   "risultato": "Gairebé plana amb la potència (21–22% de 80 a 450 W) davant 14→23% mesurat: correcta només al llindar, on estava ajustada. Feia canviar el llindar amb el selló sense dades.",
+   "perche": "Verificar el model antic en la magnitud que governava el llindar.",
+   "confuta": "Eficiència plana amb la potència davant dades creixents: refutat."
+  },
+  "B4": {
+   "titolo": "Fracció del VO₂max al llindar",
+   "risultato": "81,8% (5–95%: 74–90%) al llindar de lactat de les proves; 4 mmol/L al 88%; no lligada al VO₂max (r −0,01). El llindar de lactat de les proves no és la FTP.",
+   "perche": "La fracció sostenible és la dada que els watts del ciclista determinen de debò.",
+   "confuta": "Fracció fora del 70–95% o lligada al VO₂max."
+  },
+  "B5": {
+   "titolo": "Llindar a partir de VO₂max i massa amb mitjanes de població",
+   "risultato": "|error| mitjà 7% (10–90%: −13…+16%), r 0,83. Amb els valors del ciclista 1,7%.",
+   "perche": "Quant ens equivoquem predint el llindar sense conèixer el ciclista."
+  },
+  "B6": {
+   "titolo": "Fibres: variable oculta amb dues direccions",
+   "domanda": "El % de fibres lentes causa esprint, cadència i fracció sostenible i s’estima cap enrere a partir del rendiment?",
+   "risultato": "No és una dada: al vast lateral 15–85% entre persones, CV ~30%, ~45% hereditari. Va al graf com a node latent amb distribució de població, estimat com a interval. Cal una propietat de les fibres amb font.",
+   "perche": "Les fibres causen esprint, cadència i fracció, i s’estimen cap enrere (Jean: dues direccions).",
+   "confuta": "Estimació de les fibres a partir del rendiment no més estreta que la distribució de població."
+  },
+  "B7": {
+   "titolo": "Pont A→B: posició → consum d’O₂",
+   "risultato": "Per verificar amb estudis en què canvia el selló i es mesura el VO₂ (Queensland: descarregar des del navegador; Price i Donne 1997). Fins aleshores la bici no canvia el consum a la pàgina.",
+   "perche": "És el pont entre posició i consum: sense ell, el bike fit no es pot triar segons la FTP.",
+   "confuta": "Variació de VO₂ prevista diferent de la mesurada en estudis amb el selló canviat."
+  },
+  "B8": {
+   "titolo": "Fick: VO₂max = DO₂max × extracció d’O₂",
+   "perche": "Proposta de Jean (de la reanimació): separa la part central (cor i hemoglobina: aportació DO₂) de la perifèrica (extracció del múscul), i pot donar un significat mesurable a la 'capacitat aeròbica del múscul', avui un control sense base.",
+   "domanda": "El VO₂max segueix l’aportació d’O₂ (despesa × CaO₂, CaO₂ = 1,34 × Hb × SaO₂) i l’extracció màxima? Quant pesa l’hemoglobina entre persones?",
+   "risultato": "280 proves amb Hb: Hb i VO₂max lligats per si sols (r 0,33) però a igual massa i sexe l’Hb no afegeix res (−0,01 L/min per g/dL, IC −0,09…+0,06): en aquestes persones l’Hb varia poc (13–17 g/dL) i les diferències vénen de la despesa cardíaca. Pols d’O₂ màxim 24 mL/batec (5–95%: 17–30); volum sistòlic × extracció ≈ 122 mL → amb extracció 0,75–0,85 volum sistòlic màxim ≈ 145–165 mL (plausible). Sense despesa cardíaca mesurada, despesa i extracció no se separen.",
+   "confuta": "Volum sistòlic fora del rang fisiològic (uns 100–200 mL en ciclistes entrenats), o un efecte de l’Hb de signe oposat quan l’Hb varia molt (anèmia, altitud).",
+   "decisione": "Per fer servir al model B com a cadena DO₂ × extracció: FC màx dels fitxers de l’usuari, Hb opcional; l’extracció màxima passa a ser el paràmetre perifèric (en lloc dels 'mitocondris equivalents').",
+   "numeri": [
+    "Hb (5/50/95%)",
+    "efecte de l’Hb a igual massa i sexe",
+    "pols d’O₂ màxim",
+    "volum sistòlic × extracció"
+   ]
+  },
+  "C": {
+   "titolo": "C · Corba de potència i entrenament"
+  },
+  "C1": {
+   "titolo": "W′ de la població",
+   "risultato": "Poc predictible: R² 0,12 (372 ciclistes de GoldenCheetah, només homes)."
+  },
+  "C2": {
+   "titolo": "Fatiga a partir dels rècords de l’usuari",
+   "risultato": "Amb ≥ 2 rècords entre 10 s i 20 min, W′ i la caiguda més enllà de 30 min s’estimen a partir dels rècords (llindar fix). Verificat a la pàgina (proves 62/62).",
+   "perche": "Els rècords del ciclista contenen la seva fatiga: fer-los servir és millor que la població.",
+   "confuta": "Corba ajustada lluny dels rècords més d’uns quants %."
+  },
+  "C3": {
+   "titolo": "Més hores d’entrenament → més potència",
+   "risultato": "Dins del mateix ciclista, duplicant les hores: 20 min +0,33 W/kg (0,26–0,41). Associació, no experiment; un confusor moderat l’anul·laria.",
+   "perche": "Dir quant es guanya entrenant més.",
+   "confuta": "Efecte anul·lat per un confusor plausible (passa amb 0,2 DE: feble)."
+  },
+  "D": {
+   "titolo": "D · Cos: massa muscular, greix, sexe"
+  },
+  "D1": {
+   "titolo": "Massa muscular a partir de massa, alçada, sexe i edat",
+   "risultato": "Lee 2000 (ressonància): ±2,8 kg; amb perímetres i plecs ±2,2 kg. No veu el múscul extra dels atletes (velocistes subestimats).",
+   "perche": "La massa muscular de les cames dona la força: serveix per a l’esprint i la corba.",
+   "confuta": "Error en l’esprint dels estudis no millor que només amb la massa corporal."
+  },
+  "D2": {
+   "titolo": "% de greix a partir de l’IMC",
+   "risultato": "Deurenberg 1991: greix% = 1,20·IMC + 0,23·edat − 10,8·sexe − 5,4 (±4,1 punts).",
+   "perche": "El greix separa massa magra i massa total (Jean)."
+  },
+  "D3": {
+   "titolo": "Volum magre de la cama i potència",
+   "risultato": "Als estudis la potència segueix el volum magre de la cama (r 0,53–0,92); per litre homes i dones iguals (136 davant 131 W/L).",
+   "perche": "Justifica fer servir el volum magre de la cama en lloc del perímetre."
+  },
+  "D4": {
+   "titolo": "Sexe i % de greix a la pàgina",
+   "risultato": "Per afegir a les dades (greix opcional: Deurenberg si falta). Percentils de GoldenCheetah només homes: cal dir-ho per a les dones.",
+   "perche": "Sexe i greix canvien la massa muscular i la seva distribució (Jean)."
+  }
+ }
+}

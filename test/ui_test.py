@@ -176,6 +176,7 @@ with sync_playwright() as pw:
     # laboratorio: albero delle ipotesi (lab/ipotesi.json), scheda del nodo, filtro per stato, indirizzo del nodo, telefono
     for vw in ({"width": 1280, "height": 900}, {"width": 390, "height": 844}):
         pg = b.new_page(viewport=vw); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.add_init_script("try { localStorage.setItem('bio-lang', 'it') } catch (e) {}")   # il browser di prova è in inglese: si parte dall'italiano
         pg.goto(base + "/lab.html#B2"); pg.wait_for_timeout(800)
         n0 = pg.locator("#tree .node").count(); h2 = pg.inner_text("#card h2")
         pg.click("#bar .chip.s-scartata"); pg.wait_for_timeout(200); n1 = pg.locator("#tree .node.scartata").count(); pg.click("#bar .chip.s-scartata")
@@ -185,6 +186,10 @@ with sync_playwright() as pw:
         ok(f"laboratorio [{vw['width']}]: albero, scheda dal link #B2, filtro, scelta di un nodo, niente errori né scorrimento orizzontale",
            n0 >= 10 and h2.startswith("Retta VO₂") and n1 == 0 and "Fatica dai record" in pg.inner_text("#card h2") and not errs and pg.evaluate("document.documentElement.scrollWidth") <= vw["width"],
            f"{n0} nodi, scheda '{h2[:30]}', scartate col filtro {n1}, {pg.evaluate('document.documentElement.scrollWidth')}")
+        pg.click("#langs button[lang=en]"); pg.wait_for_timeout(500); h1en = pg.inner_text("h1"); c2en = pg.inner_text("#card h2")
+        nbok = all(pg.request.get(base + f"/lab/informatica{s}.html").status == 200 for s in ("", "-en", "-es", "-ca"))
+        pg.click("#langs button[lang=it]"); pg.wait_for_timeout(300)
+        ok(f"laboratorio [{vw['width']}]: inglese (titolo e ipotesi tradotti) e quaderno informatico nelle 4 lingue", h1en.startswith("Lab:") and c2en.startswith("Fatigue") and nbok and not errs, f"{h1en[:30]} | {c2en[:30]} | quaderni {nbok}")
         pg.close()
     b.close()
 print("\n".join(res)); print(f"\n{sum(r.startswith('OK') for r in res)} su {len(res)} controlli superati")

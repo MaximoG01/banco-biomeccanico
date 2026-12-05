@@ -485,6 +485,65 @@
    "confuta": "Variazione di VO₂ prevista diversa da quella misurata negli studi con la sella cambiata."
   },
   {
+   "id": "B8",
+   "padre": "B",
+   "titolo": "Fick: VO₂max = DO₂max × estrazione di O₂",
+   "stato": "aperta",
+   "data": "2026-12-05",
+   "scopi": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "perche": "Proposta di Jean (dalla rianimazione): separa la parte centrale (cuore ed emoglobina: trasporto DO₂) da quella periferica (estrazione del muscolo), e può dare un significato misurabile alla 'capacità aerobica del muscolo' che oggi è un cursore senza base.",
+   "domanda": "Il VO₂max segue il trasporto di O₂ (gittata × CaO₂, CaO₂ = 1,34 × Hb × SaO₂) e l'estrazione massima? Quanto pesa l'emoglobina tra persone?",
+   "risultato": "280 test con Hb: Hb e VO₂max legati da soli (r 0,33) ma a parità di massa e sesso l'Hb non aggiunge niente (−0,01 L/min per g/dL, IC −0,09…+0,06): tra queste persone l'Hb varia poco (13–17 g/dL) e le differenze vengono dalla gittata. Impulso di O₂ massimo 24 mL/battito (5–95%: 17–30); gittata × estrazione ≈ 122 mL → con estrazione 0,75–0,85 gittata sistolica massima ≈ 145–165 mL (plausibile). Senza gittata misurata, gittata ed estrazione non si separano.",
+   "numeri": [
+    [
+     "Hb (5/50/95%)",
+     "13,2 / 15,1 / 16,6 g/dL"
+    ],
+    [
+     "effetto dell'Hb a parità di massa e sesso",
+     "−0,01 L/min per g/dL (−0,09…+0,06)"
+    ],
+    [
+     "impulso di O₂ massimo",
+     "24 mL per battito"
+    ],
+    [
+     "gittata × estrazione",
+     "122 mL"
+    ]
+   ],
+   "confuta": "Gittata sistolica ricavata fuori dal campo fisiologico (circa 100–200 mL nei ciclisti allenati), oppure un effetto dell'Hb opposto al segno atteso quando l'Hb varia molto (anemia, altitudine).",
+   "decisione": "Da usare nel modello B come catena DO₂ × estrazione: FC max dai file dell'utente, Hb facoltativa; l'estrazione massima diventa il parametro periferico (al posto dei 'mitocondri equivalenti').",
+   "fonti": [
+    {
+     "t": "ATS/ACCP 2003, test cardiopolmonare (impulso di O₂)",
+     "doi": "10.1164/rccm.167.2.211"
+    },
+    {
+     "t": "Whipp 1996: gittata sistolica ≈ 5 × pendenza VO₂–FC (r 0,80 col catetere)",
+     "doi": "10.1152/jappl.1996.81.6.2674"
+    },
+    {
+     "t": "Uth 2004: VO₂max ≈ 15 × FC max / FC a riposo",
+     "doi": "10.1007/s00421-003-0988-y"
+    },
+    {
+     "t": "Zenodo, record 10841412",
+     "url": "https://zenodo.org/records/10841412"
+    }
+   ],
+   "script": [
+    "test/zenodo_fick.py"
+   ],
+   "dati": [
+    "test/zenodo-fick.json"
+   ]
+  },
+  {
    "id": "C",
    "padre": "radice",
    "titolo": "C · Curva di potenza e allenamento",
