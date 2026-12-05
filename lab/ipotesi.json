@@ -331,16 +331,43 @@
    "id": "A6g",
    "padre": "A6f",
    "titolo": "Ipotesi di Jean: coordinazione reale (minimo sforzo)",
-   "stato": "da_fare",
+   "stato": "aperta",
    "domanda": "Se ogni muscolo mantiene i tempi di accensione di Moco (144 simulazioni di Clancy, 60–120 rpm) e può solo alzare l'ampiezza, l'effetto della pedivella torna?",
-   "risultato": "Da provare: il modello oggi sceglie una coordinazione ideale che una persona non usa.",
+   "risultato": "Prova fatta (test/sprint40_a6g.py): ogni muscolo mantiene la forma di attivazione delle simulazioni Moco di Clancy (6 ciclisti, carico 50, 60–120 rpm, movimento misurato con il bacino, quindi con i ritardi del corpo sul pedale) e alza solo l'ampiezza. NON CONCLUSIVA: usando la forma dei 120 rpm anche a 130–160 rpm la pedivella torna giusta (massimo 145–170 mm, 220 mm −4,4%) ma la cadenza ottimale sale a 160–175 rpm (forma troppo rapida per quelle cadenze); limitandosi a 70–120 rpm (dove ci sono i dati) 220 mm torna la migliore perché le pedivelle corte hanno il massimo sopra 120 rpm, fuori dai dati. Il risultato dipende dall'estrapolazione oltre 120 rpm.",
    "scopi": [
     "S1",
     "S3",
     "S7"
    ],
    "perche": "Prova l'ipotesi di Jean: la persona non usa la coordinazione ideale ma quella del minimo sforzo.",
-   "confuta": "Con i tempi di Moco l'effetto della pedivella resta crescente."
+   "confuta": "Con i tempi di Moco l'effetto della pedivella resta crescente.",
+   "data": "2026-12-05",
+   "numeri": [
+    [
+     "pedivella, forma dei 120 rpm usata fino a 160",
+     "120 mm 99,2% · 170 mm 100% · 220 mm 95,6%"
+    ],
+    [
+     "cadenza ottimale con quella forma",
+     "161–175 rpm"
+    ],
+    [
+     "pedivella, solo 70–120 rpm",
+     "120 mm 93% · 170 mm 94% · 220 mm 100%"
+    ],
+    [
+     "donne/uomini",
+     "0,64–0,71 (Winter 0,668)"
+    ]
+   ],
+   "decisione": "Prossimo passo: ricavare dalle forme di Moco il comando nervoso (eccitazione) e applicare la dinamica di attivazione di Clancy (10/40 ms) alla cadenza della prova, con lo spostamento di fase che le simulazioni mostrano tra 60 e 120 rpm; senza questo l'estrapolazione oltre 120 rpm non è lecita.",
+   "script": [
+    "test/sprint40_a6g.py"
+   ],
+   "dati": [
+    "test/sprint40-a6g.json",
+    "test/sprint40-a6g-120.json"
+   ]
   },
   {
    "id": "A7",

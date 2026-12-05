@@ -149,7 +149,14 @@
   "A6g": {
    "titolo": "Hipòtesi de Jean: coordinació real (mínim esforç)",
    "domanda": "Si cada múscul manté els temps d’activació de Moco (144 simulacions de Clancy, 60–120 rpm) i només pot pujar l’amplitud, torna l’efecte de la biela?",
-   "risultato": "Per provar: avui el model tria una coordinació ideal que una persona no fa servir.",
+   "risultato": "Prova feta (test/sprint40_a6g.py): cada múscul manté la forma d’activació de les simulacions Moco de Clancy (6 ciclistes, càrrega 50, 60–120 rpm, moviment mesurat amb la pelvis, per tant amb els retards del cos sobre el pedal) i només puja l’amplitud. NO CONCLOENT: fent servir la forma de 120 rpm també a 130–160 rpm la biela surt bé (màxim 145–170 mm, 220 mm −4,4%) però la cadència òptima puja a 160–175 rpm (forma massa ràpida per a aquelles cadències); limitant-se a 70–120 rpm (on hi ha dades) 220 mm torna a ser la millor perquè les bieles curtes tenen el màxim per sobre de 120 rpm, fora de les dades. El resultat depèn de l’extrapolació més enllà de 120 rpm.",
+   "decisione": "Pas següent: obtenir de les formes de Moco l’ordre nerviosa (excitació) i aplicar la dinàmica d’activació de Clancy (10/40 ms) a la cadència de la prova, amb el desplaçament de fase que mostren les simulacions entre 60 i 120 rpm; sense això, extrapolar més enllà de 120 rpm no és lícit.",
+   "numeri": [
+    "biela, forma de 120 rpm usada fins a 160",
+    "cadència òptima amb aquella forma",
+    "biela, només 70–120 rpm",
+    "dones/homes"
+   ],
    "perche": "Prova la hipòtesi de Jean: una persona no fa servir la coordinació ideal sinó la de mínim esforç.",
    "confuta": "Amb els temps de Moco l’efecte de la biela continua creixent."
   },

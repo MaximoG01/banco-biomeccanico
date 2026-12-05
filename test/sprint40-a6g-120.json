@@ -1,0 +1,74 @@
+{
+ "forme_ciclisti_per_cadenza": {
+  "60": 6,
+  "70": 6,
+  "80": 6,
+  "90": 6,
+  "100": 6,
+  "110": 6,
+  "120": 6
+ },
+ "studi": {
+  "con vincolo del pedale (morbido)": {
+   "Martin 1997, uomini attivi": {
+    "errore_pct": 10.7,
+    "cadenza": 110,
+    "misurata": 122
+   },
+   "Martin 2001, ciclisti allenati": {
+    "errore_pct": 20.8,
+    "cadenza": 110,
+    "misurata": 120
+   },
+   "Dorel 2005, pistard elite": {
+    "errore_pct": -7.3,
+    "cadenza": 110,
+    "misurata": 129.8
+   },
+   "Gardner 2007, pistard elite": {
+    "errore_pct": -19.4,
+    "cadenza": 110,
+    "misurata": 128
+   }
+  },
+  "senza vincolo": {
+   "Martin 1997, uomini attivi": {
+    "errore_pct": 10.8,
+    "cadenza": 110,
+    "misurata": 122
+   },
+   "Martin 2001, ciclisti allenati": {
+    "errore_pct": 20.8,
+    "cadenza": 110,
+    "misurata": 120
+   },
+   "Dorel 2005, pistard elite": {
+    "errore_pct": -7.3,
+    "cadenza": 110,
+    "misurata": 129.8
+   },
+   "Gardner 2007, pistard elite": {
+    "errore_pct": -19.4,
+    "cadenza": 110,
+    "misurata": 128
+   }
+  }
+ },
+ "pedivella": {
+  "con vincolo del pedale (morbido)": {
+   "120": 93.0,
+   "145": 94.0,
+   "170": 94.2,
+   "195": 92.5,
+   "220": 100.0
+  },
+  "senza vincolo": {
+   "120": 93.3,
+   "145": 94.3,
+   "170": 94.3,
+   "195": 92.9,
+   "220": 100.0
+  }
+ },
+ "scarto_vincolo_medio": 21.8
+}
