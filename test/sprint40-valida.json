@@ -1,62 +1,62 @@
 {
- "k": 0.8340204889175852,
+ "k": 0.6337066097895716,
  "livello": {
   "Martin 1997, uomini attivi": {
    "previsto": 1457,
    "misurato": 1317,
-   "errore_pct": 10.6,
-   "cadenza_ottimale": 102,
+   "errore_pct": 10.7,
+   "cadenza_ottimale": 142,
    "cadenza_misurata": 122
   },
   "Martin 2001, ciclisti allenati": {
    "previsto": 1427,
    "misurato": 1180,
    "errore_pct": 20.9,
-   "cadenza_ottimale": 103,
+   "cadenza_ottimale": 143,
    "cadenza_misurata": 120
   },
   "Dorel 2005, pistard elite": {
    "previsto": 1483,
    "misurato": 1600,
    "errore_pct": -7.3,
-   "cadenza_ottimale": 103,
+   "cadenza_ottimale": 143,
    "cadenza_misurata": 129.8
   },
   "Gardner 2007, pistard elite": {
    "previsto": 1444,
    "misurato": 1791,
    "errore_pct": -19.4,
-   "cadenza_ottimale": 103,
+   "cadenza_ottimale": 143,
    "cadenza_misurata": 128
   }
  },
  "pedivella": {
   "120": {
-   "pct": 94.1198968829654,
-   "cadenza": 117.08333333333317
+   "pct": 93.15076869518143,
+   "cadenza": 174.26470588235264
   },
   "145": {
-   "pct": 97.0215082307422,
-   "cadenza": 110.30487804878052
+   "pct": 95.30868864847606,
+   "cadenza": 148.75714285714307
   },
   "170": {
-   "pct": 98.49801892563222,
-   "cadenza": 102.51901140684419
+   "pct": 96.68742571503311,
+   "cadenza": 144.1513761467892
   },
   "195": {
-   "pct": 99.66050737089425,
-   "cadenza": 97.4519230769233
+   "pct": 98.02880195384627,
+   "cadenza": 133.96245059288694
   },
   "220": {
    "pct": 100.0,
-   "cadenza": 95.14462809917362
+   "cadenza": 128.89952153110218
   }
  },
  "donne_uomini": {
-  "rapporto": 0.6502828243219764,
+  "rapporto": 0.6561733467212005,
   "cadenze": [
-   96.11900097943189,
-   102.10385438972162
+   132.2959183673472,
+   141.70560747663563
   ]
  }
 }
