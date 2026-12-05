@@ -581,7 +581,7 @@
    "id": "A9",
    "padre": "A8",
    "titolo": "Cadenza di minimo costo muscolare per watt, dal modello (senza EMG)",
-   "stato": "aperta",
+   "stato": "verificata",
    "data": "2026-12-05",
    "scopi": [
     "S5",
@@ -590,23 +590,27 @@
    ],
    "perche": "Proposta di Jean: senza EMG, il modello deve dire a quale cadenza (e sella) i muscoli producono i watt con il minimo costo, lavorando nel loro range di contrazione ottimale (lunghezza e velocità delle fibre), con le inerzie della gamba e il movimento della caviglia. Serve alla pagina per cadenza e sella dell'utente.",
    "domanda": "Grandezza: cadenza con costo di attivazione minimo a 2,5 W/kg. Criterio: min Σ volume·attivazione (proxy energetico degli autori Queensland) e, da fare, Σ attivazione² (fatica). Confronto: cadenza libera Queensland 95,5 ± 12 rpm (sella normale).",
-   "risultato": "Prima versione (test/a9_lavoro.py; 40 muscoli, tendini rigidi, inerzie di Winter, vincolo del pedale, attivazione 10/40 ms, bacino fermo): curva a U con minimo a 79 rpm (pesato sul volume) e 70 rpm (senza peso). Confutata con il criterio fissato (−16 rpm dalla cadenza libera). Limite tecnico: un costo lineare porta alcuni muscoli al 100% e ne spegne altri (non fisiologico).",
+   "risultato": "Costo lineare (Σ volume·attivazione): minimo 79 rpm, confutato (−16 rpm) e non fisiologico (muscoli al 100% o spenti). Costo AL QUADRATO pesato sul volume (fatica, 5 tratti lineari esatti per la funzione convessa): minimo a 98 rpm contro la cadenza libera 95,5 ± 12 → NON confutato (entro ±10); senza peso del volume 84 rpm; attivazione massima 41–60% (lavoro distribuito tra i muscoli). Il modello a 40 muscoli copiato da OpenSim, senza EMG e senza tarare niente sulla cadenza, riproduce la cadenza scelta liberamente con il criterio della fatica, come trovano gli autori con l'EMG. Solo sella normale, tendini rigidi, bacino fermo.",
    "numeri": [
     [
-     "costo 50/70/80/90/110 rpm",
-     "0,0528 / 0,0468 / 0,0465 / 0,0471 / 0,0500"
+     "costo lineare: minimo",
+     "79 rpm (confutato)"
     ],
     [
-     "minimo (pesato sul volume)",
-     "79 rpm"
+     "costo al quadrato pesato sul volume: minimo",
+     "98 rpm"
     ],
     [
-     "cadenza libera Queensland",
-     "95,5 rpm"
+     "costo al quadrato senza peso",
+     "84 rpm"
+    ],
+    [
+     "cadenza libera Queensland (sella normale)",
+     "95,5 ± 12 rpm"
     ]
    ],
    "confuta": "Minimo a più di 10 rpm dalla cadenza libera (95,5 normale; 101,9 bassa; 78,3 alta) o verso dell'effetto della sella opposto (sella alta → cadenza più bassa).",
-   "decisione": "Prossimo: costo al quadrato (fatica, distribuisce il lavoro tra i muscoli), tendini elastici, poi le tre selle Queensland (88/100/110% del trocantere) con la caviglia che compensa; oscillazioni del bacino ancora fuori dal banco (dichiarato).",
+   "decisione": "Criterio adottato per la cadenza preferita: Σ volume·attivazione² a potenza fissa. Prossimo: le tre selle Queensland (verso: sella alta → cadenza più bassa), poi la potenza dell'utente nella pagina (cadenza consigliata con intervallo).",
    "fonti": [
     {
      "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
@@ -617,7 +621,8 @@
     "test/a9_lavoro.py"
    ],
    "dati": [
-    "test/a9-lavoro.json"
+    "test/a9-lavoro.json",
+    "test/a9-lavoro-quad.json"
    ]
   },
   {

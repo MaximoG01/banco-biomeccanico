@@ -18,9 +18,10 @@ sys.stdout.reconfigure(encoding="utf-8")
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import sprint40_lp as S
 MO = json.load(open(os.path.join(H, "muscoli-opensim.json"), encoding="utf-8")); N = S.N
-def costo(t, Pw, peso="volume", k=0.634):
+def costo(t, Pw, peso="volume", k=0.634, quad=0):
     P = S.prepara(t, MO, k); nm = len(P["names"]); FA, FP = S.rigidi(P, np.arange(nm))
     vol = P["F0"] * P["l0"] if peso == "volume" else np.ones(nm); vol = vol / vol.sum()
+    if quad: return costo_quad(P, FA, FP, vol, Pw, quad)
     idx = lambda j, i: j * N + i; nv = nm * N
     c = np.repeat(vol / N, N)                                                   # Σ volume · attivazione media
     Aeq = np.zeros((N + 1, nv)); beq = np.zeros(N + 1)
@@ -39,15 +40,39 @@ def costo(t, Pw, peso="volume", k=0.634):
     a = res.x.reshape(nm, N)
     # diagnostica del range di contrazione: quota di forza prodotta con fibre entro ±10% della lunghezza ottimale
     return {"costo": float(res.fun), "att_media": float(a.mean()), "att_max": float(a.max())}
+def costo_quad(P, FA, FP, vol, Pw, K):
+    """costo al quadrato (fatica): Σ volume·attivazione², approssimato con K tratti lineari crescenti (programmazione lineare esatta per funzioni convesse)"""
+    from scipy.sparse import eye, kron, hstack, vstack, identity
+    nm = FA.shape[0]; na = nm * N; w = 0.99 / K
+    B = kron(identity(na), np.ones((1, K)), format="csr")                     # a = 0,01 + B·s
+    slope = np.array([(2 * k + 1) * w for k in range(K)])                       # pendenza del tratto k di a² (da 0)
+    c = np.concatenate([np.tile(slope, na) * np.repeat(np.repeat(vol / N, N), K)])
+    Aeq = np.zeros((N + 1, na)); beq = np.zeros(N + 1)
+    for i in range(N):
+        Aeq[i, np.arange(nm) * N + i] = -FA[:, i] * P["dLn"][:, i]
+        beq[i] = -(np.sum(-FP[:, i] * P["dLn"][:, i]) + P["Qd"][i]) - 0.01 * np.sum(-FA[:, i] * P["dLn"][:, i])
+    PA = FA * -P["vL"]; Aeq[N] = PA.ravel(); beq[N] = Pw / 2 * N - np.sum(FP * -P["vL"]) - 0.01 * PA.sum()
+    ka, kd = 1 - np.exp(-P["dt"] / S.TA), 1 - np.exp(-P["dt"] / S.TD); rows, cols, vals, b = [], [], [], []; r = 0
+    for j in range(nm):
+        for i in range(N):
+            i1, i2 = j * N + i, j * N + (i + 1) % N
+            rows += [r, r]; cols += [i2, i1]; vals += [1, -(1 - ka)]; b.append(ka - 0.01 * ka); r += 1
+            rows += [r, r]; cols += [i1, i2]; vals += [1 - kd, -1]; b.append(0.01 * kd); r += 1
+    D = csr_matrix((vals, (rows, cols)), shape=(r, na))
+    res = linprog(c, A_ub=D @ B, b_ub=b, A_eq=csr_matrix(Aeq) @ B, b_eq=beq, bounds=(0, w), method="highs")
+    if res.status != 0: return None
+    a = 0.01 + (B @ res.x).reshape(nm, N)
+    return {"costo": float(np.sum(vol[:, None] * a ** 2) / N), "att_media": float(a.mean()), "att_max": float(a.max()), "muscoli_sopra_50pct": int(np.sum(a.max(1) > 0.5))}
 CAD = [50, 60, 70, 80, 90, 100, 110, 120]; mass, h = 79.1, 178
 prove = [dict(id=f"c{c}", cad=c, mass=mass, h=h, age=35) for c in CAD]
 td = tempfile.mkdtemp(); fp, fm = os.path.join(td, "p.json"), os.path.join(td, "m.json")
 json.dump(prove, open(fp, "w")); subprocess.run(["node", os.path.join(H, "sprint40_export.js"), fp, fm], check=True, capture_output=True)
 mov = json.load(open(fm, encoding="utf-8")); Pw = 2.5 * mass; out = {"potenza_W": Pw, "risultati": {}}
+QUAD = int(os.environ.get("QUAD", 0))
 for peso in ("volume", "uguale"):
     rows = []
     for t in mov:
-        r = costo(t, Pw, peso); rows.append((t["cad"], r["costo"] if r else np.nan, r["att_max"] if r else np.nan))
+        r = costo(t, Pw, peso, quad=QUAD); rows.append((t["cad"], r["costo"] if r else np.nan, r["att_max"] if r else np.nan))
     cs = np.array([x[0] for x in rows]); y = np.array([x[1] for x in rows]); ok = np.isfinite(y)
     k = int(np.nanargmin(y)); k = min(max(k, 1), len(cs) - 2); a2, b2, c2 = np.polyfit(cs[k - 1:k + 2], y[k - 1:k + 2], 2); cmin = -b2 / (2 * a2) if a2 > 0 else cs[k]
     print(f"peso {peso}: costo per cadenza " + " · ".join(f"{c} rpm {v:.4f}" for c, v, _ in rows) + f"\n   minimo a {cmin:.0f} rpm (cadenza libera Queensland 95,5 ± 12) · attivazione massima " + ", ".join(f"{m_:.2f}" for _, _, m_ in rows))
