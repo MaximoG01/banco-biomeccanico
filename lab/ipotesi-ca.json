@@ -168,6 +168,12 @@
   },
   "A8": {
    "titolo": "Potències inferiors: cadència i biela canvien el cost?",
+   "numeri": [
+    "potència màxima (esprint)",
+    "màxima economia (VO₂ mínim)",
+    "mínim esforç muscular (model)",
+    "cadència triada lliurement"
+   ],
    "perche": "Per sota del màxim la pregunta no és quanta potència es fa sinó quant costa (O₂, fibres ràpides reclutades): és el que decideix el llindar i l’elecció de cadència i biela. Avui la pàgina no dona cap efecte de cadència i biela sobre el cost, perquè cap dada verificada els relaciona.",
    "domanda": "A potència submàxima, el cost en O₂ i el reclutament de fibres ràpides canvien amb la cadència i la longitud de la biela com als estudis?",
    "risultato": "Per fer. Dades disponibles: 144 simulacions Moco de Clancy (6 ciclistes, 3 càrregues, 60–120 rpm, amb sondes metabòliques) — primera anàlisi: consum dels músculs que baixa amb la cadència, contrari als estudis de laboratori, per tant sospitós; cal controlar-ne la qualitat abans de fer-les servir. Per cercar (PubMed) estudis amb VO₂ mesurat a diferents cadències i bieles.",

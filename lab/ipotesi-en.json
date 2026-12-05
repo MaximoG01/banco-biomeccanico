@@ -168,6 +168,12 @@
   },
   "A8": {
    "titolo": "Lower powers: do cadence and crank length change the cost?",
+   "numeri": [
+    "maximal power (sprint)",
+    "maximal economy (minimum VO₂)",
+    "minimum muscular effort (model)",
+    "freely chosen cadence"
+   ],
    "perche": "Below maximum the question is not how much power one makes but how much it costs (O₂, fast fibres recruited): this decides the threshold and the choice of cadence and crank. Today the page gives no effect of cadence and crank on cost, because no verified data links them.",
    "domanda": "At submaximal power, do O₂ cost and fast-fibre recruitment change with cadence and crank length as in the studies?",
    "risultato": "To do. Available data: Clancy's 144 Moco simulations (6 cyclists, 3 loads, 60–120 rpm, with metabolic probes) — first analysis: muscle consumption falling with cadence, contrary to lab studies, hence suspicious; their quality must be checked before use. Studies with VO₂ measured at different cadences and cranks to be searched (PubMed).",

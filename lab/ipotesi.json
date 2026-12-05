@@ -402,6 +402,42 @@
    ],
    "dati": [
     "test/clancy-cadenza.json"
+   ],
+   "fonti": [
+    {
+     "t": "Foss e Hallén 2004: cadenza più economica 60 rpm a 0 W → 80 rpm a 350 W (ciclisti élite)",
+     "doi": "10.1007/s00421-004-1175-5"
+    },
+    {
+     "t": "Brisswalter 2000: cadenza energeticamente ottimale 70 → 86 rpm dopo 25 min; cadenza libera 83 rpm",
+     "doi": "10.1055/s-2000-8857"
+    },
+    {
+     "t": "Neptune e Hull 1999: attivazione, forza, stress muscolari minimi a 90 rpm (265 W, modello muscolare)",
+     "doi": "10.1016/s0021-9290(98)00182-1"
+    },
+    {
+     "t": "Vercruyssen 2002: ottimale energetica 72,5 rpm, libera 81 rpm",
+     "doi": "10.1097/00005768-200203000-00022"
+    }
+   ],
+   "numeri": [
+    [
+     "massima potenza (sprint)",
+     "120–130 rpm"
+    ],
+    [
+     "massima economia (minimo VO₂)",
+     "60–80 rpm, sale con la potenza e con la durata"
+    ],
+    [
+     "minimo sforzo muscolare (modello)",
+     "≈ 90 rpm a 265 W"
+    ],
+    [
+     "cadenza scelta liberamente",
+     "≈ 81–90 rpm"
+    ]
    ]
   },
   {
