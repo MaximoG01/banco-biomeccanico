@@ -696,6 +696,47 @@
    ]
   },
   {
+   "id": "A11",
+   "padre": "A10",
+   "titolo": "Caviglia libera + bacino solo agli estremi + tendini elastici",
+   "stato": "aperta",
+   "data": "2026-12-05",
+   "scopi": [
+    "S1",
+    "S5",
+    "S3"
+   ],
+   "perche": "Jean: il bacino si muove solo agli angoli estremi, in modo continuo, per accompagnare ginocchio e caviglia oltre il loro range; con una sella molto alta anche un ginocchio quasi teso (~15°) è possibile.",
+   "domanda": "Regola: caviglia scelta dal modello (costo minimo); bacino fermo finché il ginocchio in basso resta sopra 10° (dichiarato) e una posizione è possibile; altrimenti il bacino scende quanto serve; costo finale con i 23 tendini elastici. Verifiche fissate: ginocchio entro 10° da quello del vasto misurato; cadenza normale entro ±10 rpm da 95,5.",
+   "risultato": "Verifica 1: sella bassa 64,8° contro 62,7° ✓, normale 34,5° contro 37,8° ✓, alta (+10 cm) 26,8° contro 14,8° ✗ (+12°): a bacino fermo il modello non trova nessuna posizione possibile a 2,5 W/kg e abbassa il bacino di 53 mm, molto oltre i movimenti misurati (8–19 mm). Verifica 2: 93 rpm ✓. Bike fit ±4 cm (bacino sempre fermo, come voluto): cadenza di minimo costo 100 / 97 / 93 / 93 / 82 rpm da −40 a +40 mm; costo a 90 rpm 0,0119 / 0,0111 / 0,0106 / 0,0110 / 0,0131 (minimo con la sella normale, +12% a −40 mm, +24% a +40 mm).",
+   "numeri": [
+    [
+     "ginocchio previsto / dal vasto (bassa, normale, alta)",
+     "64,8/62,7 · 34,5/37,8 · 26,8/14,8°"
+    ],
+    [
+     "bacino con la sella alta",
+     "53 mm (misurati 8–19)"
+    ],
+    [
+     "cadenza di minimo costo −40…+40 mm",
+     "100 / 97 / 93 / 93 / 82 rpm"
+    ],
+    [
+     "costo a 90 rpm −40…+40 mm",
+     "0,0119 / 0,0111 / 0,0106 / 0,0110 / 0,0131"
+    ]
+   ],
+   "confuta": "Ginocchio a più di 10° dal misurato; bacino oltre i movimenti misurati; cadenza normale fuori da ±10 rpm.",
+   "decisione": "Adottato per il bike fit entro ±4 cm (bacino fermo, verifiche superate). Sella +10 cm non riprodotta: i ciclisti veri ci pedalano con il ginocchio a ~15°, il modello no; da capire (piede/tacchetta, forza dei muscoli quasi in estensione, bacino che ruota invece di abbassarsi).",
+   "script": [
+    "test/a11_bacino.py"
+   ],
+   "dati": [
+    "test/a11-bacino.json"
+   ]
+  },
+  {
    "id": "B",
    "padre": "radice",
    "titolo": "B · Fisiologia (test incrementali misurati)",

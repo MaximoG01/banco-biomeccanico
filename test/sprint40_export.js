@@ -9,9 +9,10 @@ const prove = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), out = [];
 for (const pr of prove) {
   const p = {...B, ...pr}; if (pr.cr != null) { p.crank = pr.cr; p.saddle = B.saddle + (172.5 - pr.cr) / 1000 / (p.ins / 100); }
   const sole0 = M.K.SOLE; if (pr.SOLE != null) M.K.SOLE = pr.SOLE;      // inclinazione media del piede (compensazione della caviglia), se data
-  const r = M.run(p), G = M.geom(p); M.K.SOLE = sole0;
+  if (pr.bacino_mm != null) M.setHO(0.033 - pr.bacino_mm / 1000 / (p.h / 100));   // bacino abbassato sulla sella (mm): anca più bassa
+  const r = M.run(p), G = M.geom(p); M.K.SOLE = sole0; M.setHO(0.033);
   const off = Math.atan2(r.P[0].ped[1] - r.P[0].ank[1], r.P[0].ped[0] - r.P[0].ank[0]) - r.P[0].A[2];
   out.push({id: pr.id, cad: p.cad, crank: p.crank, mass: p.mass, h: p.h, age: p.age, sex: pr.sex ?? 1, slow: pr.slow ?? 50, studio: pr.studio, misurato: pr.misurato, copt: pr.copt, Lf: G.Lf, Lt: G.Lt, Lfoot: G.Lfoot, off, hip: r.P[0].hip,
-    q: r.P.map(x => [x.q[0] - 32.5 * D, x.q[1], x.q[2]]), A: r.P.map(x => x.A), ped: r.P.map(x => x.ped), ank: r.P.map(x => x.ank), knee: r.P.map(x => x.knee), SOLE: pr.SOLE ?? sole0, ginocchio_min: Math.min(...r.P.map(x => x.q[1])) * 180 / Math.PI, over: r.over});
+    q: r.P.map(x => [x.q[0] - 32.5 * D, x.q[1], x.q[2]]), A: r.P.map(x => x.A), ped: r.P.map(x => x.ped), ank: r.P.map(x => x.ank), knee: r.P.map(x => x.knee), SOLE: pr.SOLE ?? sole0, bacino_mm: pr.bacino_mm ?? 0, ginocchio_min: Math.min(...r.P.map(x => x.q[1])) * 180 / Math.PI, over: r.over});
 }
 fs.writeFileSync(process.argv[3], JSON.stringify(out)); console.log('esportate', out.length, 'prove');

@@ -1,0 +1,272 @@
+{
+ "verifica1": {
+  "bassa": {
+   "piede": 16,
+   "bacino_mm": 0,
+   "ginocchio_min": 64.8,
+   "costo_rigidi": 0.016639153095244646,
+   "costo": 0.016639153095244646,
+   "ginocchio_da_vasto": 62.7,
+   "scarto": 2.1
+  },
+  "normale": {
+   "piede": 24,
+   "bacino_mm": 0,
+   "ginocchio_min": 34.5,
+   "costo_rigidi": 0.010157618195242493,
+   "costo": 0.010157618195242493,
+   "ginocchio_da_vasto": 37.8,
+   "scarto": -3.3
+  },
+  "alta": {
+   "piede": 40,
+   "bacino_mm": 53.4,
+   "ginocchio_min": 26.8,
+   "costo_rigidi": 0.011620441400496458,
+   "costo": 0.011620441400496458,
+   "ginocchio_da_vasto": 14.8,
+   "scarto": 12.0
+  }
+ },
+ "selle": {
+  "-40": {
+   "minimo_rpm": 100.3,
+   "dettagli": {
+    "70": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 46.9,
+     "costo_rigidi": 0.013944990748569632,
+     "costo": 0.01424495561980926
+    },
+    "80": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 47.9,
+     "costo_rigidi": 0.012380768886041334,
+     "costo": 0.012750691030366749
+    },
+    "90": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 48.7,
+     "costo_rigidi": 0.011527501774432172,
+     "costo": 0.01191404630571235
+    },
+    "100": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 49.6,
+     "costo_rigidi": 0.011181900420269987,
+     "costo": 0.01168390767109479
+    },
+    "110": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 50.4,
+     "costo_rigidi": 0.011223898199539142,
+     "costo": 0.011890652423712822
+    },
+    "120": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 51.1,
+     "costo_rigidi": 0.011615682585300937,
+     "costo": 0.012463856352193397
+    }
+   }
+  },
+  "-20": {
+   "minimo_rpm": 97.3,
+   "dettagli": {
+    "70": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 40.1,
+     "costo_rigidi": 0.012555392124529604,
+     "costo": 0.012929373716992432
+    },
+    "80": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 41.2,
+     "costo_rigidi": 0.011336993410398967,
+     "costo": 0.011688881153732943
+    },
+    "90": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 42.2,
+     "costo_rigidi": 0.01067868674521185,
+     "costo": 0.011088814658395943
+    },
+    "100": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 43.2,
+     "costo_rigidi": 0.010486100280043752,
+     "costo": 0.010997349054319054
+    },
+    "110": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 44.1,
+     "costo_rigidi": 0.010677461371727913,
+     "costo": 0.011295589002660504
+    },
+    "120": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 44.9,
+     "costo_rigidi": 0.011196431053611115,
+     "costo": 0.012104358123813727
+    }
+   }
+  },
+  "0": {
+   "minimo_rpm": 92.9,
+   "dettagli": {
+    "70": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 31.9,
+     "costo_rigidi": 0.011523430920013622,
+     "costo": 0.01199322231960414
+    },
+    "80": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 33.2,
+     "costo_rigidi": 0.010579351524050613,
+     "costo": 0.010957318066479732
+    },
+    "90": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 34.5,
+     "costo_rigidi": 0.010157618195242493,
+     "costo": 0.010627530629097673
+    },
+    "100": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 35.6,
+     "costo_rigidi": 0.010159179533556958,
+     "costo": 0.010713114107238667
+    },
+    "110": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 36.7,
+     "costo_rigidi": 0.010466535099604489,
+     "costo": 0.011449122259550727
+    },
+    "120": {
+     "piede": 32,
+     "bacino_mm": 0,
+     "ginocchio_min": 42.8,
+     "costo_rigidi": 0.010952760426876117,
+     "costo": 0.01206927866290827
+    }
+   }
+  },
+  "20": {
+   "minimo_rpm": 92.7,
+   "dettagli": {
+    "70": {
+     "piede": 24,
+     "bacino_mm": 0,
+     "ginocchio_min": 20.7,
+     "costo_rigidi": 0.011418924204517903,
+     "costo": 0.012351249956896246
+    },
+    "80": {
+     "piede": 32,
+     "bacino_mm": 0,
+     "ginocchio_min": 31.5,
+     "costo_rigidi": 0.010723374717679776,
+     "costo": 0.011283657502827126
+    },
+    "90": {
+     "piede": 32,
+     "bacino_mm": 0,
+     "ginocchio_min": 32.5,
+     "costo_rigidi": 0.010342705364289467,
+     "costo": 0.010960096378361286
+    },
+    "100": {
+     "piede": 32,
+     "bacino_mm": 0,
+     "ginocchio_min": 33.5,
+     "costo_rigidi": 0.010285853267135863,
+     "costo": 0.011055058738271352
+    },
+    "110": {
+     "piede": 32,
+     "bacino_mm": 0,
+     "ginocchio_min": 34.4,
+     "costo_rigidi": 0.010530052778907034,
+     "costo": 0.011715873827238111
+    },
+    "120": {
+     "piede": 32,
+     "bacino_mm": 0,
+     "ginocchio_min": 35.2,
+     "costo_rigidi": 0.011112154976356333,
+     "costo": 0.013219208916845533
+    }
+   }
+  },
+  "40": {
+   "minimo_rpm": 81.5,
+   "dettagli": {
+    "70": {
+     "piede": 32,
+     "bacino_mm": 0,
+     "ginocchio_min": 18.4,
+     "costo_rigidi": 0.011728666315696629,
+     "costo": 0.013270248327779163
+    },
+    "80": {
+     "piede": 32,
+     "bacino_mm": 0,
+     "ginocchio_min": 20.2,
+     "costo_rigidi": 0.011138787112040653,
+     "costo": 0.012866799672207434
+    },
+    "90": {
+     "piede": 32,
+     "bacino_mm": 0,
+     "ginocchio_min": 21.8,
+     "costo_rigidi": 0.010993785446926713,
+     "costo": 0.013081606326471523
+    },
+    "100": {
+     "piede": 32,
+     "bacino_mm": 0,
+     "ginocchio_min": 23.2,
+     "costo_rigidi": 0.011255107709764824,
+     "costo": 0.013964744105157844
+    },
+    "110": {
+     "piede": 32,
+     "bacino_mm": 0,
+     "ginocchio_min": 24.5,
+     "costo_rigidi": 0.01188189665014546,
+     "costo": 0.015739343605805048
+    },
+    "120": {
+     "piede": 56,
+     "bacino_mm": 0,
+     "ginocchio_min": 33.1,
+     "costo_rigidi": 0.012805008040160996,
+     "costo": 0.0179953617340621
+    }
+   }
+  }
+ },
+ "esito": {
+  "verifica1_ginocchio": false,
+  "verifica2_cadenza": true
+ }
+}
