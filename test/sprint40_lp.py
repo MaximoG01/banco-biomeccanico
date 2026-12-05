@@ -137,7 +137,11 @@ def solve(t, MO, sF=1.0, iters=8):
         if pw > best: best, best_a, dl, rr = pw, a2, dl2, rr2
         else: delta /= 2
         if delta < 0.02: break
-    return {"id": t["id"], "cad": t["cad"], "crank": t["crank"], "P": round(best, 1), "P_rigido": round(P_rigido, 1), "residuo_vincolo_W": round(rr, 1), "storia": storia}
+    F = best_a * FA + FP
+    if dl is not None: FA[C], FP[C] = dl
+    mus = {P["names"][j]: round(float(np.mean(F[j] * -P["vL"][j])), 1) for j in range(nm)}                  # W per gamba (linearizzato attorno alla soluzione)
+    return {"id": t["id"], "cad": t["cad"], "crank": t["crank"], "P": round(best, 1), "P_rigido": round(P_rigido, 1), "residuo_vincolo_W": round(rr, 1), "storia": storia,
+            "muscoli_W_gamba": mus, "attivazione_media": {P["names"][j]: round(float(best_a[j].mean()), 3) for j in range(nm)}}
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     mov, MO, out = json.load(open(sys.argv[1], encoding="utf-8")), json.load(open(sys.argv[2], encoding="utf-8")), sys.argv[3]
