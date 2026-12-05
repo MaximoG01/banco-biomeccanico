@@ -274,7 +274,8 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <div><table class="pdt" id="pdtab"><thead><tr><th>Durata</th><th>Modello</th><th>Percentile</th></tr></thead><tbody></tbody></table>
 <details class="rec"><summary>I tuoi record (facoltativi)</summary>
 <div class="recg"><label>5 s<input id="rec5" type="number" min="0" max="3000" inputmode="numeric" placeholder="W"></label><label>1 min<input id="rec60" type="number" min="0" max="2000" inputmode="numeric" placeholder="W"></label><label>5 min<input id="rec300" type="number" min="0" max="1000" inputmode="numeric" placeholder="W"></label><label>20 min<input id="rec1200" type="number" min="0" max="800" inputmode="numeric" placeholder="W"></label><label>60 min<input id="rec3600" type="number" min="0" max="700" inputmode="numeric" placeholder="W"></label></div>
-<p class="note">Compaiono come punti sul grafico, con il percentile. Restano solo in questo browser.</p></details></div></div>
+<p class="note">Compaiono come punti sul grafico, con il percentile. Restano solo in questo browser.</p></details>
+<p class="note" id="pdfit"></p></div></div>
 <h2 style="margin-top:32px">Allenamento e potenziale</h2>
 <p class="note">Dai dati GoldenCheetah (802 anni-atleta di 307 ciclisti uomini): dove ti colloca il tuo volume di allenamento e quanto cambia, in media, la potenza dello stesso ciclista quando si allena di più. È un'associazione osservata, non una promessa: conta anche come ti alleni.</p>
 <div class="mf"><label>Ore in bici a settimana<input type="number" id="v-h" min="0.5" max="30" step="0.5" inputmode="decimal"></label><label>oppure km a settimana<input type="number" id="v-km" min="10" max="800" step="5" inputmode="numeric"></label><label>oppure km al mese<input type="number" id="v-kmm" min="40" max="3500" step="10" inputmode="numeric"></label><label>oppure km all'anno<input type="number" id="v-kmy" min="500" max="40000" step="100" inputmode="numeric"></label><label>Ore che potresti fare<input type="number" id="v-h2" min="0.5" max="30" step="0.5" inputmode="decimal"></label></div>
@@ -1165,10 +1166,25 @@ function drawCad() {
 const GC = {n: 372, d: [1, 5, 10, 30, 60, 120, 300, 600, 1200, 1800, 3600], q: [10, 25, 50, 75, 90],
   p: [[9.85, 11.78, 13.81, 16.5, 18.74], [8.84, 10.58, 12.5, 14.7, 16.61], [7.82, 9.55, 11.27, 13.28, 14.98], [6.07, 6.91, 8.2, 9.65, 10.88], [4.68, 5.45, 6.41, 7.38, 8.37], [3.9, 4.53, 5.2, 5.98, 6.64], [3.29, 3.84, 4.4, 5.04, 5.61], [2.99, 3.5, 4.01, 4.54, 5], [2.83, 3.27, 3.77, 4.24, 4.73], [2.6, 3.08, 3.56, 4.02, 4.47], [2.36, 2.82, 3.25, 3.66, 4.09]],
   aCP: 0.1686, wp: [53.13, 6.82, 9.36], wpSD: 81.6};
-function pdModel(pmax, ftp, mass, dW = 0) { // potenza (W) a durata t (s); la soglia del modello è il punto a 60 minuti
-  const cp = ftp / (1 - GC.aCP * Math.log(2)), A = GC.aCP * cp;
-  const wp = Math.max(40, GC.wp[0] + GC.wp[1] * pmax / mass + GC.wp[2] * cp / mass + dW) * mass;
-  return {cp, wp, P: t => { const v = wp / t * (1 - Math.exp(-t * (pmax - cp) / wp)) + cp; return t > 1800 ? v - A * Math.log(t / 1800) : v; }};
+function pdModel(pmax, ftp, mass, dW = 0, fit = null) { // potenza (W) a durata t (s); la soglia del modello è il punto a 60 minuti
+  const aCP = fit ? fit.aCP : GC.aCP, cp = ftp / (1 - aCP * Math.log(2)), A = aCP * cp;
+  const wp = fit ? fit.wp : Math.max(40, GC.wp[0] + GC.wp[1] * pmax / mass + GC.wp[2] * cp / mass + dW) * mass;
+  const pm = fit && fit.pmax ? fit.pmax : pmax;
+  return {cp, wp, aCP, P: t => { const v = wp / t * (1 - Math.exp(-t * (pm - cp) / wp)) + cp; return t > 1800 ? v - A * Math.log(t / 1800) : v; }};
+}
+// fatica dai tuoi record (file caricati o scritti a mano): W′ (riserva sopra la soglia) e calo oltre 30 minuti stimati adattando la curva ai record
+// (minimi quadrati sul logaritmo), con la soglia del modello come punto fisso; potenza massima = tuo record di 1 s (o 5 s) se c'è.
+// Servono almeno 2 record tra 10 s e 20 minuti; il calo oltre 30 minuti solo se c'è un record di 30 o 60 minuti, altrimenti quello della popolazione.
+function fitPd(pmaxM, ftp, mass) {
+  const recs = Object.entries(REC).map(([t, v]) => [+t, +v]).filter(([t, v]) => v > 0 && t >= 10), mid = recs.filter(([t]) => t <= 1200);
+  if (mid.length < 2) return null;
+  const pmax = REC[1] || (REC[5] ? REC[5] * 1.05 : 0) || pmaxM, long = recs.some(([t]) => t >= 1800);
+  let best = null;
+  for (let a = long ? 0 : GC.aCP; a <= (long ? 0.4 : GC.aCP) + 1e-9; a += 0.01) for (let wp = 2000; wp <= 60000; wp += 250) {
+    const M = pdModel(pmax, ftp, mass, 0, {wp, aCP: a, pmax}); let s = 0; for (const [t, v] of recs) s += Math.log(M.P(t) / v) ** 2;
+    if (!best || s < best.s) best = {s, wp, aCP: a}; }
+  const M = pdModel(pmax, ftp, mass, 0, {...best, pmax}), err = recs.map(([t, v]) => M.P(t) / v - 1);
+  return {wp: best.wp, aCP: best.aCP, pmax, n: recs.length, long, rms: Math.sqrt(err.reduce((s, e) => s + e * e, 0) / err.length)};
 }
 function gcPct(t, wkg) { // percentile nella popolazione GoldenCheetah (interpolazione tra i quantili)
   const k = GC.d.indexOf(t); if (k < 0) return null; const q = GC.p[k];
@@ -1205,7 +1221,8 @@ function drawVol() {
   try { localStorage.setItem('bio-vol', JSON.stringify(VOL)); } catch (e) {} drawVol(); }); });
 function drawPd() {
   const s = $('#cpd svg'); if (!s || !R || !CUR) return; const W = s.clientWidth, H = s.clientHeight; if (!W) return;
-  const mass = p.mass, pmax = Math.max(...CUR.map(x => x[1])), M = pdModel(pmax, R.Pthr, mass), lo = pdModel(pmax, R.Pthr, mass, -GC.wpSD), hi = pdModel(pmax, R.Pthr, mass, GC.wpSD);
+  const mass = p.mass, pmax = Math.max(...CUR.map(x => x[1])), M0 = pdModel(pmax, R.Pthr, mass), lo = pdModel(pmax, R.Pthr, mass, -GC.wpSD), hi = pdModel(pmax, R.Pthr, mass, GC.wpSD);
+  const F = fitPd(pmax, R.Pthr, mass), M = F ? pdModel(pmax, R.Pthr, mass, 0, F) : M0;
   const m = {l: 46, r: 14, t: 26, b: 34}, L2 = Math.log(3600), ts = []; for (let e = 0; e <= 60; e++) ts.push(Math.exp(L2 * e / 60));
   const top = Math.max(GC.p[0][4], pmax / mass, ...Object.values(REC).map(v => v / mass)) * 1.08, step = top > 20 ? 5 : top > 10 ? 2 : 1;
   const xs = t => m.l + Math.log(t) / L2 * (W - m.l - m.r), ys = v => H - m.b - v / top * (H - m.t - m.b), yt = []; for (let v = 0; v <= top; v += step) yt.push(v);
@@ -1215,14 +1232,18 @@ function drawPd() {
   o += band(0, 4, 0.12) + band(1, 3, 0.16) + `<path d="${linePath(GC.d.map((t, k) => [t, GC.p[k][2]]), xs, ys)}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
   const up = ts.map(t => [t, hi.P(t) / mass]), dn = ts.map(t => [t, lo.P(t) / mass]).reverse();
   o += `<path d="${linePath(up, xs, ys)}L${linePath(dn, xs, ys).slice(1)}Z" fill="var(--acc)" opacity=".14"/>`;
+  if (F) o += `<path d="${linePath(ts.map(t => [t, M0.P(t) / mass]), xs, ys)}" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"/>`;
   o += `<path d="${linePath(ts.map(t => [t, M.P(t) / mass]), xs, ys)}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`;
   o += hits(GC.d.map(t => [t, M.P(t) / mass]), xs, ys, x => `${dlab(x[0])}: ${Math.round(M.P(x[0]))} W · ${nf(x[1], 1)} W/kg`);
   for (const [t, v] of Object.entries(REC)) o += `<circle cx="${xs(+t)}" cy="${ys(v / mass)}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"><title>Tuo record ${dlab(+t)}: ${Math.round(v)} W · ${nf(v / mass, 1)} W/kg</title></circle>`;
-  o += `<text x="${W - m.r}" y="${m.t + 4}" text-anchor="end" font-size="12" fill="var(--ink)">— modello <tspan fill="var(--mut)">· - - mediana GoldenCheetah</tspan>${Object.keys(REC).length ? ' · ○ tuoi record' : ''}</text>`;
+  o += `<text x="${W - m.r}" y="${m.t + 4}" text-anchor="end" font-size="12" fill="var(--ink)">${F ? '— con la tua fatica · - - solo modello' : '— modello'} <tspan fill="var(--mut)">· - - mediana GoldenCheetah</tspan>${Object.keys(REC).length ? ' · ○ tuoi record' : ''}</text>`;
   s.innerHTML = o;
   $('#pdtab tbody').innerHTML = [5, 60, 300, 1200, 3600].map(t => { const w = M.P(t), r = REC[t];
     return `<tr><td>${dlab(t)}</td><td>${Math.round(w)} W · ${nf(w / mass, 1)}</td><td>${gcPct(t, w / mass)}${r ? ` <span class="meta">(tuo ${gcPct(t, r / mass)})</span>` : ''}</td></tr>`; }).join('')
-    + `<tr><td>W′</td><td colspan="2">${nf(M.wp / 1000, 1)} kJ · ${Math.round(M.wp / mass)} J/kg <span class="meta">(± ${Math.round(GC.wpSD)})</span></td></tr>`;
+    + `<tr><td>W′</td><td colspan="2">${nf(M.wp / 1000, 1)} kJ · ${Math.round(M.wp / mass)} J/kg <span class="meta">${F ? `(dai tuoi record; popolazione ${nf(M0.wp / 1000, 1)} kJ)` : `(± ${Math.round(GC.wpSD)})`}</span></td></tr>`;
+  const fx = $('#pdfit'); if (fx) fx.textContent = F
+    ? `Fatica stimata da ${F.n} tuoi record: W′ ${nf(F.wp / 1000, 1)} kJ (dalla popolazione sarebbe ${nf(M0.wp / 1000, 1)} kJ), oltre 30 minuti la potenza cala del ${nf(F.aCP * Math.log(2) * 100, 1)}% della potenza critica a ogni raddoppio della durata (popolazione ${nf(GC.aCP * Math.log(2) * 100, 1)}%${F.long ? '' : ', usato perché manca un record di 30 o 60 minuti'}); scarto medio della curva dai record ${nf(F.rms * 100, 1)}%. La soglia resta quella del modello (o la tua FTP).`
+    : 'Con almeno 2 record tra 10 secondi e 20 minuti (file caricati o scritti qui sotto) la riserva sopra la soglia (W′) e il calo oltre 30 minuti si stimano dai tuoi dati invece che dalla popolazione.';
   drawVol();
 }
 // ---- muscoli copiati da OpenSim (Clancy et al. 2023: 16 ciclisti, Moco rifatto con OpenSim, potenza verificata sui pedali; test/copia_opensim.py) ----
