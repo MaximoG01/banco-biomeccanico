@@ -48,7 +48,7 @@ WIN = {"coscia": (0.100, 0.433, 0.323), "gamba": (0.0465, 0.433, 0.302), "piede"
 
 def prepara(t, MO, sF):
     Q, A = np.array(t["q"]), np.array(t["A"]); w = t["cad"] * 2 * np.pi / 60; dt = 2 * np.pi / N / w
-    Lf, Lt, Lfo = t["Lf"], t["Lt"], t["Lfoot"]; A2 = A[:, 2] + t["off"]; hip = np.array(t["hip"]); sL = (Lf + Lt) / MO["seg_media"]
+    Lf, Lt, Lfo = t["Lf"], t["Lt"], t["Lfoot"]; A2 = A[:, 2] + t["off"]; hip = np.array(t["hipP"]) if "hipP" in t else np.array(t["hip"]); sL = (Lf + Lt) / MO["seg_media"]   # anca lungo il giro (bacino che si inclina), se data
     J0 = Lf * ep(A[:, 0]) + Lt * ep(A[:, 1]) + Lfo * ep(A2); J1 = -Lt * ep(A[:, 1]) - Lfo * ep(A2); J2 = Lfo * ep(A2)
     n = np.cross(np.stack([J0[:, 0], J1[:, 0], J2[:, 0]], 1), np.stack([J0[:, 1], J1[:, 1], J2[:, 1]], 1)); n /= np.linalg.norm(n, axis=1)[:, None]
     dphi = np.stack([n[:, 0], n[:, 0] - n[:, 1], n[:, 0] - n[:, 1] + n[:, 2]], 1)

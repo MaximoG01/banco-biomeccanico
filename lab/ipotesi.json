@@ -707,28 +707,28 @@
     "S3"
    ],
    "perche": "Jean: il bacino si muove solo agli angoli estremi, in modo continuo, per accompagnare ginocchio e caviglia oltre il loro range; con una sella molto alta anche un ginocchio quasi teso (~15°) è possibile.",
-   "domanda": "Regola: caviglia scelta dal modello (costo minimo); bacino fermo finché il ginocchio in basso resta sopra 10° (dichiarato) e una posizione è possibile; altrimenti il bacino scende quanto serve; costo finale con i 23 tendini elastici. Verifiche fissate: ginocchio entro 10° da quello del vasto misurato; cadenza normale entro ±10 rpm da 95,5.",
-   "risultato": "Verifica 1: sella bassa 64,8° contro 62,7° ✓, normale 34,5° contro 37,8° ✓, alta (+10 cm) 26,8° contro 14,8° ✗ (+12°): a bacino fermo il modello non trova nessuna posizione possibile a 2,5 W/kg e abbassa il bacino di 53 mm, molto oltre i movimenti misurati (8–19 mm). Verifica 2: 93 rpm ✓. Bike fit ±4 cm (bacino sempre fermo, come voluto): cadenza di minimo costo 100 / 97 / 93 / 93 / 82 rpm da −40 a +40 mm; costo a 90 rpm 0,0119 / 0,0111 / 0,0106 / 0,0110 / 0,0131 (minimo con la sella normale, +12% a −40 mm, +24% a +40 mm).",
+   "domanda": "Regola finale (Jean, 5/12): caviglia sempre libera (la sceglie il modello con il costo minimo); il bacino oscilla (inclinazione laterale: l'anca della gamba che spinge scende solo verso il punto morto inferiore) SOLO con la sella alta, in modo progressivo: 0 fino a +1 cm, poi lineare fino ai 21° misurati in Clancy alla sella Queensland +10 cm (0,25° per mm); con la sella bassa non oscilla. Costo finale con i 23 tendini elastici. Verifiche fissate: ginocchio entro 10° da quello del vasto misurato; cadenza normale entro ±10 rpm da 95,5.",
+   "risultato": "Verifica 1: sella bassa 64,8° contro 62,7° ✓, normale 34,5° contro 37,8° ✓, alta (+10 cm, bacino 21°) nessuna soluzione: la gamba arriva al pedale ma con peso e inerzia i muscoli non la tengono in qualche punto del giro (senza peso e inerzia sì); da capire punto per punto. Verifica 2: 93 rpm ✓. Bike fit: cadenza di minimo costo 100 / 97 / 93 / 87 / 88 rpm da −40 a +40 mm; bacino 0 / 0 / 0 / 3,6 / 11 mm; costo a 90 rpm +12% / +5% / minimo / +7% / +8%. L'oscillazione del bacino riduce il costo della sella alta (+40 mm: da +24% a +8%) e rende la curva quasi simmetrica, come il consumo misurato in Queensland. Errori corretti durante la prova: inerzie calcolate con l'anca ferma mentre il bacino si muoveva (ora traiettoria vera dell'anca).",
    "numeri": [
     [
-     "ginocchio previsto / dal vasto (bassa, normale, alta)",
-     "64,8/62,7 · 34,5/37,8 · 26,8/14,8°"
-    ],
-    [
-     "bacino con la sella alta",
-     "53 mm (misurati 8–19)"
+     "ginocchio previsto / dal vasto (bassa, normale)",
+     "64,8/62,7 · 34,5/37,8°"
     ],
     [
      "cadenza di minimo costo −40…+40 mm",
-     "100 / 97 / 93 / 93 / 82 rpm"
+     "100 / 97 / 93 / 87 / 88 rpm"
     ],
     [
-     "costo a 90 rpm −40…+40 mm",
-     "0,0119 / 0,0111 / 0,0106 / 0,0110 / 0,0131"
+     "bacino (discesa dell'anca) −40…+40 mm",
+     "0 / 0 / 0 / 3,6 / 11 mm"
+    ],
+    [
+     "costo a 90 rpm rispetto alla sella normale",
+     "+12% / +5% / 0 / +7% / +8%"
     ]
    ],
    "confuta": "Ginocchio a più di 10° dal misurato; bacino oltre i movimenti misurati; cadenza normale fuori da ±10 rpm.",
-   "decisione": "Adottato per il bike fit entro ±4 cm (bacino fermo, verifiche superate). Sella +10 cm non riprodotta: i ciclisti veri ci pedalano con il ginocchio a ~15°, il modello no; da capire (piede/tacchetta, forza dei muscoli quasi in estensione, bacino che ruota invece di abbassarsi).",
+   "decisione": "Modello adottato per il bike fit entro ±4 cm (altezza). Prossimi: arretramento insieme all'altezza (posizione dell'anca) verificato su Valencia; tacchetta; busto; braccia fuori dal modello (dichiarato). La sella +10 cm resta aperta.",
    "script": [
     "test/a11_bacino.py"
    ],

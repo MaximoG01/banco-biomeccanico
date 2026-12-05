@@ -20,24 +20,19 @@ def scegli(sh, cad, tendini=True):
     # regola di Jean (5/12): il bacino accompagna in modo LINEARE quando ginocchio e caviglia uscirebbero dal range ottimale. Caviglia libera;
     # se nella posizione scelta il ginocchio in basso è più esteso del limite (25°, bordo del range dei bike fit) o nessuna posizione è possibile,
     # il bacino scende di quanto serve a riportare il ginocchio al limite (ricerca continua), poi il piede si riottimizza. Con la sella normale resta fermo.
-    def griglia(b):
+    def griglia(b):   # b = inclinazione laterale del bacino (°, Clancy 3–21): l'anca della gamba che spinge scende solo verso il punto morto inferiore
         best = None
-        for t in esporta([dict(id=f"{s}_{b}", cad=cad, mass=mass, h=h, age=35, sh=sh, setback=65, staF=73.5, SOLE=s, bacino_mm=b) for s in SOLEG]):
+        for t in esporta([dict(id=f"{s}_{b}", cad=cad, mass=mass, h=h, age=35, sh=sh, setback=65, staF=73.5, SOLE=s, inclinazione_bacino_deg=b) for s in SOLEG]):
             if t["over"]: continue
             r = A.costo(t, Pw, "volume", quad=5)
             if r and (best is None or r["costo"] < best[0]): best = (r["costo"], t)
         return best
-    best = griglia(0)
-    if best is None or best[1]["ginocchio_min"] < KLIM:
-        s_ref = best[1]["SOLE"] if best else 27; lo, hi = 0.0, 60.0           # bacino che porta il ginocchio al limite con il piede scelto
-        for _ in range(10):
-            mid = (lo + hi) / 2; t = esporta([dict(id="b", cad=cad, mass=mass, h=h, age=35, sh=sh, setback=65, staF=73.5, SOLE=s_ref, bacino_mm=mid)])[0]
-            if t["over"] or t["ginocchio_min"] < KLIM: lo = mid
-            else: hi = mid
-        best2 = griglia(round(hi, 1))
-        if best2 is not None: best = best2
+    # regola finale di Jean (5/12): il bacino oscilla (inclinazione laterale) SOLO con la sella alta, in modo progressivo e lineare: 0 fino a +1 cm
+    # in verticale, poi cresce fino ai 21° misurati in Clancy alla sella Queensland +10 cm (+95 mm): 0,25° per mm. Con la sella bassa non oscilla.
+    dv = (sh - SH0) * s735; inc = float(np.clip((dv - 10) * 21 / (95 - 10), 0, 21))   # Jean: inizia già da +1 cm, lieve
+    best = griglia(round(inc, 2))
     if best is None: return None
-    t = best[1]; out = {"piede": t["SOLE"], "bacino_mm": t["bacino_mm"], "ginocchio_min": round(t["ginocchio_min"], 1), "costo_rigidi": best[0]}
+    t = best[1]; out = {"piede": t["SOLE"], "bacino_mm": round(90 * np.sin(np.radians(t["inclinazione_bacino_deg"])), 1), "inclinazione_bacino_deg": t["inclinazione_bacino_deg"], "ginocchio_min": round(t["ginocchio_min"], 1), "costo_rigidi": best[0]}
     if tendini:
         os.environ["TENDINI"] = "1"; r = A.costo(t, Pw, "volume", quad=5); os.environ.pop("TENDINI", None)
         out["costo"] = r["costo"] if r else np.nan
