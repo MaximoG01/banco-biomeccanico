@@ -173,5 +173,18 @@ with sync_playwright() as pw:
         pg.goto(base + "/" + f); pg.wait_for_timeout(500)
         ok(f"teoria {lg}: titolo, lingua, nessun errore, niente scorrimento orizzontale", pg.inner_text("h1") == h1 and pg.get_attribute("html", "lang") == lg and not errs and pg.evaluate("document.documentElement.scrollWidth") <= 390, f"{pg.inner_text('h1')} {pg.evaluate('document.documentElement.scrollWidth')}")
         pg.close()
+    # laboratorio: albero delle ipotesi (lab/ipotesi.json), scheda del nodo, filtro per stato, indirizzo del nodo, telefono
+    for vw in ({"width": 1280, "height": 900}, {"width": 390, "height": 844}):
+        pg = b.new_page(viewport=vw); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto(base + "/lab.html#B2"); pg.wait_for_timeout(800)
+        n0 = pg.locator("#tree .node").count(); h2 = pg.inner_text("#card h2")
+        pg.click("#bar .chip.s-scartata"); pg.wait_for_timeout(200); n1 = pg.locator("#tree .node.scartata").count(); pg.click("#bar .chip.s-scartata")
+        nsc = pg.locator("#scopi .sc").count(); pg.locator("#scopi .sc").nth(2).click(); pg.wait_for_timeout(200); nS3 = pg.locator("#tree .node").count(); pg.locator("#scopi .sc").nth(2).click()
+        ok(f"laboratorio [{vw['width']}]: 7 scopi, filtro per scopo, scheda con 'Serve a' e 'Cosa la confuterebbe'", nsc == 7 and 0 < nS3 < n0 and "Serve a" in pg.inner_text("#card") and "Cosa la confuterebbe" in pg.inner_text("#card"), f"{nsc} scopi, {nS3} nodi con lo scopo 3")
+        pg.locator("#tree .node", has_text="Fatica dai record").first.click(); pg.wait_for_timeout(200)
+        ok(f"laboratorio [{vw['width']}]: albero, scheda dal link #B2, filtro, scelta di un nodo, niente errori né scorrimento orizzontale",
+           n0 >= 10 and h2.startswith("Retta VO₂") and n1 == 0 and "Fatica dai record" in pg.inner_text("#card h2") and not errs and pg.evaluate("document.documentElement.scrollWidth") <= vw["width"],
+           f"{n0} nodi, scheda '{h2[:30]}', scartate col filtro {n1}, {pg.evaluate('document.documentElement.scrollWidth')}")
+        pg.close()
     b.close()
 print("\n".join(res)); print(f"\n{sum(r.startswith('OK') for r in res)} su {len(res)} controlli superati")

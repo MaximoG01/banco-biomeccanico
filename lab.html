@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco · Laboratorio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lavoro, quaderno di laboratorio
+   IDEA: il registro delle ipotesi di un laboratorio di fisiologia: ogni domanda con il suo esito, i numeri e le fonti
+   PICTURE: l'albero delle ipotesi, ogni ramo colorato per esito
+   COLOUR: bianco, inchiostro #15191f, rosa #e5007d per la selezione; esiti: verde, ambra, blu, grigio, rosso
+   TYPE: Barlow Condensed + Barlow (come il simulatore)
+   LAYOUT: albero a sinistra, scheda del nodo a destra (fissa); sul telefono uno sotto l'altro */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151a);--ink:light-dark(#15191f,#eef0f3);--mut:light-dark(#5c6470,#9aa3af);--line:light-dark(#e4e6ea,#2a2f37);--soft:light-dark(#f5f6f8,#1a1e24);--acc:#e5007d;
+  --ok:light-dark(#1b7a3d,#5fd08a);--st:light-dark(#9a5b00,#f0b050);--op:light-dark(#1f5fb8,#7fb0ff);--td:light-dark(#6b7280,#9aa3af);--no:light-dark(#b42318,#ff8a80);--er:light-dark(#7c3aed,#c4a5ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px,env(safe-area-inset-right,0px)) 40px max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:28px}
+.nav{display:flex;gap:18px;margin-bottom:14px;font:600 15px Barlow,sans-serif;flex-wrap:wrap}
+.nav a{color:var(--mut);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a[aria-current=page],.nav a:hover{color:var(--ink);border-bottom-color:var(--acc)}
+.lede{color:var(--mut);max-width:72ch;margin:8px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 10px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:17px;background:var(--bg);color:var(--ink);font:500 14px Barlow,sans-serif;cursor:pointer}
+.chip[aria-pressed=false]{opacity:.45}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.s-verificata{--c:var(--ok)}.s-stimata{--c:var(--st)}.s-aperta{--c:var(--op)}.s-da_fare{--c:var(--td)}.s-scartata{--c:var(--no)}.s-errore{--c:var(--er)}
+.dot{background:var(--c)}
+#q{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);font:15px Barlow,sans-serif;flex:1 1 200px;max-width:320px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.tree ul{list-style:none;margin:0;padding:0 0 0 18px;border-left:1px solid var(--line)}
+.tree>ul{padding-left:0;border-left:0}
+.tree li{margin:2px 0}
+.row{display:flex;align-items:flex-start;gap:6px}
+.tog{width:24px;height:28px;border:0;background:none;color:var(--mut);cursor:pointer;font:600 14px Barlow,sans-serif;flex:none;padding:0}
+.tog[disabled]{visibility:hidden}
+.node{flex:1;display:flex;gap:8px;align-items:flex-start;text-align:left;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);padding:4px 8px;font:15px/1.35 Barlow,sans-serif;cursor:pointer}
+.node:hover{background:var(--soft)}
+.node[aria-current=true]{border-color:var(--acc);background:var(--soft)}
+.node .dot{margin-top:5px}
+.node.scartata .t{text-decoration:line-through;text-decoration-color:var(--mut);color:var(--mut)}
+.pg{font:600 11px Barlow,sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:9px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.card{position:sticky;top:12px;border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 13px Barlow,sans-serif;color:var(--c);margin-bottom:6px}
+.card h2{margin-bottom:10px}
+.lab{font:600 13px Barlow,sans-serif;color:var(--mut);margin:14px 0 2px}
+.card p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;padding-left:12px}
+.links a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:3px;word-break:break-word}
+.links li{margin:3px 0}.links{margin:0;padding-left:18px}
+pre{background:var(--soft);border-radius:8px;padding:10px;font-size:12.5px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.btn{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:500 13px Barlow,sans-serif;cursor:pointer;margin-left:6px}
+.empty{color:var(--mut)}
+.scopi{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:12px}
+.sc{display:block;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px 12px;font:15px/1.35 Barlow,sans-serif;cursor:pointer}
+.sc[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.sc b{font:600 16px "Barlow Condensed",sans-serif;display:block;margin-bottom:2px}
+.sc small{color:var(--mut);display:block}
+.cnt{display:flex;gap:3px;margin-top:8px;height:8px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.cnt span{background:var(--c);display:block}
+.why{border-left:3px solid var(--acc);padding-left:10px}
+.conf{border-left:3px solid var(--no);padding-left:10px}
+.foot{color:var(--mut);font-size:14px;margin-top:28px;max-width:80ch}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav class="nav" aria-label="Pagine"><a href="./">Simulatore</a><a href="teoria.html">Teoria e modello</a><a href="lab.html" aria-current="page">Laboratorio</a></nav>
+<h1>Laboratorio: ipotesi, prove ed esiti</h1>
+<p class="lede">Il registro del banco: ogni domanda che il modello deve superare, con l'esito, i numeri, le fonti, gli script e i file di dati. Le ipotesi scartate restano visibili, con il motivo. Si aggiorna a ogni esperimento.</p>
+<section aria-labelledby="sc-h"><h2 id="sc-h" style="margin-top:22px">A cosa serve: gli scopi</h2>
+<p class="lede" style="margin-top:4px">Ogni ipotesi dichiara a quale scopo serve, perché la verifichiamo e quale risultato la confuterebbe. Tocca uno scopo per vedere solo le sue ipotesi.</p>
+<div class="scopi" id="scopi"></div></section>
+<div class="bar" id="bar"></div>
+<div class="grid">
+  <nav class="tree" id="tree" aria-label="Albero delle ipotesi"><p class="empty">Caricamento…</p></nav>
+  <article class="card" id="card" aria-live="polite"><p class="empty">Scegli un nodo dell'albero.</p></article>
+</div>
+<p class="foot" id="foot"></p>
+</div></div>
+<script>
+const REPO = 'https://github.com/MaximoG01/banco-biomeccanico/blob/main/';
+const ST = {verificata: 'Verificata', stimata: 'Stimata', aperta: 'In corso', da_fare: 'Da fare', scartata: 'Scartata', errore: 'Errore corretto'};
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  for (const k of kids) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k))); return e; };
+let NODI = [], BY = {}, FIGLI = {}, ON = new Set(Object.keys(ST)), Q = '', SEL = null, APERTI = new Set(), SCOPI = [], SCOPO = null;
+try { const s = JSON.parse(localStorage.getItem('lab-aperti') || 'null'); if (Array.isArray(s)) APERTI = new Set(s); } catch (e) {}
+const salva = () => { try { localStorage.setItem('lab-aperti', JSON.stringify([...APERTI])); } catch (e) {} };
+function visibile(n) { // il nodo o un suo discendente passa i filtri
+  const ok = ON.has(n.stato) && (!SCOPO || (n.scopi || []).includes(SCOPO)) && (!Q || (n.titolo + ' ' + (n.domanda || '') + ' ' + (n.risultato || '') + ' ' + (n.perche || '')).toLowerCase().includes(Q));
+  return ok || (FIGLI[n.id] || []).some(visibile); }
+function ramo(id) {
+  const ul = el('ul');
+  for (const n of FIGLI[id] || []) { if (!visibile(n)) continue;
+    const kids = (FIGLI[n.id] || []).filter(visibile), open = APERTI.has(n.id) || !!Q;
+    const tog = el('button', {class: 'tog', type: 'button', 'aria-label': (open ? 'Chiudi ' : 'Apri ') + n.titolo, 'aria-expanded': String(open), onclick: () => { open ? APERTI.delete(n.id) : APERTI.add(n.id); salva(); disegna(); }}, kids.length ? (open ? '−' : '+') : '');
+    if (!kids.length) tog.disabled = true;
+    const b = el('button', {class: 'node ' + n.stato + ' s-' + n.stato, type: 'button', 'aria-current': String(SEL === n.id), onclick: () => scegli(n.id, true)},
+      el('span', {class: 'dot'}), el('span', {class: 't'}, n.titolo), n.pagina ? el('span', {class: 'pg', title: 'Usata nella pagina pubblica'}, 'nella pagina') : null);
+    const li = el('li', {}, el('div', {class: 'row'}, tog, b)); if (kids.length && open) li.append(ramo(n.id)); ul.append(li); }
+  return ul; }
+function disegna() { const t = $('#tree'); t.replaceChildren(ramo(null)); if (!t.querySelector('li')) t.append(el('p', {class: 'empty'}, 'Nessuna ipotesi con questi filtri.')); }
+function sezione(card, label, contenuto) { if (contenuto == null || contenuto === '') return; card.append(el('p', {class: 'lab'}, label), typeof contenuto === 'string' ? el('p', {}, contenuto) : contenuto); }
+function scegli(id, scroll) {
+  const n = BY[id]; if (!n) return; SEL = id; let p = n.padre; while (p) { APERTI.add(p); p = BY[p] && BY[p].padre; } salva(); disegna();
+  if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+  const c = $('#card'); c.replaceChildren();
+  c.append(el('div', {class: 'badge s-' + n.stato}, el('span', {class: 'dot'}), ST[n.stato] || n.stato, n.data ? ' · ' + n.data.split('-').reverse().join('/') : '', n.pagina ? ' · usata nella pagina' : ''), el('h2', {}, n.titolo));
+  if (n.scopi && n.scopi.length) { const ul = el('ul', {class: 'links'}); for (const s of n.scopi) { const S = SCOPI.find(x => x.id === s); if (S) ul.append(el('li', {}, el('a', {href: '#', onclick: e => { e.preventDefault(); SCOPO = s; scopiDisegna(); disegna(); }}, S.t))); }
+    sezione(c, 'Serve a', ul); }
+  if (n.perche) sezione(c, 'Perché la verifichiamo', el('p', {class: 'why'}, n.perche));
+  sezione(c, 'Domanda', n.domanda); sezione(c, 'Esito', n.risultato);
+  if (n.confuta) sezione(c, 'Cosa la confuterebbe', el('p', {class: 'conf'}, n.confuta));
+  if (n.numeri && n.numeri.length) { const tb = el('tbody'); for (const [k, v] of n.numeri) tb.append(el('tr', {}, el('td', {}, k), el('td', {}, v))); sezione(c, 'Numeri', el('div', {class: 'scroll'}, el('table', {}, tb))); }
+  sezione(c, 'Decisione', n.decisione);
+  if (n.fonti && n.fonti.length) { const ul = el('ul', {class: 'links'}); for (const f of n.fonti) { const href = f.doi ? 'https://doi.org/' + f.doi : f.url;
+      ul.append(el('li', {}, href && /^https:\/\//.test(href) ? el('a', {href, rel: 'noopener'}, f.t + (f.doi ? ' · doi ' + f.doi : '')) : f.t)); } sezione(c, 'Fonti', ul); }
+  const files = [...(n.script || []).map(s => ['script', s]), ...(n.dati || []).map(s => ['dati', s])];
+  if (files.length) { const ul = el('ul', {class: 'links'});
+    for (const [k, f] of files) { const li = el('li', {}, el('a', {href: REPO + f, rel: 'noopener'}, f), ' (' + k + ')');
+      if (k === 'dati' && /\.json$/.test(f)) { const pre = el('pre'); pre.hidden = true;
+        li.append(el('button', {class: 'btn', type: 'button', onclick: async e => { if (!pre.hidden) { pre.hidden = true; e.target.textContent = 'Mostra i dati'; return; }
+          e.target.textContent = 'Caricamento…'; try { const r = await fetch(f); const txt = JSON.stringify(await r.json(), null, 1); pre.textContent = txt.length > 4000 ? txt.slice(0, 4000) + '\n… (file intero su GitHub)' : txt; }
+          catch (err) { pre.textContent = 'File non leggibile qui: aprilo su GitHub.'; } pre.hidden = false; e.target.textContent = 'Nascondi'; }}, 'Mostra i dati'), pre); }
+      ul.append(li); }
+    sezione(c, 'Script e dati', ul); }
+  const kids = FIGLI[n.id] || []; if (kids.length) { const ul = el('ul', {class: 'links'}); for (const k of kids) ul.append(el('li', {class: 's-' + k.stato}, el('a', {href: '#' + k.id, onclick: e => { e.preventDefault(); scegli(k.id, true); }}, k.titolo), ' · ' + (ST[k.stato] || k.stato)));
+    sezione(c, 'Sotto-ipotesi', ul); }
+  if (scroll && matchMedia('(max-width:760px)').matches) c.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function scopiDisegna() { const box = $('#scopi'); box.replaceChildren();
+  for (const s of SCOPI) { const ns = NODI.filter(n => (n.scopi || []).includes(s.id)), bar = el('span', {class: 'cnt', 'aria-hidden': 'true'});
+    for (const k of Object.keys(ST)) { const c = ns.filter(n => n.stato === k).length; if (c) bar.append(el('span', {class: 's-' + k, style: `flex:${c}`, title: `${ST[k]} ${c}`})); }
+    const conta = Object.keys(ST).map(k => [ST[k], ns.filter(n => n.stato === k).length]).filter(x => x[1]).map(x => `${x[0].toLowerCase()} ${x[1]}`).join(' · ');
+    box.append(el('button', {class: 'sc', type: 'button', 'aria-pressed': String(SCOPO === s.id), onclick: () => { SCOPO = SCOPO === s.id ? null : s.id; scopiDisegna(); disegna(); }},
+      el('b', {}, s.t), el('small', {}, s.perche), el('small', {}, `${ns.length} ipotesi: ${conta}`), bar)); } }
+function barra() { const b = $('#bar'); b.replaceChildren();
+  for (const [k, lab] of Object.entries(ST)) { const n = NODI.filter(x => x.stato === k).length;
+    b.append(el('button', {class: 'chip s-' + k, type: 'button', 'aria-pressed': String(ON.has(k)), onclick: () => { ON.has(k) ? ON.delete(k) : ON.add(k); barra(); disegna(); }}, el('span', {class: 'dot'}), `${lab} ${n}`)); }
+  const q = el('input', {id: 'q', type: 'search', placeholder: 'Cerca nelle ipotesi', 'aria-label': 'Cerca nelle ipotesi'}); q.value = Q;
+  q.addEventListener('input', () => { Q = q.value.trim().toLowerCase(); disegna(); }); b.append(q); }
+fetch('lab/ipotesi.json').then(r => r.json()).then(d => { NODI = d.nodi; SCOPI = d.scopi || []; scopiDisegna(); for (const n of NODI) { BY[n.id] = n; (FIGLI[n.padre] = FIGLI[n.padre] || []).push(n); }
+  if (!APERTI.size) ['radice', 'A', 'B', 'C', 'D'].forEach(x => APERTI.add(x));
+  $('#foot').textContent = `Aggiornato il ${d.aggiornato.split('-').reverse().join('/')}. ${NODI.length} nodi. Fonte: lab/ipotesi.json nel repository; il metodo di lavoro è in METODO.md.`;
+  barra(); disegna(); const h = location.hash.slice(1); scegli(BY[h] ? h : 'radice', false); })
+  .catch(() => { $('#tree').replaceChildren(el('p', {class: 'empty'}, 'Il registro delle ipotesi non si è caricato. Ricarica la pagina.')); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (BY[h] && h !== SEL) scegli(h, true); });
+</script>
+</body>
+</html>

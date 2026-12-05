@@ -4,6 +4,7 @@
 (() => {
   // [italiano, english, español, català]
   const T = [
+    ['Laboratorio', 'Lab (Italian)', 'Laboratorio (en italiano)', 'Laboratori (en italià)'],
     ['— con la tua fatica · - - solo modello', '— with your fatigue · - - model only', '— con tu fatiga · - - solo modelo', '— amb la teva fatiga · - - només model'],
     ['Con almeno 2 record tra 10 secondi e 20 minuti (file caricati o scritti qui sotto) la riserva sopra la soglia (W′) e il calo oltre 30 minuti si stimano dai tuoi dati invece che dalla popolazione.', 'With at least 2 records between 10 seconds and 20 minutes (uploaded files or typed below) the reserve above threshold (W′) and the decline beyond 30 minutes are estimated from your data instead of the population.', 'Con al menos 2 récords entre 10 segundos y 20 minutos (archivos cargados o escritos aquí debajo) la reserva por encima del umbral (W′) y la caída más allá de 30 minutos se estiman con tus datos en lugar de la población.', 'Amb almenys 2 rècords entre 10 segons i 20 minuts (fitxers carregats o escrits aquí sota) la reserva per sobre del llindar (W′) i la caiguda més enllà de 30 minuts s’estimen amb les teves dades en lloc de la població.'],
     ['Dal consumo di ossigeno alla soglia', 'From oxygen uptake to threshold', 'Del consumo de oxígeno al umbral', 'Del consum d’oxigen al llindar'],

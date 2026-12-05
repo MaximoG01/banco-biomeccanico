@@ -1,0 +1,660 @@
+{
+ "aggiornato": "2026-12-05",
+ "nota": "Albero delle ipotesi del banco. Un nodo = una domanda verificabile. stato: verificata (regge sui dati), stimata (plausibile, con incertezza dichiarata), aperta (in corso), da_fare, scartata (non regge o senza fonte), errore (errore nostro trovato e corretto). pagina = usata nella pagina pubblica. Si aggiorna a ogni esperimento (vedi METODO.md).",
+ "nodi": [
+  {
+   "id": "radice",
+   "padre": null,
+   "titolo": "Dalla bici e dal corpo a soglia, sprint e curva di potenza",
+   "stato": "aperta",
+   "domanda": "Si può prevedere la prestazione di un ciclista (soglia, sprint, curva 1 s–60 min) dai suoi dati e dalla sua bici, con un modello causale verificato?",
+   "risultato": "Due modelli accoppiati: A biomeccanico (copiato da OpenSim/Moco) e B fisiologico (test incrementali misurati). Il ponte A→B (assetto → consumo di O₂) non è ancora verificato.",
+   "scopi": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "perche": "È la domanda di tutto il progetto.",
+   "confuta": "Se la previsione su ciclisti mai visti non batte le medie di popolazione, il modello non serve."
+  },
+  {
+   "id": "A",
+   "padre": "radice",
+   "titolo": "A · Biomeccanica (OpenSim/Moco, Clancy 2023)",
+   "stato": "aperta",
+   "domanda": "I muscoli e le articolazioni della pedalata, copiati da OpenSim, spiegano potenza, sprint e bike fit?",
+   "fonti": [
+    {
+     "t": "Clancy et al. 2023, Sci Rep 13: 16 ciclisti, EMG e cinematica, Moco"
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "padre": "A",
+   "titolo": "Vecchio modello a 8 gruppi scritto a mano",
+   "stato": "scartata",
+   "data": "2026-11-30",
+   "domanda": "Il modello muscolare a 8 gruppi riproduce la ripartizione del lavoro tra muscoli?",
+   "risultato": "No: vasti 55% del lavoro contro 24–32% di OpenSim, ileopsoas 3% contro 11%; bracci di leva e forze sbagliati. Simulava bene lo sprint, ma con costanti tarate (sovradattamento, Jean 5/12).",
+   "numeri": [
+    [
+     "vasti, quota del lavoro",
+     "55% contro 24% (OpenSim)"
+    ],
+    [
+     "quote su P12–P16",
+     "errore 9,9 punti contro 1,9 della copia di OpenSim"
+    ]
+   ],
+   "decisione": "Non è più la base (30/11). Resta nella pagina solo per lo sprint finché il modello a 40 muscoli non lo sostituisce.",
+   "scopi": [
+    "S1",
+    "S5"
+   ],
+   "perche": "Era la base del bike fit e dell'efficienza.",
+   "confuta": "Quote di lavoro dei muscoli lontane da OpenSim su ciclisti mai visti (successo: 9,9 punti contro 1,9)."
+  },
+  {
+   "id": "A2",
+   "padre": "A",
+   "titolo": "Libreria OpenSim: 16 ciclisti, 40 muscoli, ogni 5°",
+   "stato": "verificata",
+   "pagina": true,
+   "data": "2026-11-30",
+   "domanda": "La potenza dei 40 muscoli copiata da Moco torna con la potenza misurata ai pedali?",
+   "risultato": "Sì: la media della somma dei muscoli corrisponde al pedale entro 2 W in 10 ciclisti su 16 (scarti massimi P03 −6, P12 +6 W).",
+   "script": [
+    "test/libreria_opensim.py"
+   ],
+   "dati": [
+    "test/libreria-opensim.json"
+   ],
+   "scopi": [
+    "S1",
+    "S3"
+   ],
+   "perche": "Tutto il modello A parte da qui: se la copia non torna con i pedali, nient'altro regge.",
+   "confuta": "Somma dei muscoli diversa dalla potenza misurata al pedale oltre pochi W."
+  },
+  {
+   "id": "A3",
+   "padre": "A",
+   "titolo": "Le differenze tra ciclisti si prevedono dalle misure?",
+   "stato": "scartata",
+   "data": "2026-12-01",
+   "domanda": "La potenza per grado di ogni muscolo di un ciclista mai visto si prevede da carico e misure (lineare, gradient boosting, ciclista più simile)?",
+   "risultato": "No oltre il carico: errore 21–49% sui muscoli principali, nessun metodo migliora. Ogni ciclista ripartisce il lavoro a modo suo.",
+   "script": [
+    "test/confronto_regressioni.py",
+    "test/generalizza.py"
+   ],
+   "dati": [
+    "test/confronto-regressioni.json",
+    "test/generalizza.json"
+   ],
+   "decisione": "La pagina mostra media e minimo–massimo dei 16.",
+   "scopi": [
+    "S1",
+    "S4"
+   ],
+   "perche": "Se le differenze tra ciclisti si prevedono dalle misure, il bike fit si può personalizzare muscolo per muscolo.",
+   "confuta": "Errore fuori campione non migliore del solo carico (successo: nessun metodo migliora)."
+  },
+  {
+   "id": "A4",
+   "padre": "A",
+   "titolo": "DoWhy: effetto dell'assetto sui muscoli (16 ciclisti)",
+   "stato": "stimata",
+   "pagina": true,
+   "data": "2026-11-30",
+   "domanda": "Ginocchio in basso, anca e busto cambiano la potenza dei muscoli a parità di carico?",
+   "risultato": "4 effetti su 39 con intervallo che non contiene 0 (circa 2 attesi per caso); lavoro muscolare per watt al pedale invariato. Con n = 16 'nessun effetto' significa 'non misurabile qui'.",
+   "script": [
+    "test/assetto_dowhy.py"
+   ],
+   "dati": [
+    "test/assetto-dowhy.json"
+   ],
+   "scopi": [
+    "S1",
+    "S7"
+   ],
+   "perche": "Prima prova causale dell'effetto dell'assetto sui muscoli con i dati veri.",
+   "confuta": "Effetti significativi non più numerosi di quelli attesi per caso."
+  },
+  {
+   "id": "A5",
+   "padre": "A",
+   "titolo": "Esperimenti Moco: sella spostata (P06)",
+   "stato": "aperta",
+   "data": "2026-12-05",
+   "domanda": "Alzando la sella di 20 mm (piede e bacino fermi) cambia il lavoro dei muscoli?",
+   "risultato": "Due soluzioni da partenze diverse danno lo stesso verso in 13 muscoli su 13 con effetto > 0,5 W: vasti meno, ischiocrurali, gastrocnemio e glutei di più. Ampiezza incerta di un fattore 2 (Moco non ha converguto). Sospeso il 5/12.",
+   "numeri": [
+    [
+     "vasti",
+     "−3,6 / −1,5 W"
+    ],
+    [
+     "ischiocrurali",
+     "+1,8 / +1,3 W"
+    ],
+    [
+     "gastrocnemio",
+     "+1,2 / +1,6 W"
+    ]
+   ],
+   "script": [
+    "test/moco_pilota.py",
+    "test/moco_coda.py",
+    "test/esperimenti_moco.py"
+   ],
+   "scopi": [
+    "S1",
+    "S3",
+    "S7"
+   ],
+   "perche": "Esperimento controllato: stessa persona, sella diversa, Moco sceglie i muscoli.",
+   "confuta": "Soluzioni da partenze diverse con versi diversi degli effetti."
+  },
+  {
+   "id": "A5e",
+   "padre": "A5",
+   "titolo": "Errore: rotula in gradi invece che in radianti",
+   "stato": "errore",
+   "data": "2026-12-02",
+   "risultato": "Moco aveva simulato una rotula ruotata di ~100 rad (4472 W di muscoli contro 67 al pedale). Corretto; da allora controllo automatico muscoli contro pedale dopo il primo blocco (test/moco_controlli.py).",
+   "script": [
+    "test/moco_controlli.py"
+   ],
+   "scopi": [
+    "S7"
+   ],
+   "perche": "Ogni errore trovato diventa un controllo automatico."
+  },
+  {
+   "id": "A6",
+   "padre": "A",
+   "titolo": "Sprint dai 40 muscoli",
+   "stato": "aperta",
+   "data": "2026-12-05",
+   "domanda": "La potenza massima sul giro si ottiene dai 40 muscoli copiati, senza costanti tarate oltre a una (forza per cm²)?",
+   "script": [
+    "test/sprint40_export.js",
+    "test/sprint40_lp.py",
+    "test/sprint40_valida.py"
+   ],
+   "dati": [
+    "test/sprint40-valida.json"
+   ],
+   "scopi": [
+    "S2",
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "perche": "Lo sprint è il secondo estremo della curva di potenza e dipende dalle fibre: serve a stimarle (S2) e a prevedere la curva (S6).",
+   "confuta": "Livello o cadenza ottimale fuori dagli studi senza tarare più di una costante."
+  },
+  {
+   "id": "A6a",
+   "padre": "A6",
+   "titolo": "Muscoli ottimizzati uno per uno",
+   "stato": "scartata",
+   "risultato": "2030 W con le forze di OpenSim: ogni muscolo al massimo senza tener conto che il pedale riceve una sola forza.",
+   "scopi": [
+    "S7"
+   ],
+   "confuta": "Superato: ignorava il vincolo del pedale."
+  },
+  {
+   "id": "A6b",
+   "padre": "A6",
+   "titolo": "Vincolo del pedale (forza × velocità del pedale)",
+   "stato": "verificata",
+   "risultato": "Le coppie dei muscoli devono dare una sola forza al pedale: −4/−5% di potenza. Effetto piccolo ma corretto.",
+   "scopi": [
+    "S5",
+    "S7"
+   ],
+   "perche": "La potenza alla pedivella è forza × velocità del pedale (Jean).",
+   "confuta": "Effetto nullo o soluzione impossibile con il vincolo."
+  },
+  {
+   "id": "A6c",
+   "padre": "A6",
+   "titolo": "Inerzia di coscia, gamba e piede",
+   "stato": "verificata",
+   "risultato": "< 1% fino a 170 rpm: la pedivella passa l'energia da una gamba all'altra. Con inerzia doppia −16% a 170 rpm.",
+   "fonti": [
+    {
+     "t": "Winter, Biomechanics and Motor Control of Human Movement (segmenti)"
+    }
+   ],
+   "scopi": [
+    "S5"
+   ],
+   "perche": "L'inerzia della gamba potrebbe limitare le cadenze alte.",
+   "confuta": "Effetto grande alle cadenze reali (trovato < 1%)."
+  },
+  {
+   "id": "A6d",
+   "padre": "A6",
+   "titolo": "Fibre lente/veloci 5 e 15 lunghezze/s (vecchio modello)",
+   "stato": "scartata",
+   "risultato": "Valori senza fonte verificata; cadenza ottimale 102 rpm contro 120–130 misurata. Restano solo come prova (FIBRE=1).",
+   "scopi": [
+    "S2"
+   ],
+   "perche": "Le fibre devono avere effetti con fonte.",
+   "confuta": "Valori senza fonte: scartata per metodo."
+  },
+  {
+   "id": "A6e",
+   "padre": "A6",
+   "titolo": "Costanti copiate da Clancy + tendini elastici",
+   "stato": "aperta",
+   "risultato": "Attivazione 10/40 ms, fibre passive 70%, 23 tendini elastici (4,9%): tendini +1/+3,5%; cadenza ottimale 142 contro 120–130. La cadenza dipende soprattutto dai tempi di attivazione (Moco predefinito 15/60 ms → 102–113).",
+   "numeri": [
+    [
+     "forza per cm² (k tarata)",
+     "≈ 38 N/cm² (OpenSim 60)"
+    ],
+    [
+     "livello, lasciando fuori uno studio",
+     "+11, +21, −7, −19%"
+    ],
+    [
+     "donne/uomini",
+     "0,656 contro 0,668 (Winter 1991)"
+    ]
+   ],
+   "fonti": [
+    {
+     "t": "Winter 1991",
+     "doi": "10.1080/02640419108729850"
+    },
+    {
+     "t": "Martin 1997, 2001; Dorel 2005",
+     "doi": "10.1055/s-2004-830493"
+    }
+   ],
+   "scopi": [
+    "S2",
+    "S5",
+    "S6"
+   ],
+   "perche": "Copiare tutte le costanti di Clancy toglie scelte arbitrarie.",
+   "confuta": "Cadenza ottimale o livello fuori dagli studi."
+  },
+  {
+   "id": "A6f",
+   "padre": "A6",
+   "titolo": "Pedivella: il modello sbaglia il verso",
+   "stato": "aperta",
+   "domanda": "Perché nel modello la potenza cresce fino a 220 mm, mentre negli studi è massima a 145–170 mm?",
+   "risultato": "Il guadagno a 220 mm viene da ischiocrurali (+20 W), adduttori (+12) e glutei (+8) in flessione d'anca profonda. Escluse: estrapolazione delle formule (ginocchio 133°, griglia fino a 130°), inerzia.",
+   "fonti": [
+    {
+     "t": "Martin e Spirduso 2001 (pedivelle 120–220 mm)"
+    }
+   ],
+   "scopi": [
+    "S1",
+    "S5",
+    "S7"
+   ],
+   "perche": "Se il modello sbaglia l'effetto della pedivella, non può consigliare la pedivella né l'assetto.",
+   "confuta": "Massimo a 220 mm contro 145–170 misurato (oggi confutato: va spiegato)."
+  },
+  {
+   "id": "A6g",
+   "padre": "A6f",
+   "titolo": "Ipotesi di Jean: coordinazione reale (minimo sforzo)",
+   "stato": "da_fare",
+   "domanda": "Se ogni muscolo mantiene i tempi di accensione di Moco (144 simulazioni di Clancy, 60–120 rpm) e può solo alzare l'ampiezza, l'effetto della pedivella torna?",
+   "risultato": "Da provare: il modello oggi sceglie una coordinazione ideale che una persona non usa.",
+   "scopi": [
+    "S1",
+    "S3",
+    "S7"
+   ],
+   "perche": "Prova l'ipotesi di Jean: la persona non usa la coordinazione ideale ma quella del minimo sforzo.",
+   "confuta": "Con i tempi di Moco l'effetto della pedivella resta crescente."
+  },
+  {
+   "id": "A7",
+   "padre": "A",
+   "titolo": "Moco predittivo (Moco sceglie anche il movimento)",
+   "stato": "da_fare",
+   "risultato": "Passo 1 fatto (geometria P06: pedivella 177 mm, pedale quasi fisso nel piede). Sospeso con Moco.",
+   "scopi": [
+    "S1",
+    "S5"
+   ],
+   "perche": "Moco che sceglie anche il movimento permetterebbe esperimenti di bike fit senza ipotesi sul piede.",
+   "confuta": "Angoli e forze previsti lontani da quelli misurati su P06."
+  },
+  {
+   "id": "B",
+   "padre": "radice",
+   "titolo": "B · Fisiologia (test incrementali misurati)",
+   "stato": "aperta",
+   "fonti": [
+    {
+     "t": "Zenodo, record 10841412: 836 test incrementali (275 in bici usati)",
+     "url": "https://zenodo.org/records/10841412"
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "padre": "B",
+   "titolo": "Costo in O₂ della potenza = ACSM",
+   "stato": "verificata",
+   "pagina": true,
+   "risultato": "10,82 mL/min per W (metà dei ciclisti 10,0–11,5) contro 10,8 di ACSM.",
+   "script": [
+    "test/zenodo_b.py"
+   ],
+   "dati": [
+    "test/zenodo-b.json"
+   ],
+   "scopi": [
+    "S3",
+    "S5"
+   ],
+   "perche": "Il costo in O₂ per watt è il primo anello tra meccanica e fisiologia.",
+   "confuta": "Pendenza lontana da 10,8 mL/min per W."
+  },
+  {
+   "id": "B2",
+   "padre": "B",
+   "titolo": "Retta VO₂ = consumo fisso + 10,8 · watt",
+   "stato": "verificata",
+   "pagina": true,
+   "risultato": "Riproduce l'efficienza lorda misurata a ogni fascia di potenza entro 0,5 punti (17,4% a 100–150 W → 21,6% a 300–400 W). Consumo fisso = 297 + 5,91 · massa mL/min.",
+   "script": [
+    "test/zenodo_b2.py"
+   ],
+   "dati": [
+    "test/zenodo-b2.json"
+   ],
+   "decisione": "Nella pagina dal 5/12 (K.GEZ = 1).",
+   "scopi": [
+    "S3",
+    "S5",
+    "S6"
+   ],
+   "perche": "Se la retta riproduce l'efficienza a ogni potenza, si può usare al posto del vecchio modello.",
+   "confuta": "Efficienza per fascia lontana dalla misurata (trovato entro 0,5 punti)."
+  },
+  {
+   "id": "B3",
+   "padre": "B",
+   "titolo": "Efficienza del vecchio modello muscolare",
+   "stato": "scartata",
+   "risultato": "Quasi piatta con la potenza (21–22% da 80 a 450 W) contro 14→23% misurato: giusta solo alla soglia, dove era tarata. Faceva cambiare la soglia con la sella senza dati.",
+   "script": [
+    "test/b_confronto_ge.js"
+   ],
+   "dati": [
+    "test/b-confronto-ge.json"
+   ],
+   "scopi": [
+    "S5",
+    "S7"
+   ],
+   "perche": "Verificare il vecchio modello sulla grandezza che governava la soglia.",
+   "confuta": "Efficienza piatta con la potenza contro dati crescenti: confutato."
+  },
+  {
+   "id": "B4",
+   "padre": "B",
+   "titolo": "Frazione del VO₂max alla soglia",
+   "stato": "verificata",
+   "pagina": true,
+   "risultato": "81,8% (5–95%: 74–90%) alla soglia del lattato dei test; 4 mmol/L a 88%; non legata al VO₂max (r −0,01). La soglia del lattato dei test non è la FTP.",
+   "scopi": [
+    "S2",
+    "S4"
+   ],
+   "perche": "La frazione sostenibile è il dato che i watt del ciclista determinano davvero.",
+   "confuta": "Frazione fuori dal 70–95% o legata al VO₂max."
+  },
+  {
+   "id": "B5",
+   "padre": "B",
+   "titolo": "Soglia da VO₂max e massa con le medie di popolazione",
+   "stato": "stimata",
+   "pagina": true,
+   "risultato": "|errore| mediano 7% (10–90%: −13…+16%), r 0,83. Con i valori del ciclista 1,7%.",
+   "scopi": [
+    "S2",
+    "S4",
+    "S6"
+   ],
+   "perche": "Quanto si sbaglia prevedendo la soglia senza conoscere il ciclista."
+  },
+  {
+   "id": "B6",
+   "padre": "B",
+   "titolo": "Fibre: variabile nascosta a due direzioni",
+   "stato": "da_fare",
+   "domanda": "La % di fibre lente causa sprint, cadenza e frazione sostenibile e si stima all'indietro dalle prestazioni?",
+   "risultato": "Non è un dato: nel vasto laterale 15–85% tra persone, CV ~30%, ~45% ereditario. Va nel grafo come nodo latente con distribuzione di popolazione, stimato come intervallo. Serve una proprietà delle fibre con fonte.",
+   "fonti": [
+    {
+     "t": "Simoneau e Bouchard 1989",
+     "doi": "10.1152/ajpendo.1989.257.4.E567"
+    },
+    {
+     "t": "Simoneau e Bouchard 1995",
+     "doi": "10.1096/fasebj.9.11.7649409"
+    },
+    {
+     "t": "Johnson 1973 (autopsie, 36 muscoli)",
+     "doi": "10.1016/0022-510x(73)90023-3"
+    }
+   ],
+   "scopi": [
+    "S2",
+    "S4",
+    "S5"
+   ],
+   "perche": "Le fibre causano sprint, cadenza e frazione, e si stimano all'indietro (Jean: due direzioni).",
+   "confuta": "Stima delle fibre dalle prestazioni non più stretta della distribuzione di popolazione."
+  },
+  {
+   "id": "B7",
+   "padre": "B",
+   "titolo": "Ponte A→B: assetto → consumo di O₂",
+   "stato": "da_fare",
+   "risultato": "Da verificare con studi in cui la sella cambia e si misura il VO₂ (Queensland: da scaricare dal browser; Price e Donne 1997). Fino ad allora la bici non cambia il consumo nella pagina.",
+   "scopi": [
+    "S3",
+    "S5",
+    "S7"
+   ],
+   "perche": "È il ponte tra assetto e consumo: senza, il bike fit non si può scegliere sulla FTP.",
+   "confuta": "Variazione di VO₂ prevista diversa da quella misurata negli studi con la sella cambiata."
+  },
+  {
+   "id": "C",
+   "padre": "radice",
+   "titolo": "C · Curva di potenza e allenamento",
+   "stato": "aperta"
+  },
+  {
+   "id": "C1",
+   "padre": "C",
+   "titolo": "W′ dalla popolazione",
+   "stato": "stimata",
+   "pagina": true,
+   "risultato": "Poco prevedibile: R² 0,12 (372 ciclisti GoldenCheetah, solo uomini).",
+   "scopi": [
+    "S6"
+   ]
+  },
+  {
+   "id": "C2",
+   "padre": "C",
+   "titolo": "Fatica dai record dell'utente",
+   "stato": "verificata",
+   "pagina": true,
+   "data": "2026-12-05",
+   "risultato": "Con ≥ 2 record tra 10 s e 20 min, W′ e calo oltre 30 min si stimano dai record (soglia fissa). Verificato in pagina (test 62/62).",
+   "scopi": [
+    "S2",
+    "S4",
+    "S6"
+   ],
+   "perche": "I record del ciclista contengono la sua fatica: usarli è meglio della popolazione.",
+   "confuta": "Curva adattata lontana dai record oltre pochi %."
+  },
+  {
+   "id": "C3",
+   "padre": "C",
+   "titolo": "Più ore di allenamento → più potenza",
+   "stato": "stimata",
+   "pagina": true,
+   "risultato": "Dentro lo stesso ciclista, raddoppio delle ore: 20 min +0,33 W/kg (0,26–0,41). Associazione, non esperimento; un confondente moderato lo annullerebbe.",
+   "script": [
+    "test/gc_volume.py",
+    "test/gc_dowhy.py"
+   ],
+   "scopi": [
+    "S6"
+   ],
+   "perche": "Dire quanto si guadagna allenandosi di più.",
+   "confuta": "Effetto annullato da un confondente plausibile (succede con 0,2 DS: debole)."
+  },
+  {
+   "id": "D",
+   "padre": "radice",
+   "titolo": "D · Corpo: massa muscolare, grasso, sesso",
+   "stato": "aperta"
+  },
+  {
+   "id": "D1",
+   "padre": "D",
+   "titolo": "Massa muscolare da massa, altezza, sesso ed età",
+   "stato": "stimata",
+   "risultato": "Lee 2000 (risonanza): ±2,8 kg; con circonferenze e pliche ±2,2 kg. Non vede il muscolo in più degli atleti (velocisti sottostimati).",
+   "fonti": [
+    {
+     "t": "Lee 2000",
+     "doi": "10.1093/ajcn/72.3.796"
+    },
+    {
+     "t": "Janssen 2000 (distribuzione per sesso)",
+     "doi": "10.1152/jappl.2000.89.1.81"
+    }
+   ],
+   "scopi": [
+    "S2",
+    "S4"
+   ],
+   "perche": "La massa muscolare delle gambe dà la forza: serve allo sprint e alla curva.",
+   "confuta": "Errore sullo sprint degli studi non migliore che con la sola massa corporea."
+  },
+  {
+   "id": "D2",
+   "padre": "D",
+   "titolo": "% di grasso dal BMI",
+   "stato": "stimata",
+   "risultato": "Deurenberg 1991: grasso% = 1,20·BMI + 0,23·età − 10,8·sesso − 5,4 (±4,1 punti).",
+   "fonti": [
+    {
+     "t": "Deurenberg 1991",
+     "doi": "10.1079/bjn19910073"
+    }
+   ],
+   "scopi": [
+    "S2"
+   ],
+   "perche": "Il grasso separa massa magra e massa totale (Jean)."
+  },
+  {
+   "id": "D3",
+   "padre": "D",
+   "titolo": "Volume magro della gamba e potenza",
+   "stato": "verificata",
+   "risultato": "Negli studi la potenza segue il volume magro della gamba (r 0,53–0,92); per litro uomini e donne uguali (136 contro 131 W/L).",
+   "fonti": [
+    {
+     "t": "Winter 1991",
+     "doi": "10.1080/02640419108729850"
+    },
+    {
+     "t": "Pearson 2006",
+     "doi": "10.1249/01.mss.0000227638.75983.9d"
+    },
+    {
+     "t": "Dorel 2005",
+     "doi": "10.1055/s-2004-830493"
+    }
+   ],
+   "scopi": [
+    "S2",
+    "S4",
+    "S7"
+   ],
+   "perche": "Giustifica l'uso del volume magro della gamba invece della circonferenza."
+  },
+  {
+   "id": "D4",
+   "padre": "D",
+   "titolo": "Sesso e % di grasso nella pagina",
+   "stato": "da_fare",
+   "risultato": "Da inserire tra i dati (grasso facoltativo: se manca, Deurenberg). Percentili GoldenCheetah solo uomini: da dichiarare per le donne.",
+   "scopi": [
+    "S2",
+    "S4"
+   ],
+   "perche": "Sesso e grasso cambiano massa muscolare e distribuzione (Jean)."
+  }
+ ],
+ "scopi": [
+  {
+   "id": "S1",
+   "t": "Bike fit: come si comportano i muscoli quando cambia l'assetto",
+   "perche": "Dare regole di bike fit basate su ciò che i muscoli fanno davvero, non su formule empiriche."
+  },
+  {
+   "id": "S2",
+   "t": "Stimare fibre e variabili fisiologiche dai dati di partenza",
+   "perche": "Dai dati che il ciclista ha (watt, record, misure) risalire a ciò che non si misura senza laboratorio, con l'incertezza giusta."
+  },
+  {
+   "id": "S3",
+   "t": "Teoria che colleghi biomeccanica e fisiologia",
+   "perche": "Spiegare con una catena causale verificata come la meccanica dei muscoli diventa consumo di O₂, fatica e soglia."
+  },
+  {
+   "id": "S4",
+   "t": "Ipotesi sulle caratteristiche del soggetto dai dati di potenza",
+   "perche": "Dire al ciclista che profilo ha (resistente, veloce, misto) e con quale certezza, partendo dalla sua curva di potenza."
+  },
+  {
+   "id": "S5",
+   "t": "Rendimento alle varie cadenze e ai vari assetti",
+   "perche": "Sapere quanto cambiano efficienza e soglia cambiando cadenza o bici, e quando la differenza è reale."
+  },
+  {
+   "id": "S6",
+   "t": "Prestazione e allenamento: curva di potenza e potenziale",
+   "perche": "Prevedere la curva 1 s–60 min e come risponde all'allenamento."
+  },
+  {
+   "id": "S7",
+   "t": "Scienza: verificare o confutare ipotesi pubblicabili",
+   "perche": "Ogni risultato deve reggere a un tentativo di confutazione dichiarato prima, così vale anche fuori dal banco."
+  }
+ ]
+}
