@@ -21,6 +21,19 @@ MO = json.load(open(os.path.join(H, "muscoli-opensim.json"), encoding="utf-8"));
 def costo(t, Pw, peso="volume", k=0.634, quad=0):
     P = S.prepara(t, MO, k); nm = len(P["names"]); FA, FP = S.rigidi(P, np.arange(nm))
     vol = P["F0"] * P["l0"] if peso == "volume" else np.ones(nm); vol = vol / vol.sum()
+    if quad and os.environ.get("TENDINI") == "1":
+        # tendini elastici (23 muscoli di Clancy): le fibre si simulano con le attivazioni trovate e si ricalcola, a passi, finché le attivazioni non cambiano
+        C = np.where(P["comp"])[0]; r = costo_quad(P, FA, FP, vol, Pw, quad); storia = []
+        for it in range(6):
+            if r is None: return None
+            lm, vm, ft = S.simula(P, r["a"][C], C)
+            ca = np.sqrt(np.maximum(lm ** 2 - P["h"][C][:, None] ** 2, 1e-12)) / lm
+            FA[C] = P["F0"][C][:, None] * S.forzav(P, lm, vm, C) * ca; FP[C] = P["F0"][C][:, None] * S.fP(lm / P["l0"][C][:, None]) * ca
+            r2 = costo_quad(P, FA, FP, vol, Pw, quad)
+            if r2 is None: break
+            d = float(np.abs(r2["a"] - r["a"]).max()); storia.append(round(d, 3)); r = r2
+            if d < 0.02: break
+        r["tendini_passi"] = storia; return r
     if quad: return costo_quad(P, FA, FP, vol, Pw, quad)
     idx = lambda j, i: j * N + i; nv = nm * N
     c = np.repeat(vol / N, N)                                                   # Σ volume · attivazione media
@@ -62,7 +75,7 @@ def costo_quad(P, FA, FP, vol, Pw, K):
     res = linprog(c, A_ub=D @ B, b_ub=b, A_eq=csr_matrix(Aeq) @ B, b_eq=beq, bounds=(0, w), method="highs")
     if res.status != 0: return None
     a = 0.01 + (B @ res.x).reshape(nm, N)
-    return {"costo": float(np.sum(vol[:, None] * a ** 2) / N), "att_media": float(a.mean()), "att_max": float(a.max()), "muscoli_sopra_50pct": int(np.sum(a.max(1) > 0.5))}
+    return {"costo": float(np.sum(vol[:, None] * a ** 2) / N), "att_media": float(a.mean()), "att_max": float(a.max()), "muscoli_sopra_50pct": int(np.sum(a.max(1) > 0.5)), "a": a}
 CAD = [50, 60, 70, 80, 90, 100, 110, 120]; mass, h = 79.1, 178
 prove = [dict(id=f"c{c}", cad=c, mass=mass, h=h, age=35) for c in CAD]
 td = tempfile.mkdtemp(); fp, fm = os.path.join(td, "p.json"), os.path.join(td, "m.json")
@@ -73,6 +86,7 @@ for peso in ("volume", "uguale"):
     rows = []
     for t in mov:
         r = costo(t, Pw, peso, quad=QUAD); rows.append((t["cad"], r["costo"] if r else np.nan, r["att_max"] if r else np.nan))
+        if r and "tendini_passi" in r: print(f"   {t['cad']} rpm: passi dei tendini (cambio massimo di attivazione) {r['tendini_passi']}", flush=True)
     cs = np.array([x[0] for x in rows]); y = np.array([x[1] for x in rows]); ok = np.isfinite(y)
     k = int(np.nanargmin(y)); k = min(max(k, 1), len(cs) - 2); a2, b2, c2 = np.polyfit(cs[k - 1:k + 2], y[k - 1:k + 2], 2); cmin = -b2 / (2 * a2) if a2 > 0 else cs[k]
     print(f"peso {peso}: costo per cadenza " + " · ".join(f"{c} rpm {v:.4f}" for c, v, _ in rows) + f"\n   minimo a {cmin:.0f} rpm (cadenza libera Queensland 95,5 ± 12) · attivazione massima " + ", ".join(f"{m_:.2f}" for _, _, m_ in rows))
