@@ -57,7 +57,7 @@ def solve(t, sF=SF, ta=0.015, td=0.060):
            "piede": (ank + 0.5 * Lfo * e(A2), A2, Lfo, Lf * ep(A[:, 0]) * dphi[:, [0]] + Lt * ep(A[:, 1]) * dphi[:, [1]] + 0.5 * Lfo * ep(A2) * dphi[:, [2]])}
     Qd = np.zeros(N)
     for k, (rc, ph, L, drc) in seg.items():
-        ms = WIN[k][0] * t["mass"]; I = ms * (WIN[k][2] * L) ** 2
+        ms = WIN[k][0] * t["mass"] * float(os.environ.get("INERZIA", 1)); I = ms * (WIN[k][2] * L) ** 2   # INERZIA=0: senza peso e inerzia dei segmenti (prova)
         acc = (np.roll(rc, -1, 0) - 2 * rc + np.roll(rc, 1, 0)) / dt ** 2; ph_u = np.unwrap(ph); alpha = (np.roll(ph_u, -1) - 2 * ph_u + np.roll(ph_u, 1)); alpha = (alpha + np.pi) % (2 * np.pi) - np.pi; alpha /= dt ** 2
         ki = {"coscia": 0, "gamba": 1, "piede": 2}[k]
         Qd += np.sum((ms * g - ms * acc) * drc, 1) - I * alpha * dphi[:, ki]
@@ -65,10 +65,13 @@ def solve(t, sF=SF, ta=0.015, td=0.060):
     names = list(MO["muscles"]); nm = len(names); PA = np.zeros((nm, N)); PP = np.zeros((nm, N)); CA = np.zeros((nm, N)); CP = np.zeros((nm, N))
     for j, nmj in enumerate(names):
         m = MO["muscles"][nmj]; l0, lts = m["l0"] * sL, m["lts"] * sL; h = l0 * np.sin(m["pen"]); F0 = m["F0"] * sF * SMleg(t) / SMREF
-        fs = min(0.95, max(0.05, FIB[nmj] + t.get("slow", 50) / 100 - 0.5)); vA = 1 - 0.004 * max(0, t["age"] - 30)   # fibre del ciclista; età: fibre più lente
         L = Lpoly(m, Q) * sL; Gr = grad(m, Q) * sL; lm = np.hypot(np.maximum(1e-4, L - lts), h); ca = np.maximum(1e-4, L - lts) / lm
         vm = (np.roll(lm, -1) - np.roll(lm, 1)) / (2 * dt); vL = (np.roll(L, -1) - np.roll(L, 1)) / (2 * dt)
-        Fa = F0 * fLa(lm / l0) * (fs * fV(vm / (VS * vA * l0)) + (1 - fs) * fV(vm / (VF * vA * l0))) * ca; Fp = F0 * fP(lm / l0) * ca
+        if os.environ.get("FIBRE"):   # PROVA, non predefinita (Jean 5/12: niente valori senza fonte): fibre lente/veloci 5/15 l0/s ed età −0,4%/anno del vecchio modello
+            fs = min(0.95, max(0.05, FIB[nmj] + t.get("slow", 50) / 100 - 0.5)); vA = 1 - 0.004 * max(0, t["age"] - 30)
+            fv = fs * fV(vm / (VS * vA * l0)) + (1 - fs) * fV(vm / (VF * vA * l0))
+        else: fv = fV(vm / (m["vmax"] * l0))                                          # copiato da OpenSim: 10 lunghezze/s, un solo tipo di fibra
+        Fa = F0 * fLa(lm / l0) * fv * ca; Fp = F0 * fP(lm / l0) * ca
         PA[j], PP[j] = Fa * -vL, Fp * -vL
         dLn = np.sum(Gr * n, 1)                              # variazione di lunghezza per lo spostamento che tiene fermo il pedale
         CA[j], CP[j] = -Fa * dLn, -Fp * dLn                  # lavoro virtuale della forza del muscolo (forza che accorcia: lavoro = −F·dL)
