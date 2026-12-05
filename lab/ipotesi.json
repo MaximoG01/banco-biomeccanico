@@ -489,14 +489,14 @@
    "dati": [
     "test/queensland-cadenza.json"
    ],
-   "risultato": "Queensland (12 soggetti, EMG e VO₂ misurati): la potenza metabolica è minima a 67 rpm con sella normale (IC 62–75), 70 con sella bassa (55–77), 54 con sella alta (47–70); cioè sotto la cadenza scelta liberamente, come Foss e Hallén. Ipotesi da verificare col manoscritto: stessa potenza esterna per la stessa persona a tutte le cadenze e selle.",
+   "risultato": "Queensland (12 soggetti, EMG e VO₂ misurati): la potenza metabolica è minima a 67 rpm con sella normale (IC 62–75), 70 con sella bassa (55–77), 54 con sella alta (47–70); cioè sotto la cadenza scelta liberamente, come Foss e Hallén. Protocollo (articolo): 2,5 W/kg fissi per tutte le prove (197 ± 25 W), 3 min per cadenza, VO₂ nell'ultimo minuto; selle 88 / 100 / 110% dell'altezza del grande trocantere (83,3 / 94,7 / 104 cm: circa −11 e +9 cm). L'ipotesi della potenza uguale è VERIFICATA. Riprodotto l'articolo: minimo del consumo 65 ± 7 (normale), 67 ± 8 (bassa), 51 ± 3 rpm (alta) contro i nostri 67 / 70 / 54.",
    "fonti": [
     {
      "t": "Riveros-Matthey, Connick, Lichtwark, Carroll: dataset Queensland (UQ eSpace 2024)",
      "doi": "10.48610/6413ffe"
     },
     {
-     "t": "Riveros-Matthey et al. 2026, J R Soc Interface: la cadenza scelta minimizza l'attivazione muscolare, non il costo energetico",
+     "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
      "doi": "10.1098/rsif.2026.0006"
     }
    ]
@@ -514,7 +514,7 @@
    "domanda": "Grandezza: cadenza con la somma delle attivazioni (criterio J2 di Moco) più bassa a potenza fissa. Criterio: minimo sforzo muscolare. Confronto: Neptune e Hull 1999 (minimo a 90 rpm a 265 W); 144 simulazioni di Clancy (60–120 rpm).",
    "confuta": "Minimo lontano più di 10 rpm da 90 rpm a 265 W, o andamento piatto.",
    "data": "2026-12-05",
-   "risultato": "Test fatto sulle 144 simulazioni di Clancy (126 lette): a parità di potenza lo sforzo dei muscoli ha il minimo a 119 rpm (IC95 103–220; somma semplice 120 rpm), lontano dai 90 rpm di Neptune e Hull. MA il test NON È VALIDO: sotto 100 rpm le simulazioni usano molto le riserve di anca, ginocchio e caviglia (motori di aiuto: al carico 50 a 60 rpm 1915 contro 0,7 a 120 rpm), cioè i muscoli da soli non spiegano movimento e forze; lo sforzo alle cadenze basse è quindi falsato. Non è una confutazione: l'ipotesi resta da verificare con dati senza riserve (Moco nostro su P06 a varie cadenze, o EMG Queensland). AGGIORNAMENTO con EMG misurato (Queensland, 8 muscoli): minimo dello sforzo (somma dei quadrati dell'EMG) a 70 rpm con sella normale (IC largo 10–77), 77 con sella bassa (75–80), 66 con sella alta (61–78); somma semplice 77 / 78 / 69 rpm. Più alto del minimo del consumo ma sotto i 90 rpm di Neptune e Hull: con il criterio fissato (±10 rpm da 90) l'ipotesi è al limite/confutata per la sella normale e alta. Gli autori trovano che il minimo dell'attivazione si avvicina alla cadenza libera (che non è nel file): da confrontare col manoscritto. Ipotesi da verificare col manoscritto: stessa potenza esterna per la stessa persona a tutte le cadenze e selle.",
+   "risultato": "Test fatto sulle 144 simulazioni di Clancy (126 lette): a parità di potenza lo sforzo dei muscoli ha il minimo a 119 rpm (IC95 103–220; somma semplice 120 rpm), lontano dai 90 rpm di Neptune e Hull. MA il test NON È VALIDO: sotto 100 rpm le simulazioni usano molto le riserve di anca, ginocchio e caviglia (motori di aiuto: al carico 50 a 60 rpm 1915 contro 0,7 a 120 rpm), cioè i muscoli da soli non spiegano movimento e forze; lo sforzo alle cadenze basse è quindi falsato. Non è una confutazione: l'ipotesi resta da verificare con dati senza riserve (Moco nostro su P06 a varie cadenze, o EMG Queensland). AGGIORNAMENTO con EMG misurato (Queensland, 8 muscoli): minimo dello sforzo (somma dei quadrati dell'EMG) a 70 rpm con sella normale (IC largo 10–77), 77 con sella bassa (75–80), 66 con sella alta (61–78); somma semplice 77 / 78 / 69 rpm. Più alto del minimo del consumo ma sotto i 90 rpm di Neptune e Hull: con il criterio fissato (±10 rpm da 90) l'ipotesi è al limite/confutata per la sella normale e alta. Gli autori trovano che il minimo dell'attivazione si avvicina alla cadenza libera (che non è nel file): da confrontare col manoscritto. Con il criterio dell'articolo (picco di attivazione al quadrato, test/queensland_picco.py): minimo 75 (bassa) / 67 (normale) / 64 rpm (alta); muscolo più attivato 80 / 75 / 78 rpm; cadenza libera dell'articolo 101,9 / 95,5 / 78,3 rpm. Stesso VERSO della cadenza libera (sella più bassa → cadenza più alta) ma livello più basso tranne la sella alta: NON riproduciamo la vicinanza alla cadenza libera trovata dagli autori (R² 0,72), probabilmente per l'elaborazione dell'EMG (normalizzazione) che dal file non si replica. Protocollo (articolo): 2,5 W/kg fissi per tutte le prove (197 ± 25 W), 3 min per cadenza, VO₂ nell'ultimo minuto; selle 88 / 100 / 110% dell'altezza del grande trocantere (83,3 / 94,7 / 104 cm: circa −11 e +9 cm). L'ipotesi della potenza uguale è VERIFICATA.",
    "numeri": [
     [
      "minimo dello sforzo (carichi 30–50)",
@@ -533,12 +533,14 @@
    "script": [
     "test/a8b_sforzo.py",
     "test/a8b_riserve.py",
-    "test/queensland_cadenza.py"
+    "test/queensland_cadenza.py",
+    "test/queensland_picco.py"
    ],
    "dati": [
     "test/a8b-sforzo.json",
     "test/a8b-riserve.json",
-    "test/queensland-cadenza.json"
+    "test/queensland-cadenza.json",
+    "test/queensland-picco.json"
    ],
    "fonti": [
     {
@@ -546,7 +548,7 @@
      "doi": "10.48610/6413ffe"
     },
     {
-     "t": "Riveros-Matthey et al. 2026, J R Soc Interface: la cadenza scelta minimizza l'attivazione muscolare, non il costo energetico",
+     "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
      "doi": "10.1098/rsif.2026.0006"
     }
    ]
@@ -555,13 +557,25 @@
    "id": "A8c",
    "padre": "A8",
    "titolo": "Cadenza scelta liberamente",
-   "stato": "da_fare",
+   "stato": "verificata",
    "scopi": [
     "S4",
     "S5"
    ],
    "domanda": "Grandezza: la cadenza che il ciclista sceglie da solo. Criterio: da scoprire (economia, sforzo, fatica o una combinazione). Confronto: Brisswalter 2000 e Vercruyssen 2002 (81–83 rpm), cadenza libera (SSC) nelle simulazioni di Clancy, cadenza nei file dell'utente.",
-   "confuta": "Nessun criterio tra A8a e A8b la riproduce entro 10 rpm."
+   "confuta": "Nessun criterio tra A8a e A8b la riproduce entro 10 rpm.",
+   "data": "2026-12-05",
+   "risultato": "Cadenza scelta liberamente (Queensland, dopo la fase di prova, 2,5 W/kg): sella bassa 101,9 ± 8, normale 95,5 ± 12, alta 78,3 ± 13 rpm; prima della prova 94,9 / 89,7 / 81,6. È ben sopra la cadenza di minimo consumo (54–70 rpm) e cala alzando la sella. Il criterio che la spiega resta da trovare nei nostri dati (A8b non riprodotto).",
+   "fonti": [
+    {
+     "t": "Riveros-Matthey, Connick, Lichtwark, Carroll: dataset Queensland (UQ eSpace 2024)",
+     "doi": "10.48610/6413ffe"
+    },
+    {
+     "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
+     "doi": "10.1098/rsif.2026.0006"
+    }
+   ]
   },
   {
    "id": "B",
@@ -698,7 +712,7 @@
    "padre": "B",
    "titolo": "Ponte A→B: assetto → consumo di O₂",
    "stato": "verificata",
-   "risultato": "PRIMA PROVA DIRETTA (Queensland, stessa persona e cadenza): la sella CAMBIA il consumo. Rispetto alla sella normale, sella bassa +4,5…+7,8% fino a 95 rpm (+2,5% a 110, non significativo); sella alta +5,7…+8,6% a 65–95 rpm e +14,7% a 110 rpm. La previsione della pagina ('la bici non cambia il consumo') è CONFUTATA: va corretta. Il ponte assetto → consumo esiste e si può misurare. Ipotesi da verificare col manoscritto: stessa potenza esterna per la stessa persona a tutte le cadenze e selle.",
+   "risultato": "PRIMA PROVA DIRETTA (Queensland, stessa persona e cadenza): la sella CAMBIA il consumo. Rispetto alla sella normale, sella bassa +4,5…+7,8% fino a 95 rpm (+2,5% a 110, non significativo); sella alta +5,7…+8,6% a 65–95 rpm e +14,7% a 110 rpm. La previsione della pagina ('la bici non cambia il consumo') è CONFUTATA: va corretta. Il ponte assetto → consumo esiste e si può misurare. Protocollo (articolo): 2,5 W/kg fissi per tutte le prove (197 ± 25 W), 3 min per cadenza, VO₂ nell'ultimo minuto; selle 88 / 100 / 110% dell'altezza del grande trocantere (83,3 / 94,7 / 104 cm: circa −11 e +9 cm). L'ipotesi della potenza uguale è VERIFICATA. ATTENZIONE alla scala: gli effetti (+5…+15%) sono per spostamenti di circa 10 cm, molto più grandi di un aggiustamento di bike fit (1–2 cm); per pochi mm l'effetto atteso è piccolo, va stimato (forma della curva con soli 3 punti).",
    "scopi": [
     "S3",
     "S5",
@@ -734,7 +748,7 @@
      "doi": "10.48610/6413ffe"
     },
     {
-     "t": "Riveros-Matthey et al. 2026, J R Soc Interface: la cadenza scelta minimizza l'attivazione muscolare, non il costo energetico",
+     "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
      "doi": "10.1098/rsif.2026.0006"
     }
    ]

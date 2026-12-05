@@ -1,0 +1,60 @@
+{
+ "picco2": {
+  "LowSaddle": {
+   "minimo_rpm": 74.8,
+   "IC95": [
+    67.5,
+    81.4
+   ],
+   "n": 11,
+   "SSC_articolo": 101.9
+  },
+  "NormalSaddle": {
+   "minimo_rpm": 67.1,
+   "IC95": [
+    37.5,
+    77.3
+   ],
+   "n": 8,
+   "SSC_articolo": 95.5
+  },
+  "HighSaddle": {
+   "minimo_rpm": 64.0,
+   "IC95": [
+    56.5,
+    70.8
+   ],
+   "n": 11,
+   "SSC_articolo": 78.3
+  }
+ },
+ "picco2_max": {
+  "LowSaddle": {
+   "minimo_rpm": 79.6,
+   "IC95": [
+    72.7,
+    111.6
+   ],
+   "n": 10,
+   "SSC_articolo": 101.9
+  },
+  "NormalSaddle": {
+   "minimo_rpm": 74.9,
+   "IC95": [
+    56.4,
+    81.3
+   ],
+   "n": 10,
+   "SSC_articolo": 95.5
+  },
+  "HighSaddle": {
+   "minimo_rpm": 78.3,
+   "IC95": [
+    67.5,
+    79.6
+   ],
+   "n": 10,
+   "SSC_articolo": 78.3
+  }
+ }
+}
