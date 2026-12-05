@@ -14,8 +14,15 @@ import numpy as np
 from scipy.optimize import linprog
 sys.stdout.reconfigure(encoding="utf-8")
 mov, MO, out = json.load(open(sys.argv[1], encoding="utf-8")), json.load(open(sys.argv[2], encoding="utf-8")), sys.argv[3]
-SF = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
-WID = float(sys.argv[5]) if len(sys.argv) > 5 else 1.5          # larghezza della curva forza-lunghezza attiva (Clancy 1,5; DeGroote-Fregly originale 1,0)
+SF = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0           # costante k: tensione specifica effettiva rispetto a quella di OpenSim (60 N/cm²)
+WID = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0          # larghezza della curva forza-lunghezza attiva (DeGroote-Fregly originale 1,0; Clancy 1,5 per far convergere Moco)
+import os
+FIB = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fibre-opensim.json"), encoding="utf-8"))["lente"]   # quota di fibre lente per muscolo (Clancy/Umberger)
+VS, VF = 5.0, 15.0     # velocità massima delle fibre lente e veloci (lunghezze ottimali/s): media 10 con metà fibre = OpenSim (vecchio modello: stesse costanti)
+# massa muscolare (Lee 2000, modello 2; risonanza): kg; quota nelle gambe delle donne +5,3% (Janssen 2000: −33% in basso contro −36% in totale)
+SM = lambda t: 0.244 * t["mass"] + 7.80 * t["h"] / 100 + 6.6 * t.get("sex", 1) - 0.098 * t["age"] - 3.3
+SMleg = lambda t: SM(t) * (1 if t.get("sex", 1) else 0.67 / (21.0 / 33.0))
+SMREF = SMleg({"mass": 72, "h": 178, "age": 35, "sex": 1})
 N = 72; g = np.array([0, -9.81])
 B1 = [(0.815, 1.055, 0.162, 0.063), (0.433, 0.717, -0.030, 0.200), (0.100, 1.000, 0.354, 0.000)]
 def fLa(l, w=None):
@@ -57,10 +64,11 @@ def solve(t, sF=SF, ta=0.015, td=0.060):
     # muscoli
     names = list(MO["muscles"]); nm = len(names); PA = np.zeros((nm, N)); PP = np.zeros((nm, N)); CA = np.zeros((nm, N)); CP = np.zeros((nm, N))
     for j, nmj in enumerate(names):
-        m = MO["muscles"][nmj]; l0, lts = m["l0"] * sL, m["lts"] * sL; h = l0 * np.sin(m["pen"]); F0 = m["F0"] * sF; vmax = m["vmax"] * l0
+        m = MO["muscles"][nmj]; l0, lts = m["l0"] * sL, m["lts"] * sL; h = l0 * np.sin(m["pen"]); F0 = m["F0"] * sF * SMleg(t) / SMREF
+        fs = min(0.95, max(0.05, FIB[nmj] + t.get("slow", 50) / 100 - 0.5)); vA = 1 - 0.004 * max(0, t["age"] - 30)   # fibre del ciclista; età: fibre più lente
         L = Lpoly(m, Q) * sL; Gr = grad(m, Q) * sL; lm = np.hypot(np.maximum(1e-4, L - lts), h); ca = np.maximum(1e-4, L - lts) / lm
         vm = (np.roll(lm, -1) - np.roll(lm, 1)) / (2 * dt); vL = (np.roll(L, -1) - np.roll(L, 1)) / (2 * dt)
-        Fa = F0 * fLa(lm / l0) * fV(vm / vmax) * ca; Fp = F0 * fP(lm / l0) * ca
+        Fa = F0 * fLa(lm / l0) * (fs * fV(vm / (VS * vA * l0)) + (1 - fs) * fV(vm / (VF * vA * l0))) * ca; Fp = F0 * fP(lm / l0) * ca
         PA[j], PP[j] = Fa * -vL, Fp * -vL
         dLn = np.sum(Gr * n, 1)                              # variazione di lunghezza per lo spostamento che tiene fermo il pedale
         CA[j], CP[j] = -Fa * dLn, -Fp * dLn                  # lavoro virtuale della forza del muscolo (forza che accorcia: lavoro = −F·dL)
@@ -82,7 +90,9 @@ def solve(t, sF=SF, ta=0.015, td=0.060):
     if res.status != 0: return {"id": t["id"], "errore": res.message}
     a = res.x.reshape(nm, N); P = 2 * (np.sum(a * PA) + PP.sum()) / N
     # senza vincolo del pedale (come il prototipo) per confronto
-    res0 = linprog(c, A_ub=Aub, b_ub=b, bounds=(0.01, 1), method="highs"); P0 = 2 * (np.sum(res0.x.reshape(nm, N) * PA) + PP.sum()) / N
+    P0 = float("nan")
+    if os.environ.get("SENZA_VINCOLO"):
+        res0 = linprog(c, A_ub=Aub, b_ub=b, bounds=(0.01, 1), method="highs"); P0 = 2 * (np.sum(res0.x.reshape(nm, N) * PA) + PP.sum()) / N
     mus = {names[j]: round(float(2 * (a[j] @ PA[j] + PP[j].sum()) / N / 2), 1) for j in range(nm)}
     return {"id": t["id"], "cad": t["cad"], "crank": t["crank"], "P": round(float(P), 1), "P_senza_vincolo": round(float(P0), 1), "muscoli_W_gamba": mus}
 R = [solve(t) for t in mov]
