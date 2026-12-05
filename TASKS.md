@@ -3,31 +3,33 @@
 Stato: ⏳ in corso · 🔜 prossima · 📋 in coda · ⏸ sospesa · ✅ fatta (le fatte si spostano nel laboratorio, `lab.html`).
 Il codice tra parentesi è il nodo del laboratorio.
 
-## Strategia per scopo (copertura al 5/12; scopi in METODO.md)
-| Scopo | Stato | Ipotesi che lo sbloccano |
-|---|---|---|
-| S2 Fibre e fisiologia dai dati | quasi tutto da fare | B6 fibre nascoste, D1–D4 corpo, A6 sprint |
-| S4 Profilo del soggetto dalla potenza | parziale (B4, C2 verificate) | B6, A6, D4 |
-| S6 Curva di potenza | buona (B2, C2 nella pagina) | A6 sprint a 40 muscoli |
-| S5 Rendimento a cadenze e assetti | debole: cadenza ottimale e pedivella sbagliate | A6e, A6f, A6g, B7 |
-| S1 Bike fit e muscoli | debole: verso dei muscoli solido, ampiezze incerte | A5, A6g, A7 |
-| S3 Ponte biomeccanica–fisiologia | da fare | B7 (servono dati Queensland) |
-| S7 Scienza | ogni nodo con criterio di confutazione | — |
-Ordine proposto (Jean può cambiarlo): S2/S4/S6 (servono alla pagina e ai dati che il ciclista ha) → S5 → S1 → S3.
+## Piano deciso da Jean (5/12 sera): implementare tutto il bike fit → ripetere i test → connettere i modelli (A biomeccanico + B fisiologico)
 
-## Priorità (Jean, 5/12: parte online su potenze, curva di potenza e fisiologia; la biomeccanica a 40 muscoli deve arrivare alle stesse o migliori conclusioni del vecchio modello)
-1. ⏳ **Sprint a 40 muscoli: coordinazione reale** (A6g). Ogni muscolo mantiene i tempi di accensione di Moco (144 simulazioni di Clancy, 60–120 rpm) e alza solo l'ampiezza; verificare pedivella (massimo a 145–170 mm), cadenza ottimale (120–130 rpm), livello.
-2. 🔜 **Fibre come variabile nascosta** (B6): proprietà delle fibre con fonte (rapporto di velocità tipo II/tipo I su fibre umane, ancorato alla media di OpenSim); stima bayesiana dalle prestazioni; nella pagina come intervallo. Togliere i cursori di fibre e mitocondri.
-3. 📋 **Sesso e % di grasso nella pagina** (D4): grasso facoltativo (Deurenberg se manca), massa muscolare delle gambe da Lee e Janssen; percentili GoldenCheetah dichiarati "solo uomini".
-4. 📋 **Sprint a 40 muscoli nella pagina** al posto del vecchio modello, quando A6 passa la validazione.
-5. 📋 **Cadenza preferita** da biomeccanica e fibre, verificata sulle 144 simulazioni di Clancy e sugli studi.
-6. 📋 **Grafo causale nella pagina** che regge il calcolo (nodi e frecce con fonte).
-7. 📋 **Ponte A→B** (B7): studi con sella cambiata e VO₂ misurato (Queensland: Jean lo scarica dal browser, espace.library.uq.edu.au/view/UQ:6413ffe; Price e Donne 1997).
+### Fase 1 — Bike fit nel modello a 40 muscoli (caviglia libera, bacino che oscilla solo con sella alta da +1 cm, tendini elastici, criterio Σ volume·attivazione²)
+1. ✅ **Altezza della sella** entro ±4 cm (A10, A11): verifiche superate (ginocchio sul vasto misurato Queensland, cadenza preferita 93 contro 95,5). Aperto: sella +10 cm (con peso e inerzia i muscoli non tengono la gamba in qualche punto del giro: diagnosi punto per punto).
+2. 🔜 **Arretramento INSIEME all'altezza** = posizione dell'anca su un piano (sono legati: arretrare lungo il tubo inclinato equivale ad alzare). Verifica su Valencia (`dati/valencia-arretramento/Dataset setback SR.xlsx`: 32 ciclisti × 3 arretramenti × 2 intensità; ginocchio, anca, caviglia, inclinazione del bacino, spostamenti, cadenza): il modello deve prevedere i cambi di angoli e bacino nello stesso ciclista (margine fissato dalla variabilità di Valencia prima del calcolo). Valencia non ha consumo: il costo resta non verificato per l'arretramento.
+3. 📋 **Tacchetta** (posizione avanti/indietro, spessore): nel banco c'è (leva del piede); cercare studi con tacchetta a metà piede e EMG/VO₂ per la verifica.
+4. 📋 **Busto** (dalla geometria reale della bici: anca più chiusa con busto basso): cercare studi su posizione del busto e consumo.
+5. ⏸ **Braccia**: fuori dal modello (Clancy ha solo bacino e gambe); dichiarato.
+6. 📋 **Pedivella** (A6f): rifare con caviglia libera e bacino; massimo atteso 145–170 mm.
+
+### Fase 2 — Ripetere i test
+- Tutte le verifiche dei nodi A6–A11 con la versione finale del modello (sprint: livello, cadenza ottimale, pedivella; cadenza preferita per sella; ginocchio sul vasto; costo della sella contro il consumo Queensland B7).
+- Traduzioni del laboratorio (nodi nuovi A2b, A6–A11, B7, B8 ancora solo in italiano): `lab/traduci_ipotesi.py`.
+
+### Fase 3 — Connettere i modelli (ponte A→B, nodo B7)
+- Costo muscolare del modello A → consumo di O₂ (modello B: VO₂ = consumo fisso + 10,8·W, Zenodo) → efficienza e soglia; verifica sul consumo misurato in Queensland (sella: +5…+15%; cadenza: minimo 65 rpm) prima di usarlo nella pagina.
+- Fick (B8): DO₂ × estrazione al posto dei "mitocondri equivalenti"; fibre come variabile nascosta (B6).
+- Poi nella pagina: tabelle precalcolate (il modello a 40 muscoli è troppo pesante per il browser), verificate lasciando fuori un caso; bike fit con altezza/arretramento consigliati, costo dell'assetto dell'utente, cadenza preferita ed economica, limiti dichiarati.
+
+## Altre priorità ancora valide
+- 📋 **Fibre come variabile nascosta** (B6), **sesso e % di grasso nella pagina** (D4), **sprint a 40 muscoli nella pagina** quando A6 passa, **grafo causale nella pagina**.
 
 ## Sospese
-- ⏸ **Moco**: sella ±10/−20, carico ×1,5/×2 su P06 (coda in `dati/moco/completo/coda.json`; ripresa con `banco_moco_avvio_automatico.cmd` nella cartella Esecuzione automatica). Il +20 resta provvisorio (A5).
+- ⏸ **Moco**: coda in `dati/moco/completo/coda.json`; ripresa con `banco_moco_avvio_automatico.cmd` nella cartella Esecuzione automatica. Il +20 resta provvisorio (A5).
 - ⏸ **Moco predittivo** (A7).
 
 ## Domande aperte per Jean
 - 7 file anomali di Zenodo (A229, A519 formato diverso; A539 VO₂max 6,2; A218, A3005 VO₂max mancante; A3057, A516 %VO₂max mancante): come trattarli?
 - Preset "Pro da grandi giri"?
+- Permessi: creare `.claude/settings.local.json` (contenuto proposto in chat il 5/12) per evitare i popup.
