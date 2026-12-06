@@ -321,6 +321,12 @@
    "risultato": "V1 superada: flexió màxima del genoll +1,55° cada 5 mm. V2 REFUTADA en mida: de 150 a 190 mm a 90 rpm la quota de treball positiu del maluc puja 7,6 punts (20,6 → 28,2%), genoll −3,6, turmell −3,9; mateix sentit que la tendència de Barratt 2016 però allà l’efecte és petit (R² 2%). V3 superada: cost −0,0% / +0,7% a −5 / +5 mm; corba plana amb mínim prop de 170 mm. V4 NO DECISIVA: velocitat del pedal i cadència expliquen igual el cost (R² 0,922 davant 0,921). Observació no fixada abans: cadència de cost mínim 108 / 98 / 90 rpm amb 145 / 170 / 195 mm, velocitat del pedal 1,63 → 1,84 m/s (com a l’esprint de Martin i Spirduso 2001). Fibres a 1,09 l0 i 7% de la velocitat màxima. Control: maluc + genoll + turmell = 120,0 W.",
    "confuta": "V1 fora de 0,9–3,4° cada 5 mm; V2 una quota articular canvia més de 5 punts; V3 cost ±5 mm més del 5%; V4 la cadència explica millor que la velocitat del pedal o la biela afegeix ≥ 0,05 de R².",
    "decisione": "Bike fit: 165–177,5 mm canvia el cost menys de l’1% (com als estudis). Encara no utilitzable: la quota del maluc amb bieles lluny de la mitjana (sobreestimada). Causes per verificar, no per ajustar: pelvis fixa (Reynolds 2025), criteri de fatiga, comparació de fases no idèntica. V4 per refer amb el consum real (fase 3)."
+  },
+  "A12b": {
+   "titolo": "Adaptació progressiva turmell → genoll → maluc (hipòtesi de Jean)",
+   "perche": "Jean: el cos s’adapta primer amb el turmell, després genoll, després maluc; els músculs grans han de treballar al seu rang òptim i els petits del turmell compensen.",
+   "risultato": "P1 superada però no pel motiu esperat (els grans canvien menys la longitud de treball també amb el turmell d’A12). P2 REFUTADA: amb el turmell lliure el model canvia el moviment del peu a salts (excursió 34,5–36,5° fins a 170 mm, després 31,6 i 28,8°), mentre les dades mostren un turmell gairebé fix. P3 REFUTADA: la quota del maluc encara canvia 8,3 punts. El cost ponderat pel volum desplaça treball als músculs petits (turmell 30–35%): el contrari de la idea.",
+   "decisione": "No adoptada: el turmell queda com a A12. Es refuta com el nostre cost tradueix la idea de Jean, no la idea; possible prova: cost amb la distància a la longitud òptima ponderada per la massa, amb fitxa fixada abans."
   }
  }
 }

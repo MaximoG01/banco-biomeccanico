@@ -1,0 +1,110 @@
+{
+ "150": {
+  "piede_scelto": 24,
+  "costo_per_piede_pct": {
+   "0": null,
+   "8": null,
+   "16": 5.6,
+   "24": -0.0,
+   "32": 8.0,
+   "40": 25.2,
+   "48": 63.6,
+   "56": 78.3
+  },
+  "fasi": {
+   "anca": {
+    "estensione_W": 23.4,
+    "flessione_W": -0.4,
+    "momento_estensore_max_Nm": 39.7,
+    "escursione_deg": 40.2,
+    "vel_estensione_media_deg_s": 139.9
+   },
+   "ginocchio": {
+    "estensione_W": 61.3,
+    "flessione_W": 5.5,
+    "momento_estensore_max_Nm": 53.4,
+    "escursione_deg": 76.3,
+    "vel_estensione_media_deg_s": 235.4
+   },
+   "caviglia": {
+    "estensione_W": 33.2,
+    "flessione_W": -3.0,
+    "momento_estensore_max_Nm": 79.7,
+    "escursione_deg": 21.0,
+    "vel_estensione_media_deg_s": 81.0
+   }
+  }
+ },
+ "170": {
+  "piede_scelto": 24,
+  "costo_per_piede_pct": {
+   "0": null,
+   "8": null,
+   "16": 10.4,
+   "24": 0.0,
+   "32": 7.6,
+   "40": 24.3,
+   "48": 66.7,
+   "56": 75.3
+  },
+  "fasi": {
+   "anca": {
+    "estensione_W": 28.2,
+    "flessione_W": 1.6,
+    "momento_estensore_max_Nm": 39.3,
+    "escursione_deg": 44.5,
+    "vel_estensione_media_deg_s": 154.8
+   },
+   "ginocchio": {
+    "estensione_W": 57.3,
+    "flessione_W": 7.3,
+    "momento_estensore_max_Nm": 46.6,
+    "escursione_deg": 82.9,
+    "vel_estensione_media_deg_s": 255.3
+   },
+   "caviglia": {
+    "estensione_W": 31.1,
+    "flessione_W": -5.5,
+    "momento_estensore_max_Nm": 78.9,
+    "escursione_deg": 21.5,
+    "vel_estensione_media_deg_s": 80.1
+   }
+  }
+ },
+ "190": {
+  "piede_scelto": 24,
+  "costo_per_piede_pct": {
+   "0": null,
+   "8": null,
+   "16": 15.7,
+   "24": 0.0,
+   "32": 6.7,
+   "40": 22.5,
+   "48": 66.0,
+   "56": 68.6
+  },
+  "fasi": {
+   "anca": {
+    "estensione_W": 33.4,
+    "flessione_W": 1.8,
+    "momento_estensore_max_Nm": 36.3,
+    "escursione_deg": 49.0,
+    "vel_estensione_media_deg_s": 170.7
+   },
+   "ginocchio": {
+    "estensione_W": 54.9,
+    "flessione_W": 9.9,
+    "momento_estensore_max_Nm": 38.2,
+    "escursione_deg": 89.2,
+    "vel_estensione_media_deg_s": 274.7
+   },
+   "caviglia": {
+    "estensione_W": 28.7,
+    "flessione_W": -8.6,
+    "momento_estensore_max_Nm": 78.6,
+    "escursione_deg": 24.5,
+    "vel_estensione_media_deg_s": 67.7
+   }
+  }
+ }
+}

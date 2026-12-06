@@ -818,6 +818,22 @@
     [
      "fibre: l/l0 e v/vmax (150 → 190 mm)",
      "1,089→1,094 · 0,069→0,071"
+    ],
+    [
+     "spinta 150/170/190 mm: anca",
+     "23 / 28 / 33 W"
+    ],
+    [
+     "spinta: ginocchio",
+     "61 / 57 / 55 W"
+    ],
+    [
+     "spinta: caviglia",
+     "33 / 31 / 29 W"
+    ],
+    [
+     "momento estensore massimo del ginocchio",
+     "53 / 47 / 38 N·m"
     ]
    ],
    "confuta": "V1 fuori da 0,9–3,4° ogni 5 mm; V2 una quota articolare cambia più di 5 punti; V3 costo ±5 mm oltre il 5%; V4 la cadenza spiega meglio della velocità del pedale o la pedivella aggiunge ≥ 0,05 di R².",
@@ -853,7 +869,68 @@
     }
    ],
    "script": [
-    "test/a12_pedivella.py"
+    "test/a12_pedivella.py",
+    "test/a12_dinamica.py"
+   ]
+  },
+  {
+   "id": "A12b",
+   "padre": "A12",
+   "titolo": "Adattamento progressivo caviglia → ginocchio → anca (ipotesi di Jean)",
+   "stato": "scartata",
+   "data": "2026-12-06",
+   "scopi": [
+    "S1",
+    "S3",
+    "S7"
+   ],
+   "perche": "Jean (6/12): quando cambia la bici il corpo si adatta prima con la caviglia, poi con il ginocchio, poi con l'anca (bacino), in modo progressivo; il criterio è la massa muscolare coinvolta: i muscoli grandi (gluteo, quadricipite) devono lavorare nel loro range ottimale e i piccoli (caviglia) compensano. Potrebbe spiegare perché in A12 la quota dell'anca cambia troppo: oggi la caviglia può scegliere solo l'inclinazione media del piede, non ampiezza e fase del suo movimento.",
+   "domanda": "Con la caviglia più libera (inclinazione media, ampiezza e fase del movimento del piede, scelte dal modello con lo stesso costo Σ volume·attivazione²), 150 / 170 / 190 mm, 90 rpm, 240 W, sella come in A12. Verifiche fissate prima: P1 (logica dell'ipotesi, interna al modello): passando da 150 a 190 mm la lunghezza di lavoro dei muscoli grandi (grande gluteo, vasti; l/l0 media pesata sulla forza) cambia meno di quella dei piccoli della caviglia (soleo, gastrocnemi, tibiale anteriore); confutata se cambia di più. P2 (dati): la caviglia deve adattarsi poco: Ferrer-Roca 2017 caviglia invariata a ±5 mm, Barratt 2016 escursione della caviglia uguale tra 150 e 175 mm e più grande solo a 190; confutata se l'escursione della caviglia cambia più di 3° tra 165 e 175 mm, o se a 190 non è la più grande. P3 (effetto atteso): con la caviglia libera la quota di lavoro dell'anca tra 150 e 190 mm cambia meno dei 7,6 punti di A12 (obiettivo ≤ 5, criterio V2). Nota: con l'anca ferma ginocchio e anca seguono dalla geometria una volta scelto il piede; il bacino (terzo stadio) resta fermo in questa prova.",
+   "risultato": "P1 superata ma non per il motivo atteso: da 150 a 190 mm la lunghezza di lavoro dei muscoli grandi cambia meno di quella dei piccoli della caviglia (l/l0 +0,037 contro −0,049), però succede anche con la caviglia di A12 (+0,026 contro −0,057): non è la caviglia libera a proteggere i muscoli grandi. P2 CONFUTATA: con la caviglia libera il modello cambia il movimento del piede a salti (fino a 170 mm piede 20°, ampiezza 21°, fase 0°; da 175 mm piede 32°, ampiezza 31°, fase 18°): escursione della caviglia 34,5 / 35,9 / 36,5 / 31,6 / 28,8° da 150 a 190 mm, 4,3° di differenza tra 165 e 175 e la più grande non è a 190; i dati (Barratt 2016, Ferrer-Roca 2017) dicono caviglia quasi ferma. P3 CONFUTATA: la quota di lavoro dell'anca cambia ancora di 8,3 punti (17,0 → 25,3%). In più: con la caviglia libera il costo scende del 2–5% e la caviglia arriva al 30–35% del lavoro positivo (con la caviglia di A12 20–27%), cioè il costo pesato sul volume sposta lavoro verso i muscoli piccoli: il contrario dell'idea 'i grandi lavorano nel range ottimale, i piccoli compensano'. I muscoli grandi lavorano più lunghi dell'ottimo (l/l0 1,18–1,22, parte discendente della curva forza-lunghezza) con tutte le pedivelle.",
+   "numeri": [
+    [
+     "Δ l/l0 150→190 mm grandi / caviglia (caviglia libera)",
+     "+0,037 / −0,049"
+    ],
+    [
+     "stessa cosa con la caviglia di A12",
+     "+0,026 / −0,057"
+    ],
+    [
+     "escursione caviglia libera 150/165/170/175/190 mm",
+     "34,5 / 35,9 / 36,5 / 31,6 / 28,8°"
+    ],
+    [
+     "quota anca 150→190 mm (libera / A12)",
+     "17,0→25,3 / 20,2→28,2%"
+    ],
+    [
+     "quota caviglia (libera / A12)",
+     "30–35% / 20–27%"
+    ],
+    [
+     "l/l0 dei muscoli grandi",
+     "1,18–1,22"
+    ]
+   ],
+   "confuta": "P1 i muscoli grandi cambiano lunghezza di lavoro più dei piccoli; P2 la caviglia si adatta più di quanto misurato; P3 non migliora la quota dell'anca.",
+   "decisione": "Non adottata: la caviglia resta come in A12 (solo l'inclinazione media libera), che rispetta i dati sulla caviglia (P2 passa con quella: 1,5° tra 165 e 175, massima a 190). L'idea di Jean non è confutata in sé: è confutato il modo in cui il nostro costo la traduce. Σ volume·attivazione² punisce l'attivazione dei muscoli grandi e sposta lavoro sui piccoli; il criterio di Jean riguarda invece la lunghezza di lavoro dei muscoli grandi. Prossima prova possibile (scheda da fissare prima): costo che includa la distanza dalla lunghezza ottimale pesata sulla massa, verificato sugli stessi dati (Barratt, Ferrer-Roca) e senza tarare sul risultato.",
+   "fonti": [
+    {
+     "t": "Barratt, Martin, Elmer, Korff 2016, Med Sci Sports Exerc",
+     "doi": "10.1249/MSS.0000000000000817"
+    },
+    {
+     "t": "Ferrer-Roca et al. 2017, J Sports Sci",
+     "doi": "10.1080/02640414.2016.1215490"
+    },
+    {
+     "t": "Mileva e Turner 2003, Exp Brain Res",
+     "doi": "10.1007/s00221-003-1561-y"
+    }
+   ],
+   "script": [
+    "test/a12_caviglia.py"
    ]
   },
   {

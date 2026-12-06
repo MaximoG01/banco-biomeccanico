@@ -1,0 +1,338 @@
+{
+ "A12": [
+  {
+   "pedivella": 150,
+   "piede_medio": 20,
+   "ampiezza": 21,
+   "fase": 18,
+   "costo": 0.013992942069396922,
+   "quote": {
+    "anca": 20.2,
+    "ginocchio": 52.7,
+    "caviglia": 27.1
+   },
+   "l_su_l0": {
+    "grandi": 1.184,
+    "caviglia": 1.0023
+   },
+   "l_su_l0_muscoli": {
+    "gaslat140": 0.952,
+    "gasmed": 1.0064,
+    "glmax1": 1.0749,
+    "glmax2": 1.0852,
+    "glmax3": 1.1849,
+    "soleus": 1.0353,
+    "tibant": 0.8569,
+    "vasint": 1.2103,
+    "vaslat140": 1.2034,
+    "vasmed": 1.2
+   },
+   "caviglia_escursione": 22.5,
+   "ginocchio_max": 110.6,
+   "anca_max": 75.5
+  },
+  {
+   "pedivella": 165,
+   "piede_medio": 20,
+   "ampiezza": 21,
+   "fase": 18,
+   "costo": 0.014106075788119905,
+   "quote": {
+    "anca": 22.9,
+    "ginocchio": 51.5,
+    "caviglia": 25.6
+   },
+   "l_su_l0": {
+    "grandi": 1.1968,
+    "caviglia": 0.9961
+   },
+   "l_su_l0_muscoli": {
+    "gaslat140": 0.9486,
+    "gasmed": 0.9945,
+    "glmax1": 1.0829,
+    "glmax2": 1.0929,
+    "glmax3": 1.195,
+    "soleus": 1.0366,
+    "tibant": 0.8409,
+    "vasint": 1.2283,
+    "vaslat140": 1.2184,
+    "vasmed": 1.2092
+   },
+   "caviglia_escursione": 23.3,
+   "ginocchio_max": 115.3,
+   "anca_max": 78.6
+  },
+  {
+   "pedivella": 170,
+   "piede_medio": 20,
+   "ampiezza": 21,
+   "fase": 18,
+   "costo": 0.014115097876995109,
+   "quote": {
+    "anca": 23.6,
+    "ginocchio": 51.2,
+    "caviglia": 25.3
+   },
+   "l_su_l0": {
+    "grandi": 1.1983,
+    "caviglia": 0.9959
+   },
+   "l_su_l0_muscoli": {
+    "gaslat140": 0.945,
+    "gasmed": 0.9938,
+    "glmax1": 1.0855,
+    "glmax2": 1.0953,
+    "glmax3": 1.1986,
+    "soleus": 1.037,
+    "tibant": 0.8419,
+    "vasint": 1.2316,
+    "vaslat140": 1.2164,
+    "vasmed": 1.2158
+   },
+   "caviglia_escursione": 23.7,
+   "ginocchio_max": 116.9,
+   "anca_max": 79.7
+  },
+  {
+   "pedivella": 175,
+   "piede_medio": 24,
+   "ampiezza": 21,
+   "fase": 18,
+   "costo": 0.014154216832475745,
+   "quote": {
+    "anca": 25.5,
+    "ginocchio": 52.5,
+    "caviglia": 22.0
+   },
+   "l_su_l0": {
+    "grandi": 1.2008,
+    "caviglia": 0.9517
+   },
+   "l_su_l0_muscoli": {
+    "gaslat140": 0.8938,
+    "gasmed": 0.9385,
+    "glmax1": 1.0906,
+    "glmax2": 1.1001,
+    "glmax3": 1.207,
+    "soleus": 0.9849,
+    "tibant": 0.8693,
+    "vasint": 1.2312,
+    "vaslat140": 1.2201,
+    "vasmed": 1.2155
+   },
+   "caviglia_escursione": 21.8,
+   "ginocchio_max": 118.9,
+   "anca_max": 82.5
+  },
+  {
+   "pedivella": 190,
+   "piede_medio": 24,
+   "ampiezza": 21,
+   "fase": 18,
+   "costo": 0.014297342519063274,
+   "quote": {
+    "anca": 28.2,
+    "ginocchio": 51.3,
+    "caviglia": 20.5
+   },
+   "l_su_l0": {
+    "grandi": 1.2101,
+    "caviglia": 0.9452
+   },
+   "l_su_l0_muscoli": {
+    "gaslat140": 0.8883,
+    "gasmed": 0.9283,
+    "glmax1": 1.1009,
+    "glmax2": 1.1065,
+    "glmax3": 1.2176,
+    "soleus": 0.985,
+    "tibant": 0.856,
+    "vasint": 1.2437,
+    "vaslat140": 1.2287,
+    "vasmed": 1.2243
+   },
+   "caviglia_escursione": 24.5,
+   "ginocchio_max": 123.4,
+   "anca_max": 85.8
+  }
+ ],
+ "libera": [
+  {
+   "pedivella": 150,
+   "piede_medio": 20,
+   "ampiezza": 21,
+   "fase": 0,
+   "costo": 0.013712638907007647,
+   "quote": {
+    "anca": 17.0,
+    "ginocchio": 48.2,
+    "caviglia": 34.9
+   },
+   "l_su_l0": {
+    "grandi": 1.1787,
+    "caviglia": 0.9872
+   },
+   "l_su_l0_muscoli": {
+    "gaslat140": 0.891,
+    "gasmed": 0.9456,
+    "glmax1": 1.0715,
+    "glmax2": 1.0789,
+    "glmax3": 1.1739,
+    "soleus": 1.0488,
+    "tibant": 0.8331,
+    "vasint": 1.2033,
+    "vaslat140": 1.1971,
+    "vasmed": 1.1923
+   },
+   "caviglia_escursione": 34.5,
+   "ginocchio_max": 109.5,
+   "anca_max": 72.8
+  },
+  {
+   "pedivella": 165,
+   "piede_medio": 20,
+   "ampiezza": 21,
+   "fase": 0,
+   "costo": 0.013753047011727557,
+   "quote": {
+    "anca": 19.8,
+    "ginocchio": 47.3,
+    "caviglia": 32.9
+   },
+   "l_su_l0": {
+    "grandi": 1.19,
+    "caviglia": 0.9827
+   },
+   "l_su_l0_muscoli": {
+    "gaslat140": 0.8786,
+    "gasmed": 0.9326,
+    "glmax1": 1.0794,
+    "glmax2": 1.0857,
+    "glmax3": 1.1853,
+    "soleus": 1.0503,
+    "tibant": 0.8257,
+    "vasint": 1.2168,
+    "vaslat140": 1.2088,
+    "vasmed": 1.2071
+   },
+   "caviglia_escursione": 35.9,
+   "ginocchio_max": 114.2,
+   "anca_max": 75.9
+  },
+  {
+   "pedivella": 170,
+   "piede_medio": 20,
+   "ampiezza": 21,
+   "fase": 0,
+   "costo": 0.013819913441556718,
+   "quote": {
+    "anca": 20.5,
+    "ginocchio": 47.2,
+    "caviglia": 32.3
+   },
+   "l_su_l0": {
+    "grandi": 1.193,
+    "caviglia": 0.982
+   },
+   "l_su_l0_muscoli": {
+    "gaslat140": 0.8875,
+    "gasmed": 0.9275,
+    "glmax1": 1.0825,
+    "glmax2": 1.088,
+    "glmax3": 1.1903,
+    "soleus": 1.0537,
+    "tibant": 0.8105,
+    "vasint": 1.2208,
+    "vaslat140": 1.2101,
+    "vasmed": 1.212
+   },
+   "caviglia_escursione": 36.5,
+   "ginocchio_max": 115.7,
+   "anca_max": 76.9
+  },
+  {
+   "pedivella": 175,
+   "piede_medio": 32,
+   "ampiezza": 31,
+   "fase": 18,
+   "costo": 0.01351350293368173,
+   "quote": {
+    "anca": 22.2,
+    "ginocchio": 45.7,
+    "caviglia": 32.1
+   },
+   "l_su_l0": {
+    "grandi": 1.2063,
+    "caviglia": 0.9485
+   },
+   "l_su_l0_muscoli": {
+    "gaslat140": 0.9323,
+    "gasmed": 0.9806,
+    "glmax1": 1.0992,
+    "glmax2": 1.1081,
+    "glmax3": 1.2219,
+    "soleus": 0.9372,
+    "tibant": 0.9677,
+    "vasint": 1.2356,
+    "vaslat140": 1.224,
+    "vasmed": 1.2198
+   },
+   "caviglia_escursione": 31.6,
+   "ginocchio_max": 119.2,
+   "anca_max": 86.1
+  },
+  {
+   "pedivella": 190,
+   "piede_medio": 32,
+   "ampiezza": 31,
+   "fase": 18,
+   "costo": 0.013557326696392953,
+   "quote": {
+    "anca": 25.3,
+    "ginocchio": 44.3,
+    "caviglia": 30.4
+   },
+   "l_su_l0": {
+    "grandi": 1.2152,
+    "caviglia": 0.9386
+   },
+   "l_su_l0_muscoli": {
+    "gaslat140": 0.9277,
+    "gasmed": 0.961,
+    "glmax1": 1.1065,
+    "glmax2": 1.1145,
+    "glmax3": 1.2322,
+    "soleus": 0.9315,
+    "tibant": 0.9484,
+    "vasint": 1.2468,
+    "vaslat140": 1.2321,
+    "vasmed": 1.2294
+   },
+   "caviglia_escursione": 28.8,
+   "ginocchio_max": 123.6,
+   "anca_max": 89.4
+  }
+ ],
+ "esito": {
+  "A12": {
+   "P1_dl_grandi": 0.0261,
+   "P1_dl_caviglia": 0.0571,
+   "P1": true,
+   "P2_esc_165_175": 1.5,
+   "P2_190_max": 1.0,
+   "P2": 1.0,
+   "P3_quota_anca_150_190": 8.0,
+   "P3": 0.0
+  },
+  "libera": {
+   "P1_dl_grandi": 0.0365,
+   "P1_dl_caviglia": 0.0486,
+   "P1": true,
+   "P2_esc_165_175": 4.3,
+   "P2_190_max": 0.0,
+   "P2": 0.0,
+   "P3_quota_anca_150_190": 8.3,
+   "P3": 0.0
+  }
+ }
+}
