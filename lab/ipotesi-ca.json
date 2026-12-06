@@ -314,6 +314,13 @@
    "titolo": "Sexe i % de greix a la pàgina",
    "risultato": "Per afegir a les dades (greix opcional: Deurenberg si falta). Percentils de GoldenCheetah només homes: cal dir-ho per a les dones.",
    "perche": "Sexe i greix canvien la massa muscular i la seva distribució (Jean)."
+  },
+  "A12": {
+   "titolo": "Llargada de la biela (potència submàxima)",
+   "perche": "Hipòtesi de Jean: la biela canvia els angles i la velocitat del pedal, així que està lligada a la cadència; es decideix just després de l’alçada del selló.",
+   "risultato": "V1 superada: flexió màxima del genoll +1,55° cada 5 mm. V2 REFUTADA en mida: de 150 a 190 mm a 90 rpm la quota de treball positiu del maluc puja 7,6 punts (20,6 → 28,2%), genoll −3,6, turmell −3,9; mateix sentit que la tendència de Barratt 2016 però allà l’efecte és petit (R² 2%). V3 superada: cost −0,0% / +0,7% a −5 / +5 mm; corba plana amb mínim prop de 170 mm. V4 NO DECISIVA: velocitat del pedal i cadència expliquen igual el cost (R² 0,922 davant 0,921). Observació no fixada abans: cadència de cost mínim 108 / 98 / 90 rpm amb 145 / 170 / 195 mm, velocitat del pedal 1,63 → 1,84 m/s (com a l’esprint de Martin i Spirduso 2001). Fibres a 1,09 l0 i 7% de la velocitat màxima. Control: maluc + genoll + turmell = 120,0 W.",
+   "confuta": "V1 fora de 0,9–3,4° cada 5 mm; V2 una quota articular canvia més de 5 punts; V3 cost ±5 mm més del 5%; V4 la cadència explica millor que la velocitat del pedal o la biela afegeix ≥ 0,05 de R².",
+   "decisione": "Bike fit: 165–177,5 mm canvia el cost menys de l’1% (com als estudis). Encara no utilitzable: la quota del maluc amb bieles lluny de la mitjana (sobreestimada). Causes per verificar, no per ajustar: pelvis fixa (Reynolds 2025), criteri de fatiga, comparació de fases no idèntica. V4 per refer amb el consum real (fase 3)."
   }
  }
 }

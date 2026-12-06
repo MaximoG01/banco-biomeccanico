@@ -777,6 +777,86 @@
    ]
   },
   {
+   "id": "A12",
+   "padre": "A11",
+   "titolo": "Lunghezza della pedivella (potenza submassimale)",
+   "stato": "aperta",
+   "data": "2026-12-06",
+   "scopi": [
+    "S1",
+    "S5",
+    "S3"
+   ],
+   "perche": "Ipotesi di Jean: la pedivella sposta gli angoli di lavoro e la velocità del pedale, quindi è legata alla cadenza; va decisa subito dopo l'altezza della sella (allungandola si abbassa la sella). Prima di usare il modello nel bike fit, deve riprodurre quello che gli studi misurano cambiando la pedivella.",
+   "domanda": "Stesso modello di A11 (40 muscoli, caviglia libera, tendini elastici, costo Σ volume·attivazione²), 240 W. Sella spostata come in Barratt 2016: estensione massima della gamba uguale (sella−pedale al punto più lontano), arretramento fermo; bacino fermo (la sella non è più alta). Verifiche fissate prima del calcolo di costi e potenze: V1 cinematica (Ferrer-Roca 2017; Barratt 2016): flessione massima del ginocchio +0,9…3,4° ogni +5 mm (il riassunto dice 1,8–3,4° senza chiarire se per 5 o 10 mm: si accettano entrambe le letture); caviglia quasi invariata. Nota onesta: gli angoli (pura geometria) li ho visti prima di fissare il criterio. V2 potenze articolari (Barratt 2016, 150–190 mm a 90 rpm): le quote di lavoro positivo di anca, ginocchio e caviglia cambiano poco (R² 2%): confutata se una quota cambia più di 5 punti tra 150 e 190 mm; tendenza attesa ginocchio giù, anca su (solo riportata). V3 costo a ±5 mm (Ferrer-Roca 2017: efficienza 20,4/20,1/20,3%; Li 2025: nessuna differenza tra 165, 170 e 175 mm): confutata se il costo cambia più del 5% per ±5 mm. Indiretta: il nostro costo è di fatica, non il consumo. V4 struttura (McDaniel 2002, 145/170/195 mm × 40–100 rpm: il consumo dipende da potenza e velocità del pedale, non da pedivella e cadenza in sé): costo a 145, 170, 195 mm e 50–110 rpm; la velocità del pedale deve spiegare il costo meglio della cadenza (R²), e aggiungere la pedivella deve migliorare poco (< 0,05). Indiretta come V3. Diagnosi (ipotesi di Jean): per ogni pedivella la cadenza di minimo costo, la velocità del pedale corrispondente e la lunghezza delle fibre rispetto all'ottimo (l/l0 media pesata sulla forza).",
+   "risultato": "V1 superata: flessione massima del ginocchio +1,55° ogni 5 mm (anca +1,1°), caviglia quasi ferma fino a 177,5 mm (escursione 21,0 → 22,2°; 24,5° a 190 mm). V2 CONFUTATA nell'ampiezza: da 150 a 190 mm a 90 rpm la quota di lavoro positivo dell'anca sale di 7,6 punti (20,6 → 28,2%), ginocchio −3,6, caviglia −3,9; il verso è quello della tendenza di Barratt 2016 (ginocchio giù, anca su), ma lì l'effetto è piccolo (R² 2%, effetto 0,37) e la caviglia non cambia. Attenzione: Barratt separa le fasi di estensione e flessione, noi sommiamo tutto il lavoro positivo dell'articolazione (confronto non identico). V3 superata: costo −0,0% a −5 mm e +0,7% a +5 mm; da 150 a 190 mm la curva è piatta con il minimo verso 170 mm (±1,4%). V4 NON DECISIVA: velocità del pedale e cadenza spiegano il costo allo stesso modo (R² 0,922 contro 0,921); aggiungere la pedivella porta a 0,965 (+0,043, appena sotto la soglia di 0,05). Il criterio è superato solo formalmente. Osservazione non fissata prima (da non contare come verifica): la cadenza di minimo costo scende allungando la pedivella (145 mm 108 rpm, 170 mm 98, 195 mm 90) mentre la velocità del pedale sale (1,63 → 1,75 → 1,84 m/s): né cadenza fissa né velocità fissa, ma nel mezzo, lo stesso andamento che Martin e Spirduso 2001 misurano nello sprint (136 → 110 rpm, 1,71 → 2,53 m/s). Ipotesi di Jean sulle fibre: a 240 W e 90 rpm le fibre lavorano poco oltre la lunghezza ottimale (l/l0 1,089 → 1,094 da 150 a 190 mm) e lentamente (6,9–7,1% della velocità massima): a potenza submassimale la pedivella cambia poco lunghezza e velocità delle fibre; l'effetto sul costo passa soprattutto dal momento in cui si chiede lavoro all'anca. Controllo: la somma delle potenze di anca, ginocchio e caviglia dai 40 muscoli fa 120,0 W in tutti i casi (= una gamba a 240 W).",
+   "numeri": [
+    [
+     "ginocchio: flessione massima ogni +5 mm",
+     "+1,55° (atteso 0,9–3,4)"
+    ],
+    [
+     "quote di lavoro 150 → 190 mm (anca / ginocchio / caviglia)",
+     "20,6→28,2 / 54,9→51,3 / 24,4→20,5%"
+    ],
+    [
+     "costo −5 / +5 mm rispetto a 172,5",
+     "−0,0% / +0,7%"
+    ],
+    [
+     "R² velocità del pedale / cadenza / + pedivella",
+     "0,922 / 0,921 / 0,965"
+    ],
+    [
+     "cadenza di minimo costo 145 / 170 / 195 mm",
+     "108 / 98 / 90 rpm"
+    ],
+    [
+     "velocità del pedale al minimo",
+     "1,63 / 1,75 / 1,84 m/s"
+    ],
+    [
+     "fibre: l/l0 e v/vmax (150 → 190 mm)",
+     "1,089→1,094 · 0,069→0,071"
+    ]
+   ],
+   "confuta": "V1 fuori da 0,9–3,4° ogni 5 mm; V2 una quota articolare cambia più di 5 punti; V3 costo ±5 mm oltre il 5%; V4 la cadenza spiega meglio della velocità del pedale o la pedivella aggiunge ≥ 0,05 di R².",
+   "decisione": "Per il bike fit: la pedivella entro 165–177,5 mm cambia il costo meno dell'1% (come negli studi); si può usare con la sella spostata per tenere l'estensione massima. Da NON usare ancora: la quota di lavoro dell'anca con pedivelle lontane dalla media (sopravvalutata rispetto a Barratt). Possibili cause da verificare, non da tarare: bacino fermo (Reynolds 2025: con pedivelle più lunghe il bacino ruota e si inclina di più, e assorbe parte dell'escursione dell'anca); criterio di fatica che sposta il lavoro sui muscoli con escursione maggiore; confronto tra fasi non identico. V4 va rifatta con il consumo vero (fase 3, ponte A→B), non con il costo di fatica.",
+   "fonti": [
+    {
+     "t": "Barratt, Martin, Elmer, Korff 2016, Med Sci Sports Exerc",
+     "doi": "10.1249/MSS.0000000000000817"
+    },
+    {
+     "t": "Ferrer-Roca et al. 2017, J Sports Sci",
+     "doi": "10.1080/02640414.2016.1215490"
+    },
+    {
+     "t": "McDaniel, Durstine, Hand, Martin 2002, J Appl Physiol",
+     "doi": "10.1152/japplphysiol.00982.2001"
+    },
+    {
+     "t": "Li et al. 2025, J Exerc Sci Fit",
+     "doi": "10.1016/j.jesf.2025.100384"
+    },
+    {
+     "t": "Martin e Spirduso 2001, Eur J Appl Physiol",
+     "doi": "10.1007/s004210100400"
+    },
+    {
+     "t": "Barratt, Korff, Elmer, Martin 2011, Med Sci Sports Exerc",
+     "doi": "10.1249/MSS.0b013e3182125e96"
+    },
+    {
+     "t": "Reynolds, Chidley, Briley, Outram 2025, Sports Biomech",
+     "doi": "10.1080/14763141.2025.2511755"
+    }
+   ],
+   "script": [
+    "test/a12_pedivella.py"
+   ]
+  },
+  {
    "id": "B",
    "padre": "radice",
    "titolo": "B · Fisiologia (test incrementali misurati)",

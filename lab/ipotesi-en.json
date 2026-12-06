@@ -314,6 +314,13 @@
    "titolo": "Sex and % body fat in the page",
    "risultato": "To be added to the inputs (fat optional: Deurenberg if missing). GoldenCheetah percentiles are men only: to be stated for women.",
    "perche": "Sex and fat change muscle mass and its distribution (Jean)."
+  },
+  "A12": {
+   "titolo": "Crank length (submaximal power)",
+   "perche": "Jean's hypothesis: the crank shifts joint angles and pedal speed, so it is tied to cadence; it is chosen right after saddle height.",
+   "risultato": "V1 passed: knee peak flexion +1,55° per 5 mm. V2 REFUTED in size: from 150 to 190 mm at 90 rpm the hip share of positive work rises 7,6 points (20,6 → 28,2%), knee −3,6, ankle −3,9; same direction as the Barratt 2016 trend but there the effect is small (R² 2%). V3 passed: cost −0,0% / +0,7% at −5 / +5 mm; flat curve with its minimum near 170 mm. V4 NOT DECISIVE: pedal speed and cadence explain the cost equally (R² 0,922 vs 0,921). Observation not fixed beforehand: minimum-cost cadence 108 / 98 / 90 rpm at 145 / 170 / 195 mm, pedal speed 1,63 → 1,84 m/s (as in the sprint of Martin and Spirduso 2001). Fibres at 1,09 l0 and 7% of maximum speed. Check: hip + knee + ankle = 120,0 W.",
+   "confuta": "V1 outside 0,9–3,4° per 5 mm; V2 a joint share changes more than 5 points; V3 cost ±5 mm beyond 5%; V4 cadence explains better than pedal speed or crank adds ≥ 0,05 of R².",
+   "decisione": "Bike fit: 165–177,5 mm changes the cost by less than 1% (as in the studies). Not yet usable: the hip share with cranks far from average (overestimated). Causes to check, not to tune: fixed pelvis (Reynolds 2025), fatigue criterion, non-identical phase comparison. V4 to redo with true oxygen uptake (phase 3)."
   }
  }
 }

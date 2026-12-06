@@ -1,0 +1,598 @@
+{
+ "90rpm": [
+  {
+   "pedivella": 150,
+   "cadenza": 90,
+   "piede": 24,
+   "costo": 0.014264112919596998,
+   "velocita_pedale": 1.414,
+   "quote_lavoro_pos": {
+    "anca": 20.6,
+    "ginocchio": 54.9,
+    "caviglia": 24.4
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.089,
+   "v_su_vmax": 0.069,
+   "ginocchio_min": 34.8,
+   "ginocchio_max": 111.2,
+   "anca_max": 77.1,
+   "caviglia_escursione": 21.0
+  },
+  {
+   "pedivella": 165,
+   "cadenza": 90,
+   "piede": 24,
+   "costo": 0.0141282917611118,
+   "velocita_pedale": 1.555,
+   "quote_lavoro_pos": {
+    "anca": 23.7,
+    "ginocchio": 53.3,
+    "caviglia": 23.0
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.091,
+   "v_su_vmax": 0.07,
+   "ginocchio_min": 34.6,
+   "ginocchio_max": 115.9,
+   "anca_max": 80.3,
+   "caviglia_escursione": 21.4
+  },
+  {
+   "pedivella": 167.5,
+   "cadenza": 90,
+   "piede": 24,
+   "costo": 0.014103176155007918,
+   "velocita_pedale": 1.579,
+   "quote_lavoro_pos": {
+    "anca": 23.9,
+    "ginocchio": 53.3,
+    "caviglia": 22.8
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.091,
+   "v_su_vmax": 0.07,
+   "ginocchio_min": 34.6,
+   "ginocchio_max": 116.6,
+   "anca_max": 80.8,
+   "caviglia_escursione": 21.4
+  },
+  {
+   "pedivella": 170,
+   "cadenza": 90,
+   "piede": 24,
+   "costo": 0.01406693995233164,
+   "velocita_pedale": 1.602,
+   "quote_lavoro_pos": {
+    "anca": 24.7,
+    "ginocchio": 52.8,
+    "caviglia": 22.4
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.091,
+   "v_su_vmax": 0.07,
+   "ginocchio_min": 34.5,
+   "ginocchio_max": 117.4,
+   "anca_max": 81.4,
+   "caviglia_escursione": 21.5
+  },
+  {
+   "pedivella": 172.5,
+   "cadenza": 90,
+   "piede": 24,
+   "costo": 0.01410915520289712,
+   "velocita_pedale": 1.626,
+   "quote_lavoro_pos": {
+    "anca": 25.1,
+    "ginocchio": 52.7,
+    "caviglia": 22.2
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.092,
+   "v_su_vmax": 0.07,
+   "ginocchio_min": 34.5,
+   "ginocchio_max": 118.1,
+   "anca_max": 81.9,
+   "caviglia_escursione": 21.6
+  },
+  {
+   "pedivella": 175,
+   "cadenza": 90,
+   "piede": 24,
+   "costo": 0.014154216832475745,
+   "velocita_pedale": 1.649,
+   "quote_lavoro_pos": {
+    "anca": 25.5,
+    "ginocchio": 52.5,
+    "caviglia": 22.0
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.092,
+   "v_su_vmax": 0.07,
+   "ginocchio_min": 34.4,
+   "ginocchio_max": 118.9,
+   "anca_max": 82.5,
+   "caviglia_escursione": 21.8
+  },
+  {
+   "pedivella": 177.5,
+   "cadenza": 90,
+   "piede": 24,
+   "costo": 0.014202599749720386,
+   "velocita_pedale": 1.673,
+   "quote_lavoro_pos": {
+    "anca": 25.8,
+    "ginocchio": 52.5,
+    "caviglia": 21.7
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.092,
+   "v_su_vmax": 0.07,
+   "ginocchio_min": 34.4,
+   "ginocchio_max": 119.7,
+   "anca_max": 83.0,
+   "caviglia_escursione": 22.2
+  },
+  {
+   "pedivella": 190,
+   "cadenza": 90,
+   "piede": 24,
+   "costo": 0.014297342519063274,
+   "velocita_pedale": 1.791,
+   "quote_lavoro_pos": {
+    "anca": 28.2,
+    "ginocchio": 51.3,
+    "caviglia": 20.5
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.094,
+   "v_su_vmax": 0.071,
+   "ginocchio_min": 34.2,
+   "ginocchio_max": 123.4,
+   "anca_max": 85.8,
+   "caviglia_escursione": 24.5
+  }
+ ],
+ "griglia": [
+  {
+   "pedivella": 145,
+   "cadenza": 50,
+   "piede": 24,
+   "costo": 0.02569009595156776,
+   "velocita_pedale": 0.759,
+   "quote_lavoro_pos": {
+    "anca": 13.4,
+    "ginocchio": 60.4,
+    "caviglia": 26.2
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.089,
+   "v_su_vmax": 0.047,
+   "ginocchio_min": 29.3,
+   "ginocchio_max": 108.8,
+   "anca_max": 74.0,
+   "caviglia_escursione": 22.7
+  },
+  {
+   "pedivella": 145,
+   "cadenza": 60,
+   "piede": 24,
+   "costo": 0.02034035816430883,
+   "velocita_pedale": 0.911,
+   "quote_lavoro_pos": {
+    "anca": 16.1,
+    "ginocchio": 57.9,
+    "caviglia": 26.0
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.088,
+   "v_su_vmax": 0.054,
+   "ginocchio_min": 30.8,
+   "ginocchio_max": 109.0,
+   "anca_max": 74.5,
+   "caviglia_escursione": 22.2
+  },
+  {
+   "pedivella": 145,
+   "cadenza": 70,
+   "piede": 24,
+   "costo": 0.017264945098628928,
+   "velocita_pedale": 1.063,
+   "quote_lavoro_pos": {
+    "anca": 17.3,
+    "ginocchio": 57.4,
+    "caviglia": 25.3
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.089,
+   "v_su_vmax": 0.06,
+   "ginocchio_min": 32.3,
+   "ginocchio_max": 109.2,
+   "anca_max": 75.0,
+   "caviglia_escursione": 21.7
+  },
+  {
+   "pedivella": 145,
+   "cadenza": 80,
+   "piede": 24,
+   "costo": 0.015500535857080642,
+   "velocita_pedale": 1.215,
+   "quote_lavoro_pos": {
+    "anca": 18.0,
+    "ginocchio": 57.0,
+    "caviglia": 25.0
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.089,
+   "v_su_vmax": 0.065,
+   "ginocchio_min": 33.6,
+   "ginocchio_max": 109.4,
+   "anca_max": 75.6,
+   "caviglia_escursione": 21.3
+  },
+  {
+   "pedivella": 145,
+   "cadenza": 90,
+   "piede": 24,
+   "costo": 0.01429769839682726,
+   "velocita_pedale": 1.367,
+   "quote_lavoro_pos": {
+    "anca": 19.8,
+    "ginocchio": 55.2,
+    "caviglia": 25.0
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.088,
+   "v_su_vmax": 0.069,
+   "ginocchio_min": 34.9,
+   "ginocchio_max": 109.6,
+   "anca_max": 76.1,
+   "caviglia_escursione": 21.0
+  },
+  {
+   "pedivella": 145,
+   "cadenza": 100,
+   "piede": 24,
+   "costo": 0.013620683137388992,
+   "velocita_pedale": 1.518,
+   "quote_lavoro_pos": {
+    "anca": 22.3,
+    "ginocchio": 52.1,
+    "caviglia": 25.6
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.084,
+   "v_su_vmax": 0.073,
+   "ginocchio_min": 36.1,
+   "ginocchio_max": 109.7,
+   "anca_max": 76.6,
+   "caviglia_escursione": 20.7
+  },
+  {
+   "pedivella": 145,
+   "cadenza": 110,
+   "piede": 24,
+   "costo": 0.013480475736438582,
+   "velocita_pedale": 1.67,
+   "quote_lavoro_pos": {
+    "anca": 22.2,
+    "ginocchio": 51.6,
+    "caviglia": 26.2
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.08,
+   "v_su_vmax": 0.078,
+   "ginocchio_min": 37.2,
+   "ginocchio_max": 109.8,
+   "anca_max": 77.1,
+   "caviglia_escursione": 20.4
+  },
+  {
+   "pedivella": 170,
+   "cadenza": 50,
+   "piede": 24,
+   "costo": 0.023195205236431437,
+   "velocita_pedale": 0.89,
+   "quote_lavoro_pos": {
+    "anca": 16.0,
+    "ginocchio": 59.9,
+    "caviglia": 24.1
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.095,
+   "v_su_vmax": 0.049,
+   "ginocchio_min": 29.0,
+   "ginocchio_max": 116.7,
+   "anca_max": 79.2,
+   "caviglia_escursione": 24.4
+  },
+  {
+   "pedivella": 170,
+   "cadenza": 60,
+   "piede": 24,
+   "costo": 0.018775249517029267,
+   "velocita_pedale": 1.068,
+   "quote_lavoro_pos": {
+    "anca": 18.1,
+    "ginocchio": 58.0,
+    "caviglia": 24.0
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.094,
+   "v_su_vmax": 0.056,
+   "ginocchio_min": 30.5,
+   "ginocchio_max": 116.9,
+   "anca_max": 79.7,
+   "caviglia_escursione": 23.6
+  },
+  {
+   "pedivella": 170,
+   "cadenza": 70,
+   "piede": 24,
+   "costo": 0.01624415543161982,
+   "velocita_pedale": 1.246,
+   "quote_lavoro_pos": {
+    "anca": 20.6,
+    "ginocchio": 56.3,
+    "caviglia": 23.0
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.094,
+   "v_su_vmax": 0.061,
+   "ginocchio_min": 31.9,
+   "ginocchio_max": 117.1,
+   "anca_max": 80.3,
+   "caviglia_escursione": 22.9
+  },
+  {
+   "pedivella": 170,
+   "cadenza": 80,
+   "piede": 24,
+   "costo": 0.014887221578238685,
+   "velocita_pedale": 1.424,
+   "quote_lavoro_pos": {
+    "anca": 22.8,
+    "ginocchio": 55.0,
+    "caviglia": 22.2
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.094,
+   "v_su_vmax": 0.066,
+   "ginocchio_min": 33.3,
+   "ginocchio_max": 117.2,
+   "anca_max": 80.8,
+   "caviglia_escursione": 22.2
+  },
+  {
+   "pedivella": 170,
+   "cadenza": 90,
+   "piede": 24,
+   "costo": 0.01406693995233164,
+   "velocita_pedale": 1.602,
+   "quote_lavoro_pos": {
+    "anca": 24.7,
+    "ginocchio": 52.8,
+    "caviglia": 22.4
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.091,
+   "v_su_vmax": 0.07,
+   "ginocchio_min": 34.5,
+   "ginocchio_max": 117.4,
+   "anca_max": 81.4,
+   "caviglia_escursione": 21.5
+  },
+  {
+   "pedivella": 170,
+   "cadenza": 100,
+   "piede": 24,
+   "costo": 0.013935072113129634,
+   "velocita_pedale": 1.78,
+   "quote_lavoro_pos": {
+    "anca": 26.6,
+    "ginocchio": 50.9,
+    "caviglia": 22.5
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.09,
+   "v_su_vmax": 0.074,
+   "ginocchio_min": 35.7,
+   "ginocchio_max": 117.5,
+   "anca_max": 81.9,
+   "caviglia_escursione": 21.0
+  },
+  {
+   "pedivella": 170,
+   "cadenza": 110,
+   "piede": 24,
+   "costo": 0.01423946853660703,
+   "velocita_pedale": 1.958,
+   "quote_lavoro_pos": {
+    "anca": 27.6,
+    "ginocchio": 49.5,
+    "caviglia": 22.9
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.086,
+   "v_su_vmax": 0.077,
+   "ginocchio_min": 36.8,
+   "ginocchio_max": 117.6,
+   "anca_max": 82.5,
+   "caviglia_escursione": 20.4
+  },
+  {
+   "pedivella": 195,
+   "cadenza": 50,
+   "piede": 24,
+   "costo": 0.02178538124700074,
+   "velocita_pedale": 1.021,
+   "quote_lavoro_pos": {
+    "anca": 19.2,
+    "ginocchio": 58.3,
+    "caviglia": 22.5
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.1,
+   "v_su_vmax": 0.051,
+   "ginocchio_min": 28.5,
+   "ginocchio_max": 124.2,
+   "anca_max": 84.7,
+   "caviglia_escursione": 29.3
+  },
+  {
+   "pedivella": 195,
+   "cadenza": 60,
+   "piede": 24,
+   "costo": 0.01772436895728885,
+   "velocita_pedale": 1.225,
+   "quote_lavoro_pos": {
+    "anca": 21.1,
+    "ginocchio": 56.9,
+    "caviglia": 22.0
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.1,
+   "v_su_vmax": 0.057,
+   "ginocchio_min": 30.1,
+   "ginocchio_max": 124.4,
+   "anca_max": 85.2,
+   "caviglia_escursione": 28.3
+  },
+  {
+   "pedivella": 195,
+   "cadenza": 70,
+   "piede": 24,
+   "costo": 0.015740635109655884,
+   "velocita_pedale": 1.429,
+   "quote_lavoro_pos": {
+    "anca": 24.2,
+    "ginocchio": 54.4,
+    "caviglia": 21.3
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.097,
+   "v_su_vmax": 0.062,
+   "ginocchio_min": 31.5,
+   "ginocchio_max": 124.6,
+   "anca_max": 85.8,
+   "caviglia_escursione": 27.4
+  },
+  {
+   "pedivella": 195,
+   "cadenza": 80,
+   "piede": 24,
+   "costo": 0.014670882584107866,
+   "velocita_pedale": 1.634,
+   "quote_lavoro_pos": {
+    "anca": 26.5,
+    "ginocchio": 52.9,
+    "caviglia": 20.7
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.096,
+   "v_su_vmax": 0.067,
+   "ginocchio_min": 32.8,
+   "ginocchio_max": 124.7,
+   "anca_max": 86.4,
+   "caviglia_escursione": 26.5
+  },
+  {
+   "pedivella": 195,
+   "cadenza": 90,
+   "piede": 24,
+   "costo": 0.014438757056073023,
+   "velocita_pedale": 1.838,
+   "quote_lavoro_pos": {
+    "anca": 29.6,
+    "ginocchio": 50.5,
+    "caviglia": 19.9
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.095,
+   "v_su_vmax": 0.071,
+   "ginocchio_min": 34.1,
+   "ginocchio_max": 124.9,
+   "anca_max": 87.0,
+   "caviglia_escursione": 25.6
+  },
+  {
+   "pedivella": 195,
+   "cadenza": 100,
+   "piede": 24,
+   "costo": 0.014672097549907325,
+   "velocita_pedale": 2.042,
+   "quote_lavoro_pos": {
+    "anca": 29.9,
+    "ginocchio": 50.3,
+    "caviglia": 19.9
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.092,
+   "v_su_vmax": 0.075,
+   "ginocchio_min": 35.2,
+   "ginocchio_max": 125.0,
+   "anca_max": 87.5,
+   "caviglia_escursione": 24.8
+  },
+  {
+   "pedivella": 195,
+   "cadenza": 110,
+   "piede": 24,
+   "costo": 0.015734293451364647,
+   "velocita_pedale": 2.246,
+   "quote_lavoro_pos": {
+    "anca": 31.8,
+    "ginocchio": 48.5,
+    "caviglia": 19.7
+   },
+   "potenza_articolazioni_W": 120.0,
+   "l_su_l0": 1.087,
+   "v_su_vmax": 0.078,
+   "ginocchio_min": 36.3,
+   "ginocchio_max": 125.1,
+   "anca_max": 88.1,
+   "caviglia_escursione": 24.0
+  }
+ ],
+ "minimi": {
+  "145": {
+   "cadenza": 107.6,
+   "velocita_pedale": 1.634
+  },
+  "170": {
+   "cadenza": 98.0,
+   "velocita_pedale": 1.745
+  },
+  "195": {
+   "cadenza": 90.0,
+   "velocita_pedale": 1.838
+  }
+ },
+ "esito": {
+  "V1": [
+   1.55,
+   1.0
+  ],
+  "V2": [
+   {
+    "anca": 7.599999999999998,
+    "ginocchio": -3.6000000000000014,
+    "caviglia": -3.8999999999999986
+   },
+   false
+  ],
+  "V3": [
+   [
+    -0.04,
+    0.66
+   ],
+   true
+  ],
+  "V4": [
+   0.922,
+   0.921,
+   0.965,
+   1.0
+  ]
+ }
+}

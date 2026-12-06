@@ -75,7 +75,7 @@ def costo_quad(P, FA, FP, vol, Pw, K):
     res = linprog(c, A_ub=D @ B, b_ub=b, A_eq=csr_matrix(Aeq) @ B, b_eq=beq, bounds=(0, w), method="highs")
     if res.status != 0: return None
     a = 0.01 + (B @ res.x).reshape(nm, N)
-    return {"costo": float(np.sum(vol[:, None] * a ** 2) / N), "att_media": float(a.mean()), "att_max": float(a.max()), "muscoli_sopra_50pct": int(np.sum(a.max(1) > 0.5)), "a": a}
+    return {"costo": float(np.sum(vol[:, None] * a ** 2) / N), "att_media": float(a.mean()), "att_max": float(a.max()), "muscoli_sopra_50pct": int(np.sum(a.max(1) > 0.5)), "a": a, "F": a * FA + FP}
 if __name__ == "__main__":
     CAD = [50, 60, 70, 80, 90, 100, 110, 120]; mass, h = 79.1, 178
     prove = [dict(id=f"c{c}", cad=c, mass=mass, h=h, age=35) for c in CAD]

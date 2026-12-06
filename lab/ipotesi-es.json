@@ -314,6 +314,13 @@
    "titolo": "Sexo y % de grasa en la página",
    "risultato": "Por añadir a los datos (grasa opcional: Deurenberg si falta). Percentiles de GoldenCheetah solo hombres: hay que decirlo para las mujeres.",
    "perche": "Sexo y grasa cambian la masa muscular y su distribución (Jean)."
+  },
+  "A12": {
+   "titolo": "Longitud de la biela (potencia submáxima)",
+   "perche": "Hipótesis de Jean: la biela cambia los ángulos y la velocidad del pedal, así que está ligada a la cadencia; se decide justo después de la altura del sillín.",
+   "risultato": "V1 superada: flexión máxima de la rodilla +1,55° cada 5 mm. V2 REFUTADA en tamaño: de 150 a 190 mm a 90 rpm la cuota de trabajo positivo de la cadera sube 7,6 puntos (20,6 → 28,2%), rodilla −3,6, tobillo −3,9; mismo sentido que la tendencia de Barratt 2016 pero allí el efecto es pequeño (R² 2%). V3 superada: coste −0,0% / +0,7% a −5 / +5 mm; curva plana con mínimo cerca de 170 mm. V4 NO DECISIVA: velocidad del pedal y cadencia explican igual el coste (R² 0,922 frente a 0,921). Observación no fijada antes: cadencia de mínimo coste 108 / 98 / 90 rpm con 145 / 170 / 195 mm, velocidad del pedal 1,63 → 1,84 m/s (como en el sprint de Martin y Spirduso 2001). Fibras a 1,09 l0 y 7% de la velocidad máxima. Control: cadera + rodilla + tobillo = 120,0 W.",
+   "confuta": "V1 fuera de 0,9–3,4° cada 5 mm; V2 una cuota articular cambia más de 5 puntos; V3 coste ±5 mm más del 5%; V4 la cadencia explica mejor que la velocidad del pedal o la biela añade ≥ 0,05 de R².",
+   "decisione": "Bike fit: 165–177,5 mm cambia el coste menos del 1% (como en los estudios). Aún no utilizable: la cuota de la cadera con bielas lejos de la media (sobrestimada). Causas por verificar, no por ajustar: pelvis fija (Reynolds 2025), criterio de fatiga, comparación de fases no idéntica. V4 por rehacer con el consumo real (fase 3)."
   }
  }
 }
