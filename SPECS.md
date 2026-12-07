@@ -93,6 +93,15 @@ Km all'anno e alla settimana (o ore), ore di altri sport, anni di pratica. Inser
 | A6 | **Modello generalizzato** | per ogni muscolo e grado: risposta = f(carico, cadenza, assetto, misure del corpo), costruito sui 16 reali + esperimenti virtuali; intervalli da bootstrap/MCMC gerarchico (variabilità tra ciclisti). Verifica "lascia fuori un ciclista" | prima versione sui soli 16 (`test/generalizza.py`) |
 | A7 | **Bike fit** | per le misure dell'utente: risposta al cambio di assetto e assetto più efficiente dentro i limiti articolari | da fare |
 
+### Regola di lancio Moco (Jean, 6/12/2026, vincolante)
+Ogni volta che parte un test con Moco, **prima** si illustra la scheda del test (nel file dell'esperimento `moco/esperimenti/<nome>.json`, mostrata dallo Studio Moco e riferita a Jean in chat):
+1. **Obiettivo**: la domanda e il nodo del laboratorio a cui risponde; che cosa confuterebbe l'ipotesi.
+2. **Input**: dati misurati usati (ciclista, bici, cadenza, potenza), ipotesi del modello (tendini, curve dei muscoli, bacino, ergometro, aggancio alla tacchetta, riserve e sostegno del bacino) e criterio (pesi della funzione).
+3. **Riferimenti**: fonti con DOI dei dati, dei parametri e degli studi di confronto.
+4. **Verifiche** con le soglie fissate prima del calcolo.
+5. **Controlli superati** (piedi sui pedali, bacino imposto, partenza, tempo stimato).
+Lo Studio Moco blocca il lancio se la scheda è incompleta, se i controlli non sono superati o se l'esperimento è cambiato dopo i controlli. Motivo: il 6/12 un lancio è partito con un'impostazione sbagliata (bacino libero, poi inclinazione del bacino a −90°, poi bacino senza sostegno) senza che obiettivo e input fossero stati dichiarati e controllati.
+
 Note di metodo:
 - **Bootstrap e MCMC non aumentano i casi**: misurano l'incertezza e la variabilità tra ciclisti. I casi si aumentano solo con esperimenti virtuali Moco (fisica del muscolo) o con dati veri in più.
 - **Fuori dall'intervallo dei 16** la risposta di Moco è una stima fatta con la fisica del muscolo, non un dato misurato: si dichiara come tale e si confronta con A5.

@@ -55,5 +55,11 @@ Le cadenze "ottimali" sono almeno quattro e diverse tra loro: massima potenza (1
 ## Protocollo Moco (dal 3/12, invariato)
 Codice Moco congelato salvo test "ritrova Clancy" (costo entro 0,01%) e controlli automatici dopo il primo blocco (`test/moco_controlli.py`). FERMA solo prima di spegnere o riavviare.
 
+## Lancio di un test Moco (Jean, 6/12: "ogni volta che parte il test con Moco si deve illustrare obiettivo, input e riferimenti")
+Si usa lo **Studio Moco** (icona sul desktop; `moco/studio_server.py`, `moco/studio.html`, motore `test/moco_studio.py`). Prima di ogni lancio:
+1. scheda dell'esperimento completa (obiettivo e nodo del laboratorio, input e ipotesi del modello, riferimenti con DOI, verifiche con soglie, confutazione) — SPECS §4 "Regola di lancio Moco";
+2. **Controlla** superato (verde) sull'esperimento così com'è: se si cambia qualcosa, si ricontrolla;
+3. la scheda si riferisce a Jean in chat prima del lancio.
+
 ## Agenti
 Claude lavora da solo nella sessione; agenti separati solo se Jean lo chiede (es. revisione del codice, ricerche bibliografiche lunghe). Ogni agente riceve il nodo del laboratorio su cui lavora e restituisce numeri e fonti da scrivere nel nodo.

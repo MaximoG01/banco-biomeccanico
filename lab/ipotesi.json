@@ -444,14 +444,32 @@
    "id": "A7",
    "padre": "A",
    "titolo": "Moco predittivo (Moco sceglie anche il movimento)",
-   "stato": "da_fare",
-   "risultato": "Passo 1 fatto (geometria P06: pedivella 177 mm, pedale quasi fisso nel piede). Sospeso con Moco.",
+   "stato": "aperta",
+   "risultato": "Passo 1 fatto (geometria P06: pedivella 177 mm, pedale quasi fisso nel piede, dispersione 6/3 mm). Pilota in costruzione.",
    "scopi": [
     "S1",
-    "S5"
+    "S5",
+    "S3",
+    "S7"
    ],
-   "perche": "Moco che sceglie anche il movimento permetterebbe esperimenti di bike fit senza ipotesi sul piede.",
-   "confuta": "Angoli e forze previsti lontani da quelli misurati su P06."
+   "perche": "Jean (6/12): abbiamo Moco, si usa Moco per la dinamica invece di costruire congetture sopra. MocoInverse ha bisogno del movimento misurato, quindi non può dire cosa succede cambiando pedivella, sella o cadenza; Moco predittivo sceglie lui movimento, forze al pedale e muscoli, rispettando la dinamica (peso, inerzie, tendini, attivazione). Una sola ipotesi dichiarata: il criterio (sforzo minimo, come J2 di Clancy). Sostituisce l'ottimizzatore fatto a mano (A9–A12), che resta come prototipo.",
+   "confuta": "V1 angoli oltre 5° (anca, ginocchio) o 8° (caviglia); V2 forma della coppia r < 0,8; V3 attivazioni r mediana < 0,7: il predittivo con sforzo minimo non riproduce P06 e non si usa per gli esperimenti.",
+   "data": "2026-12-06",
+   "domanda": "PILOTA su P06 nella sua posizione misurata. Modello di Clancy (P06, 40 muscoli per gamba, DeGroote-Fregly come in J2) + pedivella sul movimento centrale misurato (raggio 177 mm), due pedali a 180°, piede agganciato al pedale nel punto misurato del calcagno (vincolo di punto), freno a coppia costante = potenza misurata (136,8 W a 88,8 rpm, 14,7 N·m), un giro con stati periodici. Semplificazioni dichiarate: bacino fermo nella posizione media misurata (escursioni 1–4°, la più grande la rotazione), dita e sottoastragalica bloccate come Clancy. Partenza dalla soluzione di MocoInverse di Clancy. Verifiche fissate PRIMA del calcolo (contro il misurato di P06 e la sua soluzione inversa, mai usati come obiettivo): V1 angoli: RMS anca e ginocchio ≤ 5°, caviglia ≤ 8° (la caviglia è libera, la sceglie Moco); V2 coppia alla pedivella lungo il giro (somma delle due gambe, dai pedali misurati): forma r ≥ 0,8; V3 attivazioni contro MocoInverse di Clancy (stesso ciclista, movimento misurato): r mediana ≥ 0,7 sui muscoli con attivazione massima > 5%; V4 tempo di calcolo misurato (serve a decidere se gli esperimenti sono fattibili). Potenza e cadenza sono imposte (non sono verifiche). Solo se V1–V3 reggono: pedivella 150/170/190 a 90 rpm (contro Barratt 2016), sella (Queensland), cadenza, poi sprint con massima potenza (Martin e Spirduso 2001).",
+   "decisione": "Da prendere dopo il pilota.",
+   "fonti": [
+    {
+     "t": "Clancy, Gatti, Ong, Maly, Delp 2023, Sci Rep (dati e modelli dei 16 ciclisti)",
+     "doi": "10.1038/s41598-023-47945-5"
+    },
+    {
+     "t": "Dembia et al. 2020, OpenSim Moco",
+     "doi": "10.1371/journal.pcbi.1008493"
+    }
+   ],
+   "script": [
+    "test/moco_predittivo.py"
+   ]
   },
   {
    "id": "A8",

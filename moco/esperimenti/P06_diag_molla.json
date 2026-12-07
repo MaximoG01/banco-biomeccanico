@@ -1,0 +1,68 @@
+{
+ "nome": "P06_diag_molla",
+ "descrizione": "DIAGNOSI (7/12): P06_base con il piede attaccato al pedale da una molla di 100.000 N/m (Park 2022) invece del vincolo rigido; tutto il resto uguale; 20 intervalli, solo inseguimento, al massimo 300 iterazioni.",
+ "ciclista": "P06",
+ "bici": {
+  "pedivella_mm": "misurata",
+  "sella_delta_mm": 0
+ },
+ "cadenza_rpm": "misurata",
+ "potenza": "misurata",
+ "bacino": "movimento misurato (3 armonici del giro)",
+ "criterio": {
+  "sforzo": 2.0,
+  "ginocchio": 0.001,
+  "derivate_tendini": 1e-05,
+  "nota": "J2 di Clancy 2023: sforzo (eccitazioni e attuatori al quadrato, peso 2) + forza tibiofemorale di compressione al quadrato (1e-3, due ginocchia) + derivate dei tendini (1e-5). Clancy: J2 migliora l'accordo con l'EMG della letteratura e con le forze misurate in protesi di ginocchio.",
+  "sostegno_bacino": "vincolo",
+  "nota_sostegno": "Sella, busto e braccia non sono nel modello. Il bacino segue il movimento misurato imposto: la forza che lo regge (sella e busto) è quella del vincolo del movimento imposto, che non ha costo (non è sforzo dei muscoli delle gambe). 7/12: prima c'erano ANCHE 6 attuatori di sostegno (come le riserve del bacino di Clancy): con il vincolo il sostegno era doppio, Moco vagava tra soluzioni equivalenti (6/12 bacino retto dal vincolo, 7/12 dagli attuatori) e non convergeva (400 iterazioni, errore duale 2,6e4). 6/12: con peso pieno sugli attuatori Moco spostava il peso dalla sella ai pedali (760 contro 335 N). In MocoInverse (Clancy) il sostegno verticale vale 423 N in media.",
+  "nota_derivate": "7/12: corretto 1e-6 → 1e-5, errore di copiatura; lo script di Clancy solveMocoInverseCycling_J2.m (riga 134) usa 0.00001, come test/moco_pilota.py che lo ha riprodotto."
+ },
+ "riserve": "come Clancy J2 (anca, ginocchio, caviglia 0,1 N·m; rotazione dell'anca 10 N·m)",
+ "fasi": [
+  {
+   "nome": "inseguimento",
+   "tipo": "inseguimento",
+   "intervalli": 20,
+   "iterazioni_max": 300,
+   "peso_inseguimento": 10,
+   "nota": "diagnosi molla"
+  }
+ ],
+ "verifiche": {
+  "V1_anca_ginocchio_rms_deg": 5,
+  "V1_caviglia_rms_deg": 8,
+  "V2_coppia_r": 0.8,
+  "V3_attivazioni_r_mediana": 0.7
+ },
+ "modello": {
+  "tendini": "elastici_clancy",
+  "larghezza_curva_forza_lunghezza": 1.5,
+  "soleo_allungato": true,
+  "forza_massima": "come Clancy (non scalata per ciclista)",
+  "aggancio": "pedale piatto con il piede fissato da cinghie (Velcro), come nell'esperimento di Clancy (non tacchetta): punto del pedale misurato, 4–5 cm dietro le teste metatarsali e 6–7 cm sotto. Limite: il vincolo di punto lascia ruotare il piede sul pedale; le cinghie trasmettono anche piccoli momenti (misurati, ~1 N·m).",
+  "sostegno_bacino": "sella e busto = forza del vincolo del movimento imposto del bacino, senza costo (7/12: tolti i 6 attuatori, che lo rendevano doppio e impedivano la convergenza)",
+  "molla_piede_N_m": 100000,
+  "nota_molla": "Park, Caldwell, Umberger 2022 (PLoS One, doi 10.1371/journal.pone.0264346): con il piede vincolato rigidamente al pedale (PointConstraint) la collocazione diretta non risolveva; con una molla PointToPointSpring di 100.000 N/m sì (31 nodi, 1 h). 334 N di spinta media = 3,3 mm di allungamento."
+ },
+ "scheda": {
+  "nodo": "A7",
+  "obiettivo": "Moco predittivo con il criterio J2 di Clancy (sforzo + carico del ginocchio) riproduce come pedala davvero P06 nella sua posizione? Se sì, il predittivo si può usare per gli esperimenti di assetto, cadenza e criterio; se no, si capisce cosa manca (angoli, coppia o muscoli).",
+  "confutazione": "V1 angoli oltre 5° (anca, ginocchio) o 8° (caviglia) di RMS; V2 forma della coppia sulla pedivella r < 0,8; V3 attivazioni contro MocoInverse di Clancy r mediana < 0,7.",
+  "input_dati": "P06 di Clancy: modello OpenSim scalato, movimento misurato, forze e posizioni dei pedali (pedale piatto con cinghie; finestra 120,52–122,90 s, 3,5 giri). Pedivella 177 mm sul movimento centrale misurato; cadenza 89 rpm; freno 14,84 N·m = energia per giro misurata ai pedali (destro + sinistro, 3 giri interi: 137,9 W). Anomalia dichiarata: la tabella di Clancy riporta 216 W per P06; per tutti i 16 la potenza dai pedali è ~70% di quella in tabella (50–96%), quindi la tabella misura un'altra cosa (probabilmente la potenza della bici); si usa quella dei pedali, coerente con le forze misurate; volano pesante (i dati escludono un volano leggero). Bacino con il movimento misurato (3 armonici) e sostegno di sella/busto come Clancy. Tendini elastici, curva forza–lunghezza ×1,5 e soleo allungato come Clancy. Partenza dalla soluzione MocoInverse J2 di Clancy (attivazioni, tendini, sostegno del bacino) + forze misurate ai pedali.",
+  "riferimenti": [
+   {
+    "t": "Clancy, Gatti, Ong, Maly, Delp 2023, Sci Rep — dati, modelli e soluzioni Moco dei 16 ciclisti",
+    "doi": "10.1038/s41598-023-47945-5"
+   },
+   {
+    "t": "Dembia et al. 2020, OpenSim Moco (vincoli cinematici, catene chiuse come la pedalata)",
+    "doi": "10.1371/journal.pcbi.1008493"
+   },
+   {
+    "t": "De Groote, Kinney, Rao, Fregly 2016, Ann Biomed Eng — modello muscolare e formulazione implicita (forza del tendine come incognita) usati da Moco",
+    "doi": "10.1007/s10439-016-1591-9"
+   }
+  ]
+ }
+}

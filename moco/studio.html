@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Moco</title>
+<link rel="icon" href="data:,">
+<style>
+/* VOICE work · IDEA banco di prova di laboratorio: scheda dell'esperimento + strumento che segna l'andamento
+   PICTURE grafico della violazione dei vincoli che scende iterazione per iterazione
+   COLOUR fondo bianco, inchiostro blu notte, verde = superato, rosso = bloccato, ambra = in corso
+   TYPE sistema (UI), cifre tabulari · LAYOUT elenco a sinistra, scheda a destra; sotto 760px in colonna */
+:root{--fondo:#fff;--pannello:#f6f7f9;--bordo:#d9dde3;--ink:#14213d;--muto:#5b6576;--blu:#1d4ed8;--verde:#15803d;--rosso:#b91c1c;--ambra:#b45309}
+@media (prefers-color-scheme:dark){:root{--fondo:#0f1420;--pannello:#171e2c;--bordo:#2b3547;--ink:#e6eaf2;--muto:#9aa4b5;--blu:#7aa2ff;--verde:#4ade80;--rosso:#f87171;--ambra:#fbbf24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:16px max(5vw,16px);border-bottom:1px solid var(--bordo);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:26px;margin:0;letter-spacing:-.01em}
+header p{margin:0;color:var(--muto)}
+main{display:grid;grid-template-columns:280px 1fr;gap:20px;padding:16px max(5vw,16px) 40px}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+aside,section{min-width:0}
+.card{background:var(--pannello);border:1px solid var(--bordo);border-radius:8px;padding:14px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 10px}
+ul.esp{list-style:none;margin:0;padding:0}
+ul.esp li{padding:8px;border-radius:6px;cursor:pointer;border:1px solid transparent}
+ul.esp li[aria-current=true]{border-color:var(--blu);background:var(--fondo)}
+ul.esp small{display:block;color:var(--muto)}
+.badge{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid currentColor;margin:2px 4px 0 0}
+.ok{color:var(--verde)}.ko{color:var(--rosso)}.run{color:var(--ambra)}.muto{color:var(--muto)}
+label{display:block;font-weight:600;margin-top:10px}
+label small{display:block;font-weight:400;color:var(--muto)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--fondo);border:1px solid var(--bordo);border-radius:6px;padding:6px 8px;width:100%;max-width:420px}
+textarea{max-width:100%;min-height:54px}
+.riga{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 16px}
+.bottoni{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;border:1px solid var(--bordo);background:var(--fondo);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+button.prim{background:var(--blu);color:#fff;border-color:var(--blu)}
+button:disabled{opacity:.45;cursor:not-allowed}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--bordo);vertical-align:top}
+.scroll{overflow-x:auto}
+pre{white-space:pre-wrap;font-size:12px;max-height:260px;overflow:auto;background:var(--fondo);border:1px solid var(--bordo);border-radius:6px;padding:8px}
+#msg{min-height:22px;margin-top:8px}
+svg text{fill:var(--muto);font-size:11px}
+.blocco{border-left:4px solid var(--rosso);padding-left:10px}
+</style>
+</head>
+<body>
+<header><h1>Studio Moco</h1><p>Impostare, controllare e lanciare le simulazioni predittive (solo su questo PC).</p></header>
+<main>
+<aside>
+ <div class="card"><h2>Esperimenti</h2><ul class="esp" id="lista"></ul>
+  <label>Nuovo da modello<small>Si parte da un modello e si modifica.</small>
+  <select id="modello"><option value="">— scegli —</option><option value="validazione">Validazione sul misurato</option><option value="assetto">Assetto (pedivella, sella)</option><option value="cadenza_potenza">Cadenza e potenza</option><option value="criterio">Criterio (pesi della funzione)</option><option value="serie">Serie (griglia per stimare i pesi)</option></select></label>
+ </div>
+ <div class="card"><h2>Regole</h2><p class="muto" style="margin:0">Prima si fa <b>Controlla</b>: se un controllo è rosso il lancio è bloccato. Assetto, cadenza e criterio si sbloccano solo quando la validazione dello stesso ciclista ha superato V1–V3. Un Moco alla volta; ogni fase salva il suo risultato.</p></div>
+</aside>
+<section>
+ <div class="card"><h2 id="titolo">Esperimento</h2>
+  <div class="riga">
+   <label>Nome<small>Lettere, numeri, _ e -</small><input id="nome"></label>
+   <label>Tipo<small>Cosa si vuole sapere</small><select id="tipo"><option value="validazione">Validazione sul misurato</option><option value="assetto">Assetto</option><option value="cadenza_potenza">Cadenza e potenza</option><option value="criterio">Criterio</option><option value="serie">Serie</option></select></label>
+   <label>Ciclista<small>Uno dei 16 di Clancy (dati misurati)</small><select id="ciclista"></select></label>
+  </div>
+  <label>Descrizione breve<small>Una riga per l'elenco</small><textarea id="descrizione"></textarea></label>
+  <fieldset style="border:1px solid var(--bordo);border-radius:8px;margin:12px 0 0;padding:4px 12px 12px">
+   <legend style="font-weight:700;padding:0 6px">Scheda del test (obbligatoria prima del lancio)</legend>
+   <div class="riga"><label>Nodo del laboratorio<small>Es. A7</small><input id="s_nodo"></label></div>
+   <label>Obiettivo<small>La domanda a cui risponde, e cosa si fa con la risposta</small><textarea id="s_obiettivo"></textarea></label>
+   <label>Input<small>Dati misurati usati e ipotesi principali</small><textarea id="s_input"></textarea></label>
+   <label>Cosa lo confuterebbe<small>Verifiche con le soglie fissate prima del calcolo</small><textarea id="s_confuta"></textarea></label>
+   <label>Riferimenti<small>Uno per riga: titolo | DOI</small><textarea id="s_rif" style="min-height:80px"></textarea></label>
+  </fieldset>
+  <div class="riga">
+   <label>Pedivella (mm)<small>"misurata" o un numero (es. 150)</small><input id="pedivella"></label>
+   <label>Sella: altezza Δ (mm)<small>0 = come misurata</small><input id="sella" type="number" step="1"></label>
+   <label>Sella: arretramento Δ (mm)<small>0 = come misurata</small><input id="arretramento" type="number" step="1"></label>
+   <label>Cadenza (rpm)<small>"misurata" o un numero</small><input id="cadenza"></label>
+   <label>Potenza (W)<small>"misurata" o un numero</small><input id="potenza"></label>
+  </div>
+  <div class="riga">
+   <label>Peso sforzo<small>Somma delle eccitazioni al quadrato (Clancy)</small><input id="w_sforzo" type="number" step="0.1"></label>
+   <label>Peso consumo metabolico<small>Bhargava 2004 (in Moco); 0 = non usato</small><input id="w_meta" type="number" step="0.1"></label>
+   <label>Peso carico del ginocchio<small>Come Clancy (1e-3); 0 = non usato</small><input id="w_gin" type="number" step="0.001"></label>
+  </div>
+  <label>Ipotesi del modello<small>Predefinito = come Clancy (per ritrovare la sua soluzione). Ogni scelta è dichiarata nei risultati.</small></label>
+  <div class="riga">
+   <label>Tendini<small>Elastici: il tendine accumula energia e la restituisce (23 muscoli come Clancy). Rigidi: più veloce, ma niente pre-carico elastico.</small>
+    <select id="m_tendini"><option value="elastici_clancy">Elastici (come Clancy)</option><option value="rigidi">Rigidi</option></select></label>
+   <label>Larghezza curva forza–lunghezza<small>1,5 = Clancy (il muscolo fa forza su più lunghezze, aiuta Moco); 1,0 = curva originale, più fisiologica</small>
+    <select id="m_largh"><option value="1.5">1,5 (Clancy)</option><option value="1">1,0 (originale)</option></select></label>
+   <label>Soleo allungato<small>Clancy allunga del 23% la lunghezza ottimale delle fibre del soleo</small>
+    <select id="m_soleo"><option value="true">Sì (Clancy)</option><option value="false">No</option></select></label>
+  </div>
+  <details style="margin-top:8px"><summary>Altre ipotesi (fisse per ora)</summary><ul class="muto" style="margin:6px 0 0;padding-left:18px">
+   <li>Piede sul pedale piatto fissato con cinghie, come nell'esperimento di Clancy: punto del pedale misurato, 4–5 cm dietro le teste metatarsali e 6–7 cm sotto (il vincolo lascia ruotare il piede sul pedale: limite).</li>
+   <li>Forza massima dei muscoli come Clancy, uguale per tutti i 16 (non scalata sul ciclista).</li>
+   <li>Bacino: movimento misurato del ciclista imposto, sostenuto come in Clancy da attuatori sui 6 movimenti del bacino (fanno le veci di sella e busto, che il modello non ha), dentro lo sforzo.</li>
+   <li>Ergometro: volano pesante (velocità quasi costante, come nei dati) e freno costante = coppia media misurata.</li>
+   <li>Riserve (motori di aiuto) come Clancy, molto costose: Moco le usa il meno possibile.</li>
+   <li>Busto e braccia assenti; ginocchio con un solo movimento (flessione); nessun disturbo (stabilità non rappresentata).</li>
+  </ul></details>
+  <label>Fasi<small>Una dopo l'altra; ognuna parte dal risultato della precedente. Inseguimento = Moco segue il movimento misurato (partenza stabile); predittivo = Moco sceglie il movimento.</small></label>
+  <div class="scroll"><table id="fasi"><thead><tr><th>Nome</th><th>Tipo</th><th>Intervalli</th><th>Iterazioni max</th><th>Parte da</th></tr></thead><tbody></tbody></table></div>
+  <div class="bottoni">
+   <button id="salva">Salva</button>
+   <button id="controlla">Controlla</button>
+   <button id="lancia" class="prim">Lancia</button>
+   <button id="ferma">Ferma a fine fase</button>
+   <button id="fermasubito">Ferma subito</button>
+  </div>
+  <div id="msg" role="status"></div>
+ </div>
+ <div class="card" id="riepilogo" hidden><h2>Prima del lancio: obiettivo, input, riferimenti</h2><div id="riep"></div>
+  <div class="bottoni"><button id="conferma" class="prim">Conferma: lancia</button><button id="annulla">Annulla</button></div></div>
+ <div class="card"><h2>Controlli prima del lancio</h2><div id="controlli" class="muto">Non ancora fatti.</div></div>
+ <div class="card"><h2>In diretta</h2><div id="diretta" class="muto">Niente in corso.</div><div id="grafico"></div></div>
+ <div class="card"><h2>Fasi e risultati</h2><div id="risultati" class="muto">—</div></div>
+ <div class="card"><h2>Registro</h2><details><summary>Mostra le ultime righe</summary><pre id="registro"></pre></details></div>
+</section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [x, v] of Object.entries(a)) { if (x === 'class') e.className = v; else if (x.startsWith('on')) e[x] = v; else e.setAttribute(x, v); } for (const c of k) e.append(c instanceof Node ? c : document.createTextNode(c ?? '')); return e; };
+const nf = (v, d = 1) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('it-IT', {maximumFractionDigits: d, minimumFractionDigits: 0});
+const api = async (u, o) => { const r = await fetch(u, o); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.errore || r.statusText); return j; };
+for (let i = 1; i <= 16; i++) { const v = 'P' + String(i).padStart(2, '0'); $('#ciclista').append(el('option', {value: v}, v)); }
+let SEL = null, ESP = null, LISTA = [];
+const MODELLI = {
+ validazione: {tipo: 'validazione', descrizione: 'Il predittivo riproduce il misurato di questo ciclista? Verifiche V1 angoli, V2 coppia sulla pedivella, V3 attivazioni contro MocoInverse di Clancy.', bici: {pedivella_mm: 'misurata', sella_delta_mm: 0, arretramento_delta_mm: 0}, cadenza_rpm: 'misurata', potenza: 'misurata'},
+ assetto: {tipo: 'assetto', descrizione: 'Cosa cambia in muscoli e costo con un altro assetto? Confronto con gli studi (Barratt 2016, Ferrer-Roca 2017, Queensland, Valencia).', bici: {pedivella_mm: 150, sella_delta_mm: 0, arretramento_delta_mm: 0}, cadenza_rpm: 'misurata', potenza: 'misurata'},
+ cadenza_potenza: {tipo: 'cadenza_potenza', descrizione: 'Cosa cambia con cadenza e potenza diverse? Confronto con Queensland e McDaniel 2002.', bici: {pedivella_mm: 'misurata', sella_delta_mm: 0, arretramento_delta_mm: 0}, cadenza_rpm: 70, potenza: 'misurata'},
+ criterio: {tipo: 'criterio', descrizione: 'Con questi pesi della funzione il predittivo riproduce meglio il misurato?', bici: {pedivella_mm: 'misurata', sella_delta_mm: 0, arretramento_delta_mm: 0}, cadenza_rpm: 'misurata', potenza: 'misurata', criterio: {sforzo: 1, metabolico: 0.5, ginocchio: 0}},
+ serie: {tipo: 'serie', descrizione: 'Griglia di pesi su più ciclisti: pesi stimati su una parte, verificati sui lasciati fuori (controllo ottimo inverso).', bici: {pedivella_mm: 'misurata', sella_delta_mm: 0, arretramento_delta_mm: 0}, cadenza_rpm: 'misurata', potenza: 'misurata'}
+};
+const FASI0 = [{nome: 'inseguimento', tipo: 'inseguimento', griglia_s: 0.01, intervalli: 68, iterazioni_max: 400, peso_inseguimento: 10}, {nome: 'predittivo', tipo: 'predittivo', griglia_s: 0.01, intervalli: 68, iterazioni_max: 600, partenza: 'inseguimento'}];   // griglia di 10 ms come Clancy (Jean 7/12)
+function riempi(e) {
+  ESP = e; $('#titolo').textContent = e.nome || 'Nuovo esperimento';
+  $('#nome').value = e.nome || ''; $('#tipo').value = e.tipo || 'validazione'; $('#ciclista').value = e.ciclista || 'P06'; $('#descrizione').value = e.descrizione || '';
+  const b = e.bici || {}; $('#pedivella').value = b.pedivella_mm ?? 'misurata'; $('#sella').value = b.sella_delta_mm ?? 0; $('#arretramento').value = b.arretramento_delta_mm ?? 0;
+  $('#cadenza').value = e.cadenza_rpm ?? 'misurata'; $('#potenza').value = e.potenza ?? 'misurata';
+  const c = e.criterio || {}; $('#w_sforzo').value = c.sforzo ?? 1; $('#w_meta').value = c.metabolico ?? 0; $('#w_gin').value = c.ginocchio ?? 0;
+  const sc = e.scheda || {}; $('#s_nodo').value = sc.nodo || ''; $('#s_obiettivo').value = sc.obiettivo || ''; $('#s_input').value = sc.input_dati || ''; $('#s_confuta').value = sc.confutazione || '';
+  $('#s_rif').value = (sc.riferimenti || []).map(r => `${r.t} | ${r.doi}`).join('\n');
+  const m = e.modello || {}; $('#m_tendini').value = m.tendini || 'elastici_clancy'; $('#m_largh').value = String(m.larghezza_curva_forza_lunghezza ?? 1.5); $('#m_soleo').value = String(m.soleo_allungato ?? true);
+  const tb = $('#fasi tbody'); tb.replaceChildren();
+  for (const f of (e.fasi || FASI0)) {
+    const tr = el('tr', {}, el('td', {}, el('input', {value: f.nome, 'data-k': 'nome'})),
+      el('td', {}, (() => { const s = el('select', {'data-k': 'tipo'}, el('option', {value: 'inseguimento'}, 'inseguimento'), el('option', {value: 'predittivo'}, 'predittivo')); s.value = f.tipo; return s; })()),
+      el('td', {}, el('input', {type: 'number', value: f.intervalli, 'data-k': 'intervalli'})), el('td', {}, el('input', {type: 'number', value: f.iterazioni_max, 'data-k': 'iterazioni_max'})),
+      el('td', {}, el('input', {value: f.partenza || '', 'data-k': 'partenza', placeholder: 'misurato'})));
+    tr.dataset.extra = JSON.stringify(f); tb.append(tr);
+  }
+  bottoni();
+}
+function raccogli() {
+  const num = v => (v === 'misurata' || v === '' ? 'misurata' : Number(v));
+  const fasi = [...$('#fasi tbody').children].map(tr => { const f = JSON.parse(tr.dataset.extra || '{}'); for (const i of tr.querySelectorAll('[data-k]')) f[i.dataset.k] = i.type === 'number' ? Number(i.value) : i.value; if (!f.partenza) delete f.partenza; return f; });
+  return {...(ESP || {}), nome: $('#nome').value.trim(), tipo: $('#tipo').value, ciclista: $('#ciclista').value, descrizione: $('#descrizione').value,
+    bici: {pedivella_mm: num($('#pedivella').value.trim()), sella_delta_mm: Number($('#sella').value || 0), arretramento_delta_mm: Number($('#arretramento').value || 0)},
+    cadenza_rpm: num($('#cadenza').value.trim()), potenza: num($('#potenza').value.trim()),
+    criterio: {...((ESP && ESP.criterio) || {}), sforzo: Number($('#w_sforzo').value || 0), metabolico: Number($('#w_meta').value || 0), ginocchio: Number($('#w_gin').value || 0)},
+    scheda: {nodo: $('#s_nodo').value.trim(), obiettivo: $('#s_obiettivo').value.trim(), input_dati: $('#s_input').value.trim(), confutazione: $('#s_confuta').value.trim(),
+      riferimenti: $('#s_rif').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.lastIndexOf('|'); return i < 0 ? {t: l, doi: ''} : {t: l.slice(0, i).trim(), doi: l.slice(i + 1).trim()}; })},
+    modello: {...((ESP && ESP.modello) || {}), tendini: $('#m_tendini').value, larghezza_curva_forza_lunghezza: Number($('#m_largh').value), soleo_allungato: $('#m_soleo').value === 'true'}, fasi};
+}
+function validato(cicl) { return LISTA.some(x => x.tipo === 'validazione' && x.ciclista === cicl && x.esito && x.esito.validato); }
+function bottoni(info) {
+  const e = raccogli(), lib = e.tipo === 'validazione' || validato(e.ciclista), run = info && info.in_corso;
+  $('#controlla').disabled = !lib || !!run; $('#lancia').disabled = !lib || !!run; $('#ferma').disabled = !run && !(info && info.posizione_in_coda); $('#fermasubito').disabled = !run;
+  if (!lib) msg('Questo tipo si sblocca dopo la validazione di ' + e.ciclista + ' (V1–V3 superate).', 'ko');
+}
+function msg(t, c = '') { const m = $('#msg'); m.textContent = t; m.className = c; }
+async function lista() {
+  LISTA = await api('/api/esperimenti'); const ul = $('#lista'); ul.replaceChildren();
+  for (const x of LISTA) {
+    const st = x.in_corso ? el('span', {class: 'badge run'}, x.in_corso === 'lancia' ? 'in corso' : 'controllo') : x.in_coda ? el('span', {class: 'badge run'}, 'in coda') :
+      x.esito ? el('span', {class: 'badge ' + (x.esito.validato ? 'ok' : 'ko')}, x.esito.validato ? 'superato' : 'non superato') : x.controllato ? el('span', {class: 'badge muto'}, 'controllato') : el('span', {class: 'badge muto'}, 'bozza');
+    ul.append(el('li', {'aria-current': String(x.nome === SEL), onclick: () => apri(x.nome)}, x.nome, el('small', {}, `${x.ciclista} · ${x.tipo} · fasi fatte ${x.fasi_fatte.length}`), st));
+  }
+}
+async function apri(n) { SEL = n; riempi(await api('/api/esperimento?nome=' + encodeURIComponent(n))); await lista(); aggiorna(); }
+function grafico(it) {
+  const g = $('#grafico'); g.replaceChildren(); if (!it.length) return;
+  const W = 640, H = 200, p = 40, xs = it.map(r => r[0]), ys = it.map(r => Math.log10(Math.max(r[2], 1e-8)));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 1), y0 = Math.min(...ys, -3), y1 = Math.max(...ys, 0);
+  const X = v => p + (v - x0) / (x1 - x0) * (W - p - 10), Y = v => H - 24 - (v - y0) / (y1 - y0 || 1) * (H - 40);
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', '100%'); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Violazione dei vincoli per iterazione (scala logaritmica)');
+  const add = (t, a, tx) => { const e = document.createElementNS(ns, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); if (tx != null) e.textContent = tx; svg.append(e); return e; };
+  for (let v = Math.ceil(y0); v <= Math.floor(y1); v++) { add('line', {x1: p, x2: W - 10, y1: Y(v), y2: Y(v), stroke: 'currentColor', 'stroke-opacity': .15}); add('text', {x: 4, y: Y(v) + 4}, '1e' + v); }
+  add('line', {x1: p, x2: W - 10, y1: Y(-3), y2: Y(-3), stroke: 'var(--verde)', 'stroke-dasharray': '4 3'}); add('text', {x: W - 120, y: Y(-3) - 4}, 'soglia 1e-3');
+  add('polyline', {points: it.map((r, i) => X(r[0]) + ',' + Y(ys[i])).join(' '), fill: 'none', stroke: 'var(--blu)', 'stroke-width': 2});
+  add('text', {x: p, y: H - 6}, 'iterazione ' + x0); add('text', {x: W - 90, y: H - 6}, 'iterazione ' + x1);
+  g.append(svg);
+}
+function controlli(c) {
+  const d = $('#controlli'); d.replaceChildren(); if (!c) { d.textContent = 'Non ancora fatti.'; return; }
+  const tb = el('tbody');
+  for (const v of (c.voci || [])) tb.append(el('tr', {}, el('td', {class: v.ok ? 'ok' : 'ko'}, v.ok ? '✓' : '✗'), el('td', {}, v.nome), el('td', {}, v.valore), el('td', {class: 'muto'}, v.spiegazione || '')));
+  d.append(el('div', {class: 'scroll'}, el('table', {}, el('thead', {}, el('tr', {}, el('th'), el('th', {}, 'Controllo'), el('th', {}, 'Valore'), el('th', {}, 'Che cosa vuol dire'))), tb)));
+  if (c.bloccanti && c.bloccanti.length) d.append(el('p', {class: 'blocco ko'}, 'Lancio bloccato: ' + c.bloccanti.join('; ')));
+  if (c.equazioni && c.equazioni.length) {
+    const t2 = el('tbody'); for (const q of c.equazioni) t2.append(el('tr', {}, el('td', {}, q.gruppo), el('td', {}, q.nome), el('td', {}, nf(q.max, 3)), el('td', {class: 'muto'}, q.unita || '')));
+    d.append(el('h3', {style: 'font-size:15px;margin:12px 0 6px'}, 'Equazioni più violate dalla partenza'), el('div', {class: 'scroll'}, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Gruppo'), el('th', {}, 'Equazione'), el('th', {}, 'Scarto massimo'), el('th', {}, 'Unità'))), t2)));
+  }
+  if (c.stima_ore_al_massimo != null) d.append(el('p', {}, `Tempo: ${nf(c.fase1?.s_per_iterazione, 1)} s per iterazione; tutte le fasi al massimo delle iterazioni ≈ ${nf(c.stima_ore_al_massimo, 1)} ore (di solito meno).`));
+}
+async function aggiorna() {
+  if (!SEL) return;
+  let s; try { s = await api('/api/stato?nome=' + encodeURIComponent(SEL)); } catch (e) { return; }
+  controlli(s.stato.controlli);
+  if (s.in_corso === 'controlla') $('#controlli').prepend(el('p', {class: 'run'}, 'Nuovo controllo in corso: qui sotto ci sono ancora i risultati del controllo PRECEDENTE.'));
+  const it = s.iterazioni || [], u = it[it.length - 1], dd = $('#diretta');
+  dd.replaceChildren(s.in_corso ? el('p', {class: 'run'}, (s.in_corso === 'lancia' ? 'Moco in corso' : 'Controlli in corso') + (s.stop_chiesto ? ' · fermata chiesta a fine fase' : '')) :
+    s.posizione_in_coda ? el('p', {class: 'run'}, 'In coda, posizione ' + s.posizione_in_coda) : el('p', {class: 'muto'}, 'Niente in corso.'));
+  if (u) dd.append(el('p', {}, `Iterazione ${u[0]} · violazione dei vincoli ${u[2].toExponential(2)} (deve scendere sotto 1e-3) · obiettivo ${nf(u[1], 4)}`));
+  if (it.length) dd.append(el('p', {class: 'muto'}, s.in_corso === 'controlla' ? `Prova breve dei controlli: ${it.length - 1} iterazioni fatte su 60 (la violazione deve scendere sotto un decimo del valore iniziale).` : 'Iterazioni del lancio.'));
+  grafico(it);
+  const f = s.stato.fasi || {}, r = $('#risultati'); r.replaceChildren();
+  if (Object.keys(f).length) { const tb = el('tbody'); for (const [k, v] of Object.entries(f)) tb.append(el('tr', {}, el('td', {}, k), el('td', {class: v.fatta ? (v.convergita ? 'ok' : 'ko') : 'run'}, v.fatta ? (v.convergita ? 'convergita' : 'non convergita') : 'in corso'), el('td', {}, nf(v.iterazioni, 0)), el('td', {}, nf(v.obiettivo, 4)), el('td', {}, nf(v.minuti, 1) + ' min')));
+    r.append(el('div', {class: 'scroll'}, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Fase'), el('th', {}, 'Esito'), el('th', {}, 'Iterazioni'), el('th', {}, 'Obiettivo'), el('th', {}, 'Tempo'))), tb))); }
+  const es = s.stato.esito;
+  if (es && es.verifiche) { const tb = el('tbody'); for (const v of es.verifiche) tb.append(el('tr', {}, el('td', {class: v.ok ? 'ok' : 'ko'}, v.ok ? '✓' : '✗'), el('td', {}, v.nome), el('td', {}, v.valore), el('td', {class: 'muto'}, v.soglia)));
+    r.append(el('h3', {style: 'font-size:15px;margin:12px 0 6px'}, 'Verifiche'), el('div', {class: 'scroll'}, el('table', {}, el('thead', {}, el('tr', {}, el('th'), el('th', {}, 'Verifica'), el('th', {}, 'Valore'), el('th', {}, 'Soglia'))), tb))); }
+  if (!r.childNodes.length) r.textContent = '—';
+  $('#registro').textContent = (s.registro || '') + (s.registro_controlli ? '\n— controlli —\n' + s.registro_controlli : '');
+  bottoni(s);
+}
+$('#modello').onchange = e => { const m = MODELLI[e.target.value]; if (!m) return; SEL = null; riempi({nome: '', ciclista: 'P06', criterio: {sforzo: 1, metabolico: 0, ginocchio: 0}, fasi: FASI0, ...JSON.parse(JSON.stringify(m))}); e.target.value = ''; msg('Modello caricato: scegli un nome e salva.'); };
+$('#tipo').onchange = () => bottoni(); $('#ciclista').onchange = () => bottoni();
+$('#salva').onclick = async () => { try { const e = raccogli(); await api('/api/esperimento', {method: 'POST', body: JSON.stringify(e)}); SEL = e.nome; msg('Salvato.', 'ok'); await lista(); } catch (x) { msg(x.message, 'ko'); } };
+const azione = (u, t) => async () => { if (!SEL) return msg('Prima salva l\'esperimento.', 'ko'); try { await api(u + encodeURIComponent(SEL), {method: 'POST'}); msg(t, 'ok'); await lista(); aggiorna(); } catch (x) { msg(x.message, 'ko'); } };
+$('#controlla').onclick = azione('/api/controlla?nome=', 'Controlli avviati (qualche minuto).');
+$('#lancia').onclick = () => {                                  // regola di Jean: prima si mostrano obiettivo, input e riferimenti
+  if (!SEL) return msg('Prima salva l\'esperimento.', 'ko');
+  const e = raccogli(), sc = e.scheda, m = e.modello, r = $('#riep'); r.replaceChildren();
+  const riga = (t, v) => r.append(el('p', {style: 'margin:6px 0'}, el('b', {}, t + ': '), v || '— (manca)'));
+  riga('Nodo', sc.nodo); riga('Obiettivo', sc.obiettivo); riga('Input', sc.input_dati);
+  riga('Ipotesi del modello', `tendini ${m.tendini === 'rigidi' ? 'rigidi' : 'elastici (Clancy)'}, curva forza–lunghezza ×${String(m.larghezza_curva_forza_lunghezza).replace('.', ',')}, soleo ${m.soleo_allungato ? 'allungato' : 'originale'}; criterio: sforzo ${e.criterio.sforzo}, consumo ${e.criterio.metabolico}, ginocchio ${e.criterio.ginocchio}`);
+  riga('Fasi', e.fasi.map(f => `${f.nome} (${f.tipo}, ${f.intervalli} intervalli, max ${f.iterazioni_max})`).join(' → '));
+  riga('Cosa lo confuterebbe', sc.confutazione);
+  const ul = el('ul', {style: 'margin:4px 0;padding-left:18px'}); for (const x of sc.riferimenti) ul.append(el('li', {}, `${x.t} — doi ${x.doi || '(manca)'}`));
+  r.append(el('p', {style: 'margin:6px 0 0'}, el('b', {}, 'Riferimenti:')), ul);
+  $('#riepilogo').hidden = false; $('#riepilogo').scrollIntoView({behavior: 'smooth'});
+};
+$('#annulla').onclick = () => { $('#riepilogo').hidden = true; };
+$('#conferma').onclick = async () => { $('#riepilogo').hidden = true; await azione('/api/lancia?nome=', 'Messo in coda.')(); };
+$('#ferma').onclick = azione('/api/ferma?nome=', 'Si fermerà alla fine della fase in corso (il risultato della fase resta salvato).');
+$('#fermasubito').onclick = async () => { if (!confirmaSubito()) return; await azione('/api/ferma?subito=1&nome=', 'Fermato: la fase in corso è persa.')(); };
+function confirmaSubito() { const b = $('#fermasubito'); if (b.dataset.pronto) { delete b.dataset.pronto; b.textContent = 'Ferma subito'; return true; } b.dataset.pronto = 1; b.textContent = 'Conferma: perdi la fase in corso'; setTimeout(() => { delete b.dataset.pronto; b.textContent = 'Ferma subito'; }, 5000); return false; }
+(async () => { await lista(); if (LISTA.length) apri(LISTA[0].nome); else riempi({...MODELLI.validazione, ciclista: 'P06', fasi: FASI0}); setInterval(() => { lista(); aggiorna(); }, 5000); })();
+</script>
+</body>
+</html>
