@@ -268,6 +268,19 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <p class="note">Quanto ossigeno costa ogni watt, misurato in 275 test incrementali in bici (dataset pubblico Zenodo 10841412): VO₂ = consumo fisso + 10,8 mL/min per watt. La soglia è la potenza a cui il VO₂ arriva alla frazione sostenibile del tuo VO₂max. Fascia chiara: 5–95% dei ciclisti dei test.</p>
 <div class="fig" id="cvo2" style="margin-top:8px"><svg role="img" aria-label="Consumo di ossigeno contro potenza, con VO₂max, frazione sostenibile e soglia"></svg></div>
 <ul class="note" id="vo2x"></ul>
+<details class="guide" id="fick-panel">
+  <summary>Controllo di Fick (facoltativo)</summary>
+  <p class="note">Il controllo usa il VO₂max attuale del modello: se deriva dalla FTP, non è una verifica indipendente. L’impulso di O₂ combina gittata, contenuto arterioso ed estrazione; senza misure aggiuntive non si separano. I dati restano temporanei nel browser e non si salvano nella scheda atleta.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;max-width:680px">
+    <label for="fick-hr">Picco FC (bpm; da FIT = massimo osservato, non necessariamente FCmax)
+      <input id="fick-hr" type="number" min="80" max="240" step="1" inputmode="numeric" style="display:block;width:100%;margin-top:4px">
+    </label>
+    <label for="fick-hb">Hb misurata (g/dL, facoltativa)
+      <input id="fick-hb" type="number" min="8" max="22" step="0.1" inputmode="decimal" style="display:block;width:100%;margin-top:4px">
+    </label>
+  </div>
+  <div class="note" id="fick-out" role="status" aria-live="polite"></div>
+</details>
 <h2 style="margin-top:32px">Curva di potenza: da 1 secondo a un’ora</h2>
 <p class="note">Dal modello: potenza massima da seduto (muscoli; in piedi si fa il 3–7% in più, e i record su strada di solito sono in piedi) e soglia a 60 minuti (fisiologia); in mezzo la capacità anaerobica W′, stimata dalla popolazione. In grigio 372 ciclisti di GoldenCheetah OpenData (uomini, record personali: fascia 10–90° e 25–75° percentile).</p>
 <div class="pdwrap"><div class="fig" id="cpd"><svg role="img" aria-label="Curva di potenza del modello confrontata con i ciclisti di GoldenCheetah"></svg></div>
@@ -862,7 +875,7 @@ function compute() {
   { const tr = $('#s-trunk'); if (tr) { tr.disabled = !!p.geo; if (R.bike) { tr.value = Math.round(R.trunk); $('#o-trunk').textContent = 'dalla bici'; } } const bo = $('#bikeout');
     if (bo) bo.textContent = R.bike ? `Busto ${nf(R.trunk, 0)}° · dislivello sella–manubrio ${nf(R.bike.drop, 1)} cm · sella–manubrio ${nf(R.bike.reach, 1)} cm${R.bike.fit === 'lontano' ? ' · manubrio troppo lontano: telaio grande o attacco lungo' : R.bike.fit === 'vicino' ? ' · manubrio troppo vicino: telaio piccolo o attacco corto' : ''}` : 'Busto impostato a mano (cursore “Inclinazione busto”).'; }
   ftpCurve(); renderFit();
-  drawTq(); drawFtp(); drawCad(); drawPd(); drawAct(); drawPow(); drawVO2(); drawBike();
+  drawTq(); drawFtp(); drawCad(); drawPd(); drawAct(); drawPow(); drawVO2(); drawFick(); drawBike();
   if (onCompute) onCompute();
 }
 
@@ -1147,8 +1160,33 @@ function drawVO2() {
   li.push(ftp ? `<li>La tua FTP di ${ftp} W corrisponde al ${Math.round(fr * 100)}% del VO₂max: percentile ${zPct(fr, ZB.fr)} rispetto alla soglia del lattato dei test, ${zPct(fr, ZB.f4)} rispetto ai 4 mmol/L.</li>`
              : `<li>Frazione del VO₂max alla soglia del modello: ${Math.round(fr * 100)}% (percentile ${zPct(fr, ZB.fr)} rispetto alla soglia del lattato dei test).</li>`);
   li.push(`<li>Efficienza lorda alla soglia: ${nf(R.GE * 100, 1)}% (nei test 18,3–23,5% alla soglia). Sale con la potenza perché il consumo fisso pesa di meno.</li>`);
-  li.push(`<li>Assetto: nessun dato misurato lega l’assetto al consumo di ossigeno, e in Moco il lavoro dei muscoli per watt non cambia con la sella (16 ciclisti, esperimento +20 mm). Perciò qui la bici non cambia il consumo; la soglia cambia solo un poco, per le fibre veloci reclutate.</li>`);
+  li.push(`<li>Assetto: Queensland ha misurato un aumento del VO₂ di circa 5–15% con selle spostate di circa 10 cm, a potenza uguale. La pagina non trasferisce quell’effetto a regolazioni di pochi millimetri: quei dati non ne definiscono la scala e il ponte non è ancora validato con Moco.</li>`);
   $('#vo2x').innerHTML = li.join('');
+}
+// B8 (Zenodo, n=280): percentili 5/50/95 di impulso di O₂ e gittata × estrazione; SaO₂ 97% assunta.
+const ZF = {o2pulse: [16.8, 24.3, 30.0], volume: [90, 122, 156]};
+function drawFick() {
+  const out = $('#fick-out'), hrText = $('#fick-hr').value.trim(), hbText = $('#fick-hb').value.trim();
+  if (!out || !R) return;
+  if (!hrText) { out.innerHTML = ''; return; }
+  const hr = Number(hrText);
+  if (!Number.isFinite(hr) || hr < 80 || hr > 240) {
+   out.innerHTML = '<p>Inserisci un picco di frequenza cardiaca tra 80 e 240 bpm.</p>';
+   return;
+  }
+  const pulse = R.VO2 * 1000 / hr;
+  const lines = [`VO₂max del modello ${nf(R.VO2, 2)} L/min e picco ${nf(hr, 0)} bpm: impulso di O₂ implicito ${nf(pulse, 1)} mL/battito (Zenodo, percentili 5–95: ${nf(ZF.o2pulse[0], 1)}–${nf(ZF.o2pulse[2], 1)}; mediana ${nf(ZF.o2pulse[1], 1)}). È un controllo di coerenza, non una misura indipendente.`];
+  if (hbText) {
+   const hb = Number(hbText);
+   if (!Number.isFinite(hb) || hb < 8 || hb > 22) {
+     lines.push('Hb fuori dal campo analizzato (8–22 g/dL): non converto l’impulso.');
+   } else {
+     const caO2 = 1.34 * hb * 0.97 * 10;
+     const volume = pulse / caO2 * 1000;
+     lines.push(`Con Hb ${nf(hb, 1)} g/dL e SaO₂ assunta al 97%, gittata × estrazione implicita ${nf(volume, 1)} mL/battito (Zenodo, percentili 5–95: ${nf(ZF.volume[0], 0)}–${nf(ZF.volume[2], 0)}; mediana ${nf(ZF.volume[1], 0)}). I due fattori non si separano.`);
+   }
+  }
+  out.innerHTML = lines.map(line => `<p>${line}</p>`).join('');
 }
 function drawCad() {
   const s = $('#ccad svg'), W = s.clientWidth, H = s.clientHeight; if (!W) return;
@@ -1437,13 +1475,14 @@ function fitParse(buf) {                                          // lettore FIT
     const v = {}; for (const [n, s, t] of d.fl) { if (s === SZ[t] && t !== 7) { const x = rd(0, t, d.le, o); if (x !== BAD[t]) v[n] = x; } o += s; } o += d.dev;
     if (h & 0x80) { const off = h & 0x1F; let ts = (lastTs & ~0x1F) + off; if (off < (lastTs & 0x1F)) ts += 0x20; v[253] = ts; }
     if (v[253] != null && (d.g === 20 || d.g === 18 || d.g === 19)) lastTs = v[253];
-    if (d.g === 20 && v[253] != null) rec.push([v[253], v[7], v[5] != null ? v[5] / 100 : null]);
+    if (d.g === 20 && v[253] != null) rec.push([v[253], v[7], v[5] != null ? v[5] / 100 : null, v[3]]);
     if (d.g === 18) ses.push({sport: v[5], start: v[2], timer: v[8] != null ? v[8] / 1000 : null, dist: v[9] != null ? v[9] / 100 : null}); }
   const s0 = ses.find(s => s.sport == null || s.sport === 2) || ses[0] || {};
   if (ses.length && ses.every(s => s.sport != null && s.sport !== 2)) return {skip: true};          // non è ciclismo
   const t0 = rec.length ? rec[0][0] : s0.start || 0, distR = rec.filter(r => r[2] != null);
   return {date: new Date((t0 + 631065600) * 1000), dur: s0.timer || (rec.length ? rec[rec.length - 1][0] - t0 : 0),
-    km: (s0.dist != null ? s0.dist : distR.length ? distR[distR.length - 1][2] : 0) / 1000, pw: rec.filter(r => r[1] != null).map(r => [r[0] - t0, r[1]])};
+    km: (s0.dist != null ? s0.dist : distR.length ? distR[distR.length - 1][2] : 0) / 1000,
+    pw: rec.filter(r => r[1] != null).map(r => [r[0] - t0, r[1]]), hrmax: rec.reduce((m, r) => Number.isFinite(r[3]) ? Math.max(m, r[3]) : m, 0)};
 }
 function csvParse(txt) {
   const L = txt.replace(/^﻿/, '').split(/\r?\n/).filter(l => l.trim()); if (L.length < 2) throw new Error('CSV vuoto');
@@ -1456,14 +1495,15 @@ function csvParse(txt) {
     for (const l of L.slice(1)) { const c = cells(l); if (!/ride|bici|ciclismo/i.test(c[iType] || '') || /e-?bike/i.test(c[iType])) continue;
       const dt = new Date(c[iDate]); if (isNaN(dt)) continue; rides.push({date: dt, dur: num(c[iMov]) || 0, km: num(c[iDist]) || 0, pw: [], type: c[iType]}); }
     return {summary: rides}; }
-  const iP = col(/^(power|watts?|potenza|potencia)\b/), iT = col(/^(secs?|seconds|time|elapsed|timestamp|tempo|tiempo)\b/), iD = col(/^(km|distance|dist|distanza|distancia)\b/);
+  const iP = col(/^(power|watts?|potenza|potencia)\b/), iT = col(/^(secs?|seconds|time|elapsed|timestamp|tempo|tiempo)\b/), iD = col(/^(km|distance|dist|distanza|distancia)\b/), iHR = col(/^(heart[ _-]?rate|hr|fc|frequenza cardiaca)\b/);
   if (iP < 0) throw new Error('nel CSV manca una colonna di potenza (power o watts)');
-  const pw = [], dist = []; let t0 = null;
-  L.slice(1).forEach((l, k) => { const c = cells(l), p = num(c[iP]); let t = k;
+  const pw = [], dist = []; let t0 = null, hrmax = 0;
+  L.slice(1).forEach((l, k) => { const c = cells(l), p = num(c[iP]), hr = iHR >= 0 ? num(c[iHR]) : NaN; let t = k;
     if (iT >= 0) { const raw = c[iT]; t = /^\d+(\.\d+)?$/.test(raw) ? +raw : Date.parse(raw) / 1000; if (isNaN(t)) return; }
-    if (t0 == null) t0 = t; if (p >= 0) pw.push([t - t0, p]); if (iD >= 0 && num(c[iD]) >= 0) dist.push(num(c[iD])); });
+    if (t0 == null) t0 = t; if (p >= 0) pw.push([t - t0, p]); if (iD >= 0 && num(c[iD]) >= 0) dist.push(num(c[iD]));
+    if (Number.isFinite(hr) && hr > 0) hrmax = Math.max(hrmax, hr); });
   const dmax = dist.length ? Math.max(...dist) : 0;
-  return {date: null, dur: pw.length ? pw[pw.length - 1][0] : 0, km: H[iD] === 'km' ? dmax : dmax / 1000, pw};
+  return {date: null, dur: pw.length ? pw[pw.length - 1][0] : 0, km: H[iD] === 'km' ? dmax : dmax / 1000, pw, hrmax};
 }
 function meanMax(pw) {                                            // migliori medie per durata; buchi fino a 10 s ripetono l'ultimo valore, più lunghi contano 0 (max 60 s)
   const a = []; let lt = null, lp = 0;
@@ -1473,13 +1513,14 @@ function meanMax(pw) {                                            // migliori me
 }
 const escH = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 async function readFiles(list) {
-  const box = $('#fres'); box.innerHTML = '<p>Lettura dei file…</p>'; const rides = [], errs = [], spikes = []; const best = {};
+  const box = $('#fres'); box.innerHTML = '<p>Lettura dei file…</p>'; const rides = [], errs = [], spikes = []; const best = {}; let peakHr = 0;
   for (const f of list) { try {
       let buf = await f.arrayBuffer(); const name = f.name.toLowerCase();
       if (name.endsWith('.gz')) { if (typeof DecompressionStream === 'undefined') throw new Error('questo browser non apre i .gz: decomprimi il file');
         buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
       const r = /\.fit(\.gz)?$/.test(name) ? fitParse(buf) : csvParse(new TextDecoder().decode(buf));
       if (r.skip) continue;
+      if (r.hrmax > peakHr) peakHr = r.hrmax;
       if (r.summary) { rides.push(...r.summary); continue; }
       const mm = meanMax(r.pw); for (const d in mm) if (!best[d] || mm[d] > best[d][0]) best[d] = [mm[d], f.name];
       const pk = r.pw.reduce((m, x) => Math.max(m, x[1]), 0); if (pk > 2500) spikes.push(`${escH(f.name)} ${Math.round(pk)} W`);
@@ -1498,9 +1539,17 @@ async function readFiles(list) {
     out.push(`<li><b>Volume: ${nf(hrs / wk, 1)} ore e ${Math.round(km / wk)} km a settimana</b> <span>(${dated.length} ${dated.length === 1 ? 'uscita' : 'uscite'} dal ${fd(d0)} al ${fd(d1)}, ${nf(wk, 1)} settimane).</span> <span>${use ? 'Il pannello "Allenamento e potenziale" usa queste ore.' : 'Meno di 4 settimane: troppo poco per il volume, il pannello non lo usa.'}</span>${use && wk < 8 ? ' <span>Per un volume più affidabile carica almeno 2 mesi (per esempio l\'activities.csv dell\'esportazione di Strava).</span>' : ''}</li>`); }
   if (errs.length) out.push(`<li><b>Non letti:</b> ${errs.join('; ')}</li>`);
   box.innerHTML = out.length ? `<ul>${out.join('')}</ul>` : '<p>Nessun dato di ciclismo trovato nei file.</p>';
+  const hrInput = $('#fick-hr');
+  if (peakHr > 0 && hrInput.dataset.source !== 'manual') {
+    hrInput.value = String(Math.round(Math.max(+hrInput.value || 0, peakHr)));
+    hrInput.dataset.source = 'file';
+  }
+  drawFick();
   drawPd();
 }
 $('#ffile') && $('#ffile').addEventListener('change', e => { if (e.target.files.length) readFiles([...e.target.files]); });
+$('#fick-hr').addEventListener('input', e => { e.target.dataset.source = 'manual'; drawFick(); });
+$('#fick-hb').addEventListener('input', drawFick);
 let CALQ = null;
 // profilo indicativo delle fibre lente: veloce < 40%, mista 40–60%, endurance > 60% (velocisti circa 40–50%, stradisti pro 60–80%: indicativo)
 const fcat = x => x < 40 ? 'veloce' : x <= 60 ? 'mista' : 'endurance';

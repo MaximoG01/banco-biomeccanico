@@ -4,11 +4,11 @@ Uso: python -m http.server 8765 --bind 127.0.0.1   (nella cartella del progetto,
      python test/ui_test.py [url] [percorso di chrome]
 """
 import sys, re, os, struct, tempfile
-def make_fit(path):  # FIT sintetico: 1200 s a 300 W con 10 s a 900 W (atteso: 1 s 900, 5 min 320, 20 min 305 W), 10 m/s
+def make_fit(path):  # FIT sintetico: curva di potenza e FC di picco a 190 bpm
     t0 = 1000000000; recs = []
     for i in range(1200):
-        recs.append(b"\x00" + struct.pack("<IHI", t0 + i, 900 if 100 <= i < 110 else 300, i * 1000))
-    d = b"\x40\x00\x00" + struct.pack("<HB", 20, 3) + bytes([253, 4, 0x86, 7, 2, 0x84, 5, 4, 0x86]) + b"".join(recs)
+        recs.append(b"\x00" + struct.pack("<IHIB", t0 + i, 900 if 100 <= i < 110 else 300, i * 1000, 190))
+    d = b"\x40\x00\x00" + struct.pack("<HB", 20, 4) + bytes([253, 4, 0x86, 7, 2, 0x84, 5, 4, 0x86, 3, 1, 2]) + b"".join(recs)
     d += b"\x41\x00\x00" + struct.pack("<HB", 18, 4) + bytes([5, 1, 0x00, 8, 4, 0x86, 9, 4, 0x86, 2, 4, 0x86]) + b"\x01" + struct.pack("<BIII", 2, 1200000, 1200000, t0)
     open(path, "wb").write(struct.pack("<BBHI4sH", 14, 0x10, 2132, len(d), b".FIT", 0) + d + b"\x00\x00")
 from playwright.sync_api import sync_playwright
@@ -124,14 +124,22 @@ with sync_playwright() as pw:
         clearcal(); setv("ftpIn", 273); waitcal()
         ok("FTP nota 273 W → soglia 273 W e VO₂max ricavato (campo bloccato)", abs(ftpw() - 273) <= 3 and pg.is_disabled("#s-vo2") and "stimato" in pg.inner_text("#o-vo2"), f"{ftpw()} W, VO₂max {pg.input_value('#s-vo2')}")
         setv("sh", 772); f2 = ftpw(); setv("sh", 742)
-        # dal 5/12/2026 (modello B, Zenodo): il consumo di O2 per watt non dipende dall'assetto (nessun dato lo lega; Moco: lavoro dei muscoli per watt
-        # invariato), la soglia si sposta solo per le fibre veloci reclutate: con la FTP nota la sella +30 mm la cambia di meno del 2%
+        # Il modello non trasferisce alle regolazioni normali l'effetto Queensland, misurato con spostamenti di sella di circa 10 cm.
         ok("con la FTP nota la sella +30 mm sposta la soglia meno del 2% (modello B)", abs(f2 - 273) <= 0.02 * 273, f"sella +30 mm → {f2} W")
+        ok("nota B7 distingue i grandi spostamenti Queensland dal bike fit normale", "Queensland" in pg.inner_text("#vo2x") and "10 cm" in pg.inner_text("#vo2x") and "millimetri" in pg.inner_text("#vo2x"))
         setv("ftpIn", 0); pg.wait_for_timeout(300); ok("FTP 0 → VO₂max di nuovo modificabile", not pg.is_disabled("#s-vo2"))
         # file: FIT sintetico e activities.csv di Strava
         tmp = tempfile.mkdtemp(); fit = os.path.join(tmp, "prova.fit"); make_fit(fit)
         pg.set_input_files("#ffile", fit); pg.wait_for_function("() => /Curva di potenza personale|Non letti/.test(document.querySelector('#fres').textContent)", timeout=30000)
         ok("file FIT: curva personale (1 s 900, 5 min 320, 20 min 305 W) nei campi in alto", pg.input_value("#s-pmaxIn") == "900" and pg.input_value("#m-p5") == "320" and pg.input_value("#s-p20In") == "305", pg.inner_text("#fres")[:200].replace("\n", " | "))
+        ok("B8: il picco FC viene letto dai record FIT e produce il controllo di Fick", pg.input_value("#fick-hr") == "190" and "impulso di O₂ implicito" in pg.inner_text("#fick-out"), pg.inner_text("#fick-out"))
+        pg.locator("#fick-panel summary").click()
+        pg.fill("#fick-hb", "15.1")
+        ok("B8: Hb facoltativa converte l'impulso in gittata × estrazione senza separarle", "gittata × estrazione implicita" in pg.inner_text("#fick-out") and "I due fattori non si separano" in pg.inner_text("#fick-out"), pg.inner_text("#fick-out"))
+        hr_csv = os.path.join(tmp, "hr.csv")
+        open(hr_csv, "w", encoding="utf-8").write("seconds,power,heart_rate\n0,200,170\n1,210,195\n")
+        pg.set_input_files("#ffile", hr_csv); pg.wait_for_timeout(300)
+        ok("B8: CSV secondo per secondo aggiorna il massimo FC osservato", pg.input_value("#fick-hr") == "195", pg.input_value("#fick-hr"))
         csv = os.path.join(tmp, "activities.csv")
         open(csv, "w", encoding="utf-8").write('Activity ID,Activity Date,Activity Name,Activity Type,Elapsed Time,Distance,Moving Time\n' + "\n".join(f'{i},"Nov {1 + 2 * i}, 2026, 9:00:00 AM",Giro,Ride,7300,{50 + i},7200' for i in range(15)) + '\n99,"Nov 2, 2026, 9:00:00 AM",Corsa,Run,3000,10,3000\n')
         pg.set_input_files("#ffile", csv); pg.wait_for_function("() => /Volume/.test(document.querySelector('#fres').textContent)", timeout=30000)
@@ -159,9 +167,12 @@ with sync_playwright() as pw:
         pg.select_option("#s-standIn", "0"); pg.dispatch_event("#s-standIn", "change"); pg.wait_for_timeout(700); pg.wait_for_function("() => !document.querySelector('#calib').disabled", timeout=180000)
         setv("kmY", 9000); ok("km all'anno in alto → ore a settimana nel pannello", pg.input_value("#v-h") == "7", pg.input_value("#v-h")); setv("kmY", 0)
         ok("potenziale nel riquadro dei risultati", "W sui 20 minuti" in pg.inner_text("#pot"), pg.inner_text("#pot"))
-        pg.click(".langsel [data-lang=en]"); pg.wait_for_timeout(500); en = pg.inner_text("h1"); pg.click(".langsel [data-lang=es]"); pg.wait_for_timeout(500); es = pg.inner_text("h1"); pg.click(".langsel [data-lang=ca]"); pg.wait_for_timeout(500); ca = pg.inner_text("h1"); pg.click(".langsel [data-lang=it]"); pg.wait_for_timeout(500)
+        pg.evaluate("document.querySelector('#fick-panel').open = true")
+        pg.click(".langsel [data-lang=en]"); pg.wait_for_timeout(500); en = pg.inner_text("h1"); fick_en = pg.inner_text("#fick-panel"); b7_en = pg.inner_text("#vo2x")
+        pg.click(".langsel [data-lang=es]"); pg.wait_for_timeout(500); es = pg.inner_text("h1"); pg.click(".langsel [data-lang=ca]"); pg.wait_for_timeout(500); ca = pg.inner_text("h1"); pg.click(".langsel [data-lang=it]"); pg.wait_for_timeout(500)
         pg.click(".langsel [data-lang=en]"); pg.wait_for_timeout(500)
         ok("inglese: pannello allenamento tradotto e teoria in inglese", "Training and potential" in pg.inner_text("body") and pg.get_attribute("nav a[href^=teoria]", "href") == "teoria-en.html", pg.get_attribute("nav a[href^=teoria]", "href"))
+        ok("inglese: Fick e correzione Queensland tradotti", "Fick check" in fick_en and "implied O₂ pulse" in fick_en and "Queensland measured" in b7_en, fick_en[:160].replace("\n", " | "))
         pg.click(".langsel [data-lang=it]"); pg.wait_for_timeout(300)
         ok("lingue EN, ES, CA e ritorno in italiano", "Biomechanics" in en and "Banco biomecánico" in es and "Banc biomecànic" in ca and "Banco biomeccanico" in pg.inner_text("h1"), f"{en} | {es} | {ca}")
         ok("nessun errore JavaScript in tutta la prova", not errs, errs)
