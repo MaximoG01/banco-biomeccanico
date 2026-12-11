@@ -227,7 +227,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
   <h2 id="my-h">I tuoi dati: il modello si calibra su di te</h2>
   <div class="fup"><label class="fbtn">Carica i tuoi file<input type="file" id="ffile" multiple accept=".fit,.gz,.csv,application/gzip,text/csv"></label><p class="note">FIT (anche .fit.gz), CSV con potenza secondo per secondo, oppure l'activities.csv dell'esportazione di Strava (per il volume). I file si leggono in questo browser: non vengono inviati da nessuna parte. Se non hai file, scrivi i valori a mano qui sotto e i km nel pannello "Allenamento e potenziale".</p></div>
   <div class="cres" id="fres"></div>
-  <p class="note">I watt, le misure e i km si scrivono in alto ("I tuoi watt e il tuo allenamento", "Atleta"). Da lì il banco stima da solo fibre lente, capacità aerobica e, se manca, il VO₂max che riproducono i tuoi watt, e li applica al modello. Qui sotto trovi il dettaglio, con gli intervalli. Tutto resta nel tuo browser.</p>
+  <p class="note">I watt, le misure e i km si scrivono in alto ("I tuoi watt e il tuo allenamento", "Atleta"). Da lì il banco stima da solo la frazione sostenibile del VO₂max e, se manca, il VO₂max che riproducono i tuoi watt, e li applica al modello. Qui sotto trovi il dettaglio, con gli intervalli. Tutto resta nel tuo browser.</p>
   <div class="mf" hidden>
     <label>Soglia o FTP (W)<input type="number" id="m-ftp" min="50" max="600" step="1" inputmode="numeric" placeholder="es. 273"></label>
     <label>Potenza massima di sprint (W)<input type="number" id="m-pmax" min="200" max="2500" step="1" inputmode="numeric" placeholder="es. 1350"></label>
@@ -645,7 +645,7 @@ const MODEL = (() => {
       const eV = (v, vx) => Math.max(0.3, 1 - ((v / vx - 0.25) / K.EVW) ** 2), rv = vfm / (K.VS * vA);
       const eVel = (1 - wII) * eV(vfm, K.VS * vA) + wII * 0.8 * eV(vfm, K.VF * vA);
       const eNeg = Ppos ? Math.max(0.2, (Ppos - Pneg) / (Ppos + 0.3 * Pneg)) : 1;
-      const eTyp = 0.85 + 0.3 * slow;                         // efficienza di base più alta con più fibre lente (Coyle 1992)
+      const eTyp = 1;   // 11/12/2026: costante. Prima 0,85 + 0,3 × fibre lente (Coyle 1992), non confermato da Hopker 2013 (40 persone), HERITAGE 2025 (78) e Zenodo (FENOTIPO.md §11–12)
       return { al, leg, tq, Pavg, mpow, short, IE: ft / fm, eLen, eVel, eNeg, eTyp, rv, fr, wII, GE: K.EB * eTyp * eLen * eVel * eNeg, Ppos: 2 * Ppos / (N * NS), Pneg: 2 * Pneg / (N * NS) };
     }
     if (opts.max) return sim(1);
@@ -655,14 +655,16 @@ const MODEL = (() => {
     const VO2mus = volMito * 5.0 / 1000;                       // L O2/min che i mitocondri possono usare (~5 mL/min per mL, Schwerzmann 1989)
     const VO2cen = (p.vo2 || 99) * p.mass / 1000;              // L O2/min che cuore e sangue possono portare (VO2max)
     const RES = 2;                                              // riserva periferica: i muscoli che pedalano possono usare ~2 volte l'O2 che il cuore porta (Andersen e Saltin 1985)
-    const VO2 = ((RES * VO2mus) ** -10 + VO2cen ** -10) ** -0.1, lim = VO2cen < RES * VO2mus ? 'centrale' : 'muscolare'; // minimo morbido
+    // dall'11/12/2026 la pagina passa la frazione sostenibile (p.fraz) e non c'è più il tetto dei "mitocondri": con i soli watt non si separa dal VO2max
+    // (FENOTIPO.md §12). Senza p.fraz (vecchi test in Node) resta il modello di prima.
+    const VO2 = p.fraz != null ? VO2cen : ((RES * VO2mus) ** -10 + VO2cen ** -10) ** -0.1, lim = p.fraz != null || VO2cen < RES * VO2mus ? 'centrale' : 'muscolare'; // minimo morbido
     const O2W = VO2 * 20.9 * 1000 / 60;                        // W metabolici al VO2max
     // pedalata alla soglia: si cerca l'attivazione che produce proprio la potenza di soglia (l'efficienza dipende dall'intensità)
     // bisezione su f(α) = potenza simulata − potenza di soglia ottenibile con quell'efficienza
     // frazione di VO2max sostenibile alla soglia: capacità ossidativa (mitocondri) e fibre lente (Coyle 1988; Holloszy e Coyle 1984);
     // più fibre veloci reclutate (forza alta per pedalata) → più lattato → frazione più bassa
     const m6 = Math.min(1, Math.max(0, (p.mito - 3.5) / 6)), s6 = Math.min(1, Math.max(-1, (p.slow - 50) / 30));
-    const f0 = Math.min(0.94, Math.max(0.65, K.F0 + 0.19 * m6 + 0.03 * s6));
+    const f0 = p.fraz != null ? Math.min(0.94, Math.max(0.65, p.fraz / 100)) : Math.min(0.94, Math.max(0.65, K.F0 + 0.19 * m6 + 0.03 * s6));   // 11/12: la frazione si dà direttamente (nei test di laboratorio 74–90% alla soglia del lattato)
     const fth = S => f0 * (1 - K.FII * S.wII);
     // Modello B (K.GEZ = 1, dal 5/12/2026): consumo di O2 misurato su 275 test incrementali (Zenodo TCD, test/zenodo_b2.py):
     // VO2 (mL/min) = a + b·P, a = 297 + 5,91·massa (consumo fisso), b = 10,82 mL/min per W (= ACSM 10,8). Riproduce l'efficienza misurata
@@ -706,20 +708,22 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const SL = [
  ['I tuoi watt e il tuo allenamento', [['ftpIn','FTP (0 = non la so)',0,600,1,'W'],['pmaxIn','Potenza massima di sprint (0 = non la so)',0,2500,1,'W'],['p20In','Migliori 20 minuti (0 = non li so)',0,650,1,'W'],['vo2In','VO₂max misurato (0 = non lo so)',0,95,0.5,'mL/kg/min'],['kmY','Km all’anno (0 = non lo so)',0,40000,100,'km']]],
  ['Atleta', [['h','Altezza',150,205,1,'cm'],['ins','Cavallo',65,100,0.5,'cm'],['mass','Massa corporea',45,140,0.5,'kg'],['age','Età',18,80,1,'anni'],['thigh','Circonferenza a metà coscia',38,75,0.5,'cm']]],
- ['Stimati dal modello (dai tuoi watt)', [['vo2','VO₂max',25,90,1,'mL/kg/min'],['mito','Capacità aerobica del muscolo (mitocondri equivalenti)',3,10,0.5,'%'],['slow','Fibre lente (tipo I)',10,90,1,'%']]],
+ ['Stimati dal modello (dai tuoi watt)', [['vo2','VO₂max',25,90,1,'mL/kg/min'],['fraz','Frazione sostenibile del VO₂max alla soglia',65,94,1,'%']]],
  ['Bici e pedalata', [['sh','Altezza sella (dal movimento centrale)',550,950,1,'mm'],['setback','Arretramento punta sella',-30,150,1,'mm'],['crank','Pedivella',150,185,2.5,'mm'],['trunk','Inclinazione busto',10,80,1,'°'],['cad','Cadenza',50,130,1,'rpm']]],
  ['La tua bici', [['fstack','Stack del telaio',480,680,1,'mm'],['freach','Reach del telaio',340,480,1,'mm'],['hta','Angolo di sterzo',65,75,0.25,'°'],['spc','Spessori sotto l’attacco',0,50,5,'mm'],['stem','Lunghezza attacco',60,140,10,'mm'],['stema','Angolo attacco',-17,17,1,'°'],['barr','Reach del manubrio',60,100,5,'mm'],['bard','Drop del manubrio',100,150,1,'mm'],['staF','Angolo tubo sella del telaio',70,78,0.1,'°']]],
- ['Avanzate', [['ratio','Rapporto femore/tibia',0.9,1.4,0.01,''],['stack','Stack pedale + suola',12,40,1,'mm'],['cleat','Tacchetta arretrata',-5,40,1,'mm'],['ankl','Ankling',0,25,1,'°'],['cc','Co-contrazione muscoli',0,20,1,'%']]],
+ ['Avanzate', [['slow','Fibre lente (tipo I), solo se misurate',10,90,1,'%'],['ratio','Rapporto femore/tibia',0.9,1.4,0.01,''],['stack','Stack pedale + suola',12,40,1,'mm'],['cleat','Tacchetta arretrata',-5,40,1,'mm'],['ankl','Ankling',0,25,1,'°'],['cc','Co-contrazione muscoli',0,20,1,'%']]],
 ];
 // interruttori del modello (0/1): si salvano con l'atleta come i cursori
 const CB = [['lev','Bracci di leva che cambiano con l\'angolo'],['ten','Tendini elastici'],['act','Attivazione con ritardo (10 ms su, 40 ms giù)']];
-const DEF = {ftpIn:0,pmaxIn:0,p20In:0,vo2In:0,kmY:0,standIn:0,h:178,ins:84,mass:72,ratio:1.15,crank:172.5,saddle:0.883,trunk:45,sta:72,stack:22,cleat:0,ankl:21,thigh:17.5,mito:6,slow:50,age:35,vo2:50,cad:90,cc:5,lev:1,ten:1,act:1,geo:1,fstack:560,freach:393,hta:73.25,spc:20,stem:100,stema:-6,barr:80,sh:742,setback:65,staF:73.5,bard:125,hand:0};
-const PRE = {'Amatore':{},'Scalatore':{h:172,ins:81,mass:60,slow:70,thigh:16,mito:8.5,vo2:68,cad:90},'Velocista':{h:180,ins:84,mass:85,slow:25,thigh:21,mito:5,vo2:55,cad:95,trunk:35},'Master 60':{age:60,mass:75,slow:60,thigh:16.5,mito:5.5,vo2:40,cad:85}};
+const DEF = {ftpIn:0,pmaxIn:0,p20In:0,vo2In:0,kmY:0,standIn:0,h:178,ins:84,mass:72,ratio:1.15,crank:172.5,saddle:0.883,trunk:45,sta:72,stack:22,cleat:0,ankl:21,thigh:17.5,mito:6,fraz:85,slow:50,age:35,vo2:50,cad:90,cc:5,lev:1,ten:1,act:1,geo:1,fstack:560,freach:393,hta:73.25,spc:20,stem:100,stema:-6,barr:80,sh:742,setback:65,staF:73.5,bard:125,hand:0};
+const PRE = {'Amatore':{},'Scalatore':{h:172,ins:81,mass:60,slow:70,thigh:16,fraz:92,vo2:68,cad:90},'Velocista':{h:180,ins:84,mass:85,slow:25,thigh:21,fraz:80,vo2:55,cad:95,trunk:35},'Master 60':{age:60,mass:75,slow:60,thigh:16.5,fraz:85,vo2:40,cad:85}};
+// 11/12/2026: i vecchi atleti hanno i "mitocondri" (3–10): si convertono nella frazione sostenibile che davano (stessa formula del modello di prima)
+const fraz0 = (m, s) => Math.round(100 * Math.min(0.94, Math.max(0.65, 0.78 + 0.19 * Math.min(1, Math.max(0, (m - 3.5) / 6)) + 0.03 * Math.min(1, Math.max(-1, (s - 50) / 30)))));
 let p = {...DEF};
 // salvataggi con la sella in × cavallo e l'angolo effettivo → altezza lungo il tubo sella (73,5°) e arretramento della punta, in mm
 function saddleMM(q, ins) { if (!q || q.sh != null || !Number.isFinite(+q.saddle)) return null; const S = +q.saddle * ins / 100, st = (+q.sta || 73) * Math.PI / 180, x = -S * Math.cos(st), y = S * Math.sin(st);
   return {staF: 73.5, sh: Math.round(Math.min(950, Math.max(550, y / Math.sin(73.5 * Math.PI / 180) * 1000))), setback: Math.round(Math.min(150, Math.max(-30, (-x - 0.15) * 1000)))}; }
-try { const s = JSON.parse(localStorage.getItem('bio-cicl3')); if (s) { p = {...DEF, ...(s.geo == null ? {geo: 0} : {}), ...s}; const m = saddleMM(s, p.ins); if (m) Object.assign(p, m); } } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem('bio-cicl3')); if (s) { p = {...DEF, ...(s.geo == null ? {geo: 0} : {}), ...s}; if (s.fraz == null && Number.isFinite(Number(s.mito))) p.fraz = fraz0(Number(s.mito), Number.isFinite(Number(s.slow)) ? Number(s.slow) : 50); const m = saddleMM(s, p.ins); if (m) Object.assign(p, m); } } catch (e) {}
 MODEL.run(DEF); // riferimento angolare fisso
 
 // effetto tipico sulla soglia per una variazione normale del parametro (analisi DoWhy)
@@ -731,7 +735,7 @@ $('#ctrls').innerHTML = SL.map(([g, items]) => g === 'La tua bici'
   ? `<details class="adv"><summary>Avanzate <span class="imp">incidono poco: tra parentesi l'effetto tipico sulla soglia</span></summary><div class="advg">${items.map(slider).join('')}<div>${CB.map(([k, l]) => `<label class="cb"><input type="checkbox" id="s-${k}"><span>${l}</span></label>`).join('')}</div></div></details>`
   : `<fieldset><legend>${g}</legend>${items.map(slider).join('')}</fieldset>`).join('');
 $('#s-pmaxIn').closest('.sl').insertAdjacentHTML('afterend', '<div class="sl"><label for="s-standIn">Sprint fatto</label><span class="num"><select id="s-standIn"><option value="0">In piedi (di solito su strada)</option><option value="1">Da seduto</option><option value="2">Non so</option></select></span></div>');
-$('#s-slow').closest('fieldset').insertAdjacentHTML('beforeend', '<p class="note" id="estn">Si calcolano da soli quando scrivi FTP, potenza massima o migliori 20 minuti (dettagli in "I tuoi dati"). Puoi cambiarli a mano per provare.</p>');
+$('#s-fraz').closest('fieldset').insertAdjacentHTML('beforeend', '<p class="note" id="estn">Si calcolano da soli quando scrivi FTP, potenza massima o migliori 20 minuti (dettagli in "I tuoi dati"). Puoi cambiarli a mano per provare.</p>');
 // bici per tipo e taglia: geometrie pubblicate dai costruttori (canyon.com, lette il 2/12/2026, modelli 2027: aero, endurance, MTB hardtail XC; i nomi
 // dei modelli non si mostrano). Di serie: attacco e pedivella per taglia. Reach e drop del manubrio e spessori: valori tipici (non pubblicati).
 const TIPI = {
@@ -833,7 +837,7 @@ let onCompute = null; // aggiorna il codice atleta
 // con la FTP nota il VO2max si ricava (si ricalcola solo se cambiano FTP, corpo, fisiologia o cadenza, non la bici:
 // così A/B e assetto più efficiente mostrano quanto la bici sposta la tua soglia)
 let VSIG = '', VCAP = false;
-function solveVO2() { if (p.vo2In > 0) { p.vo2 = p.vo2In; VSIG = ''; return; } const s = JSON.stringify([p.ftpIn, p.h, p.ins, p.mass, p.age, p.thigh, p.slow, p.mito, p.cad]);
+function solveVO2() { if (p.vo2In > 0) { p.vo2 = p.vo2In; VSIG = ''; return; } const s = JSON.stringify([p.ftpIn, p.h, p.ins, p.mass, p.age, p.thigh, p.slow, p.fraz, p.cad]);
   if (p.ftpIn > 0 && s !== VSIG) { let v = p.vo2 || 50; for (let k = 0; k < 2; k++) v = Math.min(90, Math.max(25, v * p.ftpIn / MODEL.run({...p, vo2: v}).Pthr)); p.vo2 = Math.round(v * 2) / 2; VCAP = p.vo2 >= 90 || p.vo2 <= 25; }
   VSIG = s; }
 function compute() {
@@ -859,7 +863,7 @@ function compute() {
   if (r < 0.42 || r > 0.52) w.push(`Cavallo/altezza = ${r.toFixed(2)}: proporzione insolita (tipico 0,44–0,49).`);
   if (R.fit.hipMin < 45) w.push(`Angolo busto-coscia di ${Math.round(R.fit.hipMin)}° in alto: anca molto chiusa.`);
   if (Math.abs(R.fit.kops) > 3) w.push(`A ore 3 il ginocchio è ${nf(Math.abs(R.fit.kops), 1)} cm ${R.fit.kops > 0 ? 'davanti al' : 'dietro il'} pedale.`);
-  if (p.ftpIn > 0 && VCAP) w.push(`La tua FTP non si raggiunge entro VO₂max 25–90: controlla massa, coscia e fibre lente.`);
+  if (p.ftpIn > 0 && VCAP) w.push(`La tua FTP non si raggiunge entro VO₂max 25–90: controlla massa e frazione sostenibile.`);
   $('#warn').textContent = w.join(' ');
   { const vi = $('#s-vo2'), vo = $('#o-vo2'), fix = p.ftpIn > 0 || p.vo2In > 0; if (vi) { vi.disabled = fix; if (fix && document.activeElement !== vi) vi.value = p.vo2; } if (vo) vo.textContent = p.vo2In > 0 ? ' misurato' : p.ftpIn > 0 ? ' stimato dalla tua FTP' : ''; }
   $('#thsrc').textContent = p.vo2In > 0 && !(p.ftpIn > 0) ? '· dal tuo VO₂max misurato' : p.ftpIn > 0 ? `· VO₂max ricavato dalla tua FTP (${p.ftpIn} W)` : '· stimata dal VO₂max';
@@ -1459,8 +1463,8 @@ function runOpt() {
 $('#optbtn').addEventListener('click', runOpt);
 $('#lemond').addEventListener('click', () => { p.sh = Math.round(8.83 * p.ins); syncInputs(); compute(); });
 // ---- "I tuoi dati": calibrazione inversa (dai watt misurati agli intervalli dei parametri non noti) ----
-// Sprint → fibre lente: il picco da seduto del modello (100–130 rpm) deve stare entro ±5% del tuo (in piedi ÷ 1,03–1,07).
-// Soglia → con il VO2max misurato si cercano i mitocondri; senza, il VO2max necessario per alcune densità mitocondriali (non si separano: stesso effetto).
+// Sprint → solo controllo del muscolo (11/12/2026): dalla potenza di picco NON si stimano le fibre (la decide la massa muscolare; FENOTIPO.md §9 e §12).
+// Soglia → con il VO2max misurato si ricava la frazione sostenibile; senza, il VO2max compatibile con frazioni 74–90% (nei test; non si separano).
 // ---- i tuoi file: FIT (anche .fit.gz), CSV secondo per secondo, activities.csv di Strava; tutto letto nel browser, nulla viene inviato ----
 const FD = [1, 5, 10, 30, 60, 120, 300, 600, 1200, 1800, 3600];   // durate della curva (come GoldenCheetah)
 function fitParse(buf) {                                          // lettore FIT minimo: record (20) e session (18)
@@ -1553,9 +1557,6 @@ $('#ffile') && $('#ffile').addEventListener('change', e => { if (e.target.files.
 $('#fick-hr').addEventListener('input', e => { e.target.dataset.source = 'manual'; drawFick(); });
 $('#fick-hb').addEventListener('input', drawFick);
 let CALQ = null;
-// profilo indicativo delle fibre lente: veloce < 40%, mista 40–60%, endurance > 60% (velocisti circa 40–50%, stradisti pro 60–80%: indicativo)
-const fcat = x => x < 40 ? 'veloce' : x <= 60 ? 'mista' : 'endurance';
-const fprof = (a, b) => fcat(a) === fcat(b) ? `profilo ${fcat(a)}` : `profilo tra ${fcat(a)} e ${fcat(b)}`;
 const pause = () => new Promise(r => setTimeout(r, 0));
 async function calibrate() {
   let ftp = +$('#m-ftp').value || p.ftpIn || 0, vm = +$('#m-vo2').value || 0;
@@ -1572,44 +1573,31 @@ async function calibrate() {
     li.push(`<li><b>Soglia stimata dai 20 minuti: ${Math.round(0.86 * p20)}–${Math.round(0.95 * p20)} W</b> (0,95 × 20 minuti è la convenzione di Coggan; 0,86 è il rapporto mediano tra 60 e 20 minuti nei dati GoldenCheetah). Si usa ${ftp} W.</li>`); }
   const say = t => { box.innerHTML = `<p>${t}</p>`; };
   try {
-    let slowR = null;
     if (pmax) {
-      // fattore in piedi/seduto: in piedi negli studi si fa il 3–7% in più; "non so" copre entrambi i casi
-      const FAC = {s: [1.03, 1.07], z: [1, 1], u: [1, 1.07]}, [fa, fb] = FAC[stand] || FAC.s, all = [];
-      const lo = pmax / fb * 0.95, hi = pmax / fa * 1.05;
-      for (let s = 10; s <= 90; s += 5) { say(`Sprint: provo fibre lente ${s}%…`); await pause(); all.push([s, MODEL.sprint({...q, slow: s})[1]]); }
-      const fib = (a, b) => all.filter(x => x[1] >= pmax / b * 0.95 && x[1] <= pmax / a * 1.05).map(x => x[0]), ok = fib(fa, fb);
-      const rtxt = r => r.length ? `${r[0]}–${r[r.length - 1]}%` : 'nessun valore compatibile';
-      if (ok.length) { slowR = [ok[0], ok[ok.length - 1]]; q.slow = Math.round((ok[0] + ok[ok.length - 1]) / 2 / 5) * 5;
-        const why = stand === 's' ? '(sprint in piedi): lo sprint da seduto del modello è entro ±5% del tuo diviso per 1,03–1,07, perché in piedi negli studi si fa il 3–7% in più.'
-          : stand === 'z' ? '(sprint da seduto): lo sprint da seduto del modello è entro ±5% del tuo.'
-          : '(non sai se in piedi o da seduto): il tuo sprint diviso per 1,00–1,07 copre entrambi i casi, per questo l\'intervallo è più largo.';
-        li.push(`<li><b>Fibre lente: ${ok[0]}–${ok[ok.length - 1]}%</b> · <b>${fprof(ok[0], ok[ok.length - 1])}</b> <span>${why}</span> <span>Si applica ${q.slow}%.</span></li>`);
-        if (stand !== 'u') li.push(`<li><span>${stand === 's' ? 'Se lo stesso sprint fosse stato da seduto' : 'Se lo stesso sprint fosse stato in piedi'}, le fibre lente sarebbero ${rtxt(stand === 's' ? fib(1, 1) : fib(1.03, 1.07))}.</span> <span>Per le fibre conta sapere come è stato fatto lo sprint; per i mitocondri molto meno (vedi sotto).</span></li>`); }
-      else { const mx = Math.max(...all.map(x => x[1])), mn = Math.min(...all.map(x => x[1]));
-        li.push(`<li><b>Fibre lente: nessun valore compatibile.</b> Il modello va da ${Math.round(mn)} a ${Math.round(mx)} W, il tuo sprint da seduto è circa ${Math.round(lo / 0.95)}–${Math.round(hi / 1.05)} W. La causa più probabile è la circonferenza della coscia: misurala (vedi la guida nella sezione bike fit).</li>`); }
+      // 11/12/2026: lo sprint non stima più le fibre lente. La potenza di picco dipende dalla massa muscolare delle gambe (Pearson 2006 r 0,92;
+      // Galvan-Alvarez 2024: 46–68% della varianza); le fibre aggiungono il 2–4% e si leggono dalla cadenza ottimale (Hautier 1996). Qui solo controllo del muscolo.
+      const FAC = {s: [1.03, 1.07], z: [1, 1], u: [1, 1.07]}, [fa, fb] = FAC[stand] || FAC.s;
+      say('Sprint: confronto con il modello…'); await pause();
+      const ms = MODEL.sprint(q)[1], lo = pmax / fb, hi = pmax / fa, d = ms < lo * 0.9 ? ms / lo - 1 : ms > hi * 1.1 ? ms / hi - 1 : 0;
+      li.push(`<li><b>Fibre lente: non stimabili dalla potenza dello sprint.</b> <span>La potenza di picco dipende soprattutto dalla massa muscolare delle gambe: le fibre ne spiegano solo il 2–4% (biopsie e DXA, Galvan-Alvarez 2024). Si leggono dalla cadenza ottimale dello sprint (Hautier 1996), che la pagina non misura ancora: il cursore delle fibre resta quello di "Avanzate".</span></li>`);
+      li.push(`<li><b>Sprint da seduto: modello ${Math.round(ms)} W, tuo ${Math.round(lo)}–${Math.round(hi)} W</b> <span>${d ? `Differenza ${d > 0 ? '+' : ''}${Math.round(d * 100)}%: la causa più probabile è la massa muscolare. Misura la circonferenza della coscia (vedi la guida nella sezione bike fit).` : 'Entro ±10%: la coscia è coerente con il tuo sprint.'}</span></li>`);
     }
     if (ftp) {
-      if (vm) { q.vo2 = vm; const ok = [], okMid = [], SL = [...new Set(slowR ? [slowR[0], q.slow, slowR[1]] : [q.slow])];
-        for (const s of SL) for (let m = 3; m <= 10; m += 0.5) { say(`Soglia: provo mitocondri ${n1(m)}%…`); await pause(); const f = MODEL.run({...q, slow: s, mito: m}).Pthr; if (Math.abs(f / ftp - 1) <= 0.05) { ok.push(m); if (s === q.slow) okMid.push(m); } }
-        ok.sort((a, b) => a - b);
-        if (ok.length) { q.mito = okMid.length ? Math.min(...okMid) : ok[0];
-          const Rq = MODEL.run(q), fr = Rq.AZ ? (Rq.AZ + Rq.BZ * ftp) / (Rq.VO2 * 1000) : ftp / Rq.Paer;
-          li.push(`<li><b>Frazione sostenibile del VO₂max: ${Math.round(fr * 100)}%</b> <span>(il consumo di O₂ alla tua soglia diviso il VO₂max, con il costo dei watt misurato in 275 test; nei test, alla soglia del lattato, 74–90%).</span> <span>È il dato che i tuoi watt determinano davvero: dentro ci sono mitocondri, capillari, smaltimento del lattato (cuore, fegato, fibre lente) e tipo di fibre, che con i soli watt non si separano.</span></li>`);
-          li.push(`<li><b>Capacità aerobica del muscolo: ${n1(ok[0])}–${n1(ok[ok.length - 1])}%</b> con il tuo VO₂max di ${n1(vm)}: la soglia del modello è entro ±5% della tua. Si applica il valore più basso compatibile (${n1(q.mito)}%).${SL.length > 1 ? ` <span>L'intervallo vale per tutte le fibre lente compatibili con lo sprint (${slowR[0]}–${slowR[1]}%): i mitocondri si ricavano soprattutto da FTP, VO₂max, massa e coscia.</span>` : ''}</li>`); }
-        else { const fa = MODEL.run({...q, mito: 3}).Pthr, fb = MODEL.run({...q, mito: 10}).Pthr;
-          li.push(`<li><b>Capacità aerobica del muscolo: nessun valore compatibile.</b> Con VO₂max ${n1(vm)} il modello dà ${Math.round(fa)}–${Math.round(fb)} W di soglia, la tua è ${ftp} W. Controlla massa e VO₂max (le stime dei dispositivi hanno spesso errori del 10–15%).</li>`); }
-      } else { const rows = [];
-        for (const m of [4.5, 6, 7.5, 9]) { say(`Soglia: mitocondri ${n1(m)}%…`); await pause(); let v = q.vo2;
-          for (let k = 0; k < 3; k++) { const f = MODEL.run({...q, mito: m, vo2: v}).Pthr; v = Math.min(90, Math.max(25, v * ftp / f)); }
-          const fF = MODEL.run({...q, mito: m, vo2: v}).Pthr; rows.push([m, v, Math.abs(fF / ftp - 1) <= 0.05, fF]); }
-        const okR = rows.filter(r => r[2]), lab = rows.map(r => `<span>${n1(r[0])}% → ${r[2] ? Math.round(r[1]) : `non raggiunta (massimo ${Math.round(r[3])} W)`}</span>`).join(', ');
-        if (okR.length) { const cur = okR.reduce((a, r) => Math.abs(r[0] - q.mito) < Math.abs(a[0] - q.mito) ? r : a); q.mito = cur[0]; q.vo2 = Math.round(cur[1]);
-          li.push(`<li><b>VO₂max compatibile: ${Math.round(Math.min(...okR.map(r => r[1])))}–${Math.round(Math.max(...okR.map(r => r[1])))} mL/kg/min</b>, a seconda dei mitocondri (${lab}). Con i soli watt i due non si separano: un VO₂max misurato restringe il risultato. Si applicano VO₂max ${q.vo2} e mitocondri ${n1(q.mito)}%.</li>`); }
-        else li.push(`<li><b>Soglia non raggiunta</b> con nessuna combinazione (${lab}): il limite è nei muscoli. Con questa coscia e queste fibre lente il modello non arriva ai tuoi ${ftp} W. Misura la circonferenza della coscia e controlla massa e altezza: sono la causa più probabile.</li>`); }
+      if (vm) { q.vo2 = vm; say('Soglia: cerco la frazione sostenibile…'); await pause();
+        let f = q.fraz || 85, need = 0;
+        for (let k = 0; k < 5; k++) { const Rq = MODEL.run({...q, fraz: f}); need = (Rq.AZ + Rq.BZ * ftp) / (Rq.VO2 * 1000); f = f * need / Rq.fthr; }
+        if (f >= 65 && f <= 94) { q.fraz = Math.round(f);
+          li.push(`<li><b>Frazione sostenibile del VO₂max: ${Math.round(need * 100)}%</b> <span>(il consumo di O₂ alla tua soglia diviso il VO₂max, con il costo dei watt misurato in 275 test; nei test, alla soglia del lattato, 74–90%).</span> <span>È il dato che i tuoi watt determinano davvero: dentro ci sono mitocondri, capillari, smaltimento del lattato (cuore, fegato, fibre lente) e tipo di fibre, che con i soli watt non si separano.</span>${need < 0.74 || need > 0.9 ? ' <span>Fuori dall\'intervallo dei test (74–90%): controlla VO₂max e massa.</span>' : ''}</li>`); }
+        else li.push(`<li><b>Frazione sostenibile del VO₂max: nessun valore compatibile.</b> <span>Con VO₂max ${n1(vm)} servirebbe il ${Math.round(f)}% (possibile 65–94%). Controlla massa e VO₂max (le stime dei dispositivi hanno spesso errori del 10–15%).</span></li>`);
+      } else { const rows = [], vfor = async fz => { let v = q.vo2; for (let k = 0; k < 3; k++) { const f = MODEL.run({...q, fraz: fz, vo2: v}).Pthr; v = Math.min(90, Math.max(25, v * ftp / f)); } return v; };
+        for (const fz of [74, 82, 90]) { say(`Soglia: frazione ${fz}%…`); await pause(); const v = await vfor(fz), fF = MODEL.run({...q, fraz: fz, vo2: v}).Pthr; rows.push([fz, v, Math.abs(fF / ftp - 1) <= 0.05, fF]); }
+        const okR = rows.filter(r => r[2]), lab = rows.map(r => `<span>${r[0]}% → ${r[2] ? Math.round(r[1]) : `non raggiunta (massimo ${Math.round(r[3])} W)`}</span>`).join(', ');
+        if (okR.length) { q.fraz = Math.min(90, Math.max(74, q.fraz || 85)); q.vo2 = Math.round(await vfor(q.fraz));
+          li.push(`<li><b>VO₂max compatibile: ${Math.round(Math.min(...okR.map(r => r[1])))}–${Math.round(Math.max(...okR.map(r => r[1])))} mL/kg/min</b>, a seconda della frazione sostenibile (${lab}). <span>Con i soli watt i due non si separano: nei test di laboratorio la frazione alla soglia del lattato va dal 74 al 90%. Un VO₂max misurato restringe il risultato.</span> <span>Si applicano VO₂max ${q.vo2} e frazione ${q.fraz}%.</span></li>`); }
+        else li.push(`<li><b>Soglia non raggiunta</b> con nessuna combinazione (${lab}). <span>Controlla massa e altezza.</span></li>`); }
     }
-    CALQ = {slow: q.slow, mito: q.mito, vo2: q.vo2};
-    box.innerHTML = `<h3>Cosa si ricava dai tuoi dati</h3><ul>${li.join('')}</ul><p class="note">Sono intervalli compatibili, non misure: con i soli watt fibre e mitocondri non si conoscono con precisione. Errore tipico del modello: soglia circa 6% sui profili pubblicati, sprint entro 1–3 deviazioni standard dagli studi di laboratorio. Valori da applicare: fibre lente ${q.slow}%, mitocondri ${n1(q.mito)}%, VO₂max ${n1(q.vo2)}. ${Math.abs(p.thigh - 17.5) < 0.01 ? 'La circonferenza della coscia è ancora quella predefinita (55 cm): misurala, cambia molto lo sprint.' : ''}</p>`;
+    CALQ = {fraz: q.fraz, vo2: q.vo2};
+    box.innerHTML = `<h3>Cosa si ricava dai tuoi dati</h3><ul>${li.join('')}</ul><p class="note">Sono intervalli compatibili, non misure. Errore tipico del modello: soglia circa 6% sui profili pubblicati. Valori da applicare: frazione sostenibile ${q.fraz}%, VO₂max ${n1(q.vo2)}.${Math.abs(p.thigh - 17.5) < 0.01 ? ' <span>La circonferenza della coscia è ancora quella predefinita (55 cm): misurala, cambia molto lo sprint.</span>' : ''}</p>`;
     $('#capply').disabled = false;
   } finally { btn.disabled = false; }
 }
@@ -1682,7 +1670,9 @@ syncLook();
 
 // ---- Atleti salvati: archivio condiviso (chi può scrivere), atleti sul dispositivo (tutti) e codice atleta ----
 const RANGES = {}; SL.forEach(([, it]) => it.forEach(([k,, mi, ma]) => RANGES[k] = [mi, ma])); CB.forEach(([k]) => RANGES[k] = [0, 1]); RANGES.geo = [0, 1]; RANGES.hand = [0, 2]; RANGES.standIn = [0, 2]; RANGES.saddle = [0.84, 0.92]; RANGES.sta = [70, 80]; RANGES.thigh = [12, 24]; // nel modello: diametro (cm)
-const clean = q => { const o = {...DEF}; for (const k in RANGES) { const v = Number(q && q[k]); if (Number.isFinite(v)) o[k] = Math.min(RANGES[k][1], Math.max(RANGES[k][0], v)); } if (q && q.geo == null) o.geo = 0;
+// 11/12/2026: i vecchi atleti hanno i "mitocondri" (3–10); i nuovi codici portano nello stesso posto 100 + frazione sostenibile
+const clean = q => { if (q && q.fraz == null && Number.isFinite(Number(q.mito))) { const m = Number(q.mito); q = {...q, fraz: m >= 100 ? m - 100 : fraz0(m, Number.isFinite(Number(q.slow)) ? Number(q.slow) : 50)}; }
+  const o = {...DEF}; for (const k in RANGES) { const v = Number(q && q[k]); if (Number.isFinite(v)) o[k] = Math.min(RANGES[k][1], Math.max(RANGES[k][0], v)); } if (q && q.geo == null) o.geo = 0;
   { const m = saddleMM(q, o.ins); if (m) Object.assign(o, m); }
   return o; }; // atleti salvati prima della bici reale: busto a mano
 const slug = n => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'atleta';
@@ -1694,7 +1684,7 @@ const CK = [['h', 1], ['ins', 10], ['mass', 10], ['ratio', 100], ['crank', 10], 
 const CL = ['jersey', 'jersey2', 'frame', 'frame2', 'shoes'];
 const MK = [['sh', 1], ['setback', 1, 100], ['staF', 10], ['bard', 1], ['hand', 1]];
 const GK = [['geo', 1], ['fstack', 1], ['freach', 1], ['hta', 100], ['spc', 1], ['stem', 1], ['stema', 1, 50], ['barr', 1]];
-const encode = (q, lk) => 'cfg1-' + CK.map(([k, s, o = 0]) => Math.round(q[k] * s + o)).join('-') + '-' + Math.max(0, ENUM.scene.indexOf(lk.scene)) + '-' + CL.map(k => lk[k].slice(1)).join('-') + '-' + GK.map(([k, s, o = 0]) => Math.round(q[k] * s + o)).join('-') + '-' + MK.map(([k, s, o = 0]) => Math.round(q[k] * s + o)).join('-');
+const encode = (q, lk) => 'cfg1-' + CK.map(([k, s, o = 0]) => Math.round((k === 'mito' ? 100 + q.fraz : q[k]) * s + o)).join('-') + '-' + Math.max(0, ENUM.scene.indexOf(lk.scene)) + '-' + CL.map(k => lk[k].slice(1)).join('-') + '-' + GK.map(([k, s, o = 0]) => Math.round(q[k] * s + o)).join('-') + '-' + MK.map(([k, s, o = 0]) => Math.round(q[k] * s + o)).join('-');
 const decode = c => { const t = String(c).trim().replace(/^.*#/, '').split('-'); if (t[0] !== 'cfg1' || t.length < CK.length + 2) return null;
   const q = {}; CK.forEach(([k, s, o = 0], i) => q[k] = (Number(t[i + 1]) - o) / s);
   const lk = {...LOOK}, sc = ENUM.scene[+t[CK.length + 1]]; if (sc) lk.scene = sc;
@@ -1840,7 +1830,7 @@ function openScheda() {
         <div><b>${R.lim === 'centrale' ? 'Cuore' : 'Muscolo'}</b><span>Limite dell'ossigeno</span></div>
       </div></div>
     <div class="sch-cols">
-      <section><h2>Atleta</h2><table>${tr([['Altezza', p.h + ' cm'], ['Cavallo', p.ins + ' cm'], ['Massa', kg + ' kg'], ['Età', p.age + ' anni'], ['Fibre lente (tipo I)', p.slow + '%'], ['Capacità aerobica del muscolo', p.mito + '%'], ['Circonferenza coscia', nf(p.thigh * Math.PI, 1) + ' cm']])}</table></section>
+      <section><h2>Atleta</h2><table>${tr([['Altezza', p.h + ' cm'], ['Cavallo', p.ins + ' cm'], ['Massa', kg + ' kg'], ['Età', p.age + ' anni'], ['Fibre lente (tipo I), solo se misurate', p.slow + '%'], ['Frazione sostenibile del VO₂max', p.fraz + '%'], ['Circonferenza coscia', nf(p.thigh * Math.PI, 1) + ' cm']])}</table></section>
       <section><h2>Bici e scarpe</h2><table>${tr([['Altezza sella', Math.round(fz.saddleH * 10) + ' mm (LeMond ' + Math.round(8.83 * p.ins) + ')'], ['Arretramento punta sella', Math.round(fz.setback * 10) + ' mm'], ['Pedivella', p.crank + ' mm (' + nf(fz.crankPct, 1) + '% gamba)'], ['Inclinazione busto', p.trunk + '°'], ['Tubo sella', p.sta + '°'], ['Stack / tacchetta', p.stack + ' / ' + p.cleat + ' mm'], ['Cadenza', p.cad + ' rpm']])}</table></section>
       <section><h2>Bike fit</h2><table>${tr([['Ginocchio al PMI', Math.round(fz.kneeBDC) + '° (30–40)', rg(fz.kneeBDC, 30, 40)], ['Ginocchio al PMS', Math.round(fz.kneeTDC) + '° (≤ 122)', rg(fz.kneeTDC, null, 122)], ['Angolo busto–coscia', Math.round(fz.hipMin) + '° (≥ 45)', rg(fz.hipMin, 45, null)], ['Escursione caviglia', Math.round(fz.ankle) + '° (15–35)', rg(fz.ankle, 15, 35)], ['KOPS a ore 3', nf(fz.kops, 1) + ' cm (±2)', rg(fz.kops, -2, 2)], ['Ankling', p.ankl + '°'], ['Co-contrazione', p.cc + '%']])}</table></section>
     </div>

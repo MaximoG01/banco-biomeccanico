@@ -248,12 +248,25 @@
    "violazione_finale": 1.39,
    "costo": 286.0868,
    "conclusione": "Cinematica chiusa a 175 mm: piede sul pedale da 9,8 mm (mediana; max 24,2) a 0, correzione del ginocchio 2,4° RMS (max 5,2). Pre-controllo: violazione 95,8 → 1,39 in 3 iterazioni, 377 s per iterazione (Jacobiano 18,4 milioni di elementi), stima massima 105 h. Ipopt: inf_pr scende a ~0,05 entro l'iterazione 20, poi l'errore duale sale fino a 2,2e4 e alla 50 la barriera salta (lg(mu) −6,6 → −0,8); alla 60 violazione 1,39 e costo 154 → sorveglianza, User_Requested_Stop alla 61. Stesso ristagno delle prove con base P06_base (R01–R10): l'esito non dice niente sulla pedivella. Lo scarto piede–pedale di 6,1/16 mm nel pre-controllo (uguale in R17 e R18) non è un errore: la chiusura è fatta sul bacino misurato, Moco impone il bacino lisciato a 3 armonici. Pre-controllo ripetuto l'11/12 (9:44–14:00, 122 min, nessun lancio): 'bloccanti: nessuno', ma le 60 iterazioni rifanno identica la strada della notte (deterministico): violazione 95,8 → 0,05 entro la 20, errore duale fino a 2,3e4, salto della barriera alla 50 (lg(mu) −6,6 → −0,8), costo 3,4 → 43 alla 58. Il pre-controllo NON riconosce questa divergenza: guarda solo che la violazione scenda di 10 volte. Avvisi 'Model unable to assemble' (tolleranza 9,9e-9 contro 1e-10, poi rilassata) in ogni controllo: non bloccanti. Sella lungo il giro r 0,963 (11,6 N), pedali r 0,946 (16,3 N), sella minima 328 N."
+  },
+  {
+   "id": "R20",
+   "data": "2026-12-11 18:51",
+   "esperimento": "PARK_b",
+   "tipo": "fase 1b: modello di Park, verso il predittivo (prova a un fattore)",
+   "cambia": "copia di PARK_a2 (R13) con un solo fattore: peso dell'inseguimento degli angoli di Park 10 → 0,1",
+   "esito": "convergita (Optimal Solution Found)",
+   "iterazioni": 44,
+   "minuti": 1.3,
+   "violazione_finale": 8.9e-07,
+   "costo": 0.0637,
+   "conclusione": "Pre-controllo con la nuova voce 'Moco non diverge' (prova breve di 60 iterazioni, aggiunta a test/moco_park.py): nessun bloccante, la prova breve converge già alla 44. Confronto con PARK_a2 (test/moco_park_confronto.py → test/moco-park-confronto.json): angoli ancora vicini a Park (scarto RMS 0,6–1,2° contro 0,8–2,1° di PARK_a2), sforzo dei muscoli (attivazioni al cubo) −65% (0,025 contro 0,073), forza verticale media al pedale destro 147 contro 179 N, forma delle forze diversa (r 0,36 avanti-indietro, 0,57 verticale). Con la pedivella imposta e il modello piano gli angoli sono quasi obbligati: l'inseguimento debole cambia soprattutto come i muscoli si dividono il lavoro e come si spinge sul pedale, non il movimento. Le forze non sono ancora confrontate con quelle misurate da Park."
   }
  ],
  "prossima": {
-  "esperimento": "nessuno",
-  "stato": "Moco in pausa (decisione di Jean, 11/12/2026): nessun lancio. Si lavora su pagina, modello B e ricerca di mercato.",
-  "cambia": "—",
-  "domanda": "Alla ripresa: binario principale = modello semplice tipo Park adattato al ciclista (decisione dell'8/12); su Clancy solo prove a un fattore (es. R17 con la sola molla), griglia grossa e tempo massimo."
+  "esperimento": "da concordare con Jean",
+  "stato": "Moco ripreso sul binario Park (11/12, Jean): PARK_b converge.",
+  "cambia": "proposta: PARK_c = copia di PARK_b con un solo fattore (inseguimento 0, cioè predittivo puro, partendo dalla soluzione di PARK_b); poi un fattore di assetto (sella ±1 cm)",
+  "domanda": "Moco predittivo puro converge sul modello di Park? Le forze ai pedali di PARK_b sono più vicine o più lontane da quelle misurate da Park rispetto a PARK_a2?"
  }
 }

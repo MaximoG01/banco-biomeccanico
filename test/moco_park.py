@@ -6,7 +6,8 @@ Scelte approvate da Jean (8/12): (1) si inseguono gli angoli della LORO soluzion
 quindi una soluzione esiste) + attivazioni al cubo come Park; (2) muscoli Millard convertiti in DeGroote-Fregly (conversione standard di Moco),
 tendini elastici come i loro. Il resto come Park: bacino saldato, modello piano, piede–pedivella con molle di 100.000 N/m, coppia resistente
 imposta nel tempo, un giro (1,914 s), periodico (stati uguali all'inizio e alla fine, tranne l'angolo della pedivella).
-Uso (Python di OpenSim): python moco_park.py controlla|lancia <esperimento.json>"""
+Uso (Python di OpenSim): python moco_park.py controlla|lancia <esperimento.json>
+11/12: il pre-controllo fa anche la prova breve di 60 iterazioni (Moco avanza e non diverge, test/moco_divergenza.py)."""
 import sys, os, json, time, subprocess, glob, atexit, hashlib
 import numpy as np
 _lib = os.path.join(os.path.dirname(sys.executable), "Library", "bin"); os.environ["PATH"] = _lib + os.pathsep + os.environ["PATH"]; os.add_dll_directory(_lib)
@@ -16,8 +17,9 @@ cmd, cfgf = sys.argv[1], os.path.abspath(sys.argv[2]); cfg = json.load(open(cfgf
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); NOME = os.path.splitext(os.path.basename(cfgf))[0]
 PARK = os.path.join(ROOT, "dati", "park2022", "repo")
 OUT = os.path.join(ROOT, "dati", "moco", "studio", NOME); os.makedirs(OUT, exist_ok=True); os.chdir(OUT)
-json.dump({"comando": cmd, "pid": os.getpid(), "inizio": time.strftime("%Y-%m-%d %H:%M")}, open("in_corso.json", "w"))
-atexit.register(lambda: os.path.exists("in_corso.json") and os.remove("in_corso.json"))
+if not cmd.startswith("_"):   # 11/12: il processo figlio della prova breve non tocca il segnale "in corso" del padre
+    json.dump({"comando": cmd, "pid": os.getpid(), "inizio": time.strftime("%Y-%m-%d %H:%M")}, open("in_corso.json", "w"))
+    atexit.register(lambda: os.path.exists("in_corso.json") and os.remove("in_corso.json"))
 STATO = "stato.json"; stato = json.load(open(STATO, encoding="utf-8")) if os.path.exists(STATO) else {"esperimento": NOME, "fasi": {}, "controlli": None}
 def salva(): stato["aggiornato"] = time.strftime("%Y-%m-%d %H:%M"); json.dump(stato, open(STATO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 P = cfg.get("park", {}); TF = 1.914; N = int(P.get("intervalli", 30))
@@ -84,6 +86,10 @@ def guardiano_on():
     return subprocess.Popen([sys.executable, "-I", os.path.join(ROOT, "test", "moco_guardiano.py"), "lancia.log",
                              str(os.path.getsize("lancia.log") if os.path.exists("lancia.log") else 0), "_prima.json", esito_g, str(os.getpid()), "60"]), esito_g
 
+NPROVA = 60   # iterazioni della prova breve del pre-controllo (come test/moco_studio.py)
+if cmd == "_prova":
+    model = modello(); model.initSystem(); riferimento(model); st, so = problema(model, NPROVA); st.solve()
+
 if cmd == "controlla":
     model = modello(); s = model.initSystem(); D, c = riferimento(model); rep = {}
     rep["massa_kg"] = round(model.getTotalMass(s), 1); rep["muscoli"] = model.getMuscles().getSize()
@@ -95,6 +101,17 @@ if cmd == "controlla":
     voci = [{"nome": "Modello di Park aperto e convertito (DeGroote-Fregly)", "valore": f"{rep['massa_kg']} kg, {rep['muscoli']} muscoli", "ok": rep["muscoli"] == 18, "spiegazione": "Park 2022: 9 muscoli per gamba, 67 kg."},
             {"nome": "Riferimento = soluzione convergita di Park", "valore": f"{rep['riferimento']['nodi']} nodi, {rep['riferimento']['durata_s']} s, {rep['riferimento']['pedivella_giri']} giri", "ok": abs(rep["riferimento"]["pedivella_giri"] - 1) < 0.01, "spiegazione": "Un giro di pedivella in 1,914 s (31 rpm)."},
             {"nome": "Forze delle molle nella posa di Park (piede sul pedale)", "valore": f"massimo {max(rep['molle_forza_max_N'].values()):.0f} N", "ok": max(rep["molle_forza_max_N"].values()) < 1500, "spiegazione": "Con il piede sul pedale le molle danno forze come i pedali misurati (centinaia di N); migliaia vorrebbero dire piede lontano dal pedale."}]
+    # 11/12 (dopo R19, moco/MANUALE.md): prova breve di NPROVA iterazioni in un processo figlio che registra Ipopt; Moco deve avanzare e non divergere
+    log = "controllo_prova.log"
+    with open(log, "w") as fh: subprocess.run([sys.executable, os.path.abspath(__file__), "_prova", cfgf], stdout=fh, stderr=subprocess.STDOUT, cwd=OUT)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import moco_divergenza
+    rr = moco_divergenza.righe_ipopt(log, NPROVA); div_, div_msg = moco_divergenza.diverge(rr)
+    v0, v1 = (rr[0][2], rr[-1][2]) if rr else (None, None)
+    rep["prova_breve"] = {"iterazioni": NPROVA, "violazione_iniziale": v0, "violazione_finale": v1, "ultima_iterazione": rr[-1][0] if rr else None, "diverge": div_, "divergenza": div_msg}
+    finita = bool(rr) and rr[-1][0] < NPROVA      # Ipopt finito prima: convergita nella prova (va bene)
+    voci += [{"nome": f"Moco avanza: violazione dei vincoli in {NPROVA} iterazioni", "valore": f"{v0} → {v1} (iterazione {rep['prova_breve']['ultima_iterazione']})",
+              "ok": v0 is not None and v1 is not None and (v1 <= v0 / 10 or v1 < 1e-3 or finita), "spiegazione": "La violazione deve scendere almeno di 10 volte (o essere già sotto la tolleranza 1e-3)."},
+             {"nome": f"Moco non diverge nelle {NPROVA} iterazioni della prova", "valore": div_msg, "ok": not div_, "spiegazione": "Regola dell'11/12 (test/moco_divergenza.py): errore di ottimalità non oltre 20 volte il minimo, obiettivo non oltre 10 volte, barriera senza salti con obiettivo in salita."}]
     rep["voci"] = voci; rep["bloccanti"] = [v["nome"] for v in voci if not v["ok"]]
     rep["impronta"] = hashlib.sha1(json.dumps(cfg, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
     stato["controlli"] = rep; salva(); print(json.dumps(rep, ensure_ascii=False, indent=1), flush=True)

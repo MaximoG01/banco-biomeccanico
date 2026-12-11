@@ -1,0 +1,86 @@
+{
+ "confronto": "PARK_b contro PARK_a2",
+ "data": "2026-12-11",
+ "PARK_a2": {
+  "angoli_scarto_RMS_da_Park_gradi": {
+   "hip_flexion_r": 1.34,
+   "knee_angle_r": 2.09,
+   "ankle_angle_r": 1.27,
+   "hip_flexion_l": 1.13,
+   "knee_angle_l": 1.97,
+   "ankle_angle_l": 0.79
+  },
+  "sforzo_medio_attivazioni_al_cubo": 0.0728,
+  "attivazione_media": {
+   "semimem_r": 0.105,
+   "bfsh140_r": 0.06,
+   "glmax2_r": 0.105,
+   "psoas_r": 0.103,
+   "recfem_r_NoPatella": 0.109,
+   "vaslat140_r_NoPatella": 0.108,
+   "gasmed_r": 0.066,
+   "soleus_r": 0.11,
+   "tibant_r": 0.052,
+   "semimem_l": 0.12,
+   "bfsh140_l": 0.068,
+   "glmax2_l": 0.099,
+   "psoas_l": 0.092,
+   "recfem_l_NoPatella": 0.088,
+   "vaslat140_l_NoPatella": 0.104,
+   "gasmed_l": 0.065,
+   "soleus_l": 0.097,
+   "tibant_l": 0.05
+  },
+  "forza_pedale_destro_N": {
+   "verticale_media": 179.2,
+   "verticale_max": 469.0,
+   "orizzontale_media": -39.9
+  }
+ },
+ "PARK_b": {
+  "angoli_scarto_RMS_da_Park_gradi": {
+   "hip_flexion_r": 0.85,
+   "knee_angle_r": 1.16,
+   "ankle_angle_r": 0.72,
+   "hip_flexion_l": 0.83,
+   "knee_angle_l": 1.2,
+   "ankle_angle_l": 0.64
+  },
+  "sforzo_medio_attivazioni_al_cubo": 0.0254,
+  "attivazione_media": {
+   "semimem_r": 0.052,
+   "bfsh140_r": 0.043,
+   "glmax2_r": 0.063,
+   "psoas_r": 0.08,
+   "recfem_r_NoPatella": 0.064,
+   "vaslat140_r_NoPatella": 0.085,
+   "gasmed_r": 0.053,
+   "soleus_r": 0.084,
+   "tibant_r": 0.027,
+   "semimem_l": 0.064,
+   "bfsh140_l": 0.046,
+   "glmax2_l": 0.062,
+   "psoas_l": 0.079,
+   "recfem_l_NoPatella": 0.055,
+   "vaslat140_l_NoPatella": 0.078,
+   "gasmed_l": 0.06,
+   "soleus_l": 0.087,
+   "tibant_l": 0.023
+  },
+  "forza_pedale_destro_N": {
+   "verticale_media": 147.4,
+   "verticale_max": 388.9,
+   "orizzontale_media": -39.3
+  }
+ },
+ "forze_pedale_destro_B_contro_A": {
+  "x": {
+   "r": 0.358,
+   "scarto_RMS_N": 55.1
+  },
+  "y": {
+   "r": 0.57,
+   "scarto_RMS_N": 117.6
+  }
+ }
+}

@@ -93,11 +93,11 @@ with sync_playwright() as pw:
         pg.click("#calib"); pg.wait_for_timeout(300); ok("ricalcolo senza dati → messaggio", "almeno" in pg.inner_text("#cres"))
         sl0 = pg.input_value("#s-slow"); clearcal()
         setv("ftpIn", 273); setv("pmaxIn", 1356); pg.select_option("#s-standIn", "0"); pg.dispatch_event("#s-standIn", "change"); cr = waitcal()
-        ok("stima automatica con i dati di Jean: intervalli dichiarati", "Fibre lente" in cr and ("VO₂max compatibile" in cr or "non raggiunta" in cr), cr[:260].replace("\n", " | "))
-        ok("sprint in piedi: mostra anche le fibre se fosse stato da seduto", "(sprint in piedi)" in cr and "Se lo stesso sprint fosse stato da seduto" in cr, [l for l in cr.split("\n") if "Se lo stesso" in l][:1])
-        ok("stima applicata da sola → fibre lente aggiornate, soglia = FTP", pg.input_value("#s-slow") != sl0 and "Applicati" in cr and (abs(ftpw() - 273) <= 3 or "non si raggiunge" in pg.inner_text("#warn")), f"{sl0} → {pg.input_value('#s-slow')}, {ftpw()} W · {pg.inner_text('#warn')[:80]}")
+        ok("stima automatica con i dati di Jean: fibre dichiarate non stimabili, VO₂max come intervallo", "Fibre lente: non stimabili" in cr and ("VO₂max compatibile" in cr or "non raggiunta" in cr), cr[:260].replace("\n", " | "))
+        ok("sprint: solo controllo del muscolo (modello contro il tuo)", "Sprint da seduto: modello" in cr, [l for l in cr.split("\n") if "Sprint da seduto" in l][:1])
+        ok("stima applicata da sola → fibre invariate, frazione 74–90%, soglia = FTP", pg.input_value("#s-slow") == sl0 and 74 <= float(pg.input_value("#s-fraz")) <= 90 and "Applicati" in cr and (abs(ftpw() - 273) <= 3 or "non si raggiunge" in pg.inner_text("#warn")), f"fibre {sl0} → {pg.input_value('#s-slow')}, frazione {pg.input_value('#s-fraz')}, {ftpw()} W · {pg.inner_text('#warn')[:80]}")
         clearcal(); setv("vo2In", 62); cr = waitcal()
-        ok("VO₂max misurato → frazione sostenibile e capacità aerobica; VO₂max fisso", "Capacità aerobica del muscolo" in cr and pg.is_disabled("#s-vo2") and pg.input_value("#s-vo2") == "62", cr[:200].replace("\n", " | "))
+        ok("VO₂max misurato → frazione sostenibile ricavata; VO₂max fisso", "Frazione sostenibile del VO₂max" in cr and "Capacità aerobica del muscolo" not in cr and pg.is_disabled("#s-vo2") and pg.input_value("#s-vo2") == "62", cr[:200].replace("\n", " | "))
         for kk in ("ftpIn", "pmaxIn", "vo2In"): setv(kk, 0)
         pg.wait_for_timeout(700); pg.wait_for_function("() => !document.querySelector('#calib').disabled", timeout=180000); reset()
         # viste, rotazione, curva di potenza
@@ -119,6 +119,7 @@ with sync_playwright() as pw:
         # migrazione da salvataggi con la sella in × cavallo
         pg.evaluate("localStorage.clear(); localStorage.setItem('bio-lang', 'it'); localStorage.setItem('bio-cicl3', JSON.stringify({h:178,ins:84,mass:70,ratio:1.15,crank:170,saddle:0.89,trunk:45,sta:74,thigh:19,mito:6,slow:50,age:35,vo2:50,cad:95}))")
         pg.goto(URL); pg.wait_for_timeout(4000)
+        ok("migrazione: mitocondri 6 → frazione sostenibile 86%", pg.input_value("#s-fraz") == "86", pg.input_value("#s-fraz"))
         ok("migrazione: sella 0,89 × 84 a 74° → circa 750 mm e 56 mm", abs(float(pg.input_value("#s-sh")) - 750) <= 2 and abs(float(pg.input_value("#s-setback")) - 56) <= 2, pg.input_value("#s-sh") + " " + pg.input_value("#s-setback"))
         # FTP nota → VO2max ricavato; la bici poi sposta la soglia
         clearcal(); setv("ftpIn", 273); waitcal()
@@ -160,9 +161,9 @@ with sync_playwright() as pw:
         clearcal(); setv("p20In", 300); t = waitcal()
         ok("stima: soglia dai 20 minuti", "Soglia stimata dai 20 minuti" in t and "258–285 W" in t, t[:160])
         setv("p20In", 0)
-        # capacità aerobica da FTP e VO2max su tutto l'intervallo di fibre; "non so" allarga le fibre
+        # "non so" in piedi/seduto: lo sprint del modello si confronta con il tuo diviso 1,00–1,07; la frazione si ricava da FTP e VO2max (11/12/2026)
         clearcal(); setv("ftpIn", 273); setv("pmaxIn", 1356); setv("vo2In", 70); pg.select_option("#s-standIn", "2"); pg.dispatch_event("#s-standIn", "change"); t = waitcal()
-        ok("non so in piedi/seduto: intervallo largo; capacità aerobica su tutte le fibre compatibili", "(non sai se in piedi o da seduto)" in t and ("tutte le fibre lente compatibili" in t and "Frazione sostenibile del VO₂max" in t or "Capacità aerobica del muscolo: nessun" in t) and "profilo" in t, t[:220].replace("\n", " | "))
+        ok("non so in piedi/seduto: sprint confrontato con 1268–1356 W; frazione da FTP e VO₂max", "tuo 1267–1356 W" in t and ("Frazione sostenibile del VO₂max:" in t) and "profilo" not in t, t[:220].replace("\n", " | "))
         for kk in ("ftpIn", "pmaxIn", "vo2In"): setv(kk, 0)
         pg.select_option("#s-standIn", "0"); pg.dispatch_event("#s-standIn", "change"); pg.wait_for_timeout(700); pg.wait_for_function("() => !document.querySelector('#calib').disabled", timeout=180000)
         setv("kmY", 9000); ok("km all'anno in alto → ore a settimana nel pannello", pg.input_value("#v-h") == "7", pg.input_value("#v-h")); setv("kmY", 0)
