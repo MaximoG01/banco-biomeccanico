@@ -29,7 +29,14 @@ def modello():
     mp = osim.ModelProcessor(m0); mp.append(osim.ModOpReplaceMusclesWithDeGrooteFregly2016())
     if P.get("tendini", "elastici") == "elastici": mp.append(osim.ModOpTendonComplianceDynamicsModeDGF("implicit"))
     else: mp.append(osim.ModOpIgnoreTendonCompliance())
-    m = mp.process(); m.finalizeConnections(); m.printToXML("park_moco_modello.osim"); return m
+    m = mp.process(); m.finalizeConnections()
+    if P.get("inseguimento_forze"):   # 11/12: punti delle molle piede–pedivella come Station, per inseguire la forza = k × (punto pedale − punto piede)
+        for side in ("r", "l"):
+            sp = osim.PointToPointSpring.safeDownCast(m.getForceSet().get(f"Spring_{side}"))
+            for nome, fr, pt in ((f"st_molla1_{side}", sp.getBody1(), sp.get_point1()), (f"st_molla2_{side}", sp.getBody2(), sp.get_point2())):
+                stn = osim.Station(fr, osim.Vec3(pt.get(0), pt.get(1), pt.get(2))); stn.setName(nome); m.addModelComponent(stn)
+        m.finalizeConnections()
+    m.printToXML("park_moco_modello.osim"); return m
 
 def riferimento(model):
     """angoli e velocità della soluzione convergita di Park (31 nodi), con i nomi di Moco"""
@@ -56,6 +63,22 @@ def problema(model, maxit):
         if not sn.endswith("crank_angle/value"): per.addStatePair(osim.MocoPeriodicityGoalPair(sn))
     CK = model.getCoordinateSet().get("crank_angle").getAbsolutePathString()
     pr.setStateInfo(CK + "/value", [-0.5, 2 * np.pi + 0.5], 0, 2 * np.pi)                   # Park: pedivella da 0° a 360°
+    FT = P.get("inseguimento_forze")
+    if FT:   # 11/12 (Jean: "2"): sforzo + inseguimento delle forze misurate da Park (pedale sinistro, 15 ciclisti; destro = sinistro spostato di 180°), come Park
+        MIS = json.load(open(os.path.join(ROOT, "dati", "park2022", "forze_misurate.json"), encoding="utf-8"))
+        R = osim.TimeSeriesTable("riferimento_park.sto"); tr_ = np.array(R.getIndependentColumn())
+        ck = np.array(R.getDependentColumn(CK + "/value").to_numpy()); gr = np.degrees(ck) % 360
+        for side, off in (("r", 180), ("l", 0)):
+            sp = osim.PointToPointSpring.safeDownCast(model.getForceSet().get(f"Spring_{side}")); k = sp.getStiffness()
+            p1 = model.getComponent(f"/componentset/st_molla1_{side}").getAbsolutePathString(); p2 = model.getComponent(f"/componentset/st_molla2_{side}").getAbsolutePathString()
+            for idx, c in ((0, "AP"), (1, "V")):
+                sd = float(np.mean(MIS[c][1]))                                  # DS media del giro (Park normalizza punto per punto: qui non si può)
+                y = -np.interp((gr + off) % 360, np.arange(361), MIS[c][0]) / k  # misurato = forza del piede sul pedale = −k (p1 − p2)
+                fn = osim.PiecewiseLinearFunction()
+                for ti, yi in zip(tr_, y): fn.addPoint(float(ti), float(yi))
+                g = osim.MocoOutputTrackingGoal(f"forza_{c}_{side}", float(FT["peso_per_DS2"]) * (k / sd) ** 2)
+                g.setOutputPath(p1 + "|location"); g.setSecondOutputPath(p2 + "|location"); g.setOperation("subtraction"); g.setOutputIndex(idx); g.setTrackingFunction(fn); g.setExponent(2)   # scarto al quadrato (il predefinito di MocoOutputGoal è 1: errore trovato nel pre-controllo)
+                pr.addGoal(g)
     so = osim.MocoCasADiSolver.safeDownCast(st.updSolver()); so.resetProblem(pr); so.set_num_mesh_intervals(N); so.set_transcription_scheme("hermite-simpson")
     if P.get("tendini", "elastici") == "elastici": so.set_minimize_implicit_auxiliary_derivatives(True); so.set_implicit_auxiliary_derivatives_weight(1e-5)
     so.set_optim_convergence_tolerance(1e-3); so.set_optim_constraint_tolerance(1e-3); so.set_optim_max_iterations(maxit)

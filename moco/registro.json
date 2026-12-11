@@ -274,12 +274,36 @@
    "violazione_finale": 4.3e-05,
    "costo": 0.0442,
    "conclusione": "Pre-controllo senza bloccanti (prova breve convergita alla 41). Confronto con PARK_b (test/moco_park_confronto.py → test/moco-park-confronto-PARK_b-PARK_c.json): Moco sceglie da solo il movimento; si sposta soprattutto la caviglia (scarto da Park 5,7° a destra e 7,0° a sinistra contro 0,6–0,7°), anca e ginocchio 2,3–2,9°; sforzo 0,023 contro 0,025; forze ai pedali quasi uguali a PARK_b (r 0,99 avanti-indietro, 0,975 verticale). Contro le forze misurate da Park: avanti-indietro r −0,33, scarto 76 N; verticale r 0,90, scarto 62 N; 61–64% dei punti entro 1 DS. Il predittivo puro converge in fretta sul modello di Park, ma il criterio dello sforzo minimo non riproduce la direzione della spinta dei ciclisti veri (componente avanti-indietro): limite del criterio, da tenere presente prima di usarlo per confrontare assetti."
+  },
+  {
+   "id": "R22",
+   "data": "2026-12-11 20:10",
+   "esperimento": "PARK_d",
+   "tipo": "fase 1d: Park, sforzo + inseguimento delle forze misurate (prova a un fattore; strada 2 scelta da Jean)",
+   "cambia": "copia di PARK_c con un solo fattore: inseguimento delle forze ai pedali misurate da Park e Caldwell (avanti-indietro e verticale, due pedali; MocoOutputTrackingGoal sulla differenza tra i punti della molla), peso 4,5e-4 per DS² = pari allo sforzo di PARK_c",
+   "esito": "convergita (Optimal Solution Found)",
+   "iterazioni": 39,
+   "minuti": 1.2,
+   "costo": 0.0703,
+   "conclusione": "Il primo pre-controllo ha trovato un errore nel motore: MocoOutputGoal ha esponente predefinito 1 (scarto con il segno, valori −107); corretto con setExponent(2). Esito contro i dati misurati: verticale r 0,96, scarto 33 N, 82% entro 1 DS (PARK_c 0,90, 62 N); avanti-indietro scarto 48 N (76) ma forma ancora sbagliata (r −0,06): criterio r > 0,5 non raggiunto con questo peso. Sforzo 0,028 (+21%), angoli 2,0–6,5° da Park (test/moco-park-confronto-PARK_c-PARK_d.json)."
+  },
+  {
+   "id": "R23",
+   "data": "2026-12-11 20:20",
+   "esperimento": "PARK_e",
+   "tipo": "fase 1e: Park, peso delle forze ×10 (prova a un fattore)",
+   "cambia": "copia di PARK_d con un solo fattore: peso dell'inseguimento delle forze 4,5e-4 → 4,5e-3 per DS²",
+   "esito": "convergita (Optimal Solution Found)",
+   "iterazioni": 96,
+   "minuti": 3.1,
+   "costo": 0.1209,
+   "conclusione": "Pre-controllo senza bloccanti ma al limite (errore di ottimalità ×13,7 contro la soglia 20). Contro i dati misurati: avanti-indietro r 0,73, scarto 19 N, 67% entro 1 DS; verticale r 0,995, scarto 10 N, 100% entro 1 DS. Sforzo 0,050 (+79% su PARK_d), angoli 2,3–5,5° da Park (test/moco-park-confronto-PARK_d-PARK_e.json). La spinta dei ciclisti veri si ottiene solo chiedendola: costa circa l'80% di sforzo in più del minimo, cioè i ciclisti non spingono nel modo che minimizza lo sforzo dei muscoli. Per confrontare assetti serve quindi un criterio che contenga anche la spinta (forze misurate), non solo lo sforzo."
   }
  ],
  "prossima": {
   "esperimento": "da concordare con Jean",
-  "stato": "Binario Park: PARK_a2, PARK_b e PARK_c convergono (11/12).",
-  "cambia": "proposte: (1) PARK_d = PARK_c con un fattore di assetto (sella ±1 cm: serve spostare il bacino saldato rispetto al movimento centrale nel modello di Park); (2) in alternativa, prima un criterio che riproduca la spinta misurata (es. sforzo + piccolo inseguimento delle forze come Park) e poi l'assetto",
-  "domanda": "Con il predittivo puro che converge, un cambio di sella di 1 cm dà differenze di angoli, attivazioni e forze più grandi del rumore numerico? Il criterio dello sforzo minimo basta, visto che sbaglia la spinta avanti-indietro?"
+  "stato": "Binario Park: criterio sforzo + forze misurate (PARK_e) riproduce la spinta (avanti-indietro r 0,73, verticale 0,995).",
+  "cambia": "proposte: (1) PARK_f = PARK_e con un fattore di assetto (sella ±1 cm, spostando il bacino rispetto al movimento centrale); (2) su Clancy: stesso criterio con le forze ai pedali misurate di P06 (Clancy le ha), per vedere se aiuta la convergenza e la posizione",
+  "domanda": "Con il criterio sforzo + forze, quanto cambiano angoli, attivazioni e lavoro dei muscoli spostando la sella di 1 cm? Le forze misurate aiutano anche Clancy P06?"
  }
 }

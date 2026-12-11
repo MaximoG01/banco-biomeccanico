@@ -1,0 +1,49 @@
+{
+ "nome": "PARK_d",
+ "tipo": "validazione",
+ "ciclista": "Park2022",
+ "motore": "test/moco_park.py",
+ "descrizione": "Fase 1, prova d: copia di PARK_c (R21, predittivo puro) con UN solo fattore: si aggiunge l'inseguimento delle forze ai pedali misurate da Park e Caldwell (15 ciclisti; avanti-indietro e verticale, due pedali), normalizzate per la DS media del giro, con peso 4,5e-4 per DS² = valore che a PARK_c (scarto 51 DS² di media) costerebbe quanto il suo sforzo (0,044). Angoli non inseguiti. Domanda: un criterio sforzo + forze riproduce la spinta misurata senza snaturare il movimento? (decisione di Jean, 11/12 sera: strada 2)",
+ "park": {
+  "intervalli": 30,
+  "tendini": "elastici",
+  "peso_inseguimento": 0.0,
+  "peso_sforzo": 1.0,
+  "esponente_sforzo": 3,
+  "iterazioni_max": 1000,
+  "partenza_dal_riferimento": true,
+  "inseguimento_forze": {
+   "peso_per_DS2": 0.00045,
+   "nota": "peso pari allo sforzo di PARK_c: 0,044 / (1,914 s × 51,1)"
+  }
+ },
+ "scheda": {
+  "nodo": "A7",
+  "obiettivo": "Aggiungendo solo l'inseguimento delle forze misurate (peso pari allo sforzo), Moco converge? La spinta avanti-indietro torna come nei ciclisti veri (r > 0,8, entro 1 DS) e di quanto cambiano angoli e sforzo?",
+  "input_dati": "Modello OpenSim di Park 2022 (piano, 9 muscoli per gamba convertiti in DeGroote-Fregly, tendini elastici, molle piede-pedivella 100.000 N/m, coppia resistente imposta, bacino saldato); riferimento (peso 0, solo partenza) = angoli e velocità della loro soluzione convergita a 31 nodi; sforzo = attivazioni al cubo; 30 intervalli; periodico.",
+  "confutazione": "Il pre-controllo segnala divergenza, oppure Ipopt non converge entro 1000 iterazioni, oppure la forza avanti-indietro resta con r < 0,5 contro i dati misurati.",
+  "riferimenti": [
+   {
+    "t": "Park, Caldwell, Umberger 2022, PLoS One — DC framework for pedaling in OpenSim",
+    "doi": "10.1371/journal.pone.0264346"
+   },
+   {
+    "t": "Hicks et al. 2015, J Biomech Eng — best practices V&V",
+    "doi": "10.1115/1.4029304"
+   },
+   {
+    "t": "Dembia et al. 2020, PLoS Comput Biol — OpenSim Moco",
+    "doi": "10.1371/journal.pcbi.1008493"
+   }
+  ]
+ },
+ "fasi": [
+  {
+   "nome": "park",
+   "tipo": "inseguimento",
+   "intervalli": 30,
+   "iterazioni_max": 1000
+  }
+ ],
+ "copia_di": "PARK_c"
+}

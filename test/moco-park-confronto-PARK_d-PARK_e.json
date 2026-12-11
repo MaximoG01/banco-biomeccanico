@@ -1,0 +1,124 @@
+{
+ "confronto": "PARK_e contro PARK_d",
+ "data": "2026-12-11",
+ "PARK_d": {
+  "angoli_scarto_RMS_da_Park_gradi": {
+   "hip_flexion_r": 2.0,
+   "knee_angle_r": 2.2,
+   "ankle_angle_r": 5.4,
+   "hip_flexion_l": 2.27,
+   "knee_angle_l": 2.22,
+   "ankle_angle_l": 6.46
+  },
+  "sforzo_medio_attivazioni_al_cubo": 0.0279,
+  "attivazione_media": {
+   "semimem_r": 0.088,
+   "bfsh140_r": 0.052,
+   "glmax2_r": 0.068,
+   "psoas_r": 0.087,
+   "recfem_r_NoPatella": 0.053,
+   "vaslat140_r_NoPatella": 0.075,
+   "gasmed_r": 0.068,
+   "soleus_r": 0.082,
+   "tibant_r": 0.046,
+   "semimem_l": 0.085,
+   "bfsh140_l": 0.051,
+   "glmax2_l": 0.067,
+   "psoas_l": 0.087,
+   "recfem_l_NoPatella": 0.054,
+   "vaslat140_l_NoPatella": 0.078,
+   "gasmed_l": 0.065,
+   "soleus_l": 0.086,
+   "tibant_l": 0.046
+  },
+  "forza_pedale_destro_N": {
+   "verticale_media": 132.9,
+   "verticale_max": 328.4,
+   "orizzontale_media": -26.9
+  }
+ },
+ "PARK_e": {
+  "angoli_scarto_RMS_da_Park_gradi": {
+   "hip_flexion_r": 2.33,
+   "knee_angle_r": 3.02,
+   "ankle_angle_r": 5.34,
+   "hip_flexion_l": 2.34,
+   "knee_angle_l": 2.96,
+   "ankle_angle_l": 5.51
+  },
+  "sforzo_medio_attivazioni_al_cubo": 0.0499,
+  "attivazione_media": {
+   "semimem_r": 0.139,
+   "bfsh140_r": 0.069,
+   "glmax2_r": 0.087,
+   "psoas_r": 0.097,
+   "recfem_r_NoPatella": 0.059,
+   "vaslat140_r_NoPatella": 0.068,
+   "gasmed_r": 0.074,
+   "soleus_r": 0.088,
+   "tibant_r": 0.054,
+   "semimem_l": 0.135,
+   "bfsh140_l": 0.068,
+   "glmax2_l": 0.087,
+   "psoas_l": 0.098,
+   "recfem_l_NoPatella": 0.062,
+   "vaslat140_l_NoPatella": 0.071,
+   "gasmed_l": 0.074,
+   "soleus_l": 0.086,
+   "tibant_l": 0.057
+  },
+  "forza_pedale_destro_N": {
+   "verticale_media": 123.3,
+   "verticale_max": 252.9,
+   "orizzontale_media": -12.2
+  }
+ },
+ "forze_pedale_destro_B_contro_A": {
+  "x": {
+   "r": 0.592,
+   "scarto_RMS_N": 30.5
+  },
+  "y": {
+   "r": 0.973,
+   "scarto_RMS_N": 26.4
+  }
+ },
+ "forze_pedale_sinistro_contro_misurate": {
+  "soluzione_di_Park": {
+   "AP": {
+    "r": 0.987,
+    "scarto_RMS_N": 3.7,
+    "entro_1_DS_percento": 100.0
+   },
+   "V": {
+    "r": 1.0,
+    "scarto_RMS_N": 3.7,
+    "entro_1_DS_percento": 100.0
+   }
+  },
+  "PARK_d": {
+   "AP": {
+    "r": -0.06,
+    "scarto_RMS_N": 48.1,
+    "entro_1_DS_percento": 62.3
+   },
+   "V": {
+    "r": 0.957,
+    "scarto_RMS_N": 33.0,
+    "entro_1_DS_percento": 82.0
+   }
+  },
+  "PARK_e": {
+   "AP": {
+    "r": 0.731,
+    "scarto_RMS_N": 19.3,
+    "entro_1_DS_percento": 67.2
+   },
+   "V": {
+    "r": 0.995,
+    "scarto_RMS_N": 9.8,
+    "entro_1_DS_percento": 100.0
+   }
+  }
+ }
+}

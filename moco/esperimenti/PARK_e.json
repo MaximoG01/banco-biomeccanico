@@ -1,0 +1,49 @@
+{
+ "nome": "PARK_e",
+ "tipo": "validazione",
+ "ciclista": "Park2022",
+ "motore": "test/moco_park.py",
+ "descrizione": "Fase 1, prova e: copia di PARK_d con UN solo fattore: peso dell'inseguimento delle forze ×10 (4,5e-4 → 4,5e-3 per DS²). Domanda: con più peso la spinta avanti-indietro misurata si ottiene (r > 0,8)? Quanto costa in sforzo e in movimento?",
+ "park": {
+  "intervalli": 30,
+  "tendini": "elastici",
+  "peso_inseguimento": 0.0,
+  "peso_sforzo": 1.0,
+  "esponente_sforzo": 3,
+  "iterazioni_max": 1000,
+  "partenza_dal_riferimento": true,
+  "inseguimento_forze": {
+   "peso_per_DS2": 0.0045,
+   "nota": "10 volte PARK_d"
+  }
+ },
+ "scheda": {
+  "nodo": "A7",
+  "obiettivo": "Con il peso delle forze ×10 (solo questo fattore) la forza avanti-indietro arriva a r > 0,8 contro i dati misurati? Di quanto salgono sforzo e scarto degli angoli?",
+  "input_dati": "Modello OpenSim di Park 2022 (piano, 9 muscoli per gamba convertiti in DeGroote-Fregly, tendini elastici, molle piede-pedivella 100.000 N/m, coppia resistente imposta, bacino saldato); riferimento (peso 0, solo partenza) = angoli e velocità della loro soluzione convergita a 31 nodi; sforzo = attivazioni al cubo; 30 intervalli; periodico.",
+  "confutazione": "Il pre-controllo segnala divergenza, oppure Ipopt non converge entro 1000 iterazioni, oppure la forza avanti-indietro resta con r < 0,5 contro i dati misurati.",
+  "riferimenti": [
+   {
+    "t": "Park, Caldwell, Umberger 2022, PLoS One — DC framework for pedaling in OpenSim",
+    "doi": "10.1371/journal.pone.0264346"
+   },
+   {
+    "t": "Hicks et al. 2015, J Biomech Eng — best practices V&V",
+    "doi": "10.1115/1.4029304"
+   },
+   {
+    "t": "Dembia et al. 2020, PLoS Comput Biol — OpenSim Moco",
+    "doi": "10.1371/journal.pcbi.1008493"
+   }
+  ]
+ },
+ "fasi": [
+  {
+   "nome": "park",
+   "tipo": "inseguimento",
+   "intervalli": 30,
+   "iterazioni_max": 1000
+  }
+ ],
+ "copia_di": "PARK_d"
+}
