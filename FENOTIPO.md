@@ -154,3 +154,44 @@ Le frecce sono ipotesi causali dai meccanismi. Con i dati che abbiamo si verific
   - il rischio è lo scostamento sistematico: con più muscolo del previsto, lo sprint forte viene attribuito a fibre veloci e l'intervallo non lo copre. Negli atleti è plausibile (velocisti, A6);
   - la capacità aerobica non si separa mai.
 - **Cosa serve:** verificare su ciclisti veri quanto il muscolo si discosta da quello previsto dalle misure (Jeppesen 2024 ha la DXA delle gambe). Nella pagina, finché non c'è questa verifica, l'intervallo delle fibre va allargato per tenere conto dello scostamento, oppure si chiede di misurare polpaccio e coscia come controllo.
+
+## 9. I legami MISURATI (studi con biopsia o imaging) e cosa permettono sul singolo ciclista (11/12/2026)
+
+Correzione di metodo (Jean, 11/12): l'idea è ricavare i legami da **dati veri** in cui muscolo, potenza, curva e, dove c'è, fibre, VO₂max ed estrazione sono misurati insieme, non da prove sul nostro modello sintetico. Le prove di recupero (§6, §8) dicono solo che cosa il nostro modello ritrova di sé stesso.
+
+**I legami misurati sono in `test/fenotipo-correlazioni.json` (fonti PubMed con DOI). In sintesi:**
+
+| Legame | Misura | Fonte |
+|---|---|---|
+| volume magro della gamba → potenza di picco | r 0,92 (n 14) | Pearson et al. 2006 |
+| massa magra delle gambe (DXA) → potenza di picco / media in 30 s | 46% / 67,5% della varianza (n 61) | Galvan-Alvarez et al. 2024 |
+| fibre veloci → potenza di picco, **oltre** alla massa magra | solo +4,3% (media +2,1%) | Galvan-Alvarez et al. 2024 |
+| muscolo della coscia → coppia contro cadenza | coppia per litro = 61,7 − 0,234 × cadenza (r 0,99, n 13) | McCartney et al. 1983 |
+| fibre veloci → **cadenza ottimale** dello sprint | r 0,80 (n 14); r 0,88 (n 10) | Pearson 2006; Hautier 1996 |
+| VO₂max → calo di potenza in 30 s | r −0,69 (n 13) | McCartney et al. 1983 |
+| capacità respiratoria del muscolo → soglia in % del VO₂max | r 0,83 | Ivy et al. 1980 |
+| fibre lente → soglia in % del VO₂max | r 0,70 | Ivy et al. 1980 |
+| fibre lente → soglia alta a pari VO₂max | 67% contro 47% di fibre lente; capillari + soglia = 92% della resistenza | Coyle et al. 1988 |
+| fibre lente → efficienza | r 0,58–0,85 | Mogensen 2006; Coyle 1992 |
+| anni di allenamento → fibre lente | r 0,75 (n 15) | Coyle et al. 1991 |
+| allenamento → aumento del VO₂max | da quasi 0 a oltre 1 L/min; ereditabilità 47% | HERITAGE, Bouchard 1999 |
+
+**Cosa ne segue per stimare le fibre di un ciclista.** Varianza di popolazione delle fibre lente: DS circa 15 punti (vasto laterale 15–85%). Incertezza rimasta = 15 × √(1 − r²); più indicatori si combinano supponendo che siano legati tra loro solo attraverso le fibre.
+
+| Che cosa si conosce | Incertezza sulle fibre (DS) |
+|---|---|
+| niente (popolazione) | ±15 punti |
+| potenza di picco, a pari muscolo | ±14,7 (r 0,21: quasi nulla) |
+| FTP / 5 minuti (r 0,70 × 0,55 = 0,39) | ±13,8 |
+| frazione alla soglia misurata in laboratorio | ±10,7 |
+| **cadenza ottimale dello sprint** | **±7–9** |
+| cadenza ottimale + FTP / 5 minuti | ±7,9 |
+| cadenza ottimale + frazione misurata | ±7,2 |
+
+**Conclusioni:**
+- nei dati veri **il muscolo decide quanta potenza, le fibre a che cadenza**;
+- la sola potenza dello sprint quasi non dice nulla sulle fibre. È il contrario di quanto fa il modello della pagina (prove §6 e §8): la pagina sopravvaluta il legame tra fibre e potenza di picco, e va corretta;
+- l'indicatore misurabile delle fibre è la **cadenza ottimale dello sprint** (curva coppia-cadenza), che si ricava dai file con potenza e cadenza;
+- la parte periferica (capacità respiratoria, capillari) è legata alla soglia in % del VO₂max più delle fibre stesse (r 0,83 contro 0,70), ma senza biopsia resta una grandezza unica.
+
+**Limiti:** studi piccoli (10–61 persone), popolazioni e metodi diversi (ATPasi, MHC, area): i numeri sono ordini di grandezza, non una matrice unica. Nessuno studio misura tutto insieme in ciclisti, tranne quelli con dati non pubblici (Jeppesen 2024).

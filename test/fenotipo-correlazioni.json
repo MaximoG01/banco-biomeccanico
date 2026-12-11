@@ -1,0 +1,26 @@
+{
+ "nota": "Modello F (11/12/2026): legami MISURATI tra muscolo, fibre, potenza, soglia, VO2max ed efficienza, da studi con biopsia o imaging (PubMed). Ogni riga: da, a, r (o quota di varianza), n, popolazione, fonte. Popolazioni e metodi diversi: non sono una matrice unica, ma indicano l'ordine di grandezza dei legami.",
+ "legami": [
+  {"da": "volume magro della gamba", "a": "potenza di picco nello sprint", "r": 0.92, "n": 14, "pop": "uomini giovani e anziani", "fonte": "Pearson et al. 2006", "doi": "10.1249/01.mss.0000227638.75983.9d"},
+  {"da": "massa magra delle gambe (DXA)", "a": "potenza di picco (Wingate)", "R2_parziale": 0.464, "n": 61, "pop": "giovani attivi, 51 uomini e 10 donne", "fonte": "Galvan-Alvarez et al. 2024", "doi": "10.1111/sms.14545"},
+  {"da": "fibre veloci (MHC II %)", "a": "potenza di picco, oltre alla massa magra", "R2_parziale": 0.043, "n": 61, "pop": "giovani attivi", "fonte": "Galvan-Alvarez et al. 2024", "doi": "10.1111/sms.14545"},
+  {"da": "massa magra delle gambe (DXA)", "a": "potenza media 30 s", "R2_parziale": 0.675, "n": 61, "pop": "giovani attivi", "fonte": "Galvan-Alvarez et al. 2024", "doi": "10.1111/sms.14545"},
+  {"da": "fibre veloci (MHC II %)", "a": "potenza media 30 s, oltre alla massa magra", "R2_parziale": 0.021, "n": 61, "pop": "giovani attivi", "fonte": "Galvan-Alvarez et al. 2024", "doi": "10.1111/sms.14545"},
+  {"da": "volume del muscolo della coscia (TC)", "a": "coppia massima per litro di muscolo contro cadenza", "formula": "coppia (N·m per L) = 61,7 − 0,234 × cadenza (rpm)", "r": 0.99, "n": 13, "pop": "uomini sani", "fonte": "McCartney, Heigenhauser e Jones 1983", "doi": "10.1152/jappl.1983.55.1.218"},
+  {"da": "fibre veloci (MHC II)", "a": "cadenza ottimale dello sprint", "r": 0.80, "n": 14, "pop": "uomini giovani e anziani", "fonte": "Pearson et al. 2006", "doi": "10.1249/01.mss.0000227638.75983.9d"},
+  {"da": "fibre veloci (% dell'area)", "a": "cadenza ottimale dello sprint", "r": 0.88, "n": 10, "pop": "allenati, 8 uomini e 2 donne", "fonte": "Hautier et al. 1996", "doi": "10.1007/BF00376503"},
+  {"da": "fibre veloci (% dell'area)", "a": "coppia a velocità angolare alta", "r": null, "n": 13, "pop": "uomini attivi", "fonte": "Tesch et al. 1985 (p < 0,001)", "doi": "10.1007/BF00426139"},
+  {"da": "VO2max", "a": "calo di potenza in 30 s a 60 rpm", "r": -0.69, "n": 13, "pop": "uomini sani", "fonte": "McCartney, Heigenhauser e Jones 1983", "doi": "10.1152/jappl.1983.55.1.218"},
+  {"da": "capacità respiratoria del muscolo (biopsia)", "a": "soglia del lattato assoluta / in % del VO2max", "r": [0.94, 0.83], "n": null, "pop": "uomini", "fonte": "Ivy et al. 1980", "doi": "10.1152/jappl.1980.48.3.523"},
+  {"da": "fibre lente (%)", "a": "soglia del lattato assoluta / in % del VO2max", "r": [0.74, 0.70], "n": null, "pop": "uomini", "fonte": "Ivy et al. 1980", "doi": "10.1152/jappl.1980.48.3.523"},
+  {"da": "fibre lente (%)", "a": "soglia alta contro bassa a pari VO2max", "gruppi": "66,7% contro 46,9% di fibre lente; soglia 81,5% contro 65,8% del VO2max; capillari e soglia spiegano il 92% della resistenza", "n": 14, "pop": "ciclisti allenati", "fonte": "Coyle et al. 1988", "doi": "10.1152/jappl.1988.64.6.2622"},
+  {"da": "fibre lente (%)", "a": "efficienza delta / lorda", "r": [0.85, 0.75], "n": 19, "pop": "ciclisti allenati", "fonte": "Coyle et al. 1992 (Med Sci Sports Exerc 24:782)", "doi": null},
+  {"da": "fibre lente (% MHC I)", "a": "efficienza di lavoro", "r": 0.58, "n": 18, "pop": "9 allenati e 9 non allenati", "fonte": "Mogensen et al. 2006", "doi": "10.1113/jphysiol.2005.101691"},
+  {"da": "anni di allenamento di resistenza", "a": "fibre lente (%)", "r": 0.75, "n": 15, "pop": "ciclisti", "fonte": "Coyle et al. 1991 (Med Sci Sports Exerc 23:93)", "doi": null},
+  {"da": "variazione dell'area del quadricipite", "a": "variazione della prestazione in 40 min", "r": 0.73, "n": 19, "pop": "cicliste allenate, allenamento di forza", "fonte": "Vikmoen et al. 2016", "doi": "10.1111/sms.12468"},
+  {"da": "allenamento standard di 20 settimane", "a": "aumento del VO2max", "nota": "media circa +400 mL/min, da quasi 0 a oltre 1 L/min; ereditabilità della risposta 47%", "n": 481, "pop": "sedentari, HERITAGE", "fonte": "Bouchard et al. 1999", "doi": "10.1152/jappl.1999.87.3.1003"},
+  {"da": "potenza massima del test + corpo", "a": "VO2max relativo", "errore": "4,6% (validazione incrociata)", "n": 276, "pop": "test di laboratorio, Zenodo", "fonte": "nostro, test/zenodo_vo2_catena.py", "doi": "10.5281/zenodo.10841412"},
+  {"da": "soglia / potenza massima", "a": "frazione del VO2max alla soglia", "r": 0.55, "n": 276, "pop": "test di laboratorio, Zenodo", "fonte": "nostro, test/zenodo_vo2_catena.py", "doi": "10.5281/zenodo.10841412"},
+  {"da": "altezza, peso, sesso, età", "a": "massa magra delle gambe (DXA)", "errore": "5,8% (uomini magri 5,5%)", "n": 13587, "pop": "NHANES 1999–2006", "fonte": "nostro, test/nhanes_massa_gambe.py", "doi": "10.1002/jpen.1605"}
+ ]
+}
