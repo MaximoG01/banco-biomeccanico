@@ -1,0 +1,617 @@
+{
+ "A1_soglia_M": {
+  "contro_Tlac": {
+   "n": 224,
+   "errore_mediano_pct": 6.7,
+   "errore_assoluto_mediano_pct": 7.5,
+   "P10_P90_pct": [
+    -3.8,
+    21.1
+   ],
+   "r": 0.735
+  },
+  "contro_4mmol": {
+   "n": 218,
+   "errore_mediano_pct": -3.4,
+   "errore_assoluto_mediano_pct": 6.3,
+   "P10_P90_pct": [
+    -12.0,
+    8.9
+   ],
+   "r": 0.754
+  },
+  "quota_tra_Tlac_e_4mmol_pct": 50.0,
+  "quota_sopra_4mmol_pct": 31.2,
+  "frazione_modello_P10_50_90": [
+   0.82,
+   0.85,
+   0.86
+  ]
+ },
+ "A2_vo2max_da_ftp_M": {
+  "FTP_uguale_4mmol": {
+   "n": 218,
+   "errore_mediano_pct": 4.4,
+   "errore_assoluto_mediano_pct": 7.0,
+   "P10_P90_pct": [
+    -8.3,
+    15.5
+   ],
+   "r": 0.77
+  },
+  "FTP_uguale_Tlac": {
+   "n": 224,
+   "errore_mediano_pct": -6.1,
+   "errore_assoluto_mediano_pct": 7.1,
+   "P10_P90_pct": [
+    -16.1,
+    4.1
+   ],
+   "r": 0.749
+  },
+  "alternativa_media_popolazione": {
+   "n": 224,
+   "errore_mediano_pct": 0.0,
+   "errore_assoluto_mediano_pct": 7.8,
+   "P10_P90_pct": [
+    -14.7,
+    18.3
+   ],
+   "r": NaN
+  },
+  "alternativa_ACSM_gradino_max": {
+   "n": 224,
+   "errore_mediano_pct": -7.6,
+   "errore_assoluto_mediano_pct": 7.7,
+   "P10_P90_pct": [
+    -15.8,
+    -0.6
+   ],
+   "r": 0.822
+  }
+ },
+ "A1_soglia_F": {
+  "contro_Tlac": {
+   "n": 52,
+   "errore_mediano_pct": -0.2,
+   "errore_assoluto_mediano_pct": 6.5,
+   "P10_P90_pct": [
+    -11.0,
+    22.7
+   ],
+   "r": 0.738
+  },
+  "contro_4mmol": {
+   "n": 50,
+   "errore_mediano_pct": -6.9,
+   "errore_assoluto_mediano_pct": 8.2,
+   "P10_P90_pct": [
+    -16.8,
+    6.3
+   ],
+   "r": 0.729
+  },
+  "quota_tra_Tlac_e_4mmol_pct": 12.0,
+  "quota_sopra_4mmol_pct": 36.0,
+  "frazione_modello_P10_50_90": [
+   0.86,
+   0.86,
+   0.86
+  ]
+ },
+ "A2_vo2max_da_ftp_F": {
+  "FTP_uguale_4mmol": {
+   "n": 50,
+   "errore_mediano_pct": 4.2,
+   "errore_assoluto_mediano_pct": 6.2,
+   "P10_P90_pct": [
+    -6.2,
+    14.3
+   ],
+   "r": 0.693
+  },
+  "FTP_uguale_Tlac": {
+   "n": 52,
+   "errore_mediano_pct": -0.5,
+   "errore_assoluto_mediano_pct": 3.9,
+   "P10_P90_pct": [
+    -13.4,
+    7.8
+   ],
+   "r": 0.668
+  },
+  "alternativa_media_popolazione": {
+   "n": 52,
+   "errore_mediano_pct": 2.7,
+   "errore_assoluto_mediano_pct": 6.4,
+   "P10_P90_pct": [
+    -13.8,
+    13.2
+   ],
+   "r": NaN
+  },
+  "alternativa_ACSM_gradino_max": {
+   "n": 52,
+   "errore_mediano_pct": -6.0,
+   "errore_assoluto_mediano_pct": 6.1,
+   "P10_P90_pct": [
+    -19.0,
+    0.6
+   ],
+   "r": 0.683
+  }
+ },
+ "A1_soglia_tutti": {
+  "contro_Tlac": {
+   "n": 276,
+   "errore_mediano_pct": 6.0,
+   "errore_assoluto_mediano_pct": 7.3,
+   "P10_P90_pct": [
+    -5.1,
+    21.7
+   ],
+   "r": 0.841
+  },
+  "contro_4mmol": {
+   "n": 268,
+   "errore_mediano_pct": -3.6,
+   "errore_assoluto_mediano_pct": 6.9,
+   "P10_P90_pct": [
+    -12.7,
+    8.8
+   ],
+   "r": 0.863
+  },
+  "quota_tra_Tlac_e_4mmol_pct": 42.9,
+  "quota_sopra_4mmol_pct": 32.1,
+  "frazione_modello_P10_50_90": [
+   0.82,
+   0.86,
+   0.86
+  ]
+ },
+ "A2_vo2max_da_ftp_tutti": {
+  "FTP_uguale_4mmol": {
+   "n": 268,
+   "errore_mediano_pct": 4.4,
+   "errore_assoluto_mediano_pct": 6.8,
+   "P10_P90_pct": [
+    -8.3,
+    15.1
+   ],
+   "r": 0.786
+  },
+  "FTP_uguale_Tlac": {
+   "n": 276,
+   "errore_mediano_pct": -5.2,
+   "errore_assoluto_mediano_pct": 6.7,
+   "P10_P90_pct": [
+    -15.9,
+    4.3
+   ],
+   "r": 0.753
+  },
+  "alternativa_media_popolazione": {
+   "n": 276,
+   "errore_mediano_pct": 0.1,
+   "errore_assoluto_mediano_pct": 9.0,
+   "P10_P90_pct": [
+    -15.9,
+    18.8
+   ],
+   "r": NaN
+  },
+  "alternativa_ACSM_gradino_max": {
+   "n": 276,
+   "errore_mediano_pct": -7.4,
+   "errore_assoluto_mediano_pct": 7.6,
+   "P10_P90_pct": [
+    -16.7,
+    -0.5
+   ],
+   "r": 0.827
+  }
+ },
+ "A3_watt_per_1_DS": {
+  "massa": {
+   "misurato_4mmol_W": 24.6,
+   "pagina_W": 29.0,
+   "DS": 8.7
+  },
+  "altezza": {
+   "misurato_4mmol_W": 5.1,
+   "pagina_W": 1.2,
+   "DS": 5.9
+  },
+  "età": {
+   "misurato_4mmol_W": -3.9,
+   "pagina_W": -0.8,
+   "DS": 7.5
+  },
+  "VO2max": {
+   "misurato_4mmol_W": 28.9,
+   "pagina_W": 37.3,
+   "DS": 8.0
+  }
+ },
+ "B": {
+  "def": {
+   "5s": {
+    "virtuali_P10_25_50_75_90": [
+     11.67,
+     12.39,
+     13.41,
+     14.47,
+     15.29
+    ],
+    "GoldenCheetah_P10_25_50_75_90": [
+     8.84,
+     10.58,
+     12.5,
+     14.7,
+     16.61
+    ],
+    "quota_virtuali_sopra_P90_GC_pct": 0.5,
+    "quota_sotto_P10_GC_pct": 0.0
+   },
+   "60s": {
+    "virtuali_P10_25_50_75_90": [
+     6.71,
+     7.2,
+     7.8,
+     8.31,
+     8.92
+    ],
+    "GoldenCheetah_P10_25_50_75_90": [
+     4.68,
+     5.45,
+     6.41,
+     7.38,
+     8.37
+    ],
+    "quota_virtuali_sopra_P90_GC_pct": 22.8,
+    "quota_sotto_P10_GC_pct": 0.0
+   },
+   "300s": {
+    "virtuali_P10_25_50_75_90": [
+     4.46,
+     4.84,
+     5.35,
+     5.74,
+     6.25
+    ],
+    "GoldenCheetah_P10_25_50_75_90": [
+     3.29,
+     3.84,
+     4.4,
+     5.04,
+     5.61
+    ],
+    "quota_virtuali_sopra_P90_GC_pct": 31.8,
+    "quota_sotto_P10_GC_pct": 0.2
+   },
+   "1200s": {
+    "virtuali_P10_25_50_75_90": [
+     4.01,
+     4.38,
+     4.85,
+     5.23,
+     5.71
+    ],
+    "GoldenCheetah_P10_25_50_75_90": [
+     2.83,
+     3.27,
+     3.77,
+     4.24,
+     4.73
+    ],
+    "quota_virtuali_sopra_P90_GC_pct": 58.2,
+    "quota_sotto_P10_GC_pct": 0.2
+   },
+   "3600s": {
+    "virtuali_P10_25_50_75_90": [
+     3.46,
+     3.78,
+     4.19,
+     4.52,
+     4.95
+    ],
+    "GoldenCheetah_P10_25_50_75_90": [
+     2.36,
+     2.82,
+     3.25,
+     3.66,
+     4.09
+    ],
+    "quota_virtuali_sopra_P90_GC_pct": 58.2,
+    "quota_sotto_P10_GC_pct": 0.1
+   },
+   "sprint_seduto_W_kg": [
+    12.6,
+    13.41,
+    14.54,
+    15.77,
+    16.71
+   ],
+   "sprint_in_piedi_x1_05_W_kg": [
+    13.23,
+    14.08,
+    15.26,
+    16.56,
+    17.55
+   ],
+   "GC_1s": [
+    9.85,
+    11.78,
+    13.81,
+    16.5,
+    18.74
+   ],
+   "rapporti_mediani": {
+    "5min_su_60min": 1.27,
+    "20min_su_60min": 1.16,
+    "1min_su_60min": 1.86,
+    "GC_mediane": {
+     "5min_su_60min": 1.35,
+     "20min_su_60min": 1.16,
+     "1min_su_60min": 1.97
+    }
+   },
+   "cadenza_sprint_P10_50_90": [
+    115.0,
+    120.0,
+    125.0
+   ]
+  },
+  "var": {
+   "5s": {
+    "virtuali_P10_25_50_75_90": [
+     10.99,
+     12.04,
+     13.26,
+     14.59,
+     15.74
+    ],
+    "GoldenCheetah_P10_25_50_75_90": [
+     8.84,
+     10.58,
+     12.5,
+     14.7,
+     16.61
+    ],
+    "quota_virtuali_sopra_P90_GC_pct": 3.5,
+    "quota_sotto_P10_GC_pct": 0.6
+   },
+   "60s": {
+    "virtuali_P10_25_50_75_90": [
+     6.55,
+     6.99,
+     7.64,
+     8.12,
+     8.77
+    ],
+    "GoldenCheetah_P10_25_50_75_90": [
+     4.68,
+     5.45,
+     6.41,
+     7.38,
+     8.37
+    ],
+    "quota_virtuali_sopra_P90_GC_pct": 17.8,
+    "quota_sotto_P10_GC_pct": 0.1
+   },
+   "300s": {
+    "virtuali_P10_25_50_75_90": [
+     4.21,
+     4.65,
+     5.18,
+     5.66,
+     6.22
+    ],
+    "GoldenCheetah_P10_25_50_75_90": [
+     3.29,
+     3.84,
+     4.4,
+     5.04,
+     5.61
+    ],
+    "quota_virtuali_sopra_P90_GC_pct": 26.7,
+    "quota_sotto_P10_GC_pct": 0.5
+   },
+   "1200s": {
+    "virtuali_P10_25_50_75_90": [
+     3.75,
+     4.17,
+     4.69,
+     5.15,
+     5.7
+    ],
+    "GoldenCheetah_P10_25_50_75_90": [
+     2.83,
+     3.27,
+     3.77,
+     4.24,
+     4.73
+    ],
+    "quota_virtuali_sopra_P90_GC_pct": 47.6,
+    "quota_sotto_P10_GC_pct": 0.5
+   },
+   "3600s": {
+    "virtuali_P10_25_50_75_90": [
+     3.23,
+     3.6,
+     4.05,
+     4.46,
+     4.94
+    ],
+    "GoldenCheetah_P10_25_50_75_90": [
+     2.36,
+     2.82,
+     3.25,
+     3.66,
+     4.09
+    ],
+    "quota_virtuali_sopra_P90_GC_pct": 47.3,
+    "quota_sotto_P10_GC_pct": 0.4
+   },
+   "sprint_seduto_W_kg": [
+    11.69,
+    12.94,
+    14.37,
+    16.07,
+    17.51
+   ],
+   "sprint_in_piedi_x1_05_W_kg": [
+    12.28,
+    13.58,
+    15.09,
+    16.88,
+    18.39
+   ],
+   "GC_1s": [
+    9.85,
+    11.78,
+    13.81,
+    16.5,
+    18.74
+   ],
+   "rapporti_mediani": {
+    "5min_su_60min": 1.28,
+    "20min_su_60min": 1.16,
+    "1min_su_60min": 1.88,
+    "GC_mediane": {
+     "5min_su_60min": 1.35,
+     "20min_su_60min": 1.16,
+     "1min_su_60min": 1.97
+    }
+   },
+   "cadenza_sprint_P10_50_90": [
+    105.0,
+    120.0,
+    130.0
+   ]
+  }
+ },
+ "C": {
+  "n": 150,
+  "sella_consigliata_meno_LeMond_mm_P10_50_90": [
+   -7.0,
+   8.0,
+   17.0
+  ],
+  "ginocchio_in_basso_consigliato_P10_50_90": [
+   34.02,
+   34.8,
+   35.69
+  ],
+  "ginocchio_in_basso_alla_LeMond": [
+   37.02,
+   39.98,
+   41.99
+  ],
+  "ginocchio_sul_pedale_cm_P10_50_90": [
+   -0.09,
+   0.04,
+   0.21
+  ],
+  "pedivella_pct_gamba_P10_50_90": [
+   18.64,
+   19.9,
+   21.06
+  ],
+  "quota_con_penalita_pct": 26.7,
+  "quota_pedivella_cambiata_pct": 88.7,
+  "quota_tacchetta_cambiata_pct": 22.0,
+  "per_partenza": {
+   "-40": {
+    "sella_meno_LeMond_mediana": -7.0,
+    "ginocchio_mediano": 35.5
+   },
+   "-20": {
+    "sella_meno_LeMond_mediana": 2.0,
+    "ginocchio_mediano": 34.7
+   },
+   "0": {
+    "sella_meno_LeMond_mediana": 7.5,
+    "ginocchio_mediano": 34.8
+   },
+   "20": {
+    "sella_meno_LeMond_mediana": 15.0,
+    "ginocchio_mediano": 34.6
+   },
+   "40": {
+    "sella_meno_LeMond_mediana": 17.0,
+    "ginocchio_mediano": 34.6
+   }
+  },
+  "taglie": {
+   "S": 69,
+   "M": 47,
+   "L": 34
+  },
+  "watt_guadagnati_P10_50_90": [
+   -1.14,
+   0.0,
+   11.73
+  ]
+ },
+ "D": {
+  "VO2max_dalla_FTP_273": 58,
+  "VO2max_accettato": 62.6,
+  "soglia": 269,
+  "frazione": 0.859,
+  "sprint_seduto_fibre50": 1147,
+  "sprint_misurato_in_piedi": 1356,
+  "sprint_misurato_diviso_1_03_1_07": [
+   1267,
+   1317
+  ],
+  "sprint_per_fibre": [
+   [
+    10,
+    1447
+   ],
+   [
+    20,
+    1382
+   ],
+   [
+    30,
+    1310
+   ],
+   [
+    40,
+    1232
+   ],
+   [
+    50,
+    1147
+   ],
+   [
+    60,
+    1058
+   ],
+   [
+    70,
+    967
+   ],
+   [
+    80,
+    877
+   ],
+   [
+    90,
+    774
+   ]
+  ],
+  "curva_W": {
+   "5": 1036,
+   "60": 540,
+   "300": 353,
+   "1200": 317,
+   "3600": 273
+  },
+  "ora_misurata_W": 274,
+  "taglia": "S"
+ }
+}
