@@ -1,5 +1,5 @@
 """Confronto tra due soluzioni Moco del modello di Park (11/12/2026): angoli contro il riferimento di Park, sforzo dei muscoli, forze ai pedali.
-Uso (Python di OpenSim): python test/moco_park_confronto.py PARK_a2 PARK_b  → test/moco-park-confronto.json"""
+Uso (Python di OpenSim): python test/moco_park_confronto.py PARK_a2 PARK_b  → test/moco-park-confronto-<A>-<B>.json"""
 import sys, os, json
 import numpy as np
 _lib = os.path.join(os.path.dirname(sys.executable), "Library", "bin"); os.environ["PATH"] = _lib + os.pathsep + os.environ["PATH"]; os.add_dll_directory(_lib)
@@ -31,7 +31,19 @@ def leggi(nome):
             p1 = sp.getBody1().findStationLocationInGround(s, sp.get_point1()); p2 = sp.getBody2().findStationLocationInGround(s, sp.get_point2())
             f.append([k * (p1.get(c) - p2.get(c)) for c in range(2)])
         F[side] = np.array(f)
-    return {"t": t, "ang_rms_deg": ang, "sforzo_medio_att3": round(sforzo, 4), "attivazione_media": att_media, "F": F}
+    ck = X[:, next(j for j, n in enumerate(lab) if n.endswith("crank_angle/value"))]
+    return {"t": t, "crank": ck, "ang_rms_deg": ang, "sforzo_medio_att3": round(sforzo, 4), "attivazione_media": att_media, "F": F}
+
+# forze misurate da Park e Caldwell (15 ciclisti, pedale sinistro, media e DS ogni grado; dati/park2022/forze_misurate.json dal .mat del loro repository).
+# I dati sono la forza del piede sul pedale; la molla qui dà quella del pedale sul piede: segno invertito (verificato sulla soluzione di Park).
+MIS = json.load(open(os.path.join(ROOT, "dati", "park2022", "forze_misurate.json"), encoding="utf-8"))
+def contro_misurato(crank, FL):
+    g = np.degrees(np.asarray(crank)) % 360; out = {}
+    for i, c in enumerate(("AP", "V")):
+        m = np.interp(g, np.arange(361), MIS[c][0]); sd = np.interp(g, np.arange(361), MIS[c][1]); f = -np.asarray(FL)[:, i]
+        out[c] = {"r": round(float(np.corrcoef(f, m)[0, 1]), 3), "scarto_RMS_N": round(float(np.sqrt(np.mean((f - m) ** 2))), 1),
+                  "entro_1_DS_percento": round(float(np.mean(np.abs(f - m) <= sd) * 100), 1)}
+    return out
 
 A, B = leggi(sys.argv[1]), leggi(sys.argv[2])
 tt = A["t"]; out = {"confronto": f"{sys.argv[2]} contro {sys.argv[1]}", "data": "2026-12-11"}
@@ -42,5 +54,8 @@ for nm, X in ((sys.argv[1], A), (sys.argv[2], B)):
 fb = {c: np.interp(tt, B["t"], B["F"]["r"][:, i]) for i, c in enumerate(("x", "y"))}
 out["forze_pedale_destro_B_contro_A"] = {c: {"r": round(float(np.corrcoef(A["F"]["r"][:, i], fb[c])[0, 1]), 3), "scarto_RMS_N": round(float(np.sqrt(np.mean((A["F"]["r"][:, i] - fb[c]) ** 2))), 1)}
                                          for i, c in enumerate(("x", "y"))}
-json.dump(out, open(os.path.join(ROOT, "test", "moco-park-confronto.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+PS = json.load(open(os.path.join(ST, "PARK_a2", "park_forze_soluzione_park.json"), encoding="utf-8"))   # forze sulla soluzione pubblicata da Park
+out["forze_pedale_sinistro_contro_misurate"] = {"soluzione_di_Park": contro_misurato(PS["crank"], np.array(PS["l"])[:, :2]),
+                                                sys.argv[1]: contro_misurato(A["crank"], A["F"]["l"]), sys.argv[2]: contro_misurato(B["crank"], B["F"]["l"])}
+json.dump(out, open(os.path.join(ROOT, "test", f"moco-park-confronto-{sys.argv[1]}-{sys.argv[2]}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1))

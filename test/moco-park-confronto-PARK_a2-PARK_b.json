@@ -82,5 +82,43 @@
    "r": 0.57,
    "scarto_RMS_N": 117.6
   }
+ },
+ "forze_pedale_sinistro_contro_misurate": {
+  "soluzione_di_Park": {
+   "AP": {
+    "r": 0.987,
+    "scarto_RMS_N": 3.7,
+    "entro_1_DS_percento": 100.0
+   },
+   "V": {
+    "r": 1.0,
+    "scarto_RMS_N": 3.7,
+    "entro_1_DS_percento": 100.0
+   }
+  },
+  "PARK_a2": {
+   "AP": {
+    "r": -0.011,
+    "scarto_RMS_N": 56.7,
+    "entro_1_DS_percento": 29.5
+   },
+   "V": {
+    "r": 0.932,
+    "scarto_RMS_N": 49.2,
+    "entro_1_DS_percento": 34.4
+   }
+  },
+  "PARK_b": {
+   "AP": {
+    "r": -0.361,
+    "scarto_RMS_N": 75.2,
+    "entro_1_DS_percento": 54.1
+   },
+   "V": {
+    "r": 0.903,
+    "scarto_RMS_N": 65.2,
+    "entro_1_DS_percento": 55.7
+   }
+  }
  }
 }

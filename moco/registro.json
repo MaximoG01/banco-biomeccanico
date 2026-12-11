@@ -260,13 +260,26 @@
    "minuti": 1.3,
    "violazione_finale": 8.9e-07,
    "costo": 0.0637,
-   "conclusione": "Pre-controllo con la nuova voce 'Moco non diverge' (prova breve di 60 iterazioni, aggiunta a test/moco_park.py): nessun bloccante, la prova breve converge già alla 44. Confronto con PARK_a2 (test/moco_park_confronto.py → test/moco-park-confronto.json): angoli ancora vicini a Park (scarto RMS 0,6–1,2° contro 0,8–2,1° di PARK_a2), sforzo dei muscoli (attivazioni al cubo) −65% (0,025 contro 0,073), forza verticale media al pedale destro 147 contro 179 N, forma delle forze diversa (r 0,36 avanti-indietro, 0,57 verticale). Con la pedivella imposta e il modello piano gli angoli sono quasi obbligati: l'inseguimento debole cambia soprattutto come i muscoli si dividono il lavoro e come si spinge sul pedale, non il movimento. Le forze non sono ancora confrontate con quelle misurate da Park."
+   "conclusione": "Pre-controllo con la nuova voce 'Moco non diverge' (prova breve di 60 iterazioni, aggiunta a test/moco_park.py): nessun bloccante, la prova breve converge già alla 44. Confronto con PARK_a2 (test/moco_park_confronto.py → test/moco-park-confronto-PARK_a2-PARK_b.json): angoli ancora vicini a Park (scarto RMS 0,6–1,2° contro 0,8–2,1° di PARK_a2), sforzo dei muscoli (attivazioni al cubo) −65% (0,025 contro 0,073), forza verticale media al pedale destro 147 contro 179 N, forma delle forze diversa (r 0,36 avanti-indietro, 0,57 verticale). Con la pedivella imposta e il modello piano gli angoli sono quasi obbligati: l'inseguimento debole cambia soprattutto come i muscoli si dividono il lavoro e come si spinge sul pedale, non il movimento. Contro le forze misurate da Park e Caldwell (15 ciclisti, pedale sinistro; convenzione verificata: la soluzione di Park sta entro 1 DS nel 100% del giro, r 0,99/1,00): PARK_b avanti-indietro r −0,36, scarto 75 N; verticale r 0,90, scarto 65 N (PARK_a2: −0,01 e 57 N; 0,93 e 49 N). Più punti entro 1 DS (54–56% contro 30–34%), ma forma e scarto peggiori: lo sforzo minimo senza inseguire le forze non spinge come i ciclisti veri, soprattutto avanti-indietro."
+  },
+  {
+   "id": "R21",
+   "data": "2026-12-11 19:40",
+   "esperimento": "PARK_c",
+   "tipo": "fase 1c: modello di Park, predittivo puro (prova a un fattore)",
+   "cambia": "copia di PARK_b (R20) con un solo fattore: peso dell'inseguimento degli angoli 0,1 → 0 (resta solo lo sforzo minimo, attivazioni al cubo); partenza dalla posa di Park come in PARK_b",
+   "esito": "convergita (Optimal Solution Found)",
+   "iterazioni": 41,
+   "minuti": 1.2,
+   "violazione_finale": 4.3e-05,
+   "costo": 0.0442,
+   "conclusione": "Pre-controllo senza bloccanti (prova breve convergita alla 41). Confronto con PARK_b (test/moco_park_confronto.py → test/moco-park-confronto-PARK_b-PARK_c.json): Moco sceglie da solo il movimento; si sposta soprattutto la caviglia (scarto da Park 5,7° a destra e 7,0° a sinistra contro 0,6–0,7°), anca e ginocchio 2,3–2,9°; sforzo 0,023 contro 0,025; forze ai pedali quasi uguali a PARK_b (r 0,99 avanti-indietro, 0,975 verticale). Contro le forze misurate da Park: avanti-indietro r −0,33, scarto 76 N; verticale r 0,90, scarto 62 N; 61–64% dei punti entro 1 DS. Il predittivo puro converge in fretta sul modello di Park, ma il criterio dello sforzo minimo non riproduce la direzione della spinta dei ciclisti veri (componente avanti-indietro): limite del criterio, da tenere presente prima di usarlo per confrontare assetti."
   }
  ],
  "prossima": {
   "esperimento": "da concordare con Jean",
-  "stato": "Moco ripreso sul binario Park (11/12, Jean): PARK_b converge.",
-  "cambia": "proposta: PARK_c = copia di PARK_b con un solo fattore (inseguimento 0, cioè predittivo puro, partendo dalla soluzione di PARK_b); poi un fattore di assetto (sella ±1 cm)",
-  "domanda": "Moco predittivo puro converge sul modello di Park? Le forze ai pedali di PARK_b sono più vicine o più lontane da quelle misurate da Park rispetto a PARK_a2?"
+  "stato": "Binario Park: PARK_a2, PARK_b e PARK_c convergono (11/12).",
+  "cambia": "proposte: (1) PARK_d = PARK_c con un fattore di assetto (sella ±1 cm: serve spostare il bacino saldato rispetto al movimento centrale nel modello di Park); (2) in alternativa, prima un criterio che riproduca la spinta misurata (es. sforzo + piccolo inseguimento delle forze come Park) e poi l'assetto",
+  "domanda": "Con il predittivo puro che converge, un cambio di sella di 1 cm dà differenze di angoli, attivazioni e forze più grandi del rumore numerico? Il criterio dello sforzo minimo basta, visto che sbaglia la spinta avanti-indietro?"
  }
 }

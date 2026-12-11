@@ -1,0 +1,45 @@
+{
+ "nome": "PARK_c",
+ "tipo": "validazione",
+ "ciclista": "Park2022",
+ "motore": "test/moco_park.py",
+ "descrizione": "Fase 1, prova c: copia di PARK_b (R20) con UN solo fattore: peso dell'inseguimento degli angoli 0,1 → 0 (predittivo puro: solo sforzo minimo, periodicità e coppia resistente imposta). La partenza resta la posa di Park, come in PARK_b. Domanda: il predittivo puro converge sul modello di Park?",
+ "park": {
+  "intervalli": 30,
+  "tendini": "elastici",
+  "peso_inseguimento": 0.0,
+  "peso_sforzo": 1.0,
+  "esponente_sforzo": 3,
+  "iterazioni_max": 1000,
+  "partenza_dal_riferimento": true
+ },
+ "scheda": {
+  "nodo": "A7",
+  "obiettivo": "Senza alcun inseguimento degli angoli (solo questo fattore cambiato rispetto a PARK_b) Moco converge ancora? Come cambiano angoli, sforzo e forze ai pedali, anche contro le forze misurate da Park?",
+  "input_dati": "Modello OpenSim di Park 2022 (piano, 9 muscoli per gamba convertiti in DeGroote-Fregly, tendini elastici, molle piede-pedivella 100.000 N/m, coppia resistente imposta, bacino saldato); riferimento (peso 0, solo partenza) = angoli e velocità della loro soluzione convergita a 31 nodi; sforzo = attivazioni al cubo; 30 intervalli; periodico.",
+  "confutazione": "Il pre-controllo segnala divergenza, oppure Ipopt non converge entro 1000 iterazioni (ristagno o divergenza fermati dalla sorveglianza).",
+  "riferimenti": [
+   {
+    "t": "Park, Caldwell, Umberger 2022, PLoS One — DC framework for pedaling in OpenSim",
+    "doi": "10.1371/journal.pone.0264346"
+   },
+   {
+    "t": "Hicks et al. 2015, J Biomech Eng — best practices V&V",
+    "doi": "10.1115/1.4029304"
+   },
+   {
+    "t": "Dembia et al. 2020, PLoS Comput Biol — OpenSim Moco",
+    "doi": "10.1371/journal.pcbi.1008493"
+   }
+  ]
+ },
+ "fasi": [
+  {
+   "nome": "park",
+   "tipo": "inseguimento",
+   "intervalli": 30,
+   "iterazioni_max": 1000
+  }
+ ],
+ "copia_di": "PARK_b"
+}
