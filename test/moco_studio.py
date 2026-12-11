@@ -482,7 +482,11 @@ if cmd == "controlla":
     # Moco scrive il registro di Ipopt sull'uscita del processo: questa parte gira in un processo figlio che la registra
     with open(log, "w") as fh: subprocess.run([sys.executable, os.path.abspath(__file__), "_tempo", cfgf], stdout=fh, stderr=subprocess.STDOUT, cwd=OUT)
     v0, v1, nit = violazione_da_log(log); tt = json.load(open("_tempo.json"))
-    rep["fase1"] = {"nome": f0["nome"], "intervalli": N, "violazione_iniziale": v0, "dopo_3_iterazioni": v1, "preparazione_s": tt["preparazione_s"], "s_per_iterazione": tt["s_per_iterazione"]}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import moco_divergenza   # 11/12 (dopo R19): la violazione da sola non basta
+    div_, div_msg = moco_divergenza.diverge(moco_divergenza.righe_ipopt(log, NPROVA))
+    rep["fase1"] = {"nome": f0["nome"], "intervalli": N, "violazione_iniziale": v0, "dopo_prova_breve": v1, "iterazioni_prova": NPROVA, "diverge": div_, "divergenza": div_msg,
+                    "preparazione_s": tt["preparazione_s"], "s_per_iterazione": tt["s_per_iterazione"]}
+    print(f"3b) segni di divergenza nella prova breve: {'SÌ' if div_ else 'no'} ({div_msg})", flush=True)
     stima = sum(tt["preparazione_s"] + tt["s_per_iterazione"] * (f["intervalli"] / N) * f["iterazioni_max"] for f in cfg["fasi"]) / 3600
     rep["stima_ore_al_massimo"] = round(stima, 1)
     print(f"3) fase '{f0['nome']}' ({N} intervalli): violazione dei vincoli della partenza {v0} → {v1} dopo {NPROVA} iterazioni", flush=True)
@@ -510,6 +514,8 @@ if cmd == "controlla":
      {"nome": "Bacino della partenza = movimento imposto", "valore": f"scarto massimo {bac:.2g}", "ok": bac < 1e-3, "spiegazione": "Se la partenza mette il bacino altrove, Moco parte molto lontano dalla soluzione."},
      {"nome": f"Moco avanza: violazione dei vincoli in {NPROVA} iterazioni", "valore": f"{v0} all'inizio → {v1} dopo {NPROVA} iterazioni", "ok": v0 is not None and v1 is not None and v1 <= v0 / 10,
       "spiegazione": f"Prova breve prima del lancio lungo: la violazione deve scendere almeno di 10 volte in {NPROVA} iterazioni, altrimenti Moco ristagna e si spendono ore. (6/12: sostituisce la soglia 'sotto 1 dopo 3 iterazioni', nata da una lettura sbagliata del registro.)"},
+     {"nome": f"Moco non diverge nelle {NPROVA} iterazioni della prova", "valore": div_msg, "ok": not div_,
+      "spiegazione": "11/12, dopo R19: la violazione può scendere di 10 volte mentre il calcolo diverge. Blocca se l'errore di ottimalità sale oltre 20 volte il suo minimo, se l'obiettivo sale oltre 10 volte il minimo, o se la barriera salta e poi l'obiettivo sale (test/moco_divergenza.py, provata sui registri: tutte le prove fallite segnalate, PARK_a2 e la griglia grossa di P06_b1 no)."},
      {"nome": "Il ciclista resta seduto (dopo la prova breve)", "valore": f"pedali {fv_mod:.0f} N contro {fv_mis:.0f} misurati; sella {sy_mod:.0f} N contro {sy_cl:.0f} di Clancy", "ok": fv_mod <= 1.5 * fv_mis,
       "spiegazione": "Forza verticale media sui due pedali entro 1,5 volte la misurata. Il 6/12 la prima prova lunga è fallita perché Moco toglieva il peso dalla sella (che costava sforzo) e lo metteva sui pedali: 760 N contro 335, glutei sinistri al 100%."},
      {"nome": "La sella reagisce come in Clancy lungo il giro (dopo la prova breve)", "valore": f"sella r {sp_['sella_r_con_Clancy']} (scarto {sp_['sella_RMS_N']} N), pedali r {sp_['pedali_r_con_misurato']} (scarto {sp_['pedali_RMS_N']} N), sella minima {sp_['sella_minima_N']} N",

@@ -54,6 +54,7 @@ Solo dopo la validazione si fanno gli esperimenti di assetto.
    - piedi sui pedali;
    - bacino imposto;
    - violazione che scende di almeno 10 volte in 60 iterazioni;
+   - **Moco non diverge** nelle stesse 60 iterazioni (dall'11/12, dopo R19): bloccante se l'errore di ottimalità sale oltre 20 volte il suo minimo, se l'obiettivo sale oltre 10 volte il minimo, o se la barriera salta e poi l'obiettivo sale (`test/moco_divergenza.py`; si può provare su qualunque registro: `python -I test/moco_divergenza.py <registro> 60`). Provata sui registri: tutte le prove fallite segnalate; PARK_a2 e la griglia grossa di P06_b1 passano. Caso al limite: il pre-controllo di P06_b1 arriva a ×18 contro 20.
    - seduto: pedali e sella come nel misurato;
    - sella lungo il giro contro Clancy (r ≥ 0,8, mai negativa);
    - tempo stimato.
