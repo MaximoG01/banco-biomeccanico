@@ -195,3 +195,11 @@ Correzione di metodo (Jean, 11/12): l'idea è ricavare i legami da **dati veri**
 - la parte periferica (capacità respiratoria, capillari) è legata alla soglia in % del VO₂max più delle fibre stesse (r 0,83 contro 0,70), ma senza biopsia resta una grandezza unica.
 
 **Limiti:** studi piccoli (10–61 persone), popolazioni e metodi diversi (ATPasi, MHC, area): i numeri sono ordini di grandezza, non una matrice unica. Nessuno studio misura tutto insieme in ciclisti, tranne quelli con dati non pubblici (Jeppesen 2024).
+
+## 10. Metodo per la cadenza ottimale dai file del ciclista (11/12/2026)
+
+- **Dati:** da uno sprint massimale registrato con potenza e cadenza si calcola la coppia (potenza / velocità angolare) a ogni campione. Sul tratto di massimo sforzo si adattano la retta coppia–cadenza e la parabola potenza–cadenza; il vertice della parabola è la cadenza ottimale. Secondo Gardner et al. 2007 (doi 10.1007/s00421-007-0498-4) il profilo su strada e quello in laboratorio coincidono (velocisti d'élite: 128 ± 7 rpm).
+- **Stima delle fibre:** scarto della cadenza ottimale dalla media dei ciclisti allenati (120 ± 8 rpm, Hautier 1996), moltiplicato per r ≈ 0,84 e per la DS di popolazione delle fibre (15 punti). Incertezza ±7–9 punti (§9).
+- **Applicato ai dati di Jean** (sprint del 13/07/2026, Strava, 1 Hz): risultato salvato solo in `dati/jean/` per la licenza Strava; è coerente con la calibrazione precedente.
+- **Limiti:** 1 Hz invece di dati per pedalata; sprint in piedi da quasi fermo; fatica negli ultimi secondi; riferimento da 10 persone; la cadenza ottimale cala con l'età.
+- **Protocollo consigliato:** 2–3 sprint massimali di 6 s da seduto con rapporti diversi (uno partendo a circa 60 rpm con rapporto lungo, uno a circa 90 rpm con rapporto corto), recupero di 5 minuti, potenza e cadenza registrate.
