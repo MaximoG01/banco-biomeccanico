@@ -1473,6 +1473,54 @@
    ]
   },
   {
+   "id": "E2",
+   "padre": "E",
+   "titolo": "H2/H5 identificabilità: fibre e capacità aerobica si ritrovano dalla curva?",
+   "stato": "stimata",
+   "data": "2026-12-11",
+   "scopi": [
+    "S2",
+    "S4",
+    "S7"
+   ],
+   "perche": "Se un parametro non si ritrova nemmeno sui ciclisti virtuali generati dal modello stesso, sui ciclisti veri non si può stimare.",
+   "domanda": "Con sprint, 5 minuti, FTP e il muscolo stimato dalle misure del corpo, si ritrovano fibre lente, capacità aerobica e VO₂max?",
+   "risultato": "12.000 virtuali, 300 casi. VO₂max sempre (r 0,99). Fibre lente stimabili solo conoscendo il muscolo: con la coscia misurata o con il muscolo dalle misure del corpo (±5,5%: DS a posteriori 0,41 della priori, r 0,90; ±8%: 0,46). Ma se il ciclista ha il 10% di muscolo in più del previsto, la stima delle fibre sbaglia di 6,5 punti con copertura 0,49. Capacità aerobica mai stimabile (DS 0,52–0,66): si separa dalle fibre solo come grandezza unica.",
+   "numeri": [
+    [
+     "fibre, muscolo ±5,5%",
+     "DS 0,41; r 0,90"
+    ],
+    [
+     "fibre, 10% di muscolo in più del previsto",
+     "−6,5 punti; copertura 0,49"
+    ],
+    [
+     "capacità aerobica",
+     "mai stimabile"
+    ]
+   ],
+   "confuta": "Parametro con DS a posteriori > 0,5 della priori o copertura all'80% fuori da 75–85%.",
+   "decisione": "Fibre: stimabili con intervallo, ma va misurato quanto il muscolo dei ciclisti si discosta dalle misure del corpo (Jeppesen 2024). Capacità aerobica: una sola 'capacità periferica'.",
+   "script": [
+    "test/fenotipo_recupero.js",
+    "test/fenotipo_recupero2.js"
+   ],
+   "dati": [
+    "test/fenotipo-recupero.json",
+    "test/fenotipo-recupero2.json"
+   ],
+   "fonti": [
+    {
+     "t": "Hautier et al. 1996, cadenza ottimale e fibre",
+     "doi": "10.1007/BF00376503"
+    },
+    {
+     "t": "Coyle et al. 1992, efficienza e fibre lente (Med Sci Sports Exerc 24:782)"
+    }
+   ]
+  },
+  {
    "id": "E6",
    "padre": "E",
    "titolo": "H6: VO₂max corretto combinando corpo e prestazione",

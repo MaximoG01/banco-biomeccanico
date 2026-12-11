@@ -136,3 +136,21 @@ Le frecce sono ipotesi causali dai meccanismi. Con i dati che abbiamo si verific
   - NHANES non misura cavallo né tibia: il rapporto femore/tibia resta da verificare;
   - la massa magra DXA non è solo muscolo.
 - **Proposta per la pagina (da concordare):** stimare il muscolo delle gambe da altezza, peso, sesso ed età (più polpaccio e vita se l'utente li misura), invece che dalla sola circonferenza della coscia.
+
+## 8. Prova di recupero 2: muscolo dalle misure del corpo (11/12/2026, `test/fenotipo_recupero2.js` → `test/fenotipo-recupero2.json`)
+
+- **Impostazione:** 12.000 ciclisti virtuali, 300 casi. Osservabili: sprint, 5 minuti, FTP, più il muscolo stimato dalle misure del corpo con l'errore trovato su NHANES. In un caso il ciclista ha più muscolo di quanto dicono le sue misure, e la stima non lo sa.
+
+| Caso | Fibre lente | Capacità aerobica | VO₂max |
+|---|---|---|---|
+| e) muscolo ±5,5% (altezza, peso, sesso, età) | **stimabili** (DS 0,41; copertura 0,78; r 0,90) | no (0,59) | sì |
+| f) ±3,9% (+ polpaccio e vita) | **stimabili** (0,35; r 0,93) | no | sì |
+| g) ±8% (errore più grande negli atleti, ipotesi) | **stimabili** (0,46; r 0,89) | no | sì |
+| h) ±5,5%, ma il ciclista ha il 10% di muscolo in più del previsto | **sbagliate senza accorgersene**: −6,5 punti di fibre lente, copertura 0,49 | no | sì |
+| i) come e) + cadenza dello sprint | stimabili (0,33; r 0,93) | no | sì |
+
+- **Conclusioni** (limite superiore: il modello è "vero"):
+  - le fibre si stimano senza metro, dalle sole misure del corpo, anche con un errore dell'8% sul muscolo;
+  - il rischio è lo scostamento sistematico: con più muscolo del previsto, lo sprint forte viene attribuito a fibre veloci e l'intervallo non lo copre. Negli atleti è plausibile (velocisti, A6);
+  - la capacità aerobica non si separa mai.
+- **Cosa serve:** verificare su ciclisti veri quanto il muscolo si discosta da quello previsto dalle misure (Jeppesen 2024 ha la DXA delle gambe). Nella pagina, finché non c'è questa verifica, l'intervallo delle fibre va allargato per tenere conto dello scostamento, oppure si chiede di misurare polpaccio e coscia come controllo.
