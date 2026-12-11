@@ -331,12 +331,23 @@
    "iterazioni": 109,
    "minuti": 3.5,
    "conclusione": "Pre-controlli superati. Ginocchio in basso 34,6° (PARK_e) → 30,0° (+10) e 39,0° (−10): circa 4,5° per cm, nella direzione attesa (criterio di confutazione superato). Anca minima 40,9 → 39,2 e 46,6°; caviglia minima −14,3 → −17,3 e −25,5°. Sforzo +2,6% (+10) e −2,2% (−10). Forze ancora come i dati (avanti-indietro r 0,70 e 0,76, verticale 0,99): ma lo sono per costruzione, perché si inseguono le stesse forze misurate a sella originale; quindi la sella cambia movimento e muscoli, non la spinta. Attivazioni: con −10 gastrocnemio 0,074 → 0,053, soleo 0,088 → 0,102, tibiale 0,054 → 0,037; con +10 grande gluteo 0,087 → 0,081. Test/moco-park-confronto-PARK_e-PARK_f_su.json e …_giu.json."
+  },
+  {
+   "id": "R27",
+   "data": "2026-12-11 22:00",
+   "esperimento": "P06_forze",
+   "tipo": "pre-controllo (Clancy P06 + forze misurate)",
+   "cambia": "P06_b1 + inseguimento delle forze misurate ai pedali di P06 (come PARK_e), solo fase grossa",
+   "esito": "NON lanciata: un bloccante, ereditato dalla base",
+   "iterazioni": 60,
+   "minuti": 16.7,
+   "conclusione": "Pre-controllo: Moco avanza meglio di P06_b1 (violazione 401 → 0,40 in 60 iterazioni contro 400 → 1,13), non diverge, pedali r 0,949 con il misurato, ciclista seduto (pedali 340 N contro 334, sella 419 contro 423); 14,9 s per iterazione, al massimo circa 4,2 ore. Bloccante: 'La sella reagisce come in Clancy lungo il giro' (sella r 0,17 con Clancy). Lo stesso controllo falliva già per P06_b1 (r 0,15) per via del bacino saldato (come Park), ma allora non era bloccante: il blocco viene dalla base, non dalle forze. Serve una decisione di Jean: eccezione per il bacino saldato, oppure base diversa (P06_b2 passava il controllo, r 0,97). Preparazione: 'chiudi' rifatto (cinematica chiusa identica a P06_b1) e file di partenza P06_statica_b1.sto copiato da P06_b1."
   }
  ],
  "prossima": {
-  "esperimento": "P06_forze (pre-controllo in corso)",
-  "stato": "Park: criterio sforzo + forze, sella ±1 cm convergono (R26).",
-  "cambia": "P06_b1 + inseguimento delle forze misurate di P06 (come PARK_e), solo fase grossa",
-  "domanda": "Le forze misurate aiutano Moco a convergere su Clancy P06 (P06_b1 grossa: 613 iterazioni, 221 min)?"
+  "esperimento": "P06_forze (in attesa della decisione di Jean)",
+  "stato": "pre-controllo con un bloccante ereditato da P06_b1 (sella r 0,17 con il bacino saldato)",
+  "cambia": "(a) lanciare P06_forze con l'eccezione del controllo della sella per il bacino saldato; (b) rifarla sulla base di P06_b2",
+  "domanda": "Le forze misurate aiutano Moco a convergere su Clancy P06?"
  }
 }
