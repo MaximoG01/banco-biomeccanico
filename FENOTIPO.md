@@ -255,3 +255,47 @@ Valori tipici (P10/50/90): VO₂max per kg di massa magra 65 / 73 / 84 mL/min; p
   Nella curva corrispondono a 5 min per kg di muscolo e al rapporto 60 min / 5 min;
 - l'idea di un solo "tipo di fibra" che spieghi insieme frazione ed efficienza non regge in questi 270 ciclisti;
 - **limiti:** gradini di durata non nota (efficienza non a stato stabile); massa magra totale, non delle gambe; nessuna misura di fibre.
+
+## 12. Si possono costruire le 4 colonne dagli studi? Mappa delle coppie per una meta-analisi (MASEM) (11/12/2026)
+
+Idea di Jean: se gli studi riportano solo una parte delle coppie, ma con una colonna in comune, si possono unire (meta-analisi di matrici di correlazione, MASEM, l'equivalente della network meta-analisi per le correlazioni; MCMC o bootstrap per l'incertezza) e stimare anche le correlazioni indirette.
+
+**Regole fissate prima di cercare:**
+- una correlazione mai osservata direttamente non si ricava da due coppie con una colonna in comune: è solo limitata. Esempio: fibre ~ quota di soglia 0,70 e quota ~ VO₂max per kg −0,03 lasciano fibre ~ VO₂max tra −0,73 e +0,69. Un numero preciso esce solo assumendo l'indipendenza condizionata, cioè l'ipotesi da dimostrare;
+- quindi ogni coppia deve comparire in almeno uno studio, meglio in più di uno;
+- MCMC e bootstrap danno l'incertezza, non aggiungono persone.
+
+**Ricerca su PubMed** (11/12/2026, abstract; colonne: M muscolo delle gambe, P potenza a varie durate, V VO₂max, F % fibre lente):
+
+| Coppia | Studi trovati (n) | r negli abstract | Giudizio |
+|---|---|---|---|
+| M–P | Pearson 2006 (14), Galvan-Alvarez 2024 (61), Zenodo (276, massa magra totale) | 0,92; R² 0,46 (picco) e 0,68 (30 s) | coperta bene |
+| M–V | Zenodo (276) e molti altri | — | coperta bene |
+| P–V | Zenodo (276), Coyle 1991 (15) | — | coperta bene |
+| F–P sprint e cadenza | Hautier 1996 (10), Pearson 2006 (14), Galvan-Alvarez 2024 (61), Tesch 1985 (13) | 0,88 e 0,80 sulla cadenza ottimale; solo 2–4% di varianza della potenza oltre al muscolo | coperta, campioni piccoli |
+| F–P soglia e potenza critica | Mitchell 2018 (14), Farina 2006 (10), Ivy 1980 | 0,79 (CP); R² 0,77 (potenza alla soglia); 0,70–0,74 | coperta, campioni piccoli, **confusa dall'allenamento** (Coyle 1991: anni di allenamento ~ % fibre lente r 0,75) |
+| F–P un'ora e potenza massima | Hopker 2013 (40), Segerström 2011 (39), Farina 2006 (10) | nessun effetto delle fibre sulla prestazione (Hopker); contributo piccolo (Segerström); R² 0,42 (Farina) | **risultati discordanti** |
+| F–V | Farina 2006 (10), Segerström 2011 (39), Stuart 2013 (39), Simoneau e Bouchard 1995 (348), HERITAGE (78) | r quasi mai nell'abstract | esiste; i numeri sono solo nei testi completi |
+| **F–M** | Galvan-Alvarez 2024 e Pearson 2006 hanno entrambe le misure; Sinha-Hikim 2002 (39): il testosterone aumenta il volume ma non cambia le quote di fibre; D'Antona 2006 (5+5): nei culturisti più fibre 2X | **nessun r nell'abstract** | **buco**: da cercare nei testi completi |
+| F–efficienza (extra) | Coyle 1992 e Horowitz 1994 (sì); Hopker 2013 (40) e HERITAGE 2025 (78) (no) | — | discordante; il nostro Zenodo (−0,10) sta con Hopker e HERITAGE |
+
+Fonti (PubMed): Farina 2006 doi 10.1016/j.jelekin.2006.03.003; Mitchell 2018 doi 10.1152/japplphysiol.01126.2017; Hopker 2013 doi 10.1152/japplphysiol.00361.2013; Segerström 2011 doi 10.1519/JSC.0b013e31820238c5; Stuart 2013 doi 10.1210/jc.2012-3876; Simoneau e Bouchard 1995 doi 10.1002/j.1550-8528.1995.tb00117.x; Tremblay 2025 (HERITAGE) doi 10.14814/phy2.70626; Coyle 1991 PMID 1997818; Horowitz 1994 doi 10.1055/s-2007-1021038; Tesch 1985 doi 10.1007/BF00426139; Sinha-Hikim 2002 doi 10.1152/ajpendo.00502.2001; D'Antona 2006 doi 10.1113/jphysiol.2005.101642; Galvan-Alvarez 2024 doi 10.1111/sms.14545; le altre in §9.
+
+**Quanto guadagnerebbe il calcolo inverso.** Le fibre lente hanno deviazione standard di circa 10–13 punti (Simoneau e Bouchard 1995: 38,6 ± 10,3 e ± 13,4 negli uomini).
+- Con la sola cadenza ottimale (r 0,80–0,88) l'errore resta di circa ±6–7 punti.
+- Aggiungendo la soglia (r 0,70–0,79) si scenderebbe a ±4–5 punti **solo se** cadenza e soglia portano informazioni indipendenti sulle fibre. Ma la correlazione tra cadenza ottimale e soglia non è misurata in nessuno studio trovato: è proprio una casella mancante.
+- Il legame tra fibre e soglia è in parte allenamento, non tipo di muscolo.
+
+**Giudizio (11/12/2026): per ora non ha senso.** La rete è collegata, ma la riga delle fibre poggerebbe su 5–8 studi da 10–40 persone. Questi studi sono:
+- eterogenei: istochimica o MHC, sedentari, anziani, élite;
+- discordanti su prestazione ed efficienza;
+- senza la coppia F–M negli abstract.
+
+Il guadagno atteso rispetto alla sola cadenza (±6–7 punti) è piccolo e dipende da una casella non osservata. Potrebbe valere come articolo di sintesi, dopo aver estratto i testi completi (circa 10 studi), non come stima per la pagina.
+
+**Conseguenza (decisione di Jean, 11/12):** si torna al modello fisiologico di base già fattibile. Si tolgono o si etichettano le stime fuorvianti della pagina e si riprende Moco.
+
+Le stime fuorvianti trovate con questa ricerca:
+- le **fibre lente ricavate dalla potenza di picco dello sprint**, oggi in `calibrate()` di `index.html`. La potenza di picco dipende dal muscolo: le fibre ne spiegano il 2–4%. Le fibre si leggono solo dalla cadenza ottimale;
+- la **"capacità aerobica del muscolo (mitocondri equivalenti)"**: con i soli watt non si separa dal VO₂max (lo dice già la pagina). I dati veri danno come grandezza sostenibile la frazione del VO₂max, non i mitocondri;
+- l'**efficienza più alta con più fibre lente** (`eTyp = 0,85 + 0,3 × slow`, da Coyle 1992): non confermata da Hopker 2013, HERITAGE 2025 e Zenodo.
