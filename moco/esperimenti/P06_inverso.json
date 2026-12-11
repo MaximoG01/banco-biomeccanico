@@ -51,7 +51,9 @@
   "soleo_allungato": true,
   "forza_massima": "come Clancy (non scalata per ciclista)",
   "aggancio": "pedale piatto con il piede fissato da cinghie (Velcro), come nell'esperimento di Clancy (non tacchetta): punto del pedale misurato, 4–5 cm dietro le teste metatarsali e 6–7 cm sotto. Limite: il vincolo di punto lascia ruotare il piede sul pedale; le cinghie trasmettono anche piccoli momenti (misurati, ~1 N·m).",
-  "sostegno_bacino": "sella e busto = forza del vincolo del movimento imposto del bacino, senza costo (7/12: tolti i 6 attuatori, che lo rendevano doppio e impedivano la convergenza)"
+  "sostegno_bacino": "sella e busto = forza del vincolo del movimento imposto del bacino, senza costo (7/12: tolti i 6 attuatori, che lo rendevano doppio e impedivano la convergenza)",
+  "cinematica": "chiusa",
+  "nota_cinematica": "7/12: movimento misurato reso coerente con la pedivella (comando 'chiudi'): piede sul pedale da 9,2 mm (mediana; max 23,9) a 0,0 mm, angoli cambiati di 0,15–1,4° (mediana), al massimo 4,6° (ginocchio)."
  },
  "scheda": {
   "nodo": "A7",

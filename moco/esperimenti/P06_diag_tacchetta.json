@@ -1,0 +1,114 @@
+{
+ "nome": "P06_diag_tacchetta",
+ "tipo": "diagnosi",
+ "descrizione": "P06 con scarpa/tacchetta ideale: perno 10 mm dietro il centro metatarsale, stack 20 mm, lateralità misurata invariata e vincolo rigido al pedale.",
+ "ciclista": "P06",
+ "bici": {
+  "pedivella_mm": "misurata",
+  "sella_delta_mm": 0
+ },
+ "cadenza_rpm": "misurata",
+ "potenza": "misurata",
+ "bacino": "movimento misurato (3 armonici del giro)",
+ "criterio": {
+  "sforzo": 2.0,
+  "ginocchio": 0,
+  "derivate_tendini": 1e-05,
+  "nota": "Come P06_b2: criterio J2 di Clancy, attivazioni al cubo, senza termine del ginocchio.",
+  "esponente": 3,
+  "sostegno_bacino": "vincolo",
+  "nota_sostegno": "La traiettoria misurata del bacino è imposta; la reazione del vincolo rappresenta il sostegno esterno, senza aggiungere attuatori doppi."
+ },
+ "riserve": "come Clancy J2 (anca, ginocchio, caviglia 0,1 N·m; rotazione dell'anca 10 N·m)",
+ "fasi": [
+  {
+   "nome": "grossa",
+   "tipo": "inseguimento",
+   "intervalli": 15,
+   "iterazioni_max": 1000,
+   "peso_inseguimento": 10,
+   "ristagno_iterazioni": 150,
+   "nota": "Prima si prova la griglia grossa; la griglia successiva parte solo dopo convergenza.",
+   "regole_sorveglianza": [
+    "ristagno",
+    "divergenza"
+   ]
+  },
+  {
+   "nome": "intermedia_20",
+   "tipo": "inseguimento",
+   "intervalli": 20,
+   "iterazioni_max": 1000,
+   "peso_inseguimento": 10,
+   "ristagno_iterazioni": 150,
+   "partenza": "grossa",
+   "nota": "Raffinamento solo dopo convergenza della fase precedente.",
+   "regole_sorveglianza": [
+    "ristagno",
+    "divergenza"
+   ]
+  },
+  {
+   "nome": "intermedia_24",
+   "tipo": "inseguimento",
+   "intervalli": 24,
+   "iterazioni_max": 1000,
+   "peso_inseguimento": 10,
+   "partenza": "intermedia_20",
+   "nota": "Raffinamento solo dopo convergenza della fase precedente.",
+   "regole_sorveglianza": [
+    "ristagno",
+    "divergenza"
+   ]
+  },
+  {
+   "nome": "fine",
+   "tipo": "inseguimento",
+   "intervalli": 30,
+   "iterazioni_max": 1000,
+   "peso_inseguimento": 10,
+   "partenza": "intermedia_24",
+   "nota": "Mesh fine; non avanzare se la fase intermedia non converge.",
+   "regole_sorveglianza": [
+    "ristagno",
+    "divergenza"
+   ]
+  }
+ ],
+ "verifiche": {
+  "V1_anca_ginocchio_rms_deg": 5,
+  "V1_caviglia_rms_deg": 8,
+  "V2_coppia_r": 0.8,
+  "V3_attivazioni_r_mediana": 0.7
+ },
+ "modello": {
+  "tendini": "elastici_clancy",
+  "larghezza_curva_forza_lunghezza": 1.5,
+  "soleo_allungato": true,
+  "forza_massima": "come Clancy (non scalata per ciclista)",
+  "aggancio": "Punto virtuale sul piede 20 mm sotto il piano dei marker metatarsali di suola e 10 mm dietro il centro tra le teste metatarsali; collegato rigidamente al perno con PointConstraint. La coordinata laterale resta quella misurata in P06. Il punto lascia libera la rotazione del piede; massa e orientamento della scarpa non sono modellati.",
+  "sostegno_bacino": "reazione del vincolo del movimento misurato",
+  "molla_piede_N_m": 0,
+  "bacino": "misurato",
+  "freno": "misurato",
+  "cinematica": "chiusa",
+  "partenza_file": "P06_clancy_J2.sto",
+  "nota_tacchetta": "La geometria è un'ipotesi esplicita: deriva dai marker mid_met_floor di P06_modello.osim, stack 20 mm e setback 10 mm; lateralità invariata dall'aggancio misurato. Il dataset originale non documenta una tacchetta reale."
+ },
+ "scheda": {
+  "nodo": "A7",
+  "obiettivo": "Verificare se il modello P06 regge una scarpa/tacchetta con il perno 10 mm dietro le teste metatarsali, stack 20 mm e vincolo rigido al pedale.",
+  "confutazione": "Il vincolo non si chiude con angoli ragionevoli, la fase grossa ristagna/non converge, oppure il confronto con P06 supera le soglie V1–V3. Il confronto resta condizionato perché Clancy non documenta questa tacchetta.",
+  "input_dati": "Dati misurati P06 di Clancy 2023. Il punto di appoggio è ricostruito dal marker mid_met_floor nel modello P06; arretramento 10 mm e stack pedale+tacchetta 20 mm sono impostati per questa prova, non misurati. La lateralità è mantenuta uguale all'aggancio P06. La scarpa è assunta rigida solidale al piede; il PointConstraint non blocca l'orientamento.",
+  "riferimenti": [
+   {
+    "t": "Clancy, Gatti, Ong, Maly, Delp 2023, Sci Rep (dati e modelli dei 16 ciclisti)",
+    "doi": "10.1038/s41598-023-47945-5"
+   },
+   {
+    "t": "Dembia et al. 2020, OpenSim Moco",
+    "doi": "10.1371/journal.pcbi.1008493"
+   }
+  ]
+ }
+}

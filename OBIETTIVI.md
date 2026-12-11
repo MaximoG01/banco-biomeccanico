@@ -1,6 +1,6 @@
 # Memo degli obiettivi — Banco biomeccanico ciclista
 
-28/11/2026 · Jean · aggiornato il 29/11/2026
+28/11/2026 · Jean · aggiornato il 29/11/2026 e l'8/12/2026 (nuova impostazione)
 
 Questo memo raccoglie **tutti** gli obiettivi dichiarati, anche quelli non ancora fattibili, con lo stato di fattibilità e cosa servirebbe. Le specifiche tecniche sono in SPECS.md.
 
@@ -8,7 +8,35 @@ Legenda: ✅ fattibile ora · 🟡 fattibile con dati o lavoro in più · 🟠 r
 
 ---
 
-## Visione
+## Impostazione dell'8/12/2026 (decisa con Jean, sostituisce la visione "tutto in uno")
+
+**Obiettivo principale: un bike fit predittivo con Moco.** Partendo dalle misure del corpo del ciclista (antropometria) e della bici, un modello muscoloscheletrico
+scalato su di lui **prevede** come pedalerà con un certo assetto: angoli, lavoro dei gruppi muscolari, carichi articolari. Si possono confrontare assetti diversi
+("cosa succede se"). La novità ipotizzata: nei prodotti commerciali la simulazione muscolare per il bike fit non c'è (ricerca rapida dell'8/12; da confermare con la
+ricerca di mercato); le app video confrontano angoli con intervalli di riferimento. Uso pensato: amatori e semi-pro.
+
+**Fisiologia e allenamento: modelli esistenti collegati, non nostri.** Modelli standard e validati (potenza critica e W′, profilo potenza–durata, volume di allenamento)
+per dare un quadro più ampio, senza pretese di novità: il mercato (WKO, Xert, INSCYD, intervals.icu, centri di preparazione) è già avanti. Solo grandezze misurabili o
+formule con fonte; fibre e mitocondri escono dal calcolo (al più variabili latenti da interpretare).
+
+**Niente ponte diretto muscolo per muscolo tra assetto e FTP.** Dentro intervalli ragionevoli l'assetto sposta l'efficienza di pochi punti percentuali, il corpo
+si adatta, l'allenamento pesa molto di più. Un eventuale ponte solo empirico (efficienza misurata negli studi) e solo se l'effetto conta.
+
+**Ordine di lavoro.**
+1. Ricerca di mercato e di letteratura sul bike fit: cosa esiste, come si valida, se qualcuno simula i muscoli; banche dati mancanti.
+2. Motore Moco affidabile: un modello che converge sempre e in fretta (oggi: modello semplice tipo Park 2022 converge in 15 minuti; Clancy dettagliato non ancora).
+   Binario principale = modello semplice adattato al ciclista; Clancy = riferimento di ricerca, prove brevi e a tempo.
+3. Validazione: P06 (V1–V3), poi gli studi con l'assetto cambiato (Queensland sella, studi sulla pedivella, Valencia arretramento).
+4. Scala dal corpo: modello scalato dalle sole misure antropometriche (senza marker) e verifica su Clancy (16 ciclisti con modelli scalati dai marker).
+5. Pagina: simulatore "cosa succede se" e collegamento ai modelli fisiologici standard; togliere o etichettare come stime le parti congetturali (sprint dal modello
+   a 8 gruppi, fibre, mitocondri).
+
+**Punto di decisione.** Si va avanti su ciò che è nuovo e verificabile; se la ricerca di mercato mostra che esiste già, o la validazione non regge, si ferma o resta
+uno strumento personale. Riferimento di metodo: Hicks et al. 2015 (doi 10.1115/1.4029304).
+
+---
+
+## Visione (28/11/2026, superata dall'impostazione dell'8/12)
 
 Uno strumento che, partendo da ciò che un ciclista conosce (dati Garmin/Strava, antropometria, misure della bici), gli restituisca una bici ottimizzata, una stima dei valori che non conosce, il proprio potenziale e indicazioni di allenamento — con limiti e incertezze sempre dichiarati. Interessante sia per studio sia, eventualmente, a scopo commerciale.
 

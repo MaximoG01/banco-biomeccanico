@@ -33,8 +33,8 @@ def vivo(pid):
     finally: k.CloseHandle(h)
 
 
-def main(log, pos, prima_f, esito_f, pid, n_rist=60):
-    prima = set(json.load(open(prima_f))); righe = []
+def main(log, pos, prima_f, esito_f, pid, n_rist=60, attive=("ristagno", "barriera", "divergenza")):
+    prima = set(json.load(open(prima_f))); righe = []; notate = set()   # 8/12: le regole non attive si annotano soltanto
     while vivo(pid):
         time.sleep(20)
         try:
@@ -44,6 +44,11 @@ def main(log, pos, prima_f, esito_f, pid, n_rist=60):
             m = RX.match(l)
             if m: righe.append((int(m.group(1)), float(m.group(2)), float(m.group(3)), float(m.group(5))))
         r = regola(righe, n_rist)
+        if r and r not in attive:                                           # solo nota (es. barriera in b1: Ipopt la rialza anche per uscire da un punto lento)
+            k = (r, righe[-1][0] // 20)
+            if k not in notate:
+                notate.add(k); print(f"SORVEGLIANZA (solo nota, regola non attiva): '{r}' all'iterazione {righe[-1][0]} (violazione {righe[-1][2]:.3g})", flush=True)
+            r = None
         if r:
             it, ob, pr_, _ = righe[-1]
             fermati = [f for f in set(glob.glob("delete_this_to_stop_optimization*.txt")) - prima]
@@ -58,4 +63,4 @@ def main(log, pos, prima_f, esito_f, pid, n_rist=60):
 
 if __name__ == "__main__":
     a = sys.argv
-    main(a[1], int(a[2]), a[3], a[4], int(a[5]), int(a[6]) if len(a) > 6 else 60)
+    main(a[1], int(a[2]), a[3], a[4], int(a[5]), int(a[6]) if len(a) > 6 else 60, tuple(a[7].split(",")) if len(a) > 7 else ("ristagno", "barriera", "divergenza"))

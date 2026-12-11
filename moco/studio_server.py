@@ -46,7 +46,7 @@ def valida(e):
     """controlla i campi dell'esperimento; restituisce l'elenco dei problemi (vuoto = va bene)"""
     p = []
     if not NOME_OK.match(str(e.get("nome", ""))): p.append("nome: solo lettere, numeri, _ e - (al massimo 60)")
-    if e.get("tipo", "validazione") not in ("validazione", "assetto", "cadenza_potenza", "criterio", "serie"): p.append("tipo sconosciuto")
+    if e.get("tipo", "validazione") not in ("validazione", "diagnosi", "assetto", "cadenza_potenza", "criterio", "serie"): p.append("tipo sconosciuto")
     if not re.match(r"^P(0[1-9]|1[0-6])$", str(e.get("ciclista", ""))): p.append("ciclista: P01–P16 (i 16 di Clancy)")
     fasi = e.get("fasi", [])
     if not fasi: p.append("servono le fasi")
@@ -63,7 +63,9 @@ def sveglio(on):
 def esegui(nome, comando):
     """lancia test/moco_studio.py <comando> per l'esperimento; registro in dati/moco/studio/<nome>/<comando>.log"""
     d = cartella(nome); log = open(os.path.join(d, f"{comando}.log"), "w", encoding="utf-8")
-    pr = subprocess.Popen([PY_OPENSIM, MOTORE, comando, os.path.join(ESP, nome + ".json")], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+    mot = (leggi_json(os.path.join(ESP, nome + ".json"), {}) or {}).get("motore") or ""             # motore dell'esperimento (8/12: Park usa test/moco_park.py)
+    mot = os.path.join(ROOT, *mot.split("/")) if re.match(r"^test/moco_[a-z_]+\.py$", mot) else MOTORE
+    pr = subprocess.Popen([PY_OPENSIM, mot, comando, os.path.join(ESP, nome + ".json")], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     with LOCK: PROC[nome] = (comando, pr)
     return pr
@@ -78,6 +80,24 @@ def corridore():
             if os.path.exists(stop): os.remove(stop)
             esegui(nome, "lancia").wait(); sveglio(False)
         time.sleep(2)
+
+def calcoli_sul_pc():
+    """processi Python di Moco in esecuzione sul PC (motore, sorveglianza, script a mano), con l'esperimento e da quanto girano"""
+    ps = ("Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object { $_.CommandLine -match 'moco_|opensim' -and $_.CommandLine -notmatch 'studio_server' } | "
+          "ForEach-Object { [pscustomobject]@{pid=$_.ProcessId; cmd=$_.CommandLine; inizio=$_.CreationDate.ToString('yyyy-MM-dd HH:mm')} } | ConvertTo-Json -Compress")
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=20, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        d = json.loads(r.stdout) if r.stdout.strip() else []
+    except Exception as ex: return {"errore": str(ex), "calcoli": []}
+    d = d if isinstance(d, list) else [d]; out = []
+    for x in d:
+        c = x.get("cmd", ""); m_ = re.search(r"moco_studio\.py\s+(\w+)\s+\S*?([A-Za-z0-9_\-]+)\.json", c)
+        ruolo = ("sorveglianza" if "moco_guardiano" in c else "visualizzatore 3D" if "moco_vedi" in c else "diagnosi delle equazioni" if "moco_residui" in c
+                 else ("Moco (" + m_.group(1) + ")" if m_ else "script Moco a mano"))
+        out.append({"pid": x.get("pid"), "ruolo": ruolo, "esperimento": m_.group(2) if m_ else "", "inizio": x.get("inizio"),
+                    "dallo_studio": any(p.pid == x.get("pid") for _, p in PROC.values()), "comando": c[-160:]})
+    with LOCK: coda = list(CODA)
+    return {"calcoli": out, "coda": coda, "moco_attivi": sum(1 for o in out if o["ruolo"].startswith("Moco (lancia") or o["ruolo"].startswith("Moco (inverso") or o["ruolo"].startswith("Moco (controlla") or o["ruolo"] == "script Moco a mano")}
 
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -105,6 +125,12 @@ class H(BaseHTTPRequestHandler):
                                 "controllato": bool(st.get("controlli")), "fasi_fatte": [k for k, v in st.get("fasi", {}).items() if v.get("fatta")],
                                 "in_corso": in_corso(n), "in_coda": in_coda, "esito": st.get("esito")})
                 return self.manda(out)
+            if u.path == "/api/macchina":                                   # quadro di comando: TUTTI i calcoli Moco sul PC, anche lanciati fuori dallo Studio (lezione 7–8/12)
+                return self.manda(calcoli_sul_pc())
+            if u.path == "/api/registro":                                   # registro di laboratorio (moco/registro.json)
+                return self.manda(leggi_json(os.path.join(ROOT, "moco", "registro.json"), {"prove": []}))
+            if u.path == "/manuale":                                        # manuale operativo (moco/MANUALE.md), testo
+                return self.manda(open(os.path.join(ROOT, "moco", "MANUALE.md"), "rb").read(), tipo="text/plain")
             if u.path == "/api/esperimento":
                 return self.manda(leggi_json(os.path.join(ESP, self.nome(q) + ".json"), {}))
             if u.path == "/api/stato":

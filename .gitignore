@@ -13,3 +13,6 @@ test/geometria-ciclisti.json
 dati/
 
 .claude/settings.local.json
+
+# log di OpenSim/Moco (scritti nella cartella di lavoro)
+opensim.log

@@ -1,0 +1,44 @@
+{
+ "nome": "PARK_a2",
+ "tipo": "validazione",
+ "ciclista": "Park2022",
+ "motore": "test/moco_park.py",
+ "descrizione": "Fase 1, prova a2: come PARK_a, ma Moco parte dalla posa e dalle velocità della soluzione di Park (apply_tracked_states_to_guess). Domanda: la divergenza di PARK_a veniva dalla partenza?",
+ "park": {
+  "intervalli": 30,
+  "tendini": "elastici",
+  "peso_inseguimento": 10,
+  "peso_sforzo": 1.0,
+  "esponente_sforzo": 3,
+  "iterazioni_max": 1000,
+  "partenza_dal_riferimento": true
+ },
+ "scheda": {
+  "nodo": "A7",
+  "obiettivo": "La divergenza di PARK_a (iterazione 33, violazione iniziale 17.500) viene dalla partenza da valori di comodo invece che dalla posa di Park?",
+  "input_dati": "Modello OpenSim di Park 2022 (piano, 9 muscoli per gamba convertiti in DeGroote-Fregly, tendini elastici, molle piede-pedivella 100.000 N/m, coppia resistente imposta, bacino saldato); riferimento = angoli e velocità della loro soluzione convergita a 31 nodi; sforzo = attivazioni al cubo; 30 intervalli; periodico.",
+  "confutazione": "Ipopt non converge (ristagno o divergenza fermati dalla sorveglianza) entro 1000 iterazioni.",
+  "riferimenti": [
+   {
+    "t": "Park, Caldwell, Umberger 2022, PLoS One — DC framework for pedaling in OpenSim",
+    "doi": "10.1371/journal.pone.0264346"
+   },
+   {
+    "t": "Hicks et al. 2015, J Biomech Eng — best practices V&V",
+    "doi": "10.1115/1.4029304"
+   },
+   {
+    "t": "Dembia et al. 2020, PLoS Comput Biol — OpenSim Moco",
+    "doi": "10.1371/journal.pcbi.1008493"
+   }
+  ]
+ },
+ "fasi": [
+  {
+   "nome": "park",
+   "tipo": "inseguimento",
+   "intervalli": 30,
+   "iterazioni_max": 1000
+  }
+ ]
+}

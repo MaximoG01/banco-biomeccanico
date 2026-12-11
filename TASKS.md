@@ -29,11 +29,13 @@ si stima dai dati (controllo ottimo inverso), non si sceglie a priori.
 
 ### Fase 2 — Ripetere i test
 - Tutte le verifiche dei nodi A6–A11 con la versione finale del modello (sprint: livello, cadenza ottimale, pedivella; cadenza preferita per sella; ginocchio sul vasto; costo della sella contro il consumo Queensland B7).
-- Traduzioni del laboratorio (nodi nuovi A2b, A6–A11, B7, B8 ancora solo in italiano): `lab/traduci_ipotesi.py`.
+- Traduzioni del laboratorio: dopo ogni modifica ai nodi rigenerare le quattro lingue con `python -I lab/traduci_ipotesi.py lab`.
 
 ### Fase 3 — Connettere i modelli (ponte A→B, nodo B7)
 - Costo muscolare del modello A → consumo di O₂ (modello B: VO₂ = consumo fisso + 10,8·W, Zenodo) → efficienza e soglia; verifica sul consumo misurato in Queensland (sella: +5…+15%; cadenza: minimo 65 rpm) prima di usarlo nella pagina.
-- Fick (B8): DO₂ × estrazione al posto dei "mitocondri equivalenti"; fibre come variabile nascosta (B6).
+- ✅ **Allenamento (S6)**: curva personale 1 s–60 min, W′ dai record e associazione volume → potenziale sono già nella pagina; è un’associazione, non una previsione causale dell’adattamento individuale.
+- ⏳ **Fick (B8)**: primo controllo diagnostico in pagina da VO₂max, picco FC e Hb facoltativa; mostra impulso di O₂ e, con Hb, il prodotto gittata × estrazione. Non separa i due fattori e non cambia il VO₂max principale. Da validare indipendentemente prima di usarlo come stima.
+- Fibre come variabile nascosta (B6): resta da implementare e stimare dai dati.
 - Poi nella pagina: tabelle precalcolate (il modello a 40 muscoli è troppo pesante per il browser), verificate lasciando fuori un caso; bike fit con altezza/arretramento consigliati, costo dell'assetto dell'utente, cadenza preferita ed economica, limiti dichiarati.
 
 ## Altre priorità ancora valide

@@ -173,9 +173,11 @@
   },
   "A7": {
    "titolo": "Moco predictivo (Moco elige también el movimiento)",
-   "risultato": "Paso 1 hecho (geometría de P06: biela de 177 mm, pedal casi fijo en el pie). Suspendido con Moco.",
+   "risultato": "11/12: P06_geometria_175 (biela de 175 mm, cinemática cerrada) diverge en la iteración 61 tras 155 min (R19), pero no era una prueba de un solo factor: heredaba la base rígida de P06_base, así que no dice nada sobre la biela. Moco en pausa por decisión de Jean. PARK_a2 convergió; P06_b1 no convergió en la fase fina, P06_b2 llegó a 1000 iteraciones sin converger y P06_diag_tacchetta divergió en la fase gruesa en la iteración 30. V1–V3 siguen sin evaluarse. Primera estimación geométrica offline, sin ejecutar Moco: los radios de los puntos de aplicación de fuerza en los pedales son 177,24 mm a la derecha y 176,54 a la izquierda (media 176,89); 175 mm nominales siguen siendo plausibles, no confirmados. El vértice más bajo de la malla pélvica escalada es solo un proxy no verificado de las tuberosidades isquiáticas; su punto medio bilateral queda unos 254 mm detrás y 760 mm por encima del eje de pedalier, con 13,5 mm de desviación lateral. No es una posición de sillín medida ni un landmark anatómico verificado; faltan la superficie, el acolchado y la presión del sillín. El cálculo no modifica el modelo ni inicia Moco.",
+   "domanda": "¿Se puede identificar la geometría de P06 con datos medidos antes del modelo predictivo? El ajuste de la biela sugiere 175 o unos 177 mm; los puntos isquiáticos derivados de la malla y el contacto con el sillín no están verificados. La calibración debe aplicar realmente la altura y el retroceso del sillín y después fijarlos, no usarlos para lograr convergencia.",
+   "decisione": "Moco en pausa (Jean, 11/12). Al reanudar: vía principal = un modelo sencillo tipo Park adaptado al ciclista (decisión del 8/12); en Clancy solo pruebas de un solo factor, copiando el archivo de la base, con malla gruesa y tiempo máximo. No relanzar el modelo predictivo sin cambios. Primero verificar el proxy anatómico e implementar una calibración geométrica separada que aplique de verdad los parámetros del sillín y la biela, y los compare con los ángulos medidos por Clancy. Comprobar identificabilidad y cierre, fijar la posición y solo después reanudar Moco. La calibración de ángulos no es una validación independiente. Este cálculo offline no inició Moco.",
    "perche": "Moco eligiendo también el movimiento permitiría experimentos de bike fit sin hipótesis sobre el pie.",
-   "confuta": "Ángulos y fuerzas previstos lejos de los medidos en P06."
+   "confuta": "El modelo no converge o no reproduce los ángulos, el par y las activaciones medidos."
   },
   "A8": {
    "titolo": "Potencias inferiores: ¿cadencia y biela cambian el coste?",
@@ -254,17 +256,18 @@
   },
   "B7": {
    "titolo": "Puente A→B: posición → consumo de O₂",
-   "risultato": "Por verificar con estudios en los que cambia el sillín y se mide el VO₂ (Queensland: descargar desde el navegador; Price y Donne 1997). Hasta entonces la bici no cambia el consumo en la página.",
+   "risultato": "Queensland midió un aumento del VO₂ de alrededor del 5–15% a igual potencia con posiciones del sillín desplazadas unos 10 cm; esto refuta la antigua afirmación de la página de que la posición no cambia el consumo. La página ya informa del efecto con grandes desplazamientos, pero no lo extrapola a milímetros; los efectos de ajustes normales de bike fit siguen sin conocerse.",
    "perche": "Es el puente entre posición y consumo: sin él, el bike fit no se puede elegir según la FTP.",
-   "confuta": "Variación de VO₂ prevista distinta de la medida en estudios con el sillín cambiado."
+   "confuta": "Variación de VO₂ prevista distinta de la medida en estudios con el sillín cambiado.",
+   "decisione": "Mantener visible el resultado de Queensland, pero no estimar cambios pequeños hasta que los estudios definan esa escala y se valide el puente."
   },
   "B8": {
    "titolo": "Fick: VO₂max = DO₂max × extracción de O₂",
    "perche": "Propuesta de Jean (de la reanimación): separa la parte central (corazón y hemoglobina: aporte DO₂) de la periférica (extracción del músculo), y puede dar un significado medible a la 'capacidad aeróbica del músculo', hoy un control sin base.",
    "domanda": "¿El VO₂max sigue el aporte de O₂ (gasto × CaO₂, CaO₂ = 1,34 × Hb × SaO₂) y la extracción máxima? ¿Cuánto pesa la hemoglobina entre personas?",
-   "risultato": "280 pruebas con Hb: Hb y VO₂max ligados por sí solos (r 0,33) pero a igual masa y sexo la Hb no añade nada (−0,01 L/min por g/dL, IC −0,09…+0,06): en estas personas la Hb varía poco (13–17 g/dL) y las diferencias vienen del gasto cardiaco. Pulso de O₂ máximo 24 mL/latido (5–95%: 17–30); volumen sistólico × extracción ≈ 122 mL → con extracción 0,75–0,85 volumen sistólico máximo ≈ 145–165 mL (plausible). Sin gasto cardiaco medido, gasto y extracción no se separan.",
+   "risultato": "280 pruebas con Hb: a igual masa y sexo, la Hb no añade información predictiva (−0,01 L/min por g/dL, IC −0,09…+0,06). Pulso máximo de O₂: 16,8 / 24,3 / 30,0 mL/latido; volumen sistólico × extracción: 90 / 122 / 156 mL/latido (percentiles 5/50/95; CaO₂ con SaO₂ supuesta del 97%). Primera implementación en la página: comprobación de coherencia a partir del VO₂max del modelo y del pico de FC introducido o leído de FIT/CSV; Hb opcional convierte a volumen sistólico × extracción. No modifica el VO₂max, no es independiente si el VO₂max viene de la FTP y no separa volumen sistólico de extracción.",
    "confuta": "Volumen sistólico fuera del rango fisiológico (unos 100–200 mL en ciclistas entrenados), o un efecto de la Hb de signo opuesto cuando la Hb varía mucho (anemia, altitud).",
-   "decisione": "Para usar en el modelo B como cadena DO₂ × extracción: FC máx de los archivos del usuario, Hb opcional; la extracción máxima pasa a ser el parámetro periférico (en lugar de las 'mitocondrias equivalentes').",
+   "decisione": "Primera versión = comprobación diagnóstica del producto combinado; los datos no identifican por separado volumen sistólico y extracción, así que no estimar la extracción sola ni cambiar el VO₂max principal. Mantener el nodo abierto hasta validar independientemente la rama de Fick.",
    "numeri": [
     "Hb (5/50/95%)",
     "efecto de la Hb a igual masa y sexo",

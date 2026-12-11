@@ -44,23 +44,41 @@ pre{white-space:pre-wrap;font-size:12px;max-height:260px;overflow:auto;backgroun
 #msg{min-height:22px;margin-top:8px}
 svg text{fill:var(--muto);font-size:11px}
 .blocco{border-left:4px solid var(--rosso);padding-left:10px}
+.quadro{padding:14px max(5vw,16px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px}
+@media (max-width:900px){.quadro{grid-template-columns:1fr}}
+.quadro .card{margin-bottom:0}
+.semaforo{font-size:17px;font-weight:600;margin:0 0 6px}
+#registro_lab td{font-size:13px}
+#registro_lab td.concl{min-width:260px}
+.manuale h1{font-size:20px}.manuale h2{font-size:17px;margin:18px 0 6px}.manuale table{margin:6px 0}
+.manuale code{font-size:13px;background:var(--fondo);border:1px solid var(--bordo);border-radius:4px;padding:0 4px}
+dialog{max-width:min(900px,94vw);width:900px;border:1px solid var(--bordo);border-radius:10px;background:var(--fondo);color:var(--ink);padding:0}
+dialog .testa{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--bordo);position:sticky;top:0;background:var(--fondo)}
+dialog .corpo{padding:4px 18px 18px}
 </style>
 </head>
 <body>
 <header><h1>Studio Moco</h1><p>Impostare, controllare e lanciare le simulazioni predittive (solo su questo PC).</p></header>
+<div class="quadro" aria-label="Quadro di comando">
+ <div class="card"><h2>Quadro di comando: sul PC adesso</h2><div id="macchina" class="muto">Lettura…</div>
+  <div class="bottoni"><button id="apri_manuale">Manuale operativo</button></div></div>
+ <div class="card"><h2>Registro di laboratorio</h2><p id="prossima" class="muto" style="margin:0 0 8px"></p>
+  <details><summary id="reg_sommario">Tutte le prove</summary><div class="scroll"><table id="registro_lab"><thead><tr><th>Prova</th><th>Data</th><th>Esperimento</th><th>Cosa cambia</th><th>Esito</th><th>Iter.</th><th>Min</th><th>Violaz.</th><th>Conclusione</th></tr></thead><tbody></tbody></table></div></details></div>
+</div>
+<dialog id="dlg_manuale"><div class="testa"><b>Manuale operativo del laboratorio Moco</b><button id="chiudi_manuale">Chiudi</button></div><div class="corpo manuale" id="manuale"></div></dialog>
 <main>
 <aside>
  <div class="card"><h2>Esperimenti</h2><ul class="esp" id="lista"></ul>
   <label>Nuovo da modello<small>Si parte da un modello e si modifica.</small>
   <select id="modello"><option value="">— scegli —</option><option value="validazione">Validazione sul misurato</option><option value="assetto">Assetto (pedivella, sella)</option><option value="cadenza_potenza">Cadenza e potenza</option><option value="criterio">Criterio (pesi della funzione)</option><option value="serie">Serie (griglia per stimare i pesi)</option></select></label>
  </div>
- <div class="card"><h2>Regole</h2><p class="muto" style="margin:0">Prima si fa <b>Controlla</b>: se un controllo è rosso il lancio è bloccato. Assetto, cadenza e criterio si sbloccano solo quando la validazione dello stesso ciclista ha superato V1–V3. Un Moco alla volta; ogni fase salva il suo risultato.</p></div>
+ <div class="card"><h2>Regole</h2><p class="muto" style="margin:0">Si lancia solo da qui (sorveglianza, un Moco alla volta). Un solo cambiamento per prova; ogni prova va nel registro. Prima si fa <b>Controlla</b>: se un controllo è rosso il lancio è bloccato. Assetto, cadenza e criterio si sbloccano solo quando la validazione dello stesso ciclista ha superato V1–V3. Un Moco alla volta; ogni fase salva il suo risultato.</p></div>
 </aside>
 <section>
  <div class="card"><h2 id="titolo">Esperimento</h2>
   <div class="riga">
    <label>Nome<small>Lettere, numeri, _ e -</small><input id="nome"></label>
-   <label>Tipo<small>Cosa si vuole sapere</small><select id="tipo"><option value="validazione">Validazione sul misurato</option><option value="assetto">Assetto</option><option value="cadenza_potenza">Cadenza e potenza</option><option value="criterio">Criterio</option><option value="serie">Serie</option></select></label>
+   <label>Tipo<small>Cosa si vuole sapere</small><select id="tipo"><option value="validazione">Validazione sul misurato</option><option value="diagnosi">Diagnosi (non valida il modello)</option><option value="assetto">Assetto</option><option value="cadenza_potenza">Cadenza e potenza</option><option value="criterio">Criterio</option><option value="serie">Serie</option></select></label>
    <label>Ciclista<small>Uno dei 16 di Clancy (dati misurati)</small><select id="ciclista"></select></label>
   </div>
   <label>Descrizione breve<small>Una riga per l'elenco</small><textarea id="descrizione"></textarea></label>
@@ -126,7 +144,7 @@ const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (cons
 const nf = (v, d = 1) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('it-IT', {maximumFractionDigits: d, minimumFractionDigits: 0});
 const api = async (u, o) => { const r = await fetch(u, o); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.errore || r.statusText); return j; };
 for (let i = 1; i <= 16; i++) { const v = 'P' + String(i).padStart(2, '0'); $('#ciclista').append(el('option', {value: v}, v)); }
-let SEL = null, ESP = null, LISTA = [];
+let SEL = null, ESP = null, LISTA = [], MACCHINA = {calcoli: [], coda: []};
 const MODELLI = {
  validazione: {tipo: 'validazione', descrizione: 'Il predittivo riproduce il misurato di questo ciclista? Verifiche V1 angoli, V2 coppia sulla pedivella, V3 attivazioni contro MocoInverse di Clancy.', bici: {pedivella_mm: 'misurata', sella_delta_mm: 0, arretramento_delta_mm: 0}, cadenza_rpm: 'misurata', potenza: 'misurata'},
  assetto: {tipo: 'assetto', descrizione: 'Cosa cambia in muscoli e costo con un altro assetto? Confronto con gli studi (Barratt 2016, Ferrer-Roca 2017, Queensland, Valencia).', bici: {pedivella_mm: 150, sella_delta_mm: 0, arretramento_delta_mm: 0}, cadenza_rpm: 'misurata', potenza: 'misurata'},
@@ -167,7 +185,7 @@ function raccogli() {
 }
 function validato(cicl) { return LISTA.some(x => x.tipo === 'validazione' && x.ciclista === cicl && x.esito && x.esito.validato); }
 function bottoni(info) {
-  const e = raccogli(), lib = e.tipo === 'validazione' || validato(e.ciclista), run = info && info.in_corso;
+  const e = raccogli(), lib = e.tipo === 'validazione' || e.tipo === 'diagnosi' || validato(e.ciclista), run = info && info.in_corso;
   $('#controlla').disabled = !lib || !!run; $('#lancia').disabled = !lib || !!run; $('#ferma').disabled = !run && !(info && info.posizione_in_coda); $('#fermasubito').disabled = !run;
   if (!lib) msg('Questo tipo si sblocca dopo la validazione di ' + e.ciclista + ' (V1–V3 superate).', 'ko');
 }
@@ -176,7 +194,7 @@ async function lista() {
   LISTA = await api('/api/esperimenti'); const ul = $('#lista'); ul.replaceChildren();
   for (const x of LISTA) {
     const st = x.in_corso ? el('span', {class: 'badge run'}, x.in_corso === 'lancia' ? 'in corso' : 'controllo') : x.in_coda ? el('span', {class: 'badge run'}, 'in coda') :
-      x.esito ? el('span', {class: 'badge ' + (x.esito.validato ? 'ok' : 'ko')}, x.esito.validato ? 'superato' : 'non superato') : x.controllato ? el('span', {class: 'badge muto'}, 'controllato') : el('span', {class: 'badge muto'}, 'bozza');
+      x.esito ? el('span', {class: 'badge ' + (x.esito.validato ? 'ok' : x.esito.tipo === 'validazione' ? 'ko' : 'muto')}, x.esito.validato ? 'superato' : x.esito.tipo === 'validazione' ? 'non superato' : 'confronto') : x.controllato ? el('span', {class: 'badge muto'}, 'controllato') : el('span', {class: 'badge muto'}, 'bozza');
     ul.append(el('li', {'aria-current': String(x.nome === SEL), onclick: () => apri(x.nome)}, x.nome, el('small', {}, `${x.ciclista} · ${x.tipo} · fasi fatte ${x.fasi_fatte.length}`), st));
   }
 }
@@ -207,15 +225,53 @@ function controlli(c) {
   }
   if (c.stima_ore_al_massimo != null) d.append(el('p', {}, `Tempo: ${nf(c.fase1?.s_per_iterazione, 1)} s per iterazione; tutte le fasi al massimo delle iterazioni ≈ ${nf(c.stima_ore_al_massimo, 1)} ore (di solito meno).`));
 }
+function mdHtml(t) {                                                       // manuale: Markdown minimo (titoli, elenchi, tabelle, grassetto, codice), testo sempre come testo
+  const out = el('div'); let lista = null, tab = null;
+  const inline = (riga) => { const f = document.createDocumentFragment(); riga.split(/(\*\*[^*]+\*\*|`[^`]+`)/).forEach(pz => { if (/^\*\*.*\*\*$/.test(pz)) f.append(el('b', {}, pz.slice(2, -2))); else if (/^`.*`$/.test(pz)) f.append(el('code', {}, pz.slice(1, -1))); else if (pz) f.append(pz); }); return f; };
+  for (const r of t.split('\n')) {
+    if (/^\s*\|/.test(r)) { const c = r.trim().replace(/^\||\|$/g, '').split('|').map(x => x.trim()); if (c.every(x => /^-+$/.test(x))) continue;
+      if (!tab) { tab = el('table'); out.append(el('div', {class: 'scroll'}, tab)); tab.append(el('tr', {}, ...c.map(x => el('th', {}, inline(x))))); } else tab.append(el('tr', {}, ...c.map(x => el('td', {}, inline(x))))); lista = null; continue; }
+    tab = null;
+    const h = r.match(/^(#{1,3}) (.*)/); if (h) { out.append(el('h' + h[1].length, {}, inline(h[2]))); lista = null; continue; }
+    const li = r.match(/^\s*(?:- |\d+\. )(.*)/); if (li) { if (!lista) { lista = el(/^\s*\d/.test(r) ? 'ol' : 'ul'); out.append(lista); } lista.append(el('li', {}, inline(li[1]))); continue; }
+    lista = null; if (r.trim()) out.append(el('p', {}, inline(r)));
+  }
+  return out;
+}
+$('#apri_manuale').onclick = async () => { const r = await fetch('/manuale'); $('#manuale').replaceChildren(mdHtml(await r.text())); $('#dlg_manuale').showModal(); };
+$('#chiudi_manuale').onclick = () => $('#dlg_manuale').close();
+async function quadro() {
+  let m; try { m = await api('/api/macchina'); } catch (e) { return; }
+  MACCHINA = m;
+  const d = $('#macchina'); d.replaceChildren(); const calc = (m.calcoli || []).filter(c => c.ruolo !== 'sorveglianza' && c.ruolo !== 'visualizzatore 3D'), sorv = (m.calcoli || []).filter(c => c.ruolo === 'sorveglianza');
+  const fuori = calc.filter(c => !c.dallo_studio);
+  d.append(el('p', {class: 'semaforo ' + (m.moco_attivi > 1 || (fuori.length && !sorv.length) ? 'ko' : m.moco_attivi ? 'run' : 'ok')},
+    m.moco_attivi > 1 ? `Attenzione: ${m.moco_attivi} calcoli Moco insieme` : fuori.length ? `Calcolo fuori dallo Studio; sorveglianza ${sorv.length ? `rilevata sul PC (${sorv.length})` : 'non rilevata sul PC'}` : m.moco_attivi ? 'Un calcolo Moco in corso' : 'Nessun calcolo Moco in corso: si può lanciare'));
+  for (const c of calc) d.append(el('p', {style: 'margin:2px 0'}, `${c.ruolo} · ${c.esperimento || '—'} · dal ${c.inizio} · ${c.dallo_studio ? 'dallo Studio' : 'fuori dallo Studio'}`));
+  if (calc.length) d.append(el('p', {class: sorv.length ? 'ok' : 'ko', style: 'margin:2px 0'}, sorv.length ? `Sorveglianza attiva (${sorv.length})` : 'Sorveglianza NON attiva'));
+  for (const c of (m.calcoli || []).filter(c => c.ruolo === 'visualizzatore 3D')) d.append(el('p', {class: 'muto', style: 'margin:2px 0'}, `Visualizzatore 3D aperto (non calcola) · dal ${c.inizio}`));
+  d.append(el('p', {class: 'muto', style: 'margin:6px 0 0'}, 'Coda: ' + ((m.coda || []).join(', ') || 'vuota')));
+}
+async function registroLab() {
+  let r; try { r = await api('/api/registro'); } catch (e) { return; }
+  const tb = $('#registro_lab tbody'); tb.replaceChildren(); const pr = (r.prove || []).slice().reverse();
+  for (const x of pr) tb.append(el('tr', {}, el('td', {}, x.id), el('td', {}, (x.data || '').slice(5)), el('td', {}, x.esperimento), el('td', {}, x.cambia),
+    el('td', {class: /convergita$/.test(x.esito) && !/non/.test(x.esito) ? 'ok' : 'ko'}, x.esito), el('td', {}, x.iterazioni ?? ''), el('td', {}, x.minuti ?? ''),
+    el('td', {}, x.violazione_finale == null ? '' : nf(x.violazione_finale, 3)), el('td', {class: 'concl'}, x.conclusione)));
+  $('#reg_sommario').textContent = `Tutte le prove (${pr.length}); ultima: ${pr[0] ? pr[0].id + ' ' + pr[0].esperimento + ' — ' + pr[0].esito : '—'}`;
+  $('#prossima').textContent = r.prossima ? `Prossima prova: ${r.prossima.esperimento} — ${r.prossima.cambia}. Domanda: ${r.prossima.domanda}` : '';
+}
 async function aggiorna() {
   if (!SEL) return;
   let s; try { s = await api('/api/stato?nome=' + encodeURIComponent(SEL)); } catch (e) { return; }
   controlli(s.stato.controlli);
   if (s.in_corso === 'controlla') $('#controlli').prepend(el('p', {class: 'run'}, 'Nuovo controllo in corso: qui sotto ci sono ancora i risultati del controllo PRECEDENTE.'));
   const it = s.iterazioni || [], u = it[it.length - 1], dd = $('#diretta');
+  const esterno = (MACCHINA.calcoli || []).find(c => c.esperimento === SEL && c.ruolo.startsWith('Moco (') && !c.dallo_studio);
   dd.replaceChildren(s.in_corso ? el('p', {class: 'run'}, (s.in_corso === 'lancia' ? 'Moco in corso' : 'Controlli in corso') + (s.stop_chiesto ? ' · fermata chiesta a fine fase' : '')) :
     s.posizione_in_coda ? el('p', {class: 'run'}, 'In coda, posizione ' + s.posizione_in_coda) : el('p', {class: 'muto'}, 'Niente in corso.'));
   if (u) dd.append(el('p', {}, `Iterazione ${u[0]} · violazione dei vincoli ${u[2].toExponential(2)} (deve scendere sotto 1e-3) · obiettivo ${nf(u[1], 4)}`));
+  if (s.in_corso === 'lancia' && !it.length && esterno) dd.append(el('p', {class: 'muto'}, `PID ${esterno.pid}: lanciato fuori dallo Studio; il log delle iterazioni non è acquisito, quindi il grafico non si aggiorna in diretta. La sorveglianza è indicata nel quadro di comando.`));
   if (it.length) dd.append(el('p', {class: 'muto'}, s.in_corso === 'controlla' ? `Prova breve dei controlli: ${it.length - 1} iterazioni fatte su 60 (la violazione deve scendere sotto un decimo del valore iniziale).` : 'Iterazioni del lancio.'));
   grafico(it);
   const f = s.stato.fasi || {}, r = $('#risultati'); r.replaceChildren();
@@ -250,7 +306,7 @@ $('#conferma').onclick = async () => { $('#riepilogo').hidden = true; await azio
 $('#ferma').onclick = azione('/api/ferma?nome=', 'Si fermerà alla fine della fase in corso (il risultato della fase resta salvato).');
 $('#fermasubito').onclick = async () => { if (!confirmaSubito()) return; await azione('/api/ferma?subito=1&nome=', 'Fermato: la fase in corso è persa.')(); };
 function confirmaSubito() { const b = $('#fermasubito'); if (b.dataset.pronto) { delete b.dataset.pronto; b.textContent = 'Ferma subito'; return true; } b.dataset.pronto = 1; b.textContent = 'Conferma: perdi la fase in corso'; setTimeout(() => { delete b.dataset.pronto; b.textContent = 'Ferma subito'; }, 5000); return false; }
-(async () => { await lista(); if (LISTA.length) apri(LISTA[0].nome); else riempi({...MODELLI.validazione, ciclista: 'P06', fasi: FASI0}); setInterval(() => { lista(); aggiorna(); }, 5000); })();
+(async () => { await lista(); const attivo = LISTA.find(x => x.in_corso === 'lancia') || LISTA.find(x => x.in_corso); if (attivo) await apri(attivo.nome); else if (LISTA.length) await apri(LISTA[0].nome); else riempi({...MODELLI.validazione, ciclista: 'P06', fasi: FASI0}); setInterval(() => { lista(); aggiorna(); }, 5000); quadro(); registroLab(); setInterval(quadro, 15000); setInterval(registroLab, 60000); })();
 </script>
 </body>
 </html>

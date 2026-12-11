@@ -43,12 +43,21 @@ def leggi_sto(f):
     return c, np.array([[float(x) for x in l.split("\t")] for l in L[i + 2:] if l.strip()])
 # ---------------------------------------------------------------------------------------------------------------------------------
 # dati misurati
+b_ = cfg.get("bici", {})
 G = json.load(open(f"{pid}_predittivo_geometria.json", encoding="utf-8")); t1, t2 = G["finestra"]
 ped = np.loadtxt(f"{pid}_pedali.mot", skiprows=7); pc = open(f"{pid}_pedali.mot").read().splitlines()[6].split("\t"); pk = {n: j for j, n in enumerate(pc)}
 tp = ped[:, 0]; w = (tp >= t1) & (tp <= t2); dtp = np.median(np.diff(tp))
 P = {sd: np.c_[[ped[:, pk[f"{sd}_force_p{a}"]] for a in "xyz"]].T for sd in ("right", "left")}
 F = {sd: np.c_[[ped[:, pk[f"{sd}_force_v{a}"]] for a in "xyz"]].T for sd in ("right", "left")}
-cx, cy, R = G["pedivella"]["right"]; cxl, cyl, Rl = G["pedivella"]["left"]; C = np.array([(cx + cxl) / 2, (cy + cyl) / 2]); Rm = (R + Rl) / 2
+cx, cy, R = G["pedivella"]["right"]; cxl, cyl, Rl = G["pedivella"]["left"]; C = np.array([(cx + cxl) / 2, (cy + cyl) / 2])
+pedivella_cfg = b_.get("pedivella_mm", "misurata")
+if pedivella_cfg == "misurata":
+    Rm = (R + Rl) / 2
+else:
+    try: pedivella_mm = float(pedivella_cfg)
+    except (TypeError, ValueError): sys.exit(f"pedivella_mm non valida: {pedivella_cfg!r}")
+    if not np.isfinite(pedivella_mm) or not 100 <= pedivella_mm <= 220: sys.exit("pedivella_mm deve essere 'misurata' o un numero tra 100 e 220")
+    Rm = pedivella_mm / 1000
 zr, zl = P["right"][w, 2].mean(), P["left"][w, 2].mean()
 th = np.unwrap(np.arctan2(P["right"][:, 1] - C[1], P["right"][:, 0] - C[0])); sgn = float(np.sign(np.median(np.diff(th[w]))))
 TQ = sgn * sum(-((P[sd][:, 0] - C[0]) * F[sd][:, 1] - (P[sd][:, 1] - C[1]) * F[sd][:, 0]) for sd in ("right", "left"))
@@ -65,6 +74,8 @@ json.dump({"centro": C.tolist(), "raggio": Rm, "verso": sgn, "theta0": th0, "cad
           open(f"{pid}_ergometro.json", "w"), indent=1)                    # serve all'analisi (test/moco_pred_analisi.py)
 MOD = cfg.get("modello", {})
 ELASTICI = MOD.get("tendini", "elastici_clancy") == "elastici_clancy"; LARGHEZZA = float(MOD.get("larghezza_curva_forza_lunghezza", 1.5)); SOLEO = bool(MOD.get("soleo_allungato", True))
+BACINO_FERMO = MOD.get("bacino") == "saldato"                               # 8/12 (prova b1, come Park 2022): bacino fermo nella posizione media
+FRENO_MISURATO = MOD.get("freno") == "misurato"                             # 8/12 (come Park): coppia resistente = coppia misurata dei pedali per posizione della pedivella, pedivella leggera
 MOLLA = float(MOD.get("molla_piede_N_m", 0) or 0)                          # piede–pedale: 0 = vincolo rigido; >0 = molla (Park 2022: 100.000 N/m)
 SOST_VINCOLO = str(cfg["criterio"].get("sostegno_bacino", 1.0)) == "vincolo"                # bacino retto solo dalla forza del vincolo del movimento imposto (7/12)
 MUSCOLI = ['addbrev', 'addlong', 'addmagDist', 'addmagIsch', 'addmagMid', 'addmagProx', 'bflh140', 'bfsh140', 'edl', 'ehl', 'fdl', 'fhl', 'gaslat140', 'gasmed', 'glmax1', 'glmax2',
@@ -72,13 +83,22 @@ MUSCOLI = ['addbrev', 'addlong', 'addmagDist', 'addmagIsch', 'addmagMid', 'addma
            'tfl', 'tibant', 'tibpost', 'vasint', 'vaslat140', 'vasmed']
 ELASTICI_CLANCY = {"addlong", "addmagIsch", "bflh140", "edl", "ehl", "fdl", "fhl", "gaslat140", "gasmed", "glmin3", "perbrev", "perlong", "piri", "recfem",
                    "semimem", "semiten", "soleus", "tfl", "tibant", "tibpost", "vasint", "vaslat140", "vasmed"}   # come in test/moco_pilota.py (J2 di Clancy)
-b_ = cfg.get("bici", {})
-NON_ANCORA = [] if (cfg.get("tipo", "validazione") == "validazione" and b_.get("pedivella_mm", "misurata") == "misurata" and not b_.get("sella_delta_mm")
+calibrazione_geometrica = cfg.get("calibrazione_geometrica") is True
+pedivella_ammessa = pedivella_cfg == "misurata" or (
+    cfg.get("tipo") == "diagnosi" and calibrazione_geometrica and pedivella_cfg != "misurata"
+)
+NON_ANCORA = [] if (cfg.get("tipo", "validazione") in ("validazione", "diagnosi") and pedivella_ammessa and not b_.get("sella_delta_mm")
                     and not b_.get("arretramento_delta_mm") and cfg.get("cadenza_rpm", "misurata") == "misurata" and cfg.get("potenza", "misurata") == "misurata"
                     and not cfg.get("criterio", {}).get("metabolico")) else \
     ["il motore per ora fa solo la validazione sul misurato (pilota A7): assetto, cadenza, potenza e criterio si aggiungono dopo che la validazione passa V1–V3"]
-tab = osim.TimeSeriesTable(f"{pid}_q.sto"); lab = list(tab.getColumnLabels()); tq = np.array(tab.getIndependentColumn())
+QFILE = f"{pid}_q.sto"
+if MOD.get("cinematica") == "chiusa" and cmd != "chiudi":                    # 7/12: movimento reso coerente con la pedivella (comando "chiudi")
+    QFILE = f"{pid}_q_chiuso_bacino_fermo.sto" if BACINO_FERMO else f"{pid}_q_chiuso.sto"
+    if not os.path.exists(QFILE): sys.exit("manca la cinematica chiusa: prima il comando 'chiudi'")
+tab = osim.TimeSeriesTable(QFILE); lab = list(tab.getColumnLabels()); tq = np.array(tab.getIndependentColumn())
 Q = np.array([[tab.getDependentColumn(c)[k] for c in lab] for k in range(len(tq))]); ww = (tq >= t1) & (tq <= t2)
+if BACINO_FERMO:                                                            # bacino fermo: tutte le coordinate del bacino al loro valore medio nella finestra
+    for c in ("pelvis_tilt", "pelvis_list", "pelvis_rotation", "pelvis_tx", "pelvis_ty", "pelvis_tz"): Q[:, lab.index(c)] = Q[ww, lab.index(c)].mean()
 fase_q = sgn * (np.interp(tq[ww], tp, th) - th0)                           # posizione della pedivella (rad, da 0) per ogni istante misurato
 def armonici(fase, y, K):
     X = np.c_[[np.ones_like(fase)] + [f(k * fase) for k in range(1, K + 1) for f in (np.cos, np.sin)]].T; return np.linalg.lstsq(X, y, rcond=None)[0]
@@ -106,7 +126,7 @@ def modello():
             so = osim.DeGrooteFregly2016Muscle.safeDownCast(model.getMuscles().get(f"soleus_{side}")); so.setOptimalFiberLength(so.get_optimal_fiber_length() * 5.4 / 4.4)
     if ELASTICI:
         mp1 = osim.ModelProcessor(model); mp1.append(osim.ModOpTendonComplianceDynamicsModeDGF("implicit")); model = mp1.process()
-    crank = osim.Body("pedivella", 1.0, osim.Vec3(0), osim.Inertia(0.01, 0.01, IV)); model.addBody(crank)
+    crank = osim.Body("pedivella", 0.01 if FRENO_MISURATO else 1.0, osim.Vec3(0), osim.Inertia(1e-4, 1e-4, 1e-4) if FRENO_MISURATO else osim.Inertia(0.01, 0.01, IV)); model.addBody(crank)
     pin = osim.PinJoint("pedivella_perno", model.getGround(), osim.Vec3(C[0], C[1], 0), osim.Vec3(0), crank, osim.Vec3(0), osim.Vec3(0)); model.addJoint(pin)
     pin.updCoordinate().setName("pedivella_angolo"); pin.updCoordinate().setRangeMin(-50); pin.updCoordinate().setRangeMax(50)
     for side, z, ang in (("r", zr, 0.0), ("l", zl, np.pi)):
@@ -117,7 +137,14 @@ def modello():
             continue
         pcn = osim.PointConstraint(crank, osim.Vec3(Rm * np.cos(ang), Rm * np.sin(ang), z), model.getBodySet().get("calcn_" + side), osim.Vec3(*G["aggancio_calcagno_m"][side]))
         pcn.setName("piede_pedale_" + side); model.addConstraint(pcn)
-    fr = osim.ExpressionBasedCoordinateForce("pedivella_angolo", f"{-sgn * TB}"); fr.setName("freno"); model.addForce(fr)
+    if FRENO_MISURATO:                                                      # coppia misurata dei pedali (media dei 3,5 giri per posizione della pedivella), come Park 2022
+        fi_ = np.mod(sgn * (th[w] - th0), 2 * np.pi); nb = 72; kb = np.minimum((fi_ / (2 * np.pi) * nb).astype(int), nb - 1)
+        tqb = np.array([TQ[w][kb == i].mean() for i in range(nb)]); fc = (np.arange(nb) + 0.5) * 2 * np.pi / nb
+        fz = osim.SimmSpline()
+        for tt_ in np.linspace(-0.1, TG + 0.1, 121): fz.addPoint(float(tt_), float(-sgn * np.interp(np.mod(2 * np.pi * tt_ / TG, 2 * np.pi), fc, tqb, period=2 * np.pi)))
+        fr = osim.PrescribedForce("freno", crank); fr.setForceIsInGlobalFrame(True); fr.setTorqueFunctions(osim.Constant(0), osim.Constant(0), fz); model.addForce(fr)
+    else:
+        fr = osim.ExpressionBasedCoordinateForce("pedivella_angolo", f"{-sgn * TB}"); fr.setName("freno"); model.addForce(fr)
     for c, of in (("hip_flexion", 0.1), ("hip_adduction", 0.1), ("hip_rotation", 10), ("knee_angle", 0.1), ("ankle_angle", 0.1)):
         for side in ("r", "l"):
             a = osim.CoordinateActuator(); a.setName(f"riserva_{c}_{side}"); a.setCoordinate(model.updCoordinateSet().get(f"{c}_{side}")); a.setOptimalForce(of); model.addForce(a)
@@ -132,12 +159,12 @@ def modello():
         y = Q[ww, lab.index(c)]; y = np.radians(y) if ROT(c) else y; cf = armonici(2 * np.pi * (tq[ww] - t1) / TG, y, 3)
         ts = np.linspace(-0.1, TG + 0.1, 121); sp = osim.SimmSpline()
         for a_, b_ in zip(ts, valuta_arm(cf, 2 * np.pi * ts / TG)): sp.addPoint(float(a_), float(b_))
-        co.setPrescribedFunction(sp); co.setDefaultIsPrescribed(True)
+        co.setPrescribedFunction(osim.Constant(float(np.mean(y))) if BACINO_FERMO else sp); co.setDefaultIsPrescribed(True)
     model.finalizeConnections(); model.printToXML("pred_modello.osim")
     txt = open("pred_modello.osim", encoding="utf-8").read()                # controllo sul file salvato: il bacino deve risultare imposto
     for c in ("pelvis_tilt", "pelvis_list", "pelvis_rotation", "pelvis_tx", "pelvis_ty", "pelvis_tz"):
         i = txt.index(f'<Coordinate name="{c}">'); blk = txt[i:txt.index("</Coordinate>", i)]
-        if "<prescribed>true</prescribed>" not in blk or "<SimmSpline" not in blk: sys.exit(f"ERRORE: nel modello salvato {c} non è imposto")
+        if "<prescribed>true</prescribed>" not in blk or ("<Constant" if BACINO_FERMO else "<SimmSpline") not in blk: sys.exit(f"ERRORE: nel modello salvato {c} non è imposto")
     return osim.Model("pred_modello.osim")
 def riferimento(model, n=101):
     """movimento misurato reso periodico: ogni angolo delle gambe come 6 armonici della posizione della pedivella (3,5 giri misurati);
@@ -165,6 +192,7 @@ def problema(model, fase, N, partenza=None, maxit=None):
         st = osim.MocoStudy(); st.setName(fase["nome"]); pr = st.updProblem(); pr.setModelAsCopy(model); pr.setTimeBounds(0, TG)
         eff = osim.MocoControlGoal("sforzo", cfg["criterio"].get("sforzo", 1.0)); pr.addGoal(eff)
     g_eff = ce if fase["tipo"] == "inseguimento" else osim.MocoControlGoal.safeDownCast(pr.updGoal("sforzo"))                # sella e busto non sono muscoli delle gambe (errore del 6/12: con peso pieno Moco
+    if int(cfg["criterio"].get("esponente", 2)) != 2: g_eff.setExponent(int(cfg["criterio"]["esponente"]))   # 8/12: Park 2022 usa le attivazioni al cubo
     ws = 0.0 if SOST_VINCOLO else float(cfg["criterio"].get("sostegno_bacino", 1.0))              # toglieva il peso dalla sella e lo metteva sui pedali, glutei al 100%)
     for c in (() if SOST_VINCOLO else ("pelvis_tilt", "pelvis_list", "pelvis_rotation", "pelvis_tx", "pelvis_ty", "pelvis_tz")): g_eff.setWeightForControl(f"/forceset/sostegno_{c}", ws)
     pr.setStateInfo(CK + "/value", [th0 - 3 * np.pi, th0 + 3 * np.pi], th0, th0 + sgn * 2 * np.pi)
@@ -192,7 +220,7 @@ def partenza_misurata(model, so):
     rc, RD = leggi_sto("riferimento.sto")
     for j, c in enumerate(rc[1:], 1):
         v = np.interp(tg, RD[:, 0], RD[:, j]); gs.setState(c, osim.Vector(list(v))); gs.setState(c.replace("/value", "/speed"), osim.Vector(list(np.gradient(v, tg))))
-    ac, A = leggi_sto(f"{pid}_clancy_J2.sto"); wa = (A[:, 0] >= t1) & (A[:, 0] <= t2); fa = np.mod(sgn * (np.interp(A[wa, 0], tp, th) - th0), 2 * np.pi)
+    ac, A = leggi_sto(MOD.get("partenza_file", f"{pid}_clancy_J2.sto")); wa = (A[:, 0] >= t1) & (A[:, 0] <= t2); fa = np.mod(sgn * (np.interp(A[wa, 0], tp, th) - th0), 2 * np.pi)
     o = np.argsort(fa); fg = np.mod(2 * np.pi * tg / TG, 2 * np.pi)
     for j, c in enumerate(ac):
         if c.endswith("/activation"):
@@ -304,6 +332,21 @@ def moltiplicatori_bacino(MN):
     uno = sorted({num(n) for n in MN if _re.match(r"lambda_cid\d+_p0$", n) and ("lambda_cid%d_p1" % num(n)) not in MN})
     return dict(zip(("pelvis_tilt", "pelvis_list", "pelvis_rotation", "pelvis_tx", "pelvis_ty", "pelvis_tz"), [f"lambda_cid{i}_p0" for i in uno[:6]]))
 # 7/12 (Jean): il carico sulla sella non è fisso, è una reazione che cambia fase per fase con la spinta sui pedali; la sella può solo spingere
+def spinta_molle(pv):
+    """con l'aggancio a molla (8/12): spinta verticale dei due piedi sui pedali a ogni nodo (N, positiva verso il basso) = forza della molla sul piede, verso l'alto"""
+    mm = osim.Model("pred_modello.osim"); ss = mm.initSystem(); tab_ = pv.exportToStatesTable(); lab_ = list(tab_.getColumnLabels()); up = G["asse"]["su"]; out = []
+    for i in range(tab_.getNumRows()):
+        row = tab_.getRowAtIndex(i)
+        for j, n in enumerate(lab_):
+            try: mm.setStateVariableValue(ss, n, float(row[j]))
+            except Exception: pass
+        mm.realizePosition(ss); tot = 0.0
+        for side in ("r", "l"):
+            sp = osim.PointToPointSpring.safeDownCast(mm.getForceSet().get("piede_pedale_" + side))
+            p1 = sp.getBody1().findStationLocationInGround(ss, sp.get_point1()); p2 = sp.getBody2().findStationLocationInGround(ss, sp.get_point2())
+            tot += sp.getStiffness() * (p1.get(up) - p2.get(up))
+        out.append(tot)
+    return np.array(out)
 def seduto_per_fase(pv):
     MN = pv.getMultiplierNames(); MN = [MN[i] for i in range(len(MN))]; up = G["asse"]["su"]; pts = sorted({n.rsplit("_p", 1)[0] for n in MN if n.endswith("_p2")})
     _ac, _A = leggi_sto(f"{pid}_clancy_J2.sto"); _wa = (_A[:, 0] >= t1) & (_A[:, 0] <= t2)
@@ -312,7 +355,7 @@ def seduto_per_fase(pv):
         return np.array([y[k_ == i].mean() if np.any(k_ == i) else np.nan for i in range(nb)])
     ang_m = pv.getState("/jointset/pedivella_perno/pedivella_angolo/value").to_numpy()
     sella_m = (-pv.getMultiplier(moltiplicatori_bacino(MN)["pelvis_ty"]).to_numpy()) if SOST_VINCOLO else pv.getControl("/forceset/sostegno_pelvis_ty").to_numpy() * 100
-    ped_m = -sum(pv.getMultiplier(f"{c}_p{up}").to_numpy() for c in pts)
+    ped_m = spinta_molle(pv) if MOLLA else -sum(pv.getMultiplier(f"{c}_p{up}").to_numpy() for c in pts)
     sm, sc_ = per_fase_(ang_m, sella_m), per_fase_(np.interp(_A[_wa, 0], tp, th), _A[_wa, _ac.index("/forceset/reserve_jointset_pelvis_ty")] * 100)
     pm, pmis = per_fase_(ang_m, ped_m), per_fase_(th[w], F["right"][w, up] + F["left"][w, up])
     ok_ = ~np.isnan(sm) & ~np.isnan(sc_) & ~np.isnan(pm) & ~np.isnan(pmis)
@@ -331,6 +374,50 @@ def violazione_da_log(f):
 # ---------------------------------------------------------------------------------------------------------------------------------
 if cmd == "sella":                                                          # voce 7 su una soluzione salvata (es. prova.sto)
     r_ = seduto_per_fase(osim.MocoTrajectory(sys.argv[3] if len(sys.argv) > 3 else "prova.sto")); print(json.dumps(r_, ensure_ascii=False)); sys.exit(0)
+if cmd == "chiudi":                                                         # 7/12: movimento misurato reso COERENTE con la pedivella. Nel misurato il punto d'aggancio del
+    # piede sta 10–28 mm dal pedale (marker, scala del modello, cinematica inversa): in MocoInverse di Clancy non contava (forze applicate al piede),
+    # con l'anello chiuso sì (passo 2: riserve fino a 118 N·m, pedali a ±1000 N). Per ogni istante si cambiano flessione e adduzione dell'anca,
+    # ginocchio e caviglia DEL MINIMO (passo di norma minima, Gauss-Newton) perché l'aggancio stia sul pedale alla posizione misurata della pedivella;
+    # bacino e rotazione dell'anca restano misurati. Uscita: {pid}_q_chiuso.sto (stesso formato del file di Clancy, gradi; rotula = ginocchio in radianti).
+    model = osim.Model(f"{pid}_modello.osim"); s_ = model.initSystem(); cs_ = model.getCoordinateSet()
+    rot_ = {c: cs_.get(c).getMotionType() == 1 for c in lab if cs_.contains(c)}
+    def mettiq(row):
+        for sd_ in ("r", "l"): row[lab.index(f"knee_angle_{sd_}_beta")] = np.radians(row[lab.index(f"knee_angle_{sd_}")])
+        for j, c in enumerate(lab):
+            if cs_.contains(c): cs_.get(c).setValue(s_, np.radians(row[j]) if rot_[c] else row[j], False)
+        model.realizePosition(s_)
+    def piede(side):
+        g = model.getBodySet().get("calcn_" + side).findStationLocationInGround(s_, osim.Vec3(*G["aggancio_calcagno_m"][side])); return np.array([g.get(0), g.get(1), g.get(2)])
+    Qc = Q.copy(); kk = np.where((tq >= t1 - 0.05) & (tq <= t2 + 0.05))[0]; prima, dopo, dq = [], [], []
+    for k in kk:
+        ang = float(np.interp(tq[k], tp, th)); row = Qc[k].copy(); mettiq(row)
+        for side, a0, z in (("r", 0.0, zr), ("l", np.pi, zl)):
+            tgt = np.array([C[0] + Rm * np.cos(ang + a0), C[1] + Rm * np.sin(ang + a0), z]); prima.append(np.linalg.norm(piede(side) - tgt) * 1000)
+            var = [lab.index(f"{c}_{side}") for c in ("hip_flexion", "hip_adduction", "knee_angle", "ankle_angle") + (("hip_rotation",) if BACINO_FERMO else ())]; v0 = row[var].copy(); v = v0.copy()
+            def res(vv):
+                r2 = row.copy(); r2[var] = vv; mettiq(r2); return (piede(side) - tgt) * 1000          # mm
+            for it in range(15):
+                r0 = res(v); J = np.array([(res(v + h) - r0) / 0.02 for h in np.eye(len(var)) * 0.02]).T
+                stp = np.linalg.lstsq(J, -r0, rcond=None)[0]; v = v + np.clip(stp, -5, 5)          # norma minima: cambia gli angoli il meno possibile
+                if np.linalg.norm(r0) < 0.01: break
+            row[var] = v; dopo.append(np.linalg.norm(res(v))); dq.append(np.abs(v - v0))
+        mettiq(row); Qc[k] = row
+    dq = np.array(dq)
+    tab2 = osim.TimeSeriesTable(f"{pid}_q.sto")
+    for j, c in enumerate(lab):
+        col = tab2.updDependentColumn(c)
+        for k in kk: col[int(k)] = float(Qc[k, j])
+    tab2.trim(float(tq[kk[0]]), float(tq[kk[-1]])); osim.STOFileAdapter.write(tab2, f"{pid}_q_chiuso_bacino_fermo.sto" if BACINO_FERMO else f"{pid}_q_chiuso.sto")
+    nomi_dq = ("anca_flessione", "anca_adduzione", "ginocchio", "caviglia", "anca_rotazione")[:dq.shape[1]]
+    rep_ = {"pedivella_mm": round(Rm * 1000, 2),
+            "piede_pedale_prima_mm": {"mediana": round(float(np.median(prima)), 1), "massimo": round(float(np.max(prima)), 1)},
+            "piede_pedale_dopo_mm": {"mediana": round(float(np.median(dopo)), 3), "massimo": round(float(np.max(dopo)), 3)},
+            "cambio_angoli_gradi": {c: {"rms": round(float(np.sqrt(np.mean(dq[:, i] ** 2))), 3),
+                                       "mediana": round(float(np.median(dq[:, i])), 2),
+                                       "massimo": round(float(np.max(dq[:, i])), 2)}
+                                    for i, c in enumerate(nomi_dq)}}
+    json.dump(rep_, open("cinematica_chiusa_bacino_fermo.json" if BACINO_FERMO else "cinematica_chiusa.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); print(json.dumps(rep_, ensure_ascii=False), flush=True)
+    sys.exit(0)
 if cmd == "inverso":                                                        # PASSO 2 della costruzione per gradi (Jean 7/12): MocoInverse J2 come Clancy (movimento
     # misurato imposto, stesse riserve, stesso costo), ma SENZA le forze ai pedali imposte: piedi agganciati alla pedivella (vincoli), Moco sceglie come
     # spingere. Sulla pedivella agisce la coppia misurata istante per istante (come Park 2022, doi 10.1371/journal.pone.0264346): la componente che fa
@@ -347,7 +434,7 @@ if cmd == "inverso":                                                        # PA
     for a2, b2 in zip(tt_, np.interp(tt_, tp, -sgn * TQ)): fz.addPoint(float(a2), float(b2))   # freno = − coppia misurata dei pedali (attorno all'asse z)
     pf = osim.PrescribedForce("freno_misurato", cr); pf.setForceIsInGlobalFrame(True); pf.setTorqueFunctions(osim.Constant(0), osim.Constant(0), fz); model.addForce(pf)
     model.finalizeConnections(); model.initSystem(); model.printToXML("inverso_modello.osim")
-    L_ = open(f"{pid}_q.sto").read().splitlines(); ih = next(j for j, l in enumerate(L_) if l.strip() == "endheader")
+    L_ = open(QFILE).read().splitlines(); ih = next(j for j, l in enumerate(L_) if l.strip() == "endheader")
     head_ = [("nColumns=%d" % (int(l.split("=")[1]) + 1)) if l.startswith("nColumns=") else l for l in L_[:ih + 1]]
     rows_ = [l for l in L_[ih + 2:] if l.strip()]; tq_ = np.array([float(r.split()[0]) for r in rows_]); ang_ = np.degrees(np.interp(tq_, tp, th))
     NL = chr(10); TAB = chr(9)
@@ -407,7 +494,7 @@ if cmd == "controlla":
     # seduto: dopo la prova breve la forza verticale media ai pedali e il sostegno verticale del bacino devono somigliare al misurato e a Clancy
     pv = osim.MocoTrajectory("prova.sto"); MN = pv.getMultiplierNames(); MN = [MN[i] for i in range(len(MN))]; up = G["asse"]["su"]
     pts = sorted({n.rsplit("_p", 1)[0] for n in MN if n.endswith("_p2")})
-    fv_mod = abs(sum(float(np.mean(pv.getMultiplier(f"{c}_p{up}").to_numpy())) for c in pts)); fv_mis = abs(sum(float(np.mean(F[sd][w, up])) for sd in ("right", "left")))
+    fv_mod = abs(float(np.mean(spinta_molle(pv)))) if MOLLA else abs(sum(float(np.mean(pv.getMultiplier(f"{c}_p{up}").to_numpy())) for c in pts)); fv_mis = abs(sum(float(np.mean(F[sd][w, up])) for sd in ("right", "left")))
     sy_mod = abs(float(np.mean(pv.getMultiplier(moltiplicatori_bacino(MN)["pelvis_ty"]).to_numpy()))) if SOST_VINCOLO else float(np.mean(pv.getControl("/forceset/sostegno_pelvis_ty").to_numpy())) * 100
     _ac, _A = leggi_sto(f"{pid}_clancy_J2.sto"); _wa = (_A[:, 0] >= t1) & (_A[:, 0] <= t2); sy_cl = float(np.mean(_A[_wa, _ac.index("/forceset/reserve_jointset_pelvis_ty")])) * 100
     rep["seduto"] = {"pedali_verticale_media_N": round(fv_mod, 1), "misurata_N": round(fv_mis, 1), "sostegno_verticale_N": round(sy_mod, 1), "clancy_N": round(sy_cl, 1)}
@@ -458,7 +545,7 @@ if cmd == "lancia":
         json.dump(sorted(glob.glob("delete_this_to_stop_optimization*.txt")), open("_prima.json", "w"))
         if f.get("sorveglianza", True):
             pg = subprocess.Popen([sys.executable, "-I", os.path.join(ROOT, "test", "moco_guardiano.py"), "lancia.log", str(os.path.getsize("lancia.log") if os.path.exists("lancia.log") else 0),
-                                   "_prima.json", esito_g, str(os.getpid()), str(f.get("ristagno_iterazioni", 60))])
+                                   "_prima.json", esito_g, str(os.getpid()), str(f.get("ristagno_iterazioni", 60)), ",".join(f.get("regole_sorveglianza", ["ristagno", "barriera", "divergenza"]))])
         sol = st.solve(); sol.unseal(); sol.write(out)
         if pg: pg.terminate()
         if os.path.exists(esito_g): gu = json.load(open(esito_g, encoding="utf-8"))
@@ -478,7 +565,11 @@ if cmd == "lancia":
         ver = [{"nome": "V1 angoli (RMS)", "valore": ", ".join(V1), "ok": a["esito"]["V1"], "soglia": f"anca e ginocchio ≤ {v.get('V1_anca_ginocchio_rms_deg', 5)}°, caviglia ≤ {v.get('V1_caviglia_rms_deg', 8)}°"},
                {"nome": "V2 coppia sulla pedivella (forma)", "valore": f"r {a['V2']['r']}", "ok": a["esito"]["V2"], "soglia": f"r ≥ {v.get('V2_coppia_r', 0.8)}"},
                {"nome": "V3 attivazioni contro MocoInverse", "valore": f"r mediana {a['V3']['r_mediana']} su {a['V3']['muscoli']} muscoli", "ok": a["esito"]["V3"], "soglia": f"r ≥ {v.get('V3_attivazioni_r_mediana', 0.7)}"}]
-        stato["esito"] = {"validato": all(x["ok"] for x in ver), "verifiche": ver, "riserve": a.get("riserve_controllo_max")}; salva()
+        tipo_esito = cfg.get("tipo", "validazione")
+        stato["esito"] = {"tipo": tipo_esito, "validato": all(x["ok"] for x in ver) if tipo_esito == "validazione" else None,
+                          "verifiche": ver, "riserve": a.get("riserve_controllo_max")}
+        if tipo_esito != "validazione": stato["esito"]["nota"] = "Confronto diagnostico: non costituisce validazione del modello."
+        salva()
         print("verifiche:", [(x["nome"], x["valore"], "✓" if x["ok"] else "✗") for x in ver], flush=True)
 if cmd == "stato":
     print(json.dumps(stato, ensure_ascii=False, indent=1))

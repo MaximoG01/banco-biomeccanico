@@ -445,7 +445,7 @@
    "padre": "A",
    "titolo": "Moco predittivo (Moco sceglie anche il movimento)",
    "stato": "aperta",
-   "risultato": "Passo 1 fatto (geometria P06: pedivella 177 mm, pedale quasi fisso nel piede, dispersione 6/3 mm). Pilota in costruzione.",
+   "risultato": "11/12: P06_geometria_175 (pedivella 175 mm, cinematica chiusa) diverge alla 61 dopo 155 min (R19), ma non era una prova a un fattore: ereditava la base rigida di P06_base, quindi non dice niente sulla pedivella. Moco in pausa per decisione di Jean. PARK_a2 converge; P06_b1 non converge nella fase fine, P06_b2 si ferma a 1000 iterazioni e P06_diag_tacchetta diverge nella fase grossa alla 30. V1–V3 non valutate. La prova a punto rigido non dimostra che stack 20 mm o setback 10 mm siano eccessivi; la causa della divergenza resta ignota. Prima stima geometrica offline, senza Moco: fit dei punti di applicazione della forza ai pedali 177,24 mm a destra e 176,54 a sinistra (media 176,89); 175 mm è plausibile ma non confermato. Il vertice più basso della mesh pelvica, usato solo come proxy non verificato delle tuberosità, porta il punto medio candidato a circa 254 mm dietro e 760 mm sopra il movimento centrale, con 13,5 mm di scarto laterale. Non è una misura della sella né un landmark anatomico verificato; mancano superficie, imbottitura e pressione. Il calcolo non modifica il modello e non avvia Moco.",
    "scopi": [
     "S1",
     "S5",
@@ -454,9 +454,9 @@
    ],
    "perche": "Jean (6/12): abbiamo Moco, si usa Moco per la dinamica invece di costruire congetture sopra. MocoInverse ha bisogno del movimento misurato, quindi non può dire cosa succede cambiando pedivella, sella o cadenza; Moco predittivo sceglie lui movimento, forze al pedale e muscoli, rispettando la dinamica (peso, inerzie, tendini, attivazione). Una sola ipotesi dichiarata: il criterio (sforzo minimo, come J2 di Clancy). Sostituisce l'ottimizzatore fatto a mano (A9–A12), che resta come prototipo.",
    "confuta": "V1 angoli oltre 5° (anca, ginocchio) o 8° (caviglia); V2 forma della coppia r < 0,8; V3 attivazioni r mediana < 0,7: il predittivo con sforzo minimo non riproduce P06 e non si usa per gli esperimenti.",
-   "data": "2026-12-06",
-   "domanda": "PILOTA su P06 nella sua posizione misurata. Modello di Clancy (P06, 40 muscoli per gamba, DeGroote-Fregly come in J2) + pedivella sul movimento centrale misurato (raggio 177 mm), due pedali a 180°, piede agganciato al pedale nel punto misurato del calcagno (vincolo di punto), freno a coppia costante = potenza misurata (136,8 W a 88,8 rpm, 14,7 N·m), un giro con stati periodici. Semplificazioni dichiarate: bacino fermo nella posizione media misurata (escursioni 1–4°, la più grande la rotazione), dita e sottoastragalica bloccate come Clancy. Partenza dalla soluzione di MocoInverse di Clancy. Verifiche fissate PRIMA del calcolo (contro il misurato di P06 e la sua soluzione inversa, mai usati come obiettivo): V1 angoli: RMS anca e ginocchio ≤ 5°, caviglia ≤ 8° (la caviglia è libera, la sceglie Moco); V2 coppia alla pedivella lungo il giro (somma delle due gambe, dai pedali misurati): forma r ≥ 0,8; V3 attivazioni contro MocoInverse di Clancy (stesso ciclista, movimento misurato): r mediana ≥ 0,7 sui muscoli con attivazione massima > 5%; V4 tempo di calcolo misurato (serve a decidere se gli esperimenti sono fattibili). Potenza e cadenza sono imposte (non sono verifiche). Solo se V1–V3 reggono: pedivella 150/170/190 a 90 rpm (contro Barratt 2016), sella (Queensland), cadenza, poi sprint con massima potenza (Martin e Spirduso 2001).",
-   "decisione": "Da prendere dopo il pilota.",
+   "data": "2026-12-11",
+   "domanda": "Prima del predittivo, possiamo stimare una geometria P06 identificabile da dati misurati? Il fit cinematico suggerisce 175 mm o circa 177 mm; i punti ischiatici derivati dalla mesh e il contatto sella non sono ancora verificati. La calibrazione deve applicare davvero altezza e arretramento e poi fissarli, senza usarli come manopole per far convergere Moco.",
+   "decisione": "Moco in pausa (Jean, 11/12). Alla ripresa: binario principale = modello semplice tipo Park adattato al ciclista (decisione dell'8/12); su Clancy solo prove a un fattore, copiando il file della base, con griglia grossa e tempo massimo. Non rilanciare il predittivo invariato. La prima analisi offline trova raggio medio 176,89 mm dai punti di applicazione della forza ai pedali; il nominale 175 mm resta plausibile ma non confermato. Il proxy delle tuberosità è il vertice più basso della mesh scalata, non un landmark misurato; il punto medio risultante non è la posizione misurata della sella. Prima verificare il riferimento anatomico e implementare una calibrazione geometrica separata, con sella e pedivella effettivamente applicate e angoli Clancy come confronto; controllare identificabilità e chiusura, fissare l'assetto e solo poi riprendere Moco. La calibrazione degli angoli non sarà una validazione indipendente. Nessun Moco è stato avviato da questo calcolo.",
    "fonti": [
     {
      "t": "Clancy, Gatti, Ong, Maly, Delp 2023, Sci Rep (dati e modelli dei 16 ciclisti)",
@@ -468,7 +468,8 @@
     }
    ],
    "script": [
-    "test/moco_predittivo.py"
+    "test/moco_predittivo.py",
+    "test/moco_studio.py"
    ]
   },
   {
@@ -1086,7 +1087,7 @@
    "padre": "B",
    "titolo": "Ponte A→B: assetto → consumo di O₂",
    "stato": "verificata",
-   "risultato": "PRIMA PROVA DIRETTA (Queensland, stessa persona e cadenza): la sella CAMBIA il consumo. Rispetto alla sella normale, sella bassa +4,5…+7,8% fino a 95 rpm (+2,5% a 110, non significativo); sella alta +5,7…+8,6% a 65–95 rpm e +14,7% a 110 rpm. La previsione della pagina ('la bici non cambia il consumo') è CONFUTATA: va corretta. Il ponte assetto → consumo esiste e si può misurare. Protocollo (articolo): 2,5 W/kg fissi per tutte le prove (197 ± 25 W), 3 min per cadenza, VO₂ nell'ultimo minuto; selle 88 / 100 / 110% dell'altezza del grande trocantere (83,3 / 94,7 / 104 cm: circa −11 e +9 cm). L'ipotesi della potenza uguale è VERIFICATA. ATTENZIONE alla scala: gli effetti (+5…+15%) sono per spostamenti di circa 10 cm, molto più grandi di un aggiustamento di bike fit (1–2 cm); per pochi mm l'effetto atteso è piccolo, va stimato (forma della curva con soli 3 punti).",
+   "risultato": "PRIMA PROVA DIRETTA (Queensland, stessa persona e cadenza): la sella CAMBIA il consumo. Rispetto alla sella normale, sella bassa +4,5…+7,8% fino a 95 rpm (+2,5% a 110, non significativo); sella alta +5,7…+8,6% a 65–95 rpm e +14,7% a 110 rpm. La vecchia previsione della pagina ('la bici non cambia il consumo') è CONFUTATA; la pagina ora segnala l'effetto con spostamenti di circa 10 cm senza estrapolarlo ai millimetri. Il ponte assetto → consumo esiste e si può misurare. Protocollo (articolo): 2,5 W/kg fissi per tutte le prove (197 ± 25 W), 3 min per cadenza, VO₂ nell'ultimo minuto; selle 88 / 100 / 110% dell'altezza del grande trocantere (83,3 / 94,7 / 104 cm: circa −11 e +9 cm). L'ipotesi della potenza uguale è VERIFICATA. ATTENZIONE alla scala: gli effetti (+5…+15%) sono per spostamenti di circa 10 cm, molto più grandi di un aggiustamento di bike fit (1–2 cm); per pochi mm l'effetto atteso è piccolo, va stimato (forma della curva con soli 3 punti).",
    "scopi": [
     "S3",
     "S5",
@@ -1115,7 +1116,7 @@
      "+1,22 W/kg (+14,7%)"
     ]
    ],
-   "decisione": "Correggere la pagina: l'assetto cambia l'efficienza. Serve la definizione delle selle (dal manoscritto) per tradurla in mm o in angolo del ginocchio e collegarla al bike fit dell'utente.",
+   "decisione": "La pagina riconosce che spostamenti di circa 10 cm cambiano il VO₂ a potenza uguale; non interpolare l'effetto a 1–2 cm né applicarlo al bike fit finché la scala non è verificata con dati adatti.",
    "fonti": [
     {
      "t": "Riveros-Matthey, Connick, Lichtwark, Carroll: dataset Queensland (UQ eSpace 2024)",
@@ -1140,7 +1141,7 @@
    ],
    "perche": "Proposta di Jean (dalla rianimazione): separa la parte centrale (cuore ed emoglobina: trasporto DO₂) da quella periferica (estrazione del muscolo), e può dare un significato misurabile alla 'capacità aerobica del muscolo' che oggi è un cursore senza base.",
    "domanda": "Il VO₂max segue il trasporto di O₂ (gittata × CaO₂, CaO₂ = 1,34 × Hb × SaO₂) e l'estrazione massima? Quanto pesa l'emoglobina tra persone?",
-   "risultato": "280 test con Hb: Hb e VO₂max legati da soli (r 0,33) ma a parità di massa e sesso l'Hb non aggiunge niente (−0,01 L/min per g/dL, IC −0,09…+0,06): tra queste persone l'Hb varia poco (13–17 g/dL) e le differenze vengono dalla gittata. Impulso di O₂ massimo 24 mL/battito (5–95%: 17–30); gittata × estrazione ≈ 122 mL → con estrazione 0,75–0,85 gittata sistolica massima ≈ 145–165 mL (plausibile). Senza gittata misurata, gittata ed estrazione non si separano.",
+   "risultato": "280 test con Hb: a parità di massa e sesso l'Hb non aggiunge capacità predittiva (−0,01 L/min per g/dL, IC −0,09…+0,06). Impulso di O₂ massimo 16,8 / 24,3 / 30,0 mL/battito e prodotto gittata × estrazione 90 / 122 / 156 mL/battito (percentili 5/50/95; CaO₂ calcolata con SaO₂ 97% assunta). Primo passo in pagina: controllo di coerenza dall'impulso di O₂ ricavato dal VO₂max del modello e dal picco FC inserito o letto da FIT/CSV; Hb facoltativa converte in gittata × estrazione. Non modifica il VO₂max, non è indipendente se questo viene dalla FTP, e non separa gittata ed estrazione.",
    "numeri": [
     [
      "Hb (5/50/95%)",
@@ -1160,7 +1161,10 @@
     ]
    ],
    "confuta": "Gittata sistolica ricavata fuori dal campo fisiologico (circa 100–200 mL nei ciclisti allenati), oppure un effetto dell'Hb opposto al segno atteso quando l'Hb varia molto (anemia, altitudine).",
-   "decisione": "Da usare nel modello B come catena DO₂ × estrazione: FC max dai file dell'utente, Hb facoltativa; l'estrazione massima diventa il parametro periferico (al posto dei 'mitocondri equivalenti').",
+   "decisione": "Prima versione = controllo diagnostico del prodotto combinato; i dati non identificano separatamente gittata ed estrazione, quindi non introdurre una stima isolata né cambiare il VO₂max principale. Il nodo resta aperto finché il ramo Fick non è validato indipendentemente.",
+   "script": [
+    "test/zenodo_fick.py"
+   ],
    "fonti": [
     {
      "t": "ATS/ACCP 2003, test cardiopolmonare (impulso di O₂)",
@@ -1178,9 +1182,6 @@
      "t": "Zenodo, record 10841412",
      "url": "https://zenodo.org/records/10841412"
     }
-   ],
-   "script": [
-    "test/zenodo_fick.py"
    ],
    "dati": [
     "test/zenodo-fick.json"

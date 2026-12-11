@@ -1,0 +1,87 @@
+{
+ "nome": "P06_geometria_175",
+ "tipo": "diagnosi",
+ "descrizione": "Geometria P06: pedivella fissata a 175 mm e cinematica chiusa; riferimento del sellino dai proxy delle tuberosità con 10 mm di fondello (solo annotato). ATTENZIONE (revisione 11/12): non è una prova a un fattore. Il blocco 'modello' non dichiara freno, molla, bacino, partenza e sostegno, quindi valgono i predefiniti = base rigida di P06_base (punto rigido, freno costante con volano, bacino misurato a 3 armonici); in più 68 intervalli senza griglia grossa e peso del ginocchio 0,001. Esito R19: divergenza alla 61. Non usare per conclusioni sulla pedivella.",
+ "ciclista": "P06",
+ "bici": {
+  "pedivella_mm": 175,
+  "sella_delta_mm": 0,
+  "arretramento_delta_mm": 0
+ },
+ "calibrazione_geometrica": true,
+ "riferimento_sella": {
+  "fondello_mm": 10,
+  "offset_verticale": "la superficie di appoggio è 10 mm sotto il punto medio candidato delle tuberosità",
+  "applicato_come_contatto_Moco": false,
+  "nota": "Il Moco P06 usa ancora il sostegno aggregato del bacino; questo riferimento geometrico non è un vincolo di contatto esplicito."
+ },
+ "cadenza_rpm": "misurata",
+ "potenza": "misurata",
+ "bacino": "movimento misurato (3 armonici del giro)",
+ "criterio": {
+  "sforzo": 2.0,
+  "ginocchio": 0.001,
+  "derivate_tendini": 1e-05,
+  "nota": "Criterio J2 di Clancy con attivazioni al cubo e peso del ginocchio 0,001 come P06_base; diverso da P06_b1/b2/tacchetta (ginocchio 0). Vedi descrizione: la prova cambia più fattori.",
+  "esponente": 3,
+  "sostegno_bacino": "vincolo"
+ },
+ "riserve": "come Clancy J2 (anca, ginocchio, caviglia 0,1 N·m; rotazione dell'anca 10 N·m)",
+ "fasi": [
+  {
+   "nome": "inseguimento",
+   "tipo": "inseguimento",
+   "intervalli": 68,
+   "iterazioni_max": 400,
+   "peso_inseguimento": 10,
+   "griglia_s": 0.01,
+   "ristagno_iterazioni": 150,
+   "regole_sorveglianza": [
+    "ristagno",
+    "divergenza"
+   ]
+  },
+  {
+   "nome": "predittivo",
+   "tipo": "predittivo",
+   "intervalli": 68,
+   "iterazioni_max": 600,
+   "peso_inseguimento": 10,
+   "griglia_s": 0.01,
+   "partenza": "inseguimento",
+   "regole_sorveglianza": [
+    "ristagno",
+    "divergenza"
+   ]
+  }
+ ],
+ "verifiche": {
+  "V1_anca_ginocchio_rms_deg": 5,
+  "V1_caviglia_rms_deg": 8,
+  "V2_coppia_r": 0.8,
+  "V3_attivazioni_r_mediana": 0.7
+ },
+ "modello": {
+  "tendini": "elastici_clancy",
+  "larghezza_curva_forza_lunghezza": 1.5,
+  "soleo_allungato": true,
+  "forza_massima": "come Clancy (non scalata per ciclista)",
+  "cinematica": "chiusa"
+ },
+ "scheda": {
+  "nodo": "A7",
+  "obiettivo": "Verificare se la cinematica misurata di P06 può chiudersi su una pedivella di 175 mm mantenendo gli angoli entro le soglie V1, prima del controllo Moco.",
+  "confutazione": "Piede-pedale non chiuso entro 0,1 mm o RMS della correzione degli angoli oltre 5° per anca/ginocchio o 8° per caviglia.",
+  "input_dati": "Movimento e punti di applicazione della forza ai pedali di Clancy per P06. Pedivella 175 mm. Il riferimento della superficie del sellino è il punto medio candidato delle tuberosità meno 10 mm lungo l'asse verticale; il punto anatomico è derivato dalla mesh e non è misurato. Il contatto sella non è implementato nel modello Moco.",
+  "riferimenti": [
+   {
+    "t": "Clancy, Gatti, Ong, Maly, Delp 2023, Sci Rep (dati e modelli dei 16 ciclisti)",
+    "doi": "10.1038/s41598-023-47945-5"
+   },
+   {
+    "t": "Dembia et al. 2020, OpenSim Moco",
+    "doi": "10.1371/journal.pcbi.1008493"
+   }
+  ]
+ }
+}

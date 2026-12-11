@@ -173,9 +173,11 @@
   },
   "A7": {
    "titolo": "Predictive Moco (Moco also chooses the movement)",
-   "risultato": "Step 1 done (P06 geometry: 177 mm crank, pedal almost fixed in the foot). Suspended with Moco.",
+   "risultato": "11/12: P06_geometria_175 (175 mm crank, closed kinematics) diverged at iteration 61 after 155 min (R19), but it was not a one-factor test: it inherited the rigid P06_base setup, so it says nothing about the crank. Moco paused by Jean's decision. PARK_a2 converged; P06_b1 did not converge in its fine phase, P06_b2 reached 1000 iterations without convergence, and P06_diag_tacchetta diverged in the coarse phase at iteration 30. V1–V3 remain unassessed. First offline geometry estimate, no Moco run: pedal force-application-point radii are 177,24 mm right and 176,54 mm left (mean 176,89); a nominal 175 mm remains plausible, not confirmed. The lowest vertex of the scaled pelvis mesh is only an unverified proxy for the ischial tuberosities; its bilateral midpoint is about 254 mm behind and 760 mm above the bottom bracket, 13,5 mm laterally offset. It is not a measured saddle position or verified anatomical landmark; saddle surface, padding and pressure are absent. The calculation does not modify the model or launch Moco.",
+   "domanda": "Can P06 geometry be identified from measured data before the predictive run? The crank fit suggests 175 or about 177 mm; the mesh-derived ischial points and saddle contact are unverified. Calibration must actually apply saddle height and setback, then fix them, not use them as convergence knobs.",
+   "decisione": "Moco paused (Jean, 11/12). On resuming: main track = a simple Park-type model adapted to the cyclist (decision of 8/12); on Clancy only one-factor tests, copying the base file, with a coarse grid and a time limit. Do not relaunch the unchanged predictive model. First verify the anatomical proxy and implement a separate geometry calibration that truly applies saddle and crank parameters and compares with Clancy's measured angles. Check identifiability and closure, then fix the setup before resuming Moco. Angle calibration is not independent validation. No Moco was launched by this offline calculation.",
    "perche": "Moco choosing the movement too would allow bike-fit experiments without assumptions on the foot.",
-   "confuta": "Predicted angles and forces far from those measured on P06."
+   "confuta": "The model fails to converge or does not reproduce measured angles, torque and activations."
   },
   "A8": {
    "titolo": "Lower powers: do cadence and crank length change the cost?",
@@ -254,17 +256,18 @@
   },
   "B7": {
    "titolo": "A→B bridge: setup → oxygen uptake",
-   "risultato": "To be verified with studies where the saddle changes and VO₂ is measured (Queensland: to be downloaded from the browser; Price and Donne 1997). Until then the bike does not change consumption in the page.",
+   "risultato": "Queensland measured a roughly 5–15% rise in VO₂ at equal power with saddle positions shifted by about 10 cm; this refutes the page's former claim that bike setup does not change consumption. The page now reports the large-shift result but does not extrapolate it to millimetres; effects over normal bike-fit adjustments remain unknown.",
    "perche": "It is the bridge between setup and consumption: without it, bike fit cannot be chosen on FTP.",
-   "confuta": "Predicted VO₂ change different from that measured in studies with a changed saddle."
+   "confuta": "Predicted VO₂ change different from that measured in studies with a changed saddle.",
+   "decisione": "Keep the Queensland result visible, but do not estimate small setup changes until studies define that scale and the bridge is validated."
   },
   "B8": {
    "titolo": "Fick: VO₂max = DO₂max × O₂ extraction",
    "perche": "Jean's proposal (from intensive care): it separates the central part (heart and haemoglobin: delivery DO₂) from the peripheral one (muscle extraction), and can give a measurable meaning to the 'muscle aerobic capacity', today a slider without basis.",
    "domanda": "Does VO₂max follow O₂ delivery (output × CaO₂, CaO₂ = 1,34 × Hb × SaO₂) and maximal extraction? How much does haemoglobin weigh between people?",
-   "risultato": "280 tests with Hb: Hb and VO₂max related on their own (r 0,33) but at equal mass and sex Hb adds nothing (−0,01 L/min per g/dL, CI −0,09…+0,06): in these people Hb varies little (13–17 g/dL) and differences come from cardiac output. Maximal O₂ pulse 24 mL/beat (5–95%: 17–30); stroke volume × extraction ≈ 122 mL → with extraction 0,75–0,85 maximal stroke volume ≈ 145–165 mL (plausible). Without measured cardiac output, output and extraction cannot be separated.",
+   "risultato": "280 tests with Hb: at equal mass and sex, Hb adds no predictive information (−0,01 L/min per g/dL, CI −0,09…+0,06). Maximal O₂ pulse is 16,8 / 24,3 / 30,0 mL/beat and stroke volume × extraction is 90 / 122 / 156 mL/beat (5th/50th/95th percentiles; CaO₂ uses assumed SaO₂ 97%). First page implementation: a consistency check from the model's VO₂max and peak HR entered or read from FIT/CSV; optional Hb converts to stroke volume × extraction. It does not change VO₂max, is not independent when VO₂max comes from FTP, and cannot separate stroke volume from extraction.",
    "confuta": "Stroke volume outside the physiological range (about 100–200 mL in trained cyclists), or an Hb effect of the opposite sign when Hb varies a lot (anaemia, altitude).",
-   "decisione": "To be used in model B as the DO₂ × extraction chain: max HR from the user's files, optional Hb; maximal extraction becomes the peripheral parameter (instead of 'equivalent mitochondria').",
+   "decisione": "First version = diagnostic check of the combined product; the data do not identify stroke volume and extraction separately, so do not estimate extraction alone or change the main VO₂max. Keep the node open until the Fick branch is independently validated.",
    "numeri": [
     "Hb (5/50/95%)",
     "Hb effect at equal mass and sex",
