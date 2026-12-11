@@ -1,0 +1,159 @@
+{
+ "n_totale": 13877,
+ "n_magri_attivi": 3289,
+ "tutti": {
+  "M0 altezza, peso, sesso, età (pagina oggi)": {
+   "n": 13587,
+   "DS_errore_kg": 1.47,
+   "errore_assoluto_mediano_kg": 0.92,
+   "errore_pct_mediano": 5.8,
+   "R2": 0.894,
+   "gambe_media_kg": 16.6
+  },
+  "M1 + circonferenza coscia": {
+   "n": 13189,
+   "DS_errore_kg": 1.39,
+   "errore_assoluto_mediano_kg": 0.87,
+   "errore_pct_mediano": 5.5,
+   "R2": 0.904,
+   "gambe_media_kg": 16.6
+  },
+  "M2 + lunghezza coscia": {
+   "n": 13175,
+   "DS_errore_kg": 1.38,
+   "errore_assoluto_mediano_kg": 0.86,
+   "errore_pct_mediano": 5.5,
+   "R2": 0.905,
+   "gambe_media_kg": 16.6
+  },
+  "M3 + polpaccio e vita": {
+   "n": 13121,
+   "DS_errore_kg": 1.27,
+   "errore_assoluto_mediano_kg": 0.81,
+   "errore_pct_mediano": 5.0,
+   "R2": 0.92,
+   "gambe_media_kg": 16.6
+  },
+  "solo forma geometrica (circonferenza² × lunghezza) + sesso": {
+   "n": 13192,
+   "DS_errore_kg": 1.89,
+   "errore_assoluto_mediano_kg": 1.16,
+   "errore_pct_mediano": 7.3,
+   "R2": 0.823,
+   "gambe_media_kg": 16.6
+  },
+  "solo circonferenza coscia + sesso": {
+   "n": 13206,
+   "DS_errore_kg": 2.0,
+   "errore_assoluto_mediano_kg": 1.25,
+   "errore_pct_mediano": 7.9,
+   "R2": 0.801,
+   "gambe_media_kg": 16.6
+  }
+ },
+ "magri_attivi": {
+  "M0 altezza, peso, sesso, età (pagina oggi)": {
+   "n": 3286,
+   "DS_errore_kg": 1.33,
+   "errore_assoluto_mediano_kg": 0.84,
+   "errore_pct_mediano": 5.7,
+   "R2": 0.871,
+   "gambe_media_kg": 15.3
+  },
+  "M1 + circonferenza coscia": {
+   "n": 3265,
+   "DS_errore_kg": 1.26,
+   "errore_assoluto_mediano_kg": 0.82,
+   "errore_pct_mediano": 5.5,
+   "R2": 0.884,
+   "gambe_media_kg": 15.3
+  },
+  "M2 + lunghezza coscia": {
+   "n": 3265,
+   "DS_errore_kg": 1.24,
+   "errore_assoluto_mediano_kg": 0.82,
+   "errore_pct_mediano": 5.4,
+   "R2": 0.887,
+   "gambe_media_kg": 15.3
+  },
+  "M3 + polpaccio e vita": {
+   "n": 3263,
+   "DS_errore_kg": 1.11,
+   "errore_assoluto_mediano_kg": 0.74,
+   "errore_pct_mediano": 4.9,
+   "R2": 0.91,
+   "gambe_media_kg": 15.3
+  },
+  "solo forma geometrica (circonferenza² × lunghezza) + sesso": {
+   "n": 3265,
+   "DS_errore_kg": 1.53,
+   "errore_assoluto_mediano_kg": 0.99,
+   "errore_pct_mediano": 6.7,
+   "R2": 0.829,
+   "gambe_media_kg": 15.3
+  },
+  "solo circonferenza coscia + sesso": {
+   "n": 3265,
+   "DS_errore_kg": 1.74,
+   "errore_assoluto_mediano_kg": 1.16,
+   "errore_pct_mediano": 7.6,
+   "R2": 0.777,
+   "gambe_media_kg": 15.3
+  }
+ },
+ "uomini_magri": {
+  "M0 altezza, peso, sesso, età (pagina oggi)": {
+   "n": 1808,
+   "DS_errore_kg": 1.46,
+   "errore_assoluto_mediano_kg": 0.96,
+   "errore_pct_mediano": 5.5,
+   "R2": 0.731,
+   "gambe_media_kg": 17.8
+  },
+  "M1 + circonferenza coscia": {
+   "n": 1797,
+   "DS_errore_kg": 1.33,
+   "errore_assoluto_mediano_kg": 0.88,
+   "errore_pct_mediano": 4.9,
+   "R2": 0.774,
+   "gambe_media_kg": 17.8
+  },
+  "M2 + lunghezza coscia": {
+   "n": 1797,
+   "DS_errore_kg": 1.32,
+   "errore_assoluto_mediano_kg": 0.89,
+   "errore_pct_mediano": 5.0,
+   "R2": 0.779,
+   "gambe_media_kg": 17.8
+  },
+  "M3 + polpaccio e vita": {
+   "n": 1795,
+   "DS_errore_kg": 1.07,
+   "errore_assoluto_mediano_kg": 0.68,
+   "errore_pct_mediano": 3.9,
+   "R2": 0.854,
+   "gambe_media_kg": 17.8
+  },
+  "solo forma geometrica (circonferenza² × lunghezza) + sesso": {
+   "n": 1797,
+   "DS_errore_kg": 1.63,
+   "errore_assoluto_mediano_kg": 1.05,
+   "errore_pct_mediano": 6.0,
+   "R2": 0.664,
+   "gambe_media_kg": 17.8
+  },
+  "solo circonferenza coscia + sesso": {
+   "n": 1797,
+   "DS_errore_kg": 1.86,
+   "errore_assoluto_mediano_kg": 1.22,
+   "errore_pct_mediano": 6.8,
+   "R2": 0.559,
+   "gambe_media_kg": 17.8
+  }
+ },
+ "per_il_modello_F": {
+  "DS_senza_coscia_kg": 1.46,
+  "DS_con_coscia_kg": 1.33,
+  "riduzione_pct": 8.9
+ }
+}

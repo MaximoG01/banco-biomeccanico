@@ -113,3 +113,26 @@ Le frecce sono ipotesi causali dai meccanismi. Con i dati che abbiamo si verific
   - capacità aerobica e fibre non si separano: si danno come una sola "capacità periferica" con intervallo;
   - nel modello la cadenza ottimale dello sprint dipende quasi solo dalle fibre (r −0,98), più che negli studi (Hautier r 0,88, n 10): quindi l'aiuto della cadenza è sovrastimato.
 - La copertura al 72% nello scenario completo viene dal campione efficace piccolo (circa 24): servono più simulazioni, non è una conclusione sul modello.
+
+## 7. H1 su NHANES 1999–2006 (11/12/2026, `test/nhanes_massa_gambe.py` → `test/nhanes-massa-gambe.json`)
+
+- **Dati:** CDC, pubblici. 13.587 adulti tra 18 e 60 anni; massa magra delle due gambe misurata con DXA (media delle 5 imputazioni). Validazione incrociata 10 × 5.
+
+| Stima | tutti | magri e attivi (BMI 19–26, vita/altezza < 0,5) | uomini magri |
+|---|---|---|---|
+| altezza, peso, sesso, età (la pagina li conosce già) | 5,8% (R² 0,89) | 5,7% | 5,5% (DS 1,46 kg) |
+| + circonferenza della coscia | 5,5% | 5,5% | 4,9% (DS 1,33 kg) |
+| + lunghezza della coscia | 5,5% | 5,4% | 5,0% |
+| + polpaccio e vita | 5,0% (R² 0,92) | 4,9% | **3,9%** (DS 1,07 kg) |
+| solo circonferenza della coscia + sesso (come la pagina oggi) | 7,9% | 7,6% | 6,8% |
+
+- **Conclusioni:**
+  - H1 regge nella popolazione generale: dalle misure del corpo la massa magra delle gambe si stima entro circa ±5,5%, ±4% aggiungendo le circonferenze di polpaccio e vita;
+  - la sola circonferenza della coscia, oggi usata dalla pagina come scala del muscolo, è la stima peggiore;
+  - aggiunta alle altre misure, la coscia riduce l'incertezza solo del 9%.
+- **Legame con la prova di recupero (§6):** "coscia misurata ±1,5 cm" equivale a conoscere la sezione del muscolo entro circa ±5,5%, ed era la condizione per stimare le fibre. Le misure del corpo da sole danno già circa ±5,5%. Quindi, **se la regola vale anche per i ciclisti**, le fibre sono stimabili senza metro.
+- **Limiti:**
+  - NHANES è popolazione generale; negli atleti la massa muscolare supera quella prevista dalle misure (A6: per i velocisti l'errore era −19% con Lee 2000), quindi la regola va verificata sui ciclisti (Jeppesen 2024 ha la DXA delle gambe);
+  - NHANES non misura cavallo né tibia: il rapporto femore/tibia resta da verificare;
+  - la massa magra DXA non è solo muscolo.
+- **Proposta per la pagina (da concordare):** stimare il muscolo delle gambe da altezza, peso, sesso ed età (più polpaccio e vita se l'utente li misura), invece che dalla sola circonferenza della coscia.

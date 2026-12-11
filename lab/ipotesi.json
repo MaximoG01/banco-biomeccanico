@@ -1427,6 +1427,52 @@
    ]
   },
   {
+   "id": "E1",
+   "padre": "E",
+   "titolo": "H1: dalle misure del corpo alla massa magra delle gambe",
+   "stato": "stimata",
+   "data": "2026-12-11",
+   "scopi": [
+    "S2",
+    "S7"
+   ],
+   "perche": "Le fibre si possono stimare dalla curva solo se si conosce la massa del muscolo (prova di recupero, §6 di FENOTIPO.md).",
+   "domanda": "Altezza, peso, sesso, età e circonferenze stimano la massa magra delle gambe misurata con DXA?",
+   "risultato": "NHANES 1999–2006, 13.587 adulti: altezza, peso, sesso ed età 5,8% (uomini magri 5,5%); con polpaccio e vita 5,0% (uomini magri 3,9%); la sola circonferenza della coscia, usata oggi dalla pagina, 7,9% (6,8%). Le misure del corpo danno già circa la precisione che nella prova di recupero rendeva le fibre stimabili.",
+   "numeri": [
+    [
+     "pagina oggi (solo coscia)",
+     "7,9%"
+    ],
+    [
+     "altezza, peso, sesso, età",
+     "5,8%"
+    ],
+    [
+     "+ polpaccio e vita",
+     "5,0%; uomini magri 3,9%"
+    ]
+   ],
+   "confuta": "Sui ciclisti (es. Jeppesen 2024) errore oltre il 10% o sistematico (muscolo degli atleti sottostimato).",
+   "decisione": "Da verificare sui ciclisti prima di usarlo; proposta per la pagina: muscolo delle gambe da altezza, peso, sesso ed età (+ polpaccio e vita), non dalla sola coscia. Femore/tibia non verificabile con NHANES.",
+   "script": [
+    "test/nhanes_massa_gambe.py"
+   ],
+   "dati": [
+    "test/nhanes-massa-gambe.json"
+   ],
+   "fonti": [
+    {
+     "t": "Santos et al. 2019, NHANES 1999–2006, massa muscolare degli arti dalle circonferenze",
+     "doi": "10.1002/jpen.1605"
+    },
+    {
+     "t": "Jeppesen et al. 2024, ciclisti d'élite con DXA, biopsia e sprint",
+     "doi": "10.1111/sms.14500"
+    }
+   ]
+  },
+  {
    "id": "E6",
    "padre": "E",
    "titolo": "H6: VO₂max corretto combinando corpo e prestazione",
