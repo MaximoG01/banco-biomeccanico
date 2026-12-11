@@ -70,6 +70,12 @@ Le frecce sono ipotesi causali dai meccanismi. Con i dati che abbiamo si verific
   - dati con la curva su strada e il test di laboratorio (H3, H4, H6);
   - dati con fibre misurate e sprint (H2);
   - NHANES con DXA (H1).
+- **Trovati l'11/12 (ricerca su PubMed e sul web):**
+  - **NHANES 1999–2006** (pubblico, CDC): DXA con la massa magra degli arti, circonferenza della coscia e del polpaccio, BMI, età, sesso. 15.293 adulti in Santos et al. 2019 (doi 10.1002/jpen.1605): la circonferenza del polpaccio con sesso, etnia ed età spiega quasi il 90% della massa magra degli arti. → H1 si può verificare (non sono ciclisti: va dichiarato).
+  - **Jeppesen et al. 2024** (doi 10.1111/sms.14500), 21 ciclisti d'élite con tutto insieme: massa magra delle gambe (DXA), fibre del vasto laterale (biopsia), sprint di 6 s, 4 minuti massimali, VO₂max. È l'insieme ideale per H2 e H3, ma i dati individuali non risultano pubblici → **chiedere agli autori** (gruppo di Hostrup, Copenaghen).
+  - **Lievens et al. 2021** (doi 10.1249/MSS.0000000000002518): carnosina (indice di fibre) in 80 ciclisti di livello mondiale. Ai velocisti di pista corrisponde una tipologia più veloce; su strada, chi ha una tipologia più veloce fa più punti nelle corse di un giorno (r 0,52). → verifica di popolazione per il profilo, senza curve individuali.
+  - **PLOS ONE 2020** (doi 10.1371/journal.pone.0229466), 7 ciclisti amatori con test di laboratorio e prove massimali; secondo l'articolo dati e codice sono su Kaggle → da verificare.
+  - Non trovato un insieme di dati aperto con curva su strada e VO₂max di laboratorio per molti ciclisti: probabilmente si deve raccogliere (Jean e collaboratori) o chiedere agli autori.
 
 ## 5. Primi risultati (11/12/2026, `test/zenodo_vo2_catena.py` → `test/zenodo-vo2-catena.json`)
 
@@ -89,3 +95,21 @@ Le frecce sono ipotesi causali dai meccanismi. Con i dati che abbiamo si verific
 - **Massa magra:** le donne hanno il 12% di VO₂max in meno per kg di peso, ma solo l'1% in meno per kg di massa magra. La variabilità tra persone scende da CV 13% a 10%. Quindi la massa magra assorbe quasi tutta la differenza tra i sessi: il sesso può entrare nel modello attraverso la massa magra.
 - **H4:** il rapporto soglia / potenza massima spiega circa il 30% della frazione sostenuta (r 0,55).
 - **Limiti:** gradino massimo e soglia del lattato sono misure di laboratorio, non la potenza di 5 minuti e la FTP su strada; tutti i numeri vengono da un solo insieme di dati (ciclisti allenati) e vanno replicati.
+
+## 6. Prova di recupero sui ciclisti virtuali (11/12/2026, `test/fenotipo_recupero.js` → `test/fenotipo-recupero.json`)
+
+- **Impostazione:** 12.000 ciclisti generati con il modello della pagina, corpo fisso. Parametri nascosti dalle distribuzioni a priori: fibre lente, capacità aerobica, coscia, VO₂max. Su 300 casi si risale ai parametri con la verosimiglianza; il rumore delle misure è quello reale (3% sulle potenze, 5 rpm sulla cadenza, 1,5 cm sulla coscia).
+- **Criterio fissato prima:** "stimabile" se la DS a posteriori è ≤ 0,5 della DS a priori e la copertura all'80% è 75–85%.
+
+| Parametro | Sprint + 5 min + FTP | + coscia misurata | + cadenza dello sprint | + VO₂max misurato |
+|---|---|---|---|---|
+| VO₂max | stimabile (DS 0,13; r 0,99) | sì | sì | sì |
+| fibre lente | no (DS 0,59; r 0,77) | **sì** (0,40; r 0,91) | **sì** (0,32; r 0,94) | DS 0,32, copertura 0,72 |
+| capacità aerobica | no (0,66; r 0,70) | no (0,58) | no (0,57) | no (0,52; r 0,77) |
+| coscia | no (0,56) | misurata | — | — |
+
+- **Conclusioni** (limite superiore: il modello è "vero" per costruzione):
+  - le fibre si stimano solo se si misura la coscia, oppure la si ricava bene dal corpo (H1); la cadenza dello sprint aiuta;
+  - capacità aerobica e fibre non si separano: si danno come una sola "capacità periferica" con intervallo;
+  - nel modello la cadenza ottimale dello sprint dipende quasi solo dalle fibre (r −0,98), più che negli studi (Hautier r 0,88, n 10): quindi l'aiuto della cadenza è sovrastimato.
+- La copertura al 72% nello scenario completo viene dal campione efficace piccolo (circa 24): servono più simulazioni, non è una conclusione sul modello.
