@@ -132,8 +132,8 @@ with sync_playwright() as pw:
         tmp = tempfile.mkdtemp(); fit = os.path.join(tmp, "prova.fit"); make_fit(fit)
         pg.set_input_files("#ffile", fit); pg.wait_for_function("() => /Curva di potenza personale|Non letti/.test(document.querySelector('#fres').textContent)", timeout=30000)
         ok("file FIT: curva personale (1 s 900, 5 min 320, 20 min 305 W) nei campi in alto", pg.input_value("#s-pmaxIn") == "900" and pg.input_value("#m-p5") == "320" and pg.input_value("#s-p20In") == "305", pg.inner_text("#fres")[:200].replace("\n", " | "))
+        pg.evaluate("document.querySelector('#fick-panel').open = true")   # 11/12: a pannello chiuso il testo è nascosto e inner_text restituisce ''
         ok("B8: il picco FC viene letto dai record FIT e produce il controllo di Fick", pg.input_value("#fick-hr") == "190" and "impulso di O₂ implicito" in pg.inner_text("#fick-out"), pg.inner_text("#fick-out"))
-        pg.locator("#fick-panel summary").click()
         pg.fill("#fick-hb", "15.1")
         ok("B8: Hb facoltativa converte l'impulso in gittata × estrazione senza separarle", "gittata × estrazione implicita" in pg.inner_text("#fick-out") and "I due fattori non si separano" in pg.inner_text("#fick-out"), pg.inner_text("#fick-out"))
         hr_csv = os.path.join(tmp, "hr.csv")
@@ -168,11 +168,12 @@ with sync_playwright() as pw:
         setv("kmY", 9000); ok("km all'anno in alto → ore a settimana nel pannello", pg.input_value("#v-h") == "7", pg.input_value("#v-h")); setv("kmY", 0)
         ok("potenziale nel riquadro dei risultati", "W sui 20 minuti" in pg.inner_text("#pot"), pg.inner_text("#pot"))
         pg.evaluate("document.querySelector('#fick-panel').open = true")
+        pg.fill("#fick-hr", "190"); pg.wait_for_timeout(200)   # 11/12: dopo il ricaricamento della pagina i dati di Fick (temporanei per scelta) non ci sono più
         pg.click(".langsel [data-lang=en]"); pg.wait_for_timeout(500); en = pg.inner_text("h1"); fick_en = pg.inner_text("#fick-panel"); b7_en = pg.inner_text("#vo2x")
         pg.click(".langsel [data-lang=es]"); pg.wait_for_timeout(500); es = pg.inner_text("h1"); pg.click(".langsel [data-lang=ca]"); pg.wait_for_timeout(500); ca = pg.inner_text("h1"); pg.click(".langsel [data-lang=it]"); pg.wait_for_timeout(500)
         pg.click(".langsel [data-lang=en]"); pg.wait_for_timeout(500)
         ok("inglese: pannello allenamento tradotto e teoria in inglese", "Training and potential" in pg.inner_text("body") and pg.get_attribute("nav a[href^=teoria]", "href") == "teoria-en.html", pg.get_attribute("nav a[href^=teoria]", "href"))
-        ok("inglese: Fick e correzione Queensland tradotti", "Fick check" in fick_en and "implied O₂ pulse" in fick_en and "Queensland measured" in b7_en, fick_en[:160].replace("\n", " | "))
+        ok("inglese: Fick e correzione Queensland tradotti", "Fick check" in fick_en and "implied O₂ pulse" in fick_en and "Queensland measured" in b7_en, f"implied O₂ pulse {'implied O₂ pulse' in fick_en} · Queensland measured {'Queensland measured' in b7_en} · " + fick_en[-240:].replace("\n", " | "))
         pg.click(".langsel [data-lang=it]"); pg.wait_for_timeout(300)
         ok("lingue EN, ES, CA e ritorno in italiano", "Biomechanics" in en and "Banco biomecánico" in es and "Banc biomecànic" in ca and "Banco biomeccanico" in pg.inner_text("h1"), f"{en} | {es} | {ca}")
         ok("nessun errore JavaScript in tutta la prova", not errs, errs)
