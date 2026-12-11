@@ -1,0 +1,152 @@
+{
+ "confronto": "PARK_f_giu contro PARK_e",
+ "data": "2026-12-11",
+ "PARK_e": {
+  "angoli_min_max_gamba_destra_gradi": {
+   "hip_flexion_r": [
+    40.9,
+    87.1
+   ],
+   "knee_angle_r": [
+    34.6,
+    117.7
+   ],
+   "ankle_angle_r": [
+    -14.3,
+    24.0
+   ]
+  },
+  "angoli_scarto_RMS_da_Park_gradi": {
+   "hip_flexion_r": 2.33,
+   "knee_angle_r": 3.02,
+   "ankle_angle_r": 5.34,
+   "hip_flexion_l": 2.34,
+   "knee_angle_l": 2.96,
+   "ankle_angle_l": 5.51
+  },
+  "sforzo_medio_attivazioni_al_cubo": 0.0499,
+  "attivazione_media": {
+   "semimem_r": 0.139,
+   "bfsh140_r": 0.069,
+   "glmax2_r": 0.087,
+   "psoas_r": 0.097,
+   "recfem_r_NoPatella": 0.059,
+   "vaslat140_r_NoPatella": 0.068,
+   "gasmed_r": 0.074,
+   "soleus_r": 0.088,
+   "tibant_r": 0.054,
+   "semimem_l": 0.135,
+   "bfsh140_l": 0.068,
+   "glmax2_l": 0.087,
+   "psoas_l": 0.098,
+   "recfem_l_NoPatella": 0.062,
+   "vaslat140_l_NoPatella": 0.071,
+   "gasmed_l": 0.074,
+   "soleus_l": 0.086,
+   "tibant_l": 0.057
+  },
+  "forza_pedale_destro_N": {
+   "verticale_media": 123.3,
+   "verticale_max": 252.9,
+   "orizzontale_media": -12.2
+  }
+ },
+ "PARK_f_giu": {
+  "angoli_min_max_gamba_destra_gradi": {
+   "hip_flexion_r": [
+    46.6,
+    88.3
+   ],
+   "knee_angle_r": [
+    39.0,
+    119.7
+   ],
+   "ankle_angle_r": [
+    -25.5,
+    23.9
+   ]
+  },
+  "angoli_scarto_RMS_da_Park_gradi": {
+   "hip_flexion_r": 4.43,
+   "knee_angle_r": 6.12,
+   "ankle_angle_r": 9.16,
+   "hip_flexion_l": 2.4,
+   "knee_angle_l": 3.83,
+   "ankle_angle_l": 6.27
+  },
+  "sforzo_medio_attivazioni_al_cubo": 0.0488,
+  "attivazione_media": {
+   "semimem_r": 0.132,
+   "bfsh140_r": 0.069,
+   "glmax2_r": 0.09,
+   "psoas_r": 0.097,
+   "recfem_r_NoPatella": 0.064,
+   "vaslat140_r_NoPatella": 0.069,
+   "gasmed_r": 0.053,
+   "soleus_r": 0.102,
+   "tibant_r": 0.037,
+   "semimem_l": 0.132,
+   "bfsh140_l": 0.067,
+   "glmax2_l": 0.093,
+   "psoas_l": 0.095,
+   "recfem_l_NoPatella": 0.062,
+   "vaslat140_l_NoPatella": 0.072,
+   "gasmed_l": 0.073,
+   "soleus_l": 0.083,
+   "tibant_l": 0.057
+  },
+  "forza_pedale_destro_N": {
+   "verticale_media": 124.0,
+   "verticale_max": 253.0,
+   "orizzontale_media": -10.4
+  }
+ },
+ "forze_pedale_destro_B_contro_A": {
+  "x": {
+   "r": 0.997,
+   "scarto_RMS_N": 2.4
+  },
+  "y": {
+   "r": 0.999,
+   "scarto_RMS_N": 3.3
+  }
+ },
+ "forze_pedale_sinistro_contro_misurate": {
+  "soluzione_di_Park": {
+   "AP": {
+    "r": 0.987,
+    "scarto_RMS_N": 3.7,
+    "entro_1_DS_percento": 100.0
+   },
+   "V": {
+    "r": 1.0,
+    "scarto_RMS_N": 3.7,
+    "entro_1_DS_percento": 100.0
+   }
+  },
+  "PARK_e": {
+   "AP": {
+    "r": 0.731,
+    "scarto_RMS_N": 19.3,
+    "entro_1_DS_percento": 67.2
+   },
+   "V": {
+    "r": 0.995,
+    "scarto_RMS_N": 9.8,
+    "entro_1_DS_percento": 100.0
+   }
+  },
+  "PARK_f_giu": {
+   "AP": {
+    "r": 0.761,
+    "scarto_RMS_N": 18.2,
+    "entro_1_DS_percento": 67.2
+   },
+   "V": {
+    "r": 0.996,
+    "scarto_RMS_N": 8.9,
+    "entro_1_DS_percento": 100.0
+   }
+  }
+ }
+}

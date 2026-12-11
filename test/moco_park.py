@@ -26,6 +26,10 @@ P = cfg.get("park", {}); TF = 1.914; N = int(P.get("intervalli", 30))
 
 def modello():
     m0 = osim.Model(os.path.join(PARK, "MatlabCode", "Model", "Pedaling_Model.osim"))
+    if P.get("sella_mm"):   # 11/12: sella più alta di sella_mm lungo il tubo sella = movimento centrale spostato dello stesso tratto verso il basso, lungo la retta bacino–movimento centrale
+        po = m0.updJointSet().get("ground_crank").upd_frames(0); assert po.getName() == "ground_offset"; t0 = po.get_translation()
+        v = np.array([t0.get(0), t0.get(1)]); u = v / np.linalg.norm(v); n = v + u * float(P["sella_mm"]) / 1000
+        po.set_translation(osim.Vec3(float(n[0]), float(n[1]), t0.get(2)))
     mp = osim.ModelProcessor(m0); mp.append(osim.ModOpReplaceMusclesWithDeGrooteFregly2016())
     if P.get("tendini", "elastici") == "elastici": mp.append(osim.ModOpTendonComplianceDynamicsModeDGF("implicit"))
     else: mp.append(osim.ModOpIgnoreTendonCompliance())
@@ -81,6 +85,8 @@ def problema(model, maxit):
                 pr.addGoal(g)
     so = osim.MocoCasADiSolver.safeDownCast(st.updSolver()); so.resetProblem(pr); so.set_num_mesh_intervals(N); so.set_transcription_scheme("hermite-simpson")
     if P.get("tendini", "elastici") == "elastici": so.set_minimize_implicit_auxiliary_derivatives(True); so.set_implicit_auxiliary_derivatives_weight(1e-5)
+    if P.get("partenza_da_soluzione"):   # 11/12: partenza dalla soluzione di un'altra prova (stessa geometria), non dalla posa di Park
+        so.setGuessFile(os.path.join(ROOT, "dati", "moco", "studio", P["partenza_da_soluzione"], "park.sto"))
     so.set_optim_convergence_tolerance(1e-3); so.set_optim_constraint_tolerance(1e-3); so.set_optim_max_iterations(maxit)
     return st, so
 

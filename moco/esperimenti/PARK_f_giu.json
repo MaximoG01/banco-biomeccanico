@@ -1,0 +1,51 @@
+{
+ "nome": "PARK_f_giu",
+ "tipo": "validazione",
+ "ciclista": "Park2022",
+ "motore": "test/moco_park.py",
+ "descrizione": "Fase 1, prova f: copia di PARK_e (sforzo + forze misurate, peso ×10) con UN solo fattore: sella −10 mm lungo la retta bacino–movimento centrale (movimento centrale spostato). Le forze inseguite restano quelle misurate a sella originale: si chiede la stessa spinta, cambiano movimento e muscoli. Domanda: di quanto cambiano angoli, attivazioni e sforzo? (Jean, 11/12 sera) Seconda versione (11/12 sera): la prima, partita dalla posa di Park, era bloccata dal pre-controllo (divergenza); ora parte dalla soluzione di PARK_c_giu (stessa sella, solo sforzo).",
+ "park": {
+  "intervalli": 30,
+  "tendini": "elastici",
+  "peso_inseguimento": 0.0,
+  "peso_sforzo": 1.0,
+  "esponente_sforzo": 3,
+  "iterazioni_max": 1000,
+  "partenza_dal_riferimento": false,
+  "inseguimento_forze": {
+   "peso_per_DS2": 0.0045,
+   "nota": "10 volte PARK_d"
+  },
+  "sella_mm": -10,
+  "partenza_da_soluzione": "PARK_c_giu"
+ },
+ "scheda": {
+  "nodo": "A7",
+  "obiettivo": "Con la sella -10 mm (solo questo fattore) Moco converge? Le differenze da PARK_e (angoli, attivazioni, sforzo) sono più grandi del rumore numerico?",
+  "input_dati": "Modello OpenSim di Park 2022 (piano, 9 muscoli per gamba convertiti in DeGroote-Fregly, tendini elastici, molle piede-pedivella 100.000 N/m, coppia resistente imposta, bacino saldato); riferimento (peso 0, solo partenza) = angoli e velocità della loro soluzione convergita a 31 nodi; sforzo = attivazioni al cubo; 30 intervalli; periodico.",
+  "confutazione": "Il pre-controllo segnala divergenza o Ipopt non converge entro 1000 iterazioni; oppure le differenze da PARK_e non hanno la direzione attesa (sella più alta → ginocchio più esteso in basso).",
+  "riferimenti": [
+   {
+    "t": "Park, Caldwell, Umberger 2022, PLoS One — DC framework for pedaling in OpenSim",
+    "doi": "10.1371/journal.pone.0264346"
+   },
+   {
+    "t": "Hicks et al. 2015, J Biomech Eng — best practices V&V",
+    "doi": "10.1115/1.4029304"
+   },
+   {
+    "t": "Dembia et al. 2020, PLoS Comput Biol — OpenSim Moco",
+    "doi": "10.1371/journal.pcbi.1008493"
+   }
+  ]
+ },
+ "fasi": [
+  {
+   "nome": "park",
+   "tipo": "inseguimento",
+   "intervalli": 30,
+   "iterazioni_max": 1000
+  }
+ ],
+ "copia_di": "PARK_e"
+}

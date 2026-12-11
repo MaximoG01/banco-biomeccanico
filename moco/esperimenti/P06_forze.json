@@ -1,0 +1,89 @@
+{
+ "nome": "P06_forze",
+ "descrizione": "Copia di P06_b1 (Clancy P06 come Park: bacino saldato, molle piede–pedivella, freno misurato, attivazioni al cubo) con UN solo fattore: inseguimento delle forze misurate ai pedali di P06 (avanti-indietro e verticale, due pedali; media per posizione della pedivella a 5°), peso come PARK_e (4,5e-3 per DS², DS di Park: 16,8 e 27,6 N). Solo la fase grossa (15 intervalli), fino a 1000 iterazioni con la sorveglianza. Domanda (Jean, 11/12 sera): le forze misurate aiutano Moco a convergere su Clancy e a fissare la posizione? Riferimento: la fase grossa di P06_b1 converge in 613 iterazioni e 221 min (R16).",
+ "ciclista": "P06",
+ "bici": {
+  "pedivella_mm": "misurata",
+  "sella_delta_mm": 0
+ },
+ "cadenza_rpm": "misurata",
+ "potenza": "misurata",
+ "bacino": "movimento misurato (3 armonici del giro)",
+ "criterio": {
+  "sforzo": 2.0,
+  "ginocchio": 0,
+  "derivate_tendini": 1e-05,
+  "nota": "J2 di Clancy 2023: sforzo (eccitazioni e attuatori al quadrato, peso 2) + forza tibiofemorale di compressione al quadrato (1e-3, due ginocchia) + derivate dei tendini (1e-5). Clancy: J2 migliora l'accordo con l'EMG della letteratura e con le forze misurate in protesi di ginocchio.",
+  "sostegno_bacino": "vincolo",
+  "nota_sostegno": "Sella, busto e braccia non sono nel modello. Il bacino segue il movimento misurato imposto: la forza che lo regge (sella e busto) è quella del vincolo del movimento imposto, che non ha costo (non è sforzo dei muscoli delle gambe). 7/12: prima c'erano ANCHE 6 attuatori di sostegno (come le riserve del bacino di Clancy): con il vincolo il sostegno era doppio, Moco vagava tra soluzioni equivalenti (6/12 bacino retto dal vincolo, 7/12 dagli attuatori) e non convergeva (400 iterazioni, errore duale 2,6e4). 6/12: con peso pieno sugli attuatori Moco spostava il peso dalla sella ai pedali (760 contro 335 N). In MocoInverse (Clancy) il sostegno verticale vale 423 N in media.",
+  "nota_derivate": "7/12: corretto 1e-6 → 1e-5, errore di copiatura; lo script di Clancy solveMocoInverseCycling_J2.m (riga 134) usa 0.00001, come test/moco_pilota.py che lo ha riprodotto.",
+  "esponente": 3,
+  "nota_b1": "come Park 2022: inseguimento + attivazioni al cubo, senza termine del ginocchio",
+  "inseguimento_forze": {
+   "peso_per_DS2": 0.0045,
+   "DS_N": {
+    "x": 16.8,
+    "y": 27.6
+   },
+   "nota": "come PARK_e (R23); DS medie dei 15 ciclisti di Park"
+  }
+ },
+ "riserve": "come Clancy J2 (anca, ginocchio, caviglia 0,1 N·m; rotazione dell'anca 10 N·m)",
+ "fasi": [
+  {
+   "nome": "grossa",
+   "tipo": "inseguimento",
+   "intervalli": 15,
+   "iterazioni_max": 1000,
+   "peso_inseguimento": 10,
+   "ristagno_iterazioni": 150,
+   "nota": "8/12 (Jean): solo Clancy; lasciare arrivare in fondo: fino a 1000 iterazioni, la barriera si annota ma non ferma (in R15 è salita mentre il calcolo migliorava)",
+   "regole_sorveglianza": [
+    "ristagno",
+    "divergenza"
+   ]
+  }
+ ],
+ "verifiche": {
+  "V1_anca_ginocchio_rms_deg": 5,
+  "V1_caviglia_rms_deg": 8,
+  "V2_coppia_r": 0.8,
+  "V3_attivazioni_r_mediana": 0.7
+ },
+ "modello": {
+  "tendini": "elastici_clancy",
+  "larghezza_curva_forza_lunghezza": 1.5,
+  "soleo_allungato": true,
+  "forza_massima": "come Clancy (non scalata per ciclista)",
+  "aggancio": "pedale piatto con il piede fissato da cinghie (Velcro), come nell'esperimento di Clancy (non tacchetta): punto del pedale misurato, 4–5 cm dietro le teste metatarsali e 6–7 cm sotto. Limite: il vincolo di punto lascia ruotare il piede sul pedale; le cinghie trasmettono anche piccoli momenti (misurati, ~1 N·m).",
+  "sostegno_bacino": "sella e busto = forza del vincolo del movimento imposto del bacino, senza costo (7/12: tolti i 6 attuatori, che lo rendevano doppio e impedivano la convergenza)",
+  "molla_piede_N_m": 100000,
+  "bacino": "saldato",
+  "freno": "misurato",
+  "cinematica": "chiusa",
+  "nota_b1": "8/12, approvato da Jean: anca 3D (come Clancy) con il piede fissato da molle (Park 2022); bacino saldato nella posizione media (Park), quindi movimento richiuso con il bacino fermo (anche la rotazione dell'anca si aggiusta).",
+  "partenza_file": "P06_statica_b1.sto",
+  "nota_partenza": "8/12 (Jean: opzione B con tendini elastici): partenza = ottimizzazione statica di OpenSim sul movimento chiuso con il bacino fermo e le forze misurate ai pedali (test/moco_statica.py): riserve delle gambe ~0 (rotazione dell'anca fino a 9 N·m), sella 425 N."
+ },
+ "scheda": {
+  "nodo": "A7",
+  "obiettivo": "Aggiungendo solo l'inseguimento delle forze misurate (come PARK_e), la fase grossa di P06 converge in meno iterazioni di P06_b1 (613)? Le forze del modello seguono quelle misurate (r > 0,8)?",
+  "confutazione": "Il pre-controllo segnala divergenza, oppure la fase grossa non converge entro 1000 iterazioni o richiede più iterazioni di P06_b1 (613).",
+  "input_dati": "P06 di Clancy: modello OpenSim scalato, movimento misurato, forze e posizioni dei pedali (pedale piatto con cinghie; finestra 120,52–122,90 s, 3,5 giri). Pedivella 177 mm sul movimento centrale misurato; cadenza 89 rpm; freno 14,84 N·m = energia per giro misurata ai pedali (destro + sinistro, 3 giri interi: 137,9 W). Anomalia dichiarata: la tabella di Clancy riporta 216 W per P06; per tutti i 16 la potenza dai pedali è ~70% di quella in tabella (50–96%), quindi la tabella misura un'altra cosa (probabilmente la potenza della bici); si usa quella dei pedali, coerente con le forze misurate; volano pesante (i dati escludono un volano leggero). Bacino con il movimento misurato (3 armonici) e sostegno di sella/busto come Clancy. Tendini elastici, curva forza–lunghezza ×1,5 e soleo allungato come Clancy. Partenza dalla soluzione MocoInverse J2 di Clancy (attivazioni, tendini, sostegno del bacino) + forze misurate ai pedali.",
+  "riferimenti": [
+   {
+    "t": "Park, Caldwell, Umberger 2022, PLoS One",
+    "doi": "10.1371/journal.pone.0264346"
+   },
+   {
+    "t": "Clancy et al. 2023, Sci Rep",
+    "doi": "10.1038/s41598-023-47945-5"
+   },
+   {
+    "t": "Hicks et al. 2015, J Biomech Eng",
+    "doi": "10.1115/1.4029304"
+   }
+  ]
+ },
+ "copia_di": "P06_b1"
+}

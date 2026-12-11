@@ -298,12 +298,45 @@
    "minuti": 3.1,
    "costo": 0.1209,
    "conclusione": "Pre-controllo senza bloccanti ma al limite (errore di ottimalità ×13,7 contro la soglia 20). Contro i dati misurati: avanti-indietro r 0,73, scarto 19 N, 67% entro 1 DS; verticale r 0,995, scarto 10 N, 100% entro 1 DS. Sforzo 0,050 (+79% su PARK_d), angoli 2,3–5,5° da Park (test/moco-park-confronto-PARK_d-PARK_e.json). La spinta dei ciclisti veri si ottiene solo chiedendola: costa circa l'80% di sforzo in più del minimo, cioè i ciclisti non spingono nel modo che minimizza lo sforzo dei muscoli. Per confrontare assetti serve quindi un criterio che contenga anche la spinta (forze misurate), non solo lo sforzo."
+  },
+  {
+   "id": "R24",
+   "data": "2026-12-11 20:45",
+   "esperimento": "PARK_f_su / PARK_f_giu (prima versione)",
+   "tipo": "pre-controllo",
+   "cambia": "PARK_e con sella ±10 mm, partenza dalla posa di Park",
+   "esito": "NON lanciate: bloccate dal pre-controllo (Moco non diverge: errore di ottimalità ×108 e ×47,5 sul minimo)",
+   "iterazioni": 60,
+   "minuti": null,
+   "conclusione": "Partendo dalla posa di Park (sella originale) i piedi sono a 1 cm dai pedali (molle 965–1233 N). Diagnosi: con il solo sforzo (PARK_c) la stessa sella +10 passa il pre-controllo (×5,8). Rimedio: partire dalla soluzione con il solo sforzo alla stessa sella (PARK_c_su/giu)."
+  },
+  {
+   "id": "R25",
+   "data": "2026-12-11 20:55",
+   "esperimento": "PARK_c_su / PARK_c_giu",
+   "tipo": "Park, solo sforzo, sella ±10 mm (a un fattore da PARK_c)",
+   "cambia": "sella +10 / −10 mm (movimento centrale spostato lungo la retta bacino–movimento centrale)",
+   "esito": "convergite (64 e 33 iterazioni, 1,8 e 1,0 min)",
+   "iterazioni": 64,
+   "minuti": 1.8,
+   "conclusione": "Ginocchio in basso (flessione minima) 24,1° → 22,0° (+10) e 27,2° (−10); la caviglia compensa (flessione plantare minima −8,8° → −14,4° con +10). Sforzo quasi uguale (0,023 → 0,0231 e 0,024). Forze ancora sbagliate contro i dati misurati (avanti-indietro r −0,29 / −0,34)."
+  },
+  {
+   "id": "R26",
+   "data": "2026-12-11 21:00",
+   "esperimento": "PARK_f_su / PARK_f_giu",
+   "tipo": "Park, sforzo + forze misurate (criterio di PARK_e), sella ±10 mm (a un fattore da PARK_e)",
+   "cambia": "sella +10 / −10 mm; partenza dalla soluzione di PARK_c_su / PARK_c_giu (stessa sella)",
+   "esito": "convergite (96 e 109 iterazioni, 3,1 e 3,5 min)",
+   "iterazioni": 109,
+   "minuti": 3.5,
+   "conclusione": "Pre-controlli superati. Ginocchio in basso 34,6° (PARK_e) → 30,0° (+10) e 39,0° (−10): circa 4,5° per cm, nella direzione attesa (criterio di confutazione superato). Anca minima 40,9 → 39,2 e 46,6°; caviglia minima −14,3 → −17,3 e −25,5°. Sforzo +2,6% (+10) e −2,2% (−10). Forze ancora come i dati (avanti-indietro r 0,70 e 0,76, verticale 0,99): ma lo sono per costruzione, perché si inseguono le stesse forze misurate a sella originale; quindi la sella cambia movimento e muscoli, non la spinta. Attivazioni: con −10 gastrocnemio 0,074 → 0,053, soleo 0,088 → 0,102, tibiale 0,054 → 0,037; con +10 grande gluteo 0,087 → 0,081. Test/moco-park-confronto-PARK_e-PARK_f_su.json e …_giu.json."
   }
  ],
  "prossima": {
-  "esperimento": "da concordare con Jean",
-  "stato": "Binario Park: criterio sforzo + forze misurate (PARK_e) riproduce la spinta (avanti-indietro r 0,73, verticale 0,995).",
-  "cambia": "proposte: (1) PARK_f = PARK_e con un fattore di assetto (sella ±1 cm, spostando il bacino rispetto al movimento centrale); (2) su Clancy: stesso criterio con le forze ai pedali misurate di P06 (Clancy le ha), per vedere se aiuta la convergenza e la posizione",
-  "domanda": "Con il criterio sforzo + forze, quanto cambiano angoli, attivazioni e lavoro dei muscoli spostando la sella di 1 cm? Le forze misurate aiutano anche Clancy P06?"
+  "esperimento": "P06_forze (pre-controllo in corso)",
+  "stato": "Park: criterio sforzo + forze, sella ±1 cm convergono (R26).",
+  "cambia": "P06_b1 + inseguimento delle forze misurate di P06 (come PARK_e), solo fase grossa",
+  "domanda": "Le forze misurate aiutano Moco a convergere su Clancy P06 (P06_b1 grossa: 613 iterazioni, 221 min)?"
  }
 }

@@ -77,6 +77,7 @@ ELASTICI = MOD.get("tendini", "elastici_clancy") == "elastici_clancy"; LARGHEZZA
 BACINO_FERMO = MOD.get("bacino") == "saldato"                               # 8/12 (prova b1, come Park 2022): bacino fermo nella posizione media
 FRENO_MISURATO = MOD.get("freno") == "misurato"                             # 8/12 (come Park): coppia resistente = coppia misurata dei pedali per posizione della pedivella, pedivella leggera
 MOLLA = float(MOD.get("molla_piede_N_m", 0) or 0)                          # piede–pedale: 0 = vincolo rigido; >0 = molla (Park 2022: 100.000 N/m)
+FTR = cfg["criterio"].get("inseguimento_forze")                            # 11/12 (Jean, strada 2 provata su Park: PARK_e): sforzo + forze misurate ai pedali
 SOST_VINCOLO = str(cfg["criterio"].get("sostegno_bacino", 1.0)) == "vincolo"                # bacino retto solo dalla forza del vincolo del movimento imposto (7/12)
 MUSCOLI = ['addbrev', 'addlong', 'addmagDist', 'addmagIsch', 'addmagMid', 'addmagProx', 'bflh140', 'bfsh140', 'edl', 'ehl', 'fdl', 'fhl', 'gaslat140', 'gasmed', 'glmax1', 'glmax2',
            'glmax3', 'glmed1', 'glmed2', 'glmed3', 'glmin1', 'glmin2', 'glmin3', 'grac', 'iliacus', 'perbrev', 'perlong', 'piri', 'psoas', 'recfem', 'sart', 'semimem', 'semiten', 'soleus',
@@ -134,6 +135,10 @@ def modello():
             sp_ = osim.PointToPointSpring(crank, osim.Vec3(Rm * np.cos(ang), Rm * np.sin(ang), z), model.getBodySet().get("calcn_" + side),   # rigido non risolvevano,
                                           osim.Vec3(*G["aggancio_calcagno_m"][side]), MOLLA, 0.0)                                           # con una molla di 100.000 N/m sì
             sp_.setName("piede_pedale_" + side); model.addForce(sp_)
+            if FTR:                                                         # 11/12: punti della molla come Station, per inseguire la forza misurata = k × (punto pedivella − punto piede)
+                for nome_, fr_, pt_ in ((f"st_molla1_{side}", crank, osim.Vec3(Rm * np.cos(ang), Rm * np.sin(ang), z)),
+                                        (f"st_molla2_{side}", model.getBodySet().get("calcn_" + side), osim.Vec3(*G["aggancio_calcagno_m"][side]))):
+                    stn_ = osim.Station(fr_, pt_); stn_.setName(nome_); model.addModelComponent(stn_)
             continue
         pcn = osim.PointConstraint(crank, osim.Vec3(Rm * np.cos(ang), Rm * np.sin(ang), z), model.getBodySet().get("calcn_" + side), osim.Vec3(*G["aggancio_calcagno_m"][side]))
         pcn.setName("piede_pedale_" + side); model.addConstraint(pcn)
@@ -201,6 +206,20 @@ def problema(model, fase, N, partenza=None, maxit=None):
     for sn in [SV.get(i) for i in range(SV.getSize())]:                     # periodicità su tutti gli stati tranne bacino (imposto) e angolo della pedivella (+360°).
         if "pelvis" not in sn and sn != CK + "/value": per.addStatePair(osim.MocoPeriodicityGoalPair(sn))   # 7/12: provata solo sulle grandezze indipendenti
                                                                             # (togliendo le condizioni doppie): PEGGIO (iter. 53: violazione 18,8 contro 0,2), quindi rimessa
+    if FTR and MOLLA:   # 11/12: inseguimento delle forze misurate ai pedali di P06 (sul piede), media per posizione della pedivella a passi di 5°, come PARK_e
+        tg_ = np.linspace(0, TG, 181); fg_ = np.mod(2 * np.pi * tg_ / TG, 2 * np.pi); fa_ = np.mod(sgn * (th[w] - th0), 2 * np.pi); b_ = (fa_ // np.radians(5)).astype(int)
+        cen_ = (np.arange(72) + 0.5) * np.radians(5)
+        for side, sd in (("r", "right"), ("l", "left")):
+            p1_ = model.getComponent(f"/componentset/st_molla1_{side}").getAbsolutePathString(); p2_ = model.getComponent(f"/componentset/st_molla2_{side}").getAbsolutePathString()
+            for idx, c_ in ((0, "x"), (1, "y")):
+                med_ = np.array([F[sd][w, idx][b_ == k].mean() for k in range(72)])
+                y_ = np.interp(fg_, cen_, med_, period=2 * np.pi) / MOLLA     # forza della molla sul piede = MOLLA × (p1 − p2) = forza misurata del pedale sul piede
+                fn_ = osim.PiecewiseLinearFunction()
+                for ti, yi in zip(tg_, y_): fn_.addPoint(float(ti), float(yi))
+                sdv = float(FTR["DS_N"][c_])
+                g = osim.MocoOutputTrackingGoal(f"forza_{c_}_{side}", float(FTR["peso_per_DS2"]) * (MOLLA / sdv) ** 2)
+                g.setOutputPath(p1_ + "|location"); g.setSecondOutputPath(p2_ + "|location"); g.setOperation("subtraction"); g.setOutputIndex(idx)
+                g.setTrackingFunction(fn_); g.setExponent(2); pr.addGoal(g)
     wg = float(cfg["criterio"].get("ginocchio", 0))
     if wg:                                                                  # J2 di Clancy 2023: forza di compressione tibiofemorale al quadrato, due ginocchia
         for side in ("r", "l"):

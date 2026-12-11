@@ -32,7 +32,9 @@ def leggi(nome):
             f.append([k * (p1.get(c) - p2.get(c)) for c in range(2)])
         F[side] = np.array(f)
     ck = X[:, next(j for j, n in enumerate(lab) if n.endswith("crank_angle/value"))]
-    return {"t": t, "crank": ck, "ang_rms_deg": ang, "sforzo_medio_att3": round(sforzo, 4), "attivazione_media": att_media, "F": F}
+    rom = {n.split("/")[-2]: [round(float(np.degrees(X[:, j].min())), 1), round(float(np.degrees(X[:, j].max())), 1)] for j, n in enumerate(lab)
+           if n.endswith("/value") and "crank" not in n and n.split("/")[-2].endswith("_r")}
+    return {"rom": rom, "t": t, "crank": ck, "ang_rms_deg": ang, "sforzo_medio_att3": round(sforzo, 4), "attivazione_media": att_media, "F": F}
 
 # forze misurate da Park e Caldwell (15 ciclisti, pedale sinistro, media e DS ogni grado; dati/park2022/forze_misurate.json dal .mat del loro repository).
 # I dati sono la forza del piede sul pedale; la molla qui dà quella del pedale sul piede: segno invertito (verificato sulla soluzione di Park).
@@ -48,7 +50,7 @@ def contro_misurato(crank, FL):
 A, B = leggi(sys.argv[1]), leggi(sys.argv[2])
 tt = A["t"]; out = {"confronto": f"{sys.argv[2]} contro {sys.argv[1]}", "data": "2026-12-11"}
 for nm, X in ((sys.argv[1], A), (sys.argv[2], B)):
-    out[nm] = {"angoli_scarto_RMS_da_Park_gradi": X["ang_rms_deg"], "sforzo_medio_attivazioni_al_cubo": X["sforzo_medio_att3"], "attivazione_media": X["attivazione_media"],
+    out[nm] = {"angoli_min_max_gamba_destra_gradi": X["rom"], "angoli_scarto_RMS_da_Park_gradi": X["ang_rms_deg"], "sforzo_medio_attivazioni_al_cubo": X["sforzo_medio_att3"], "attivazione_media": X["attivazione_media"],
                "forza_pedale_destro_N": {"verticale_media": round(float(X["F"]["r"][:, 1].mean()), 1), "verticale_max": round(float(np.abs(X["F"]["r"][:, 1]).max()), 1),
                                           "orizzontale_media": round(float(X["F"]["r"][:, 0].mean()), 1)}}
 fb = {c: np.interp(tt, B["t"], B["F"]["r"][:, i]) for i, c in enumerate(("x", "y"))}
