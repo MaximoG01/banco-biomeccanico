@@ -1,0 +1,352 @@
+{
+ "n": 276,
+ "descrittive": {
+  "massa_magra": [
+   48.4,
+   63.25,
+   72.55
+  ],
+  "grasso": [
+   9.1,
+   13.5,
+   22.3
+  ],
+  "eta": [
+   19.1,
+   30.0,
+   39.15
+  ],
+  "hb": [
+   13.8,
+   15.1,
+   16.3
+  ],
+  "fcmax": [
+   178.0,
+   190.0,
+   202.0
+  ],
+  "VO2max_per_kg_magra": [
+   65.3,
+   73.367,
+   84.012
+  ],
+  "pmax_per_kg_magra": [
+   4.836,
+   5.525,
+   6.168
+  ],
+  "soglia_per_kg_magra": [
+   3.762,
+   4.458,
+   5.048
+  ],
+  "p4_per_kg_magra": [
+   4.147,
+   4.875,
+   5.527
+  ],
+  "frazione_soglia": [
+   0.756,
+   0.817,
+   0.876
+  ],
+  "soglia_su_pmax": [
+   0.743,
+   0.8,
+   0.852
+  ],
+  "efficienza_lorda": [
+   0.181,
+   0.197,
+   0.214
+  ],
+  "costo_O2_per_W": [
+   9.481,
+   10.82,
+   12.69
+  ],
+  "impulso_O2_max": [
+   18.64,
+   24.13,
+   28.793
+  ],
+  "impulso_O2_per_kg_magra": [
+   0.346,
+   0.384,
+   0.443
+  ]
+ },
+ "correlazioni": {
+  "frazione_soglia ~ efficienza_lorda": {
+   "tutti_parziale_sesso_eta": {
+    "r": -0.1,
+    "IC95": [
+     -0.22,
+     0.02
+    ],
+    "n": 267
+   },
+   "uomini_semplice": {
+    "r": -0.17,
+    "IC95": [
+     -0.3,
+     -0.03
+    ],
+    "n": 221
+   }
+  },
+  "frazione_soglia ~ VO2max_per_kg_magra": {
+   "tutti_parziale_sesso_eta": {
+    "r": -0.03,
+    "IC95": [
+     -0.15,
+     0.09
+    ],
+    "n": 274
+   },
+   "uomini_semplice": {
+    "r": -0.08,
+    "IC95": [
+     -0.22,
+     0.05
+    ],
+    "n": 223
+   }
+  },
+  "frazione_soglia ~ costo_O2_per_W": {
+   "tutti_parziale_sesso_eta": {
+    "r": 0.09,
+    "IC95": [
+     -0.03,
+     0.21
+    ],
+    "n": 271
+   },
+   "uomini_semplice": {
+    "r": 0.18,
+    "IC95": [
+     0.05,
+     0.3
+    ],
+    "n": 222
+   }
+  },
+  "frazione_soglia ~ soglia_su_pmax": {
+   "tutti_parziale_sesso_eta": {
+    "r": 0.63,
+    "IC95": [
+     0.54,
+     0.71
+    ],
+    "n": 274
+   },
+   "uomini_semplice": {
+    "r": 0.64,
+    "IC95": [
+     0.54,
+     0.71
+    ],
+    "n": 223
+   }
+  },
+  "VO2max_per_kg_magra ~ impulso_O2_per_kg_magra": {
+   "tutti_parziale_sesso_eta": {
+    "r": 0.85,
+    "IC95": [
+     0.8,
+     0.89
+    ],
+    "n": 276
+   },
+   "uomini_semplice": {
+    "r": 0.86,
+    "IC95": [
+     0.82,
+     0.9
+    ],
+    "n": 224
+   }
+  },
+  "VO2max_per_kg_magra ~ hb": {
+   "tutti_parziale_sesso_eta": {
+    "r": -0.05,
+    "IC95": [
+     -0.17,
+     0.08
+    ],
+    "n": 276
+   },
+   "uomini_semplice": {
+    "r": -0.11,
+    "IC95": [
+     -0.23,
+     0.03
+    ],
+    "n": 224
+   }
+  },
+  "VO2max_per_kg_magra ~ eta": {
+   "tutti_parziale_sesso_eta": {
+    "r": -0.28,
+    "IC95": [
+     -0.38,
+     -0.16
+    ],
+    "n": 276
+   },
+   "uomini_semplice": {
+    "r": -0.22,
+    "IC95": [
+     -0.35,
+     -0.1
+    ],
+    "n": 224
+   }
+  },
+  "pmax_per_kg_magra ~ VO2max_per_kg_magra": {
+   "tutti_parziale_sesso_eta": {
+    "r": 0.64,
+    "IC95": [
+     0.57,
+     0.71
+    ],
+    "n": 276
+   },
+   "uomini_semplice": {
+    "r": 0.7,
+    "IC95": [
+     0.61,
+     0.77
+    ],
+    "n": 224
+   }
+  },
+  "soglia_per_kg_magra ~ VO2max_per_kg_magra": {
+   "tutti_parziale_sesso_eta": {
+    "r": 0.59,
+    "IC95": [
+     0.49,
+     0.66
+    ],
+    "n": 276
+   },
+   "uomini_semplice": {
+    "r": 0.65,
+    "IC95": [
+     0.54,
+     0.73
+    ],
+    "n": 224
+   }
+  },
+  "soglia_per_kg_magra ~ frazione_soglia": {
+   "tutti_parziale_sesso_eta": {
+    "r": 0.48,
+    "IC95": [
+     0.38,
+     0.57
+    ],
+    "n": 274
+   },
+   "uomini_semplice": {
+    "r": 0.4,
+    "IC95": [
+     0.29,
+     0.5
+    ],
+    "n": 223
+   }
+  },
+  "efficienza_lorda ~ VO2max_per_kg_magra": {
+   "tutti_parziale_sesso_eta": {
+    "r": -0.27,
+    "IC95": [
+     -0.38,
+     -0.13
+    ],
+    "n": 269
+   },
+   "uomini_semplice": {
+    "r": -0.17,
+    "IC95": [
+     -0.3,
+     -0.03
+    ],
+    "n": 222
+   }
+  },
+  "impulso_O2_per_kg_magra ~ hb": {
+   "tutti_parziale_sesso_eta": {
+    "r": -0.14,
+    "IC95": [
+     -0.26,
+     -0.03
+    ],
+    "n": 276
+   },
+   "uomini_semplice": {
+    "r": -0.17,
+    "IC95": [
+     -0.3,
+     -0.03
+    ],
+    "n": 224
+   }
+  },
+  "massa_magra ~ VO2max_per_kg_magra": {
+   "tutti_parziale_sesso_eta": {
+    "r": -0.26,
+    "IC95": [
+     -0.37,
+     -0.14
+    ],
+    "n": 276
+   },
+   "uomini_semplice": {
+    "r": -0.32,
+    "IC95": [
+     -0.43,
+     -0.18
+    ],
+    "n": 224
+   }
+  },
+  "grasso ~ VO2max_per_kg_magra": {
+   "tutti_parziale_sesso_eta": {
+    "r": -0.26,
+    "IC95": [
+     -0.36,
+     -0.14
+    ],
+    "n": 276
+   },
+   "uomini_semplice": {
+    "r": -0.39,
+    "IC95": [
+     -0.5,
+     -0.27
+    ],
+    "n": 224
+   }
+  },
+  "eta ~ frazione_soglia": {
+   "tutti_parziale_sesso_eta": {
+    "r": 0.15,
+    "IC95": [
+     0.03,
+     0.27
+    ],
+    "n": 274
+   },
+   "uomini_semplice": {
+    "r": 0.17,
+    "IC95": [
+     0.04,
+     0.3
+    ],
+    "n": 223
+   }
+  }
+ }
+}

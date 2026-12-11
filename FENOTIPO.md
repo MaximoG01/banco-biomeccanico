@@ -203,3 +203,55 @@ Correzione di metodo (Jean, 11/12): l'idea è ricavare i legami da **dati veri**
 - **Applicato ai dati di Jean** (sprint del 13/07/2026, Strava, 1 Hz): risultato salvato solo in `dati/jean/` per la licenza Strava; è coerente con la calibrazione precedente.
 - **Limiti:** 1 Hz invece di dati per pedalata; sprint in piedi da quasi fermo; fatica negli ultimi secondi; riferimento da 10 persone; la cadenza ottimale cala con l'età.
 - **Protocollo consigliato:** 2–3 sprint massimali di 6 s da seduto con rapporti diversi (uno partendo a circa 60 rpm con rapporto lungo, uno a circa 90 rpm con rapporto corto), recupero di 5 minuti, potenza e cadenza registrate.
+
+## 11. Schema di Jean (11/12/2026): 1) dati appaiati che abbiamo, 2) correlazioni, 3) confronto con gli studi
+
+### 1. Inventario: quali variabili misurate sulla stessa persona
+
+| Dati | Persone | Misurato sulla stessa persona | Manca |
+|---|---|---|---|
+| Zenodo | 276 | sesso, età, altezza, massa, grasso, **massa magra**, Hb, VO₂max, FC massima, soglia del lattato, 2 e 4 mmol, **potenza massima del test (~5 min)**, VO₂/FC/lattato per gradino | sprint, 1 min, muscolo delle gambe, fibre |
+| Queensland | 12 | VO₂ ed EMG a 5 cadenze × 3 selle, cadenza libera | misure del corpo per persona, potenza massimale, fibre |
+| Clancy | 16 | forze ai pedali, cinematica, lunghezze dei segmenti | fisiologia, curva |
+| Valencia | 32 | angoli, sesso, cadenza | fisiologia |
+| NHANES | 13.587 | misure del corpo, massa magra delle gambe (DXA) | prestazione |
+| Jean | 1 | curva completa, cadenza dello sprint, misure del corpo | laboratorio |
+
+**Nessun insieme ha muscolo + potenza a più durate + VO₂max o fibre insieme.** Si può studiare su dati appaiati solo il lato aerobico (Zenodo). Lo sprint e il minuto in rapporto al muscolo esistono solo negli studi pubblicati.
+
+### 2. Correlazioni su Zenodo per kg di massa magra (`test/zenodo_per_muscolo.py` → `test/zenodo-per-muscolo.json`)
+
+Spearman, parziali per sesso ed età, IC95 bootstrap; n 267–276.
+
+| Coppia | r (IC95) | uomini |
+|---|---|---|
+| frazione alla soglia ~ efficienza lorda | −0,10 (−0,22; 0,02) | −0,17 |
+| frazione ~ VO₂max per kg di massa magra | −0,03 (−0,15; 0,09) | −0,08 |
+| frazione ~ soglia / potenza massima | 0,63 (0,54; 0,71) | 0,64 |
+| VO₂max per kg magra ~ impulso di O₂ per kg magra | **0,85** (0,80; 0,89) | 0,86 |
+| VO₂max per kg magra ~ Hb (concentrazione) | −0,05 (−0,17; 0,08) | −0,11 |
+| VO₂max per kg magra ~ età | −0,28 (−0,38; −0,16) | −0,22 |
+| VO₂max per kg magra ~ efficienza | −0,27 (−0,38; −0,13) | −0,17 |
+| VO₂max per kg magra ~ massa magra | −0,26 (−0,37; −0,14) | −0,32 |
+| VO₂max per kg magra ~ grasso | −0,26 (−0,36; −0,14) | −0,39 |
+| soglia per kg magra ~ VO₂max per kg magra / ~ frazione | 0,59 / 0,48 | 0,65 / 0,40 |
+
+Valori tipici (P10/50/90): VO₂max per kg di massa magra 65 / 73 / 84 mL/min; potenza massima per kg magra 4,8 / 5,5 / 6,2 W; soglia per kg magra 3,8 / 4,5 / 5,0 W.
+
+### 3. Confronto con gli studi pubblicati
+
+| Ipotesi | Atteso dagli studi | Zenodo | Esito |
+|---|---|---|---|
+| frazione ed efficienza dipendono entrambe dalle fibre lente | se così, r ≈ 0,70 × 0,75 ≈ +0,5 (Ivy 1980; Coyle 1992) | −0,10 | **non confermata**: un unico "fattore fibre" comune non si vede |
+| la frazione è indipendente dal VO₂max | Coyle 1988: soglia 66% contro 82% a pari VO₂max | −0,03 | **confermata** |
+| VO₂max ed efficienza sono inversi | Lucía 2002 (11 professionisti): r −0,64 / −0,72 | −0,27 | **stessa direzione**, più debole (popolazione più varia) |
+| il VO₂max segue l'Hb | Prommer 2018: massa di Hb r 0,94; la concentrazione no | −0,05 (concentrazione) | coerente: serve la massa di Hb, non la concentrazione |
+| il VO₂max per kg di muscolo è soprattutto centrale | Fick | impulso di O₂ per kg magra r 0,85 | coerente |
+
+**Conclusioni (dati appaiati veri):**
+- per kg di muscolo esistono almeno **due assi aerobici indipendenti**:
+  1. quanto O₂ consuma al massimo ogni kg di muscolo, soprattutto apporto centrale (gittata);
+  2. quanta parte se ne sostiene, cioè la frazione (periferia: mitocondri, capillari).
+  Nella curva corrispondono a 5 min per kg di muscolo e al rapporto 60 min / 5 min;
+- l'idea di un solo "tipo di fibra" che spieghi insieme frazione ed efficienza non regge in questi 270 ciclisti;
+- **limiti:** gradini di durata non nota (efficienza non a stato stabile); massa magra totale, non delle gambe; nessuna misura di fibre.
