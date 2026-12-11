@@ -1,0 +1,91 @@
+# Modello F (fenotipo): dal corpo e dalla curva di potenza a fibre, parte periferica, VO₂max corretto e allenabilità
+
+11/12/2026 · idea di Jean · protocollo scritto prima dei test
+
+**Cos'è.** È un modello **nostro**: una catena di ipotesi che forse nessuno ha messo insieme. Alcuni anelli hanno studi alle spalle, altri sono intuizioni.
+Va dimostrato **accurato** (errore piccolo su dati mai visti) e **robusto** (stesso risultato cambiando campione, sottogruppi e ipotesi a priori).
+Finché non passa i test, nella pagina compare solo come stima con il suo intervallo, oppure non compare.
+
+**Fuori da questo progetto (extra, per dopo):** collegare il fenotipo al bike fit, cioè scegliere cadenza o posizione aerodinamica secondo l'antropometria e il tipo di muscolo.
+
+---
+
+## 1. La catena (grafo causale scritto prima di guardare i dati)
+
+```
+misure del corpo (altezza, massa, BMI, cavallo, femore/tibia, sesso, età, grasso)
+        │ H1
+        ▼
+massa magra delle gambe ──────────────┐
+        │                             │ H2
+        │      sprint, cadenza ottimale dello sprint (dalla curva e dai file)
+        │                             ▼
+        │                 indice di fibre veloci (variabile nascosta)
+        │                             │ H5
+        ▼                             ▼
+potenza a 5 min ≈ potenza al VO₂max ── H3 ──► VO₂max
+        │                                       │
+FTP / potenza a 5 min ── H4 ──► frazione sostenuta del VO₂max ◄── parte periferica (mitocondri, capillari, fibre lente;
+        │                                                        non separabili senza biopsia) ── H5
+FC massima + Hb ── Fick ──► gittata × estrazione (solo il prodotto: B8)
+        │
+        ▼
+H6: VO₂max "corretto" = combinazione degli anelli, con intervallo
+        │
+        ▼
+H7: allenabilità e curva potenziale (dipendono dal fenotipo, dal volume e dall'età?)
+```
+
+Le frecce sono ipotesi causali dai meccanismi. Con i dati che abbiamo si verificano solo come **associazioni** e come **previsioni fuori campione**. Un effetto causale si potrà dichiarare solo se avremo dati sperimentali o longitudinali adatti.
+
+## 2. Ipotesi, dati, test
+
+| | Ipotesi | Base | Dati per il test | Test e criterio di confutazione |
+|---|---|---|---|---|
+| H1 | Le misure del corpo stimano la massa magra delle gambe | Lee 2000 (massa muscolare, ±2,8 kg); il rapporto femore/tibia è un'idea nostra | **Cercare**: NHANES con DXA (massa magra per regione, circonferenza e lunghezza della coscia: da verificare). Zenodo ha solo la massa magra totale | Errore fuori campione della massa magra delle gambe; confutata se il rapporto femore/tibia non aggiunge nulla al solo BMI e alla statura |
+| H2 | Sprint per kg di massa magra delle gambe e cadenza ottimale dello sprint indicano la quota di fibre veloci | Hautier 1996 (n 10: r 0,88 con la cadenza ottimale, doi 10.1007/BF00376503) | **Mancano**: servono biopsie o carnosina misurata con spettroscopia a risonanza (Bex 2017, doi 10.1111/sms.12648) insieme allo sprint. Senza quei dati: solo la prova di recupero (§3) | Con dati di fibre: r ≥ 0,6 fuori campione; senza: la fibra resta una variabile nascosta e si mostra solo come intervallo |
+| H3 | La potenza massima aerobica (5 min, gradino massimo) stima il VO₂max | ACSM; **Zenodo 11/12**: R² 0,77 sul VO₂max assoluto, errore 4,9% | Zenodo (gradino del test); **cercare** dati con la potenza di 5 minuti su strada e il VO₂max in laboratorio | Errore relativo ≤ 6% fuori campione con la potenza su strada |
+| H4 | FTP / potenza a 5 min stima la frazione sostenuta del VO₂max | Logica; **Zenodo 11/12**: r 0,55 con la frazione misurata, errore 2,3 punti contro DS 4,9 | Zenodo (soglia del lattato / gradino massimo); dati su strada da cercare | Confutata se non spiega almeno il 25% della varianza della frazione in un campione indipendente |
+| H5 | La frazione dipende da fibre lente e capacità ossidativa (mitocondri, capillari) | Coyle 1992 (efficienza e fibre lente, n 19); Fick per la parte centrale | Senza biopsie la parte periferica è una sola grandezza: "capacità periferica" | Prova di recupero (§3): se fibre e capacità ossidativa non si separano nemmeno sui virtuali, si dichiara che non si separano |
+| H6 | La combinazione degli anelli stima il VO₂max meglio di ogni anello da solo | **Zenodo 11/12, VO₂max relativo**: media 9,1%; ACSM 7,6% (sottostima di 5,3); solo corpo 5,8%; tutto 4,6% (R² 0,68) | Zenodo; poi un insieme di dati indipendente; Jean quando avrà il test | Deve battere ACSM e la sola FTP su dati mai usati per adattarla; intervallo all'80% che contiene il vero nell'80% ±5% dei casi |
+| H7 | L'allenabilità (aumento con il volume) dipende da fenotipo, età e livello di partenza | HERITAGE: risposta molto variabile, ereditabilità 47% (doi 10.1152/jappl.1999.87.3.1003); GoldenCheetah: raddoppio delle ore → +0,48 W/kg sui 20 min | GoldenCheetah (da riscaricare: curve per anno, volume, età, peso) | Il modello con il fenotipo deve prevedere la variazione dell'anno dopo meglio del solo volume (validazione per ciclista); altrimenti allenabilità = media di popolazione con intervallo |
+
+## 3. Metodo
+
+1. **Anello per anello.** Una regressione semplice per ogni freccia, con validazione incrociata ripetuta (10 × 10) e confronto con una previsione di base (media della popolazione, formula pubblicata).
+2. **Prova di recupero sui ciclisti virtuali (identificabilità).** Si generano migliaia di ciclisti con fibre, capacità periferica e VO₂max noti, si calcolano le uscite osservabili con il rumore delle misure vere, poi si stimano all'indietro (bayesiano). Se un parametro non si ritrova nemmeno qui, sui dati veri non si stima.
+3. **Modello completo.** Bayesiano gerarchico con variabili nascoste (fibre, capacità periferica) e distribuzioni a priori di popolazione con fonte (per esempio vasto laterale 15–85% di fibre lente, Simoneau e Bouchard 1989).
+4. **Robustezza.** Bootstrap; sottogruppi per sesso, età e livello; sensibilità alle distribuzioni a priori; risultati con e senza i dati segnalati come anomali.
+5. **Validazione esterna.** Su un insieme di dati mai usato; poi su Jean con un test di laboratorio. Criteri fissati qui sopra, prima.
+6. **Causalità.** Grafo scritto dai meccanismi (sopra), controllato con le indipendenze che implica (DoWhy, `gcm.falsify`) dove i dati bastano. Effetti causali solo da dati longitudinali o sperimentali, dichiarandone i limiti.
+
+## 4. Dati
+
+- **Disponibili:**
+  - Zenodo (doi 10.5281/zenodo.10841412): 276 test validi in laboratorio, con sesso, età, altezza, massa, grasso, massa magra, Hb, VO₂max, soglia del lattato, potenza a 4 mmol, gradino massimo (`dati/zenodo-tcd/gemelli.json`);
+  - Clancy 2023: 16 ciclisti con modelli muscolari, senza fibre misurate;
+  - i dati di Jean: curva Strava, misure del corpo, file con la cadenza.
+- **Da riscaricare:** GoldenCheetah OpenData (curve per anno, volume): serve per H7.
+- **Da cercare:**
+  - dati con la curva su strada e il test di laboratorio (H3, H4, H6);
+  - dati con fibre misurate e sprint (H2);
+  - NHANES con DXA (H1).
+
+## 5. Primi risultati (11/12/2026, `test/zenodo_vo2_catena.py` → `test/zenodo-vo2-catena.json`)
+
+- **VO₂max relativo, errore fuori campione:**
+
+  | Previsione | Errore |
+  |---|---|
+  | Media della popolazione | 9,1% |
+  | ACSM sul gradino massimo | 7,6% (sottostima di 5,3 mL/kg/min) |
+  | Solo potenza massima | 7,4% |
+  | Corpo (massa magra, grasso, altezza, sesso, età) | 5,8% |
+  | Corpo + potenza massima | 4,7% |
+  | Tutto | 4,6% |
+
+  → H6 regge su Zenodo; il guadagno viene soprattutto dalle misure del corpo insieme alla potenza.
+- **VO₂max assoluto:** la potenza massima da sola spiega il 77% (R²); aggiungere il corpo porta al 78%.
+- **Massa magra:** le donne hanno il 12% di VO₂max in meno per kg di peso, ma solo l'1% in meno per kg di massa magra. La variabilità tra persone scende da CV 13% a 10%. Quindi la massa magra assorbe quasi tutta la differenza tra i sessi: il sesso può entrare nel modello attraverso la massa magra.
+- **H4:** il rapporto soglia / potenza massima spiega circa il 30% della frazione sostenuta (r 0,55).
+- **Limiti:** gradino massimo e soglia del lattato sono misure di laboratorio, non la potenza di 5 minuti e la FTP su strada; tutti i numeri vengono da un solo insieme di dati (ciclisti allenati) e vanno replicati.

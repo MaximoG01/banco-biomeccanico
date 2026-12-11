@@ -1386,6 +1386,87 @@
     "S4"
    ],
    "perche": "Sesso e grasso cambiano massa muscolare e distribuzione (Jean)."
+  },
+  {
+   "id": "E",
+   "padre": "radice",
+   "titolo": "E · Fenotipo: dal corpo e dalla curva a fibre, VO₂max corretto e allenabilità (modello nostro)",
+   "stato": "aperta",
+   "data": "2026-12-11",
+   "scopi": [
+    "S2",
+    "S4",
+    "S6",
+    "S7"
+   ],
+   "perche": "Idea di Jean (11/12): con le misure del corpo (massa magra della coscia da BMI, cavallo, femore/tibia) e la curva di potenza stimare il tipo di fibre; con la FTP la parte periferica (estrazione, mitocondri); da qui un VO₂max corretto e un'ipotesi di allenabilità. Modello nostro: va dimostrato accurato e robusto. Il collegamento al bike fit è un progetto extra, per dopo.",
+   "domanda": "La catena corpo → massa magra → fibre → frazione sostenuta → VO₂max → allenabilità regge anello per anello su dati mai visti, e batte le formule pubblicate?",
+   "risultato": "Protocollo in FENOTIPO.md (ipotesi H1–H7, dati, metodo, criteri fissati prima). Dati mancanti: fibre misurate con sprint (H2), curva su strada con test di laboratorio (H3, H4), DXA per la massa magra delle gambe (H1).",
+   "confuta": "Se un anello non batte la sua previsione di base fuori campione, o un parametro nascosto non si ritrova nemmeno sui ciclisti virtuali, quell'anello non entra nella pagina.",
+   "decisione": "Ordine: prova di recupero sui virtuali; anelli su Zenodo; ricerca dei dati mancanti; GoldenCheetah per l'allenabilità; Jean come caso di prova.",
+   "script": [
+    "test/zenodo_vo2_catena.py"
+   ],
+   "dati": [
+    "FENOTIPO.md",
+    "test/zenodo-vo2-catena.json"
+   ],
+   "fonti": [
+    {
+     "t": "Hautier et al. 1996, cadenza ottimale e fibre",
+     "doi": "10.1007/BF00376503"
+    },
+    {
+     "t": "Bouchard et al. 1999, HERITAGE, risposta del VO₂max",
+     "doi": "10.1152/jappl.1999.87.3.1003"
+    },
+    {
+     "t": "Bex et al. 2017, carnosina e tipologia muscolare",
+     "doi": "10.1111/sms.12648"
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "padre": "E",
+   "titolo": "H6: VO₂max corretto combinando corpo e prestazione",
+   "stato": "stimata",
+   "data": "2026-12-11",
+   "scopi": [
+    "S2",
+    "S7"
+   ],
+   "perche": "Se il VO₂max si stima meglio combinando gli anelli, è la prima uscita utile del modello F.",
+   "domanda": "Su Zenodo, la combinazione di massa magra, grasso, altezza, sesso, età, potenza massima e soglia stima il VO₂max relativo meglio della media, di ACSM e di ciascuna misura da sola?",
+   "risultato": "Sì su Zenodo (276 test, validazione incrociata 10 × 10): errore mediano 9,1% (media), 7,6% (ACSM, sottostima di 5,3 mL/kg/min), 7,4% (solo potenza massima), 5,8% (solo corpo), 4,6% (tutto; R² 0,68). Per kg di massa magra la differenza uomini–donne scende dal 12% all'1%. Il rapporto soglia/potenza massima spiega circa il 30% della frazione sostenuta (r 0,55).",
+   "numeri": [
+    [
+     "media / ACSM / corpo / tutto",
+     "9,1% / 7,6% / 5,8% / 4,6%"
+    ],
+    [
+     "uomini contro donne per kg di massa / di massa magra",
+     "+12,3% / +1,3%"
+    ],
+    [
+     "soglia/potenza massima contro frazione",
+     "r 0,55"
+    ]
+   ],
+   "confuta": "Su un insieme di dati indipendente, con potenza su strada, errore non migliore di ACSM ricalibrato.",
+   "decisione": "Da replicare con dati indipendenti e con potenze su strada (5 min, FTP) prima di usarlo nella pagina.",
+   "script": [
+    "test/zenodo_vo2_catena.py"
+   ],
+   "dati": [
+    "test/zenodo-vo2-catena.json"
+   ],
+   "fonti": [
+    {
+     "t": "Zenodo, test incrementali",
+     "doi": "10.5281/zenodo.10841412"
+    }
+   ]
   }
  ],
  "scopi": [

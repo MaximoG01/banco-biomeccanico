@@ -1,0 +1,155 @@
+{
+ "n": 275,
+ "uomini": 223,
+ "donne": 52,
+ "Q1_frazione_da_soglia_su_pmax": {
+  "r": 0.55,
+  "retta": [
+   0.566,
+   0.361
+  ],
+  "errore_assoluto_mediano_punti": 2.3,
+  "DS_frazione_punti": 4.9,
+  "rapporto_soglia_su_pmax_P10_50_90": [
+   0.742,
+   0.8,
+   0.853
+  ]
+ },
+ "Q2_VO2max_assoluto_L_min": {
+  "media della popolazione": {
+   "n": 275,
+   "errore_assoluto_mediano": 0.489,
+   "errore_pct_mediano": 10.1,
+   "R2_fuori_campione": -0.007
+  },
+  "massa": {
+   "n": 275,
+   "errore_assoluto_mediano": 0.407,
+   "errore_pct_mediano": 8.2,
+   "R2_fuori_campione": 0.336
+  },
+  "massa + sesso + età": {
+   "n": 275,
+   "errore_assoluto_mediano": 0.303,
+   "errore_pct_mediano": 6.7,
+   "R2_fuori_campione": 0.524
+  },
+  "massa magra": {
+   "n": 275,
+   "errore_assoluto_mediano": 0.286,
+   "errore_pct_mediano": 6.5,
+   "R2_fuori_campione": 0.592
+  },
+  "massa magra + grasso + altezza + sesso + età": {
+   "n": 275,
+   "errore_assoluto_mediano": 0.285,
+   "errore_pct_mediano": 6.2,
+   "R2_fuori_campione": 0.663
+  },
+  "potenza massima": {
+   "n": 275,
+   "errore_assoluto_mediano": 0.21,
+   "errore_pct_mediano": 4.9,
+   "R2_fuori_campione": 0.765
+  },
+  "potenza massima + massa magra + grasso + sesso + età": {
+   "n": 275,
+   "errore_assoluto_mediano": 0.21,
+   "errore_pct_mediano": 4.6,
+   "R2_fuori_campione": 0.785
+  },
+  "soglia (Tlac)": {
+   "n": 275,
+   "errore_assoluto_mediano": 0.265,
+   "errore_pct_mediano": 5.9,
+   "R2_fuori_campione": 0.688
+  },
+  "soglia + potenza massima": {
+   "n": 275,
+   "errore_assoluto_mediano": 0.21,
+   "errore_pct_mediano": 4.9,
+   "R2_fuori_campione": 0.763
+  },
+  "tutto (corpo + potenza massima + soglia)": {
+   "n": 275,
+   "errore_assoluto_mediano": 0.208,
+   "errore_pct_mediano": 4.7,
+   "R2_fuori_campione": 0.783
+  }
+ },
+ "Q3_VO2max_relativo_mL_kg_min": {
+  "media della popolazione": {
+   "n": 275,
+   "errore_assoluto_mediano": 5.385,
+   "errore_pct_mediano": 9.1,
+   "R2_fuori_campione": -0.007
+  },
+  "massa": {
+   "n": 275,
+   "errore_assoluto_mediano": 5.198,
+   "errore_pct_mediano": 8.6,
+   "R2_fuori_campione": 0.035
+  },
+  "massa + sesso + età": {
+   "n": 275,
+   "errore_assoluto_mediano": 4.204,
+   "errore_pct_mediano": 6.6,
+   "R2_fuori_campione": 0.32
+  },
+  "massa magra": {
+   "n": 275,
+   "errore_assoluto_mediano": 5.671,
+   "errore_pct_mediano": 8.8,
+   "R2_fuori_campione": -0.006
+  },
+  "massa magra + grasso + altezza + sesso + età": {
+   "n": 275,
+   "errore_assoluto_mediano": 3.696,
+   "errore_pct_mediano": 5.8,
+   "R2_fuori_campione": 0.523
+  },
+  "potenza massima": {
+   "n": 275,
+   "errore_assoluto_mediano": 4.521,
+   "errore_pct_mediano": 7.4,
+   "R2_fuori_campione": 0.28
+  },
+  "potenza massima + massa magra + grasso + sesso + età": {
+   "n": 275,
+   "errore_assoluto_mediano": 2.866,
+   "errore_pct_mediano": 4.7,
+   "R2_fuori_campione": 0.681
+  },
+  "soglia (Tlac)": {
+   "n": 275,
+   "errore_assoluto_mediano": 4.59,
+   "errore_pct_mediano": 7.3,
+   "R2_fuori_campione": 0.264
+  },
+  "soglia + potenza massima": {
+   "n": 275,
+   "errore_assoluto_mediano": 4.397,
+   "errore_pct_mediano": 7.2,
+   "R2_fuori_campione": 0.279
+  },
+  "tutto (corpo + potenza massima + soglia)": {
+   "n": 275,
+   "errore_assoluto_mediano": 2.851,
+   "errore_pct_mediano": 4.6,
+   "R2_fuori_campione": 0.677
+  },
+  "ACSM 10,8 × W/kg + 7 (senza adattare)": {
+   "n": 275,
+   "errore_assoluto_mediano": 4.89,
+   "errore_pct_mediano": 7.6,
+   "errore_medio": -5.32
+  }
+ },
+ "VO2max_per_kg": {
+  "per_kg_massa_CV": 0.133,
+  "per_kg_massa_magra_CV": 0.1,
+  "differenza_uomini_donne_per_kg_massa_pct": 12.3,
+  "differenza_uomini_donne_per_kg_magra_pct": 1.3
+ }
+}
