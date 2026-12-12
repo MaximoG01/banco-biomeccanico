@@ -399,6 +399,36 @@ def violazione_da_log(f):
 # ---------------------------------------------------------------------------------------------------------------------------------
 if cmd == "sella":                                                          # voce 7 su una soluzione salvata (es. prova.sto)
     r_ = seduto_per_fase(osim.MocoTrajectory(sys.argv[3] if len(sys.argv) > 3 else "prova.sto")); print(json.dumps(r_, ensure_ascii=False)); sys.exit(0)
+if cmd == "forze":                                                          # 12/12 (P06_forze_b): forze ai pedali (molla) di una soluzione contro le misurate, per componente
+    if not MOLLA: sys.exit("solo con l'aggancio a molla")
+    pv = osim.MocoTrajectory(sys.argv[3] if len(sys.argv) > 3 else "grossa.sto"); mm = osim.Model("pred_modello.osim"); ss = mm.initSystem()
+    tab_ = pv.exportToStatesTable(); lab_ = list(tab_.getColumnLabels()); Fm = {"r": [], "l": []}
+    for i in range(tab_.getNumRows()):
+        row = tab_.getRowAtIndex(i)
+        for j, n in enumerate(lab_):
+            try: mm.setStateVariableValue(ss, n, float(row[j]))
+            except Exception: pass
+        mm.realizePosition(ss)
+        for side in ("r", "l"):
+            sp = osim.PointToPointSpring.safeDownCast(mm.getForceSet().get("piede_pedale_" + side))
+            p1 = sp.getBody1().findStationLocationInGround(ss, sp.get_point1()); p2 = sp.getBody2().findStationLocationInGround(ss, sp.get_point2())
+            Fm[side].append([sp.getStiffness() * (p1.get(k) - p2.get(k)) for k in range(3)])   # forza della molla sul piede = forza del pedale sul piede
+            Fm[side + "_tq"] = Fm.get(side + "_tq", []) + [-((p1.get(0) - C[0]) * Fm[side][-1][1] - (p1.get(1) - C[1]) * Fm[side][-1][0])]   # coppia sulla pedivella (forza sul pedale = −forza sul piede)
+    ang_m = pv.getState("/jointset/pedivella_perno/pedivella_angolo/value").to_numpy()
+    def per_fase_(ang, y, nb=24):
+        f_ = np.mod(sgn * (ang - th0), 2 * np.pi); k_ = np.minimum((f_ / (2 * np.pi) * nb).astype(int), nb - 1)
+        return np.array([y[k_ == i].mean() if np.any(k_ == i) else np.nan for i in range(nb)])
+    out = {}
+    for side, sd in (("r", "right"), ("l", "left")):
+        A_ = np.array(Fm[side])
+        for idx, c_ in ((0, "x"), (1, "y")):
+            a_, b_ = per_fase_(ang_m, A_[:, idx]), per_fase_(th[w], F[sd][w, idx]); ok_ = ~np.isnan(a_) & ~np.isnan(b_)
+            out[f"{c_}_{side}"] = {"r": round(float(np.corrcoef(a_[ok_], b_[ok_])[0, 1]), 3), "RMS_N": round(float(np.sqrt(np.mean((a_[ok_] - b_[ok_]) ** 2))), 1),
+                                   "media_modello_N": round(float(np.mean(a_[ok_])), 1), "media_misurata_N": round(float(np.mean(b_[ok_])), 1)}
+    tqm_ = sgn * (np.array(Fm["r_tq"]) + np.array(Fm["l_tq"])); a_, b_ = per_fase_(ang_m, tqm_), per_fase_(th[w], TQ[w]); ok_ = ~np.isnan(a_) & ~np.isnan(b_)
+    out["coppia_pedivella"] = {"r": round(float(np.corrcoef(a_[ok_], b_[ok_])[0, 1]), 3), "media_modello_Nm": round(float(np.mean(a_[ok_])), 2), "media_misurata_Nm": round(float(np.mean(b_[ok_])), 2),
+                               "nota": "con il freno misurato e la pedivella leggera la coppia è imposta (= misurata): non è una verifica; V2 di moco_pred_analisi (I=10, freno costante) non vale qui"}
+    print(json.dumps(out, ensure_ascii=False)); sys.exit(0)
 if cmd == "chiudi":                                                         # 7/12: movimento misurato reso COERENTE con la pedivella. Nel misurato il punto d'aggancio del
     # piede sta 10–28 mm dal pedale (marker, scala del modello, cinematica inversa): in MocoInverse di Clancy non contava (forze applicate al piede),
     # con l'anello chiuso sì (passo 2: riserve fino a 118 N·m, pedali a ±1000 N). Per ogni istante si cambiano flessione e adduzione dell'anca,
