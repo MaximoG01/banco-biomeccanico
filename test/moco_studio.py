@@ -547,7 +547,9 @@ if cmd == "controlla":
       "ok": (BACINO_FERMO or sp_["sella_r_con_Clancy"] >= 0.8) and sp_["pedali_r_con_misurato"] >= 0.8 and sp_["sella_minima_N"] >= 0,   # Jean 11/12 (P06_forze): col bacino saldato la forma della sella non si confronta con Clancy
       "spiegazione": "Eccezione (Jean 11/12): con il bacino saldato (come Park) la forza sulla sella è la reazione di un bacino fermo e non può avere la forma di Clancy; restano obbligatori la spinta sui pedali (r ≥ 0,8) e la sella che non tira. Jean 7/12: il carico sulla sella è una reazione che cambia fase per fase con la spinta sui pedali (il bacino resta fermo perché la spinta non basta a sollevarlo). Forma lungo il giro contro Clancy (forze dei pedali misurate) e spinta verticale sui pedali contro il misurato: r ≥ 0,8; la sella può solo spingere (minimo ≥ 0)."},
      {"nome": "Tempo stimato", "valore": f"{tt['s_per_iterazione']:.1f} s per iterazione; al massimo ≈ {stima:.1f} ore", "ok": True, "spiegazione": "Misurato su 3 iterazioni; di solito servono meno iterazioni del massimo."}]
-    rep["bloccanti"] = NON_ANCORA + [v["nome"] for v in rep["voci"] if not v["ok"]]
+    ecc = cfg.get("eccezioni_controlli") or {}                              # 12/12 (Jean, P06_forze_b): eccezioni decise da Jean per UNA prova, nome della voce → motivo
+    rep["eccezioni"] = [{"nome": v["nome"], "motivo": ecc[v["nome"]]} for v in rep["voci"] if not v["ok"] and v["nome"] in ecc]   # la voce resta "non passata", ma non blocca
+    rep["bloccanti"] = NON_ANCORA + [v["nome"] for v in rep["voci"] if not v["ok"] and v["nome"] not in ecc]
     import hashlib; rep["impronta"] = hashlib.sha1(json.dumps(cfg, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()   # esperimento controllato
     stato["controlli"] = rep; salva(); print(f"controlli salvati in {os.path.join(OUT, STATO)} ({(time.time() - t0) / 60:.1f} min) · bloccanti: {rep['bloccanti'] or 'nessuno'}")
 if cmd == "_tempo":                                                         # interno: misura il tempo per iterazione della prima fase

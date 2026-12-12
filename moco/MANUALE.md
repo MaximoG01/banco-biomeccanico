@@ -55,6 +55,7 @@ Solo dopo la validazione si fanno gli esperimenti di assetto.
    - bacino imposto;
    - violazione che scende di almeno 10 volte in 60 iterazioni;
    - **La sella reagisce come in Clancy**: con il bacino saldato (prove tipo Park, `modello.bacino = "saldato"`) la forma della sella NON si confronta con Clancy (eccezione decisa da Jean l'11/12 per P06_forze: con il bacino fermo non può averla); restano obbligatori spinta sui pedali r ≥ 0,8 e sella che non tira.
+   - **Eccezioni per una sola prova** (dal 12/12): solo se le decide Jean. Nel file dell'esperimento, `"eccezioni_controlli": {"<nome esatto della voce>": "<motivo, chi, quando>"}`; la voce resta segnata come non passata, finisce in `controlli.eccezioni` e non blocca il lancio. Va aggiunta PRIMA di Controlla (cambia l'impronta dell'esperimento). Prima volta: P06_forze_b (R29).
    - **Moco non diverge** nelle stesse 60 iterazioni (dall'11/12, dopo R19): bloccante se l'errore di ottimalità sale oltre 20 volte il suo minimo, se l'obiettivo sale oltre 10 volte il minimo, o se la barriera salta e poi l'obiettivo sale (`test/moco_divergenza.py`; si può provare su qualunque registro: `python -I test/moco_divergenza.py <registro> 60`). Provata sui registri: tutte le prove fallite segnalate; PARK_a2 e la griglia grossa di P06_b1 passano. Caso al limite: il pre-controllo di P06_b1 arriva a ×18 contro 20.
    - seduto: pedali e sella come nel misurato;
    - sella lungo il giro contro Clancy (r ≥ 0,8, mai negativa);

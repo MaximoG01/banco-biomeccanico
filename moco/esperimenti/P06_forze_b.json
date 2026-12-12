@@ -87,5 +87,9 @@
    }
   ]
  },
- "copia_di": "P06_forze"
+ "copia_di": "P06_forze",
+ "eccezioni_controlli": {
+  "Moco non diverge nelle 60 iterazioni della prova": "Jean 12/12: la partenza è la soluzione ottima di un altro problema (P06_b1, solo sforzo); nella prova breve Ipopt rialza la barriera e poi riscende (obiettivo 0,378 alla 35, 0,251 alla 60). Si lancia con la sorveglianza (ristagno, divergenza) che la ferma se diverge davvero.",
+  "La sella reagisce come in Clancy lungo il giro (dopo la prova breve)": "Jean 12/12: sella esclusa per il bacino saldato (eccezione dell'11/12); pedali r 0,635 dopo 60 iterazioni perché la partenza ha le forze a solo sforzo. Il confronto con le forze misurate si fa sulla soluzione finale (obiettivo della scheda: r > 0,8)."
+ }
 }
