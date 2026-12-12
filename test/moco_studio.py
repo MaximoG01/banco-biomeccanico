@@ -399,9 +399,8 @@ def violazione_da_log(f):
 # ---------------------------------------------------------------------------------------------------------------------------------
 if cmd == "sella":                                                          # voce 7 su una soluzione salvata (es. prova.sto)
     r_ = seduto_per_fase(osim.MocoTrajectory(sys.argv[3] if len(sys.argv) > 3 else "prova.sto")); print(json.dumps(r_, ensure_ascii=False)); sys.exit(0)
-if cmd == "forze":                                                          # 12/12 (P06_forze_b): forze ai pedali (molla) di una soluzione contro le misurate, per componente
-    if not MOLLA: sys.exit("solo con l'aggancio a molla")
-    pv = osim.MocoTrajectory(sys.argv[3] if len(sys.argv) > 3 else "grossa.sto"); mm = osim.Model("pred_modello.osim"); ss = mm.initSystem()
+def forze_contro_misurate(sto_):                                            # 12/12 (P06_forze_b): forze ai pedali (molla) di una soluzione contro le misurate, per componente
+    pv = osim.MocoTrajectory(sto_); mm = osim.Model("pred_modello.osim"); ss = mm.initSystem()
     tab_ = pv.exportToStatesTable(); lab_ = list(tab_.getColumnLabels()); Fm = {"r": [], "l": []}
     for i in range(tab_.getNumRows()):
         row = tab_.getRowAtIndex(i)
@@ -428,6 +427,10 @@ if cmd == "forze":                                                          # 12
     tqm_ = sgn * (np.array(Fm["r_tq"]) + np.array(Fm["l_tq"])); a_, b_ = per_fase_(ang_m, tqm_), per_fase_(th[w], TQ[w]); ok_ = ~np.isnan(a_) & ~np.isnan(b_)
     out["coppia_pedivella"] = {"r": round(float(np.corrcoef(a_[ok_], b_[ok_])[0, 1]), 3), "media_modello_Nm": round(float(np.mean(a_[ok_])), 2), "media_misurata_Nm": round(float(np.mean(b_[ok_])), 2),
                                "nota": "con il freno misurato e la pedivella leggera la coppia è imposta (= misurata): non è una verifica; V2 di moco_pred_analisi (I=10, freno costante) non vale qui"}
+    return out
+if cmd == "forze":
+    if not MOLLA: sys.exit("solo con l'aggancio a molla")
+    out = forze_contro_misurate(sys.argv[3] if len(sys.argv) > 3 else "grossa.sto")
     print(json.dumps(out, ensure_ascii=False)); sys.exit(0)
 if cmd == "chiudi":                                                         # 7/12: movimento misurato reso COERENTE con la pedivella. Nel misurato il punto d'aggancio del
     # piede sta 10–28 mm dal pedale (marker, scala del modello, cinematica inversa): in MocoInverse di Clancy non contava (forze applicate al piede),
@@ -624,9 +627,14 @@ if cmd == "lancia":
     if stato["fasi"].get(ultima, {}).get("fatta") and stato["fasi"][ultima].get("convergita"):   # analisi finale: verifiche V1–V3 (scheda A7)
         subprocess.run([sys.executable, os.path.join(ROOT, "test", "moco_pred_analisi.py"), OUT, f"{ultima}.sto", "analisi.json"], cwd=OUT)
         a = json.load(open("analisi.json", encoding="utf-8")); v = cfg.get("verifiche", {})
+        if FRENO_MISURATO and MOLLA:
+            a["forze_pedali"] = forze_contro_misurate(f"{ultima}.sto"); json.dump(a, open("analisi.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         V1 = [f"{k} {x['rms_deg']}°" for k, x in a["V1"].items()]
         ver = [{"nome": "V1 angoli (RMS)", "valore": ", ".join(V1), "ok": a["esito"]["V1"], "soglia": f"anca e ginocchio ≤ {v.get('V1_anca_ginocchio_rms_deg', 5)}°, caviglia ≤ {v.get('V1_caviglia_rms_deg', 8)}°"},
-               {"nome": "V2 coppia sulla pedivella (forma)", "valore": f"r {a['V2']['r']}", "ok": a["esito"]["V2"], "soglia": f"r ≥ {v.get('V2_coppia_r', 0.8)}"},
+               {"nome": "V2 coppia sulla pedivella (forma)", "valore": f"r {a['V2']['r']}", "ok": a["esito"]["V2"], "soglia": f"r ≥ {v.get('V2_coppia_r', 0.8)}"}
+               if not (FRENO_MISURATO and MOLLA) else                       # 12/12: col freno misurato la coppia è imposta; V2 = forze per gamba contro le misurate
+               {"nome": "V2 forze ai pedali per gamba (forma; la coppia è imposta dal freno misurato)", "valore": ", ".join(f"{k} r {x['r']}" for k, x in a["forze_pedali"].items() if k != "coppia_pedivella"),
+                "ok": min(x["r"] for k, x in a["forze_pedali"].items() if k != "coppia_pedivella") >= v.get('V2_coppia_r', 0.8), "soglia": f"r ≥ {v.get('V2_coppia_r', 0.8)} per ogni componente"},
                {"nome": "V3 attivazioni contro MocoInverse", "valore": f"r mediana {a['V3']['r_mediana']} su {a['V3']['muscoli']} muscoli", "ok": a["esito"]["V3"], "soglia": f"r ≥ {v.get('V3_attivazioni_r_mediana', 0.7)}"}]
         tipo_esito = cfg.get("tipo", "validazione")
         stato["esito"] = {"tipo": tipo_esito, "validato": all(x["ok"] for x in ver) if tipo_esito == "validazione" else None,
