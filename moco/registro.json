@@ -353,12 +353,23 @@
    "iterazioni": 1000,
    "minuti": 267.1,
    "conclusione": "Fine alle 02:24 del 12/12, 15 intervalli. Violazione dei vincoli 401 → 0,28 (iter. 100) → 1e-4 (iter. 300), poi oscilla tra 2e-6 e 5e-3 fino alla fine; l'obiettivo ristagna a 0,236–0,237 dall'iterazione 600; errore duale ancora 0,33 alla 1000 (tolleranza 1e-3), passi piccoli con 4–9 tentativi di line search. Quindi: quasi ammissibile ma non ottima, come P06_b2 (R18). Confronto: P06_b1 senza forze convergeva nella fase grossa in 613 iterazioni (R16). Risposta alla domanda: con questa impostazione le forze misurate NON aiutano la convergenza su Clancy P06 (la peggiorano rispetto a P06_b1). La soluzione grossa.sto non è valida e non va usata per confronti. Fase fine non lanciata (partirebbe da una soluzione non valida)."
+  },
+  {
+   "id": "R29",
+   "data": "2026-12-12 09:22",
+   "esperimento": "P06_forze_b",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
+   "cambia": "P06_forze con UN solo fattore: partenza dalla soluzione convergita della fase grossa di P06_b1 (R16) invece che dall'ottimizzazione statica (Jean 12/12, opzione b)",
+   "esito": "NON lanciata: pre-controllo con due bloccanti (in attesa della decisione di Jean)",
+   "iterazioni": 60,
+   "minuti": 27.5,
+   "conclusione": "Pre-controllo (27,5 min). Partenza molto più vicina alla soluzione: violazione 2,25 all'inizio (P06_forze dalla statica: 401) → 0,0012 dopo 60 iterazioni (P06_forze: 0,40). Bloccante 1, 'Moco non diverge': Ipopt abbassa la barriera fino a −10 entro l'iterazione 26 con passi sempre più piccoli, poi la rialza a −4,3 (iter. 29) e l'obiettivo sale 0,238 → 0,378 (iter. 35); dalla 47 riscende (0,251 alla 60, barriera −5,4, errore duale 0,054). Il controllo misura l'errore di ottimalità ×37 sul minimo (0,021 → 0,77) e la barriera risalita di 3,8 ordini. Bloccante 2, 'La sella reagisce come in Clancy': sella r 0,76 (con il bacino saldato non conta, eccezione di Jean 11/12), ma pedali r 0,635 con il misurato (soglia 0,8): dopo 60 iterazioni le forze ai pedali sono ancora vicine a quelle della partenza a solo sforzo (P06_forze dalla statica: 0,949). Seduto ok (pedali 367 N contro 334, sella 394 contro 423). 24,7 s per iterazione (P06_forze: 14,7), al massimo circa 6,9 ore. Lettura (stimata, non provata): entrambi i blocchi possono venire dalla partenza, ottima per un altro problema (solo sforzo); non si sa se nelle iterazioni successive Moco converga o ristagni come in R28. Motore: da oggi il pre-controllo prova la partenza dichiarata dalla prima fase (prima sempre quella statica); per le prove vecchie non cambia nulla."
   }
  ],
  "prossima": {
-  "esperimento": "da concordare con Jean",
-  "stato": "P06_forze (R28) non convergita in 1000 iterazioni",
-  "cambia": "opzioni: (a) peso delle forze più basso (×1 invece di ×10, come PARK_d); (b) partire dalla soluzione convergita di P06_b1 (R16) invece che dalla posa statica, come per la sella ±1 cm su Park; (c) restare sul binario Park",
-  "domanda": "Le forze misurate si possono aggiungere a Clancy P06 senza perdere la convergenza?"
+  "esperimento": "P06_forze_b (R29)",
+  "stato": "pre-controllo con due bloccanti",
+  "cambia": "decisione di Jean: eccezione e lancio con la sorveglianza, prova breve più lunga, oppure altra strada",
+  "domanda": "Partendo da una soluzione già ottima per il solo sforzo, Moco aggiunge le forze misurate e converge?"
  }
 }

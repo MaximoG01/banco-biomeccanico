@@ -233,6 +233,12 @@ def problema(model, fase, N, partenza=None, maxit=None):
     if partenza: so.setGuessFile(partenza)
     else: so.setGuess(partenza_misurata(model, so))
     return st, so
+def partenza_fase(f):
+    """12/12 (P06_forze_b): il pre-controllo prova la stessa partenza del lancio; se la prima fase dichiara un file di partenza, si usa quello (prima si provava sempre la partenza statica)"""
+    if not f.get("partenza"): return None
+    p = f"{f['partenza']}.sto"
+    if not os.path.exists(p): sys.exit(f"manca la partenza {p}")
+    return p
 def partenza_misurata(model, so):
     """angoli e velocità dal riferimento lisciato (pedivella a velocità costante) + attivazioni MocoInverse di Clancy per posizione della pedivella"""
     gs = so.createGuess("bounds"); nt = gs.getNumTimes(); tg = np.linspace(0, TG, nt); gs.setTime(osim.Vector(list(tg)))
@@ -510,7 +516,7 @@ if cmd == "controlla":
     rep["stima_ore_al_massimo"] = round(stima, 1)
     print(f"3) fase '{f0['nome']}' ({N} intervalli): violazione dei vincoli della partenza {v0} → {v1} dopo {NPROVA} iterazioni", flush=True)
     print(f"4) tempo: preparazione {tt['preparazione_s']:.0f} s, {tt['s_per_iterazione']:.1f} s per iterazione → tutte le fasi al massimo delle iterazioni ≈ {stima:.1f} ore (di solito meno)", flush=True)
-    st, so = problema(model, f0, N, maxit=0); eq = diagnosi(model, so.getGuess()); rep["equazioni"] = eq[:12]
+    st, so = problema(model, f0, N, partenza=partenza_fase(f0), maxit=0); eq = diagnosi(model, so.getGuess()); rep["equazioni"] = eq[:12]
     print("5) equazioni più violate dalla partenza:", flush=True)
     for r in eq[:12]: print(f"   {r['gruppo']:48s} {r['nome']:26s} {r['max']:.4g} {r['unita']}", flush=True)
     # voci per la pagina e blocchi (soglie dichiarate qui; il lancio è bloccato se una voce bloccante non passa)
@@ -546,8 +552,8 @@ if cmd == "controlla":
     stato["controlli"] = rep; salva(); print(f"controlli salvati in {os.path.join(OUT, STATO)} ({(time.time() - t0) / 60:.1f} min) · bloccanti: {rep['bloccanti'] or 'nessuno'}")
 if cmd == "_tempo":                                                         # interno: misura il tempo per iterazione della prima fase
     model = osim.Model("pred_modello.osim"); model.initSystem(); f0 = cfg["fasi"][0]; ta = time.time()
-    st, so = problema(model, f0, f0["intervalli"], maxit=0); st.solve(); tprep = time.time() - ta
-    st, so = problema(model, f0, f0["intervalli"], maxit=NPROVA); tb = time.time(); sp = st.solve(); t3 = time.time() - tb; sp.unseal(); sp.write("prova.sto")
+    st, so = problema(model, f0, f0["intervalli"], partenza=partenza_fase(f0), maxit=0); st.solve(); tprep = time.time() - ta
+    st, so = problema(model, f0, f0["intervalli"], partenza=partenza_fase(f0), maxit=NPROVA); tb = time.time(); sp = st.solve(); t3 = time.time() - tb; sp.unseal(); sp.write("prova.sto")
     json.dump({"preparazione_s": tprep, "s_per_iterazione": max(0.1, (t3 - tprep) / NPROVA)}, open("_tempo.json", "w"))
 if cmd == "lancia":
     model = modello(); riferimento(model); model.initSystem(); prec = None  # 7/12: il modello si ricostruisce SEMPRE dall'esperimento (prima si usava quello salvato
