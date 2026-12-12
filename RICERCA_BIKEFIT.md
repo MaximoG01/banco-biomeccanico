@@ -44,3 +44,12 @@ e di utile. Da completare prima di decisioni definitive.
 - MyVeloFit: https://www.myvelofit.com/our_process · Triathlete: https://www.triathlete.com/gear/tech-wearables/ai-bike-fit-apps-review-for-triathletes/?scope=anon · Cycling Weekly: https://www.cyclingweekly.com/fitness/bike-fit/is-ai-tech-good-enough-for-bike-fitting-i-had-both-an-ai-and-an-in-person-bike-fit-at-my-local-shop-heres-how-they-differed
 - BikeCAD Fit Advisor: https://bikecad.ca/customizing_fit_formulas · regressione dalle misure del corpo: https://pmc.ncbi.nlm.nih.gov/articles/PMC9219349 · Slowtwitch: https://www.slowtwitch.com/industry/bike-fit-software-mainstreams/
 - Simulazione: https://humanperformance.stanford.edu/news/data-and-new-simulation-pipeline-to-understand-the-biomechanics-of-cycling/ · https://pmc.ncbi.nlm.nih.gov/articles/PMC8096580 · https://www.biorxiv.org/content/10.1101/615245v1.full.pdf
+
+## Dati per verificare Moco sul cambio di assetto (12/12/2026)
+Servono misure dello stesso ciclista con assetti diversi (Clancy ha un solo assetto).
+- **Bing et al. 2026**, BMC Sports Sci Med Rehabil, doi 10.1186/s13102-026-01779-6, PMC13474869. 25 soggetti × 3 selle (95/100/105% del trocantere) × 3 potenze; marcatori, forze ai pedali, EMG, modello AnyBody (attivazioni d'accordo con l'EMG). Sella più alta: meno flessione di anca e ginocchio e meno dorsiflessione. Dati: "available from the corresponding author upon reasonable request". È il migliore per noi.
+- **Bing et al. 2024**, BioMed Eng OnLine, doi 10.1186/s12938-024-01199-y, PMC10790431. 18 uomini × 5 selle (95–105% del trocantere) × 3 carichi (25/50/75% FTP); EMG di retto femorale, tibiale anteriore, bicipite femorale, gastrocnemio mediale (gastrocnemio +56–127% da 95 a 100%). Senza cinematica. Dati su richiesta.
+- **Riveros-Matthey, Connick, Lichtwark, Carroll 2026**, J R Soc Interface, doi 10.1098/rsif.2026.0006. 12 soggetti, più selle e cadenze, EMG e VO₂: la cadenza scelta minimizza l'attivazione, non il consumo. Probabilmente sono i dati Queensland (UQ eSpace UQ:6413ffe), che si scaricano solo dal browser di Jean.
+- **Menard et al. 2018**, Sports Biomech, doi 10.1080/14763141.2018.1466906: arretramento (~6 cm), forze al ginocchio con un modello muscolo-scheletrico (tibiofemorale +14–15% con la sella indietro).
+- **García-López et al. 2022**, Sports Biomech, doi 10.1080/14763141.2022.2109510: sella ±2%, coordinazione.
+- Già in casa: **Valencia** (32 ciclisti × 3 arretramenti × 2 intensità, angoli e bacino), utile per l'arretramento.
