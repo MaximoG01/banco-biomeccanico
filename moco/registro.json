@@ -342,12 +342,23 @@
    "iterazioni": 60,
    "minuti": 16.7,
    "conclusione": "Pre-controllo: Moco avanza meglio di P06_b1 (violazione 401 → 0,40 in 60 iterazioni contro 400 → 1,13), non diverge, pedali r 0,949 con il misurato, ciclista seduto (pedali 340 N contro 334, sella 419 contro 423); 14,9 s per iterazione, al massimo circa 4,2 ore. Bloccante: 'La sella reagisce come in Clancy lungo il giro' (sella r 0,17 con Clancy). Lo stesso controllo falliva già per P06_b1 (r 0,15) per via del bacino saldato (come Park), ma allora non era bloccante: il blocco viene dalla base, non dalle forze. Serve una decisione di Jean: eccezione per il bacino saldato, oppure base diversa (P06_b2 passava il controllo, r 0,97). Preparazione: 'chiudi' rifatto (cinematica chiusa identica a P06_b1) e file di partenza P06_statica_b1.sto copiato da P06_b1."
+  },
+  {
+   "id": "R28",
+   "data": "2026-12-11 21:57",
+   "esperimento": "P06_forze",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
+   "cambia": "P06_b1 + inseguimento delle forze misurate ai pedali di P06 (come PARK_e); lanciata con l'eccezione del controllo della sella per il bacino saldato (decisione di Jean, 11/12)",
+   "esito": "non convergita (Maximum_Iterations_Exceeded)",
+   "iterazioni": 1000,
+   "minuti": 267.1,
+   "conclusione": "Fine alle 02:24 del 12/12, 15 intervalli. Violazione dei vincoli 401 → 0,28 (iter. 100) → 1e-4 (iter. 300), poi oscilla tra 2e-6 e 5e-3 fino alla fine; l'obiettivo ristagna a 0,236–0,237 dall'iterazione 600; errore duale ancora 0,33 alla 1000 (tolleranza 1e-3), passi piccoli con 4–9 tentativi di line search. Quindi: quasi ammissibile ma non ottima, come P06_b2 (R18). Confronto: P06_b1 senza forze convergeva nella fase grossa in 613 iterazioni (R16). Risposta alla domanda: con questa impostazione le forze misurate NON aiutano la convergenza su Clancy P06 (la peggiorano rispetto a P06_b1). La soluzione grossa.sto non è valida e non va usata per confronti. Fase fine non lanciata (partirebbe da una soluzione non valida)."
   }
  ],
  "prossima": {
-  "esperimento": "P06_forze (in attesa della decisione di Jean)",
-  "stato": "pre-controllo con un bloccante ereditato da P06_b1 (sella r 0,17 con il bacino saldato)",
-  "cambia": "(a) lanciare P06_forze con l'eccezione del controllo della sella per il bacino saldato; (b) rifarla sulla base di P06_b2",
-  "domanda": "Le forze misurate aiutano Moco a convergere su Clancy P06?"
+  "esperimento": "da concordare con Jean",
+  "stato": "P06_forze (R28) non convergita in 1000 iterazioni",
+  "cambia": "opzioni: (a) peso delle forze più basso (×1 invece di ×10, come PARK_d); (b) partire dalla soluzione convergita di P06_b1 (R16) invece che dalla posa statica, come per la sella ±1 cm su Park; (c) restare sul binario Park",
+  "domanda": "Le forze misurate si possono aggiungere a Clancy P06 senza perdere la convergenza?"
  }
 }
