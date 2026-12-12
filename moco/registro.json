@@ -372,16 +372,15 @@
    "esperimento": "P06_ginocchio",
    "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
    "cambia": "P06_forze_b con UN solo fattore: termine del ginocchio di Clancy J2 nel criterio (forza tibiofemorale al quadrato, peso 1e-3); partenza dalla soluzione convergita di P06_forze_b (R29)",
-   "esito": "pre-controllo in corso dallo Studio (12/12 19:57); lancio da concordare con Jean",
-   "iterazioni": null,
-   "minuti": null,
-   "conclusione": "Perché: in R29 angoli e forze tornano ma i muscoli no (V3 r 0,41), e il riferimento di V3 (MocoInverse J2 di Clancy) usa questo termine mentre il nostro criterio no. Resta diverso l'esponente (3 contro 2): prova successiva. Motore (12/12): con freno misurato e molla V2 diventa il confronto delle forze per gamba con le misurate (la coppia è imposta e il vecchio V2 non era una verifica)."
+   "esito": "pre-controllo (42,5 min): DUE BLOCCANTI ('Moco avanza', sella/pedali); non lanciata, decisione di Jean",
+   "iterazioni": 60,
+   "minuti": 42.5,
+   "conclusione": "Perché: in R29 angoli e forze tornano ma i muscoli no (V3 r 0,41), e il riferimento di V3 (MocoInverse J2 di Clancy) usa questo termine mentre il nostro criterio no. Resta diverso l'esponente (3 contro 2): prova successiva. Motore (12/12): con freno misurato e molla V2 diventa il confronto delle forze per gamba con le misurate (la coppia è imposta e il vecchio V2 non era una verifica). PRE-CONTROLLO (12/12 19:57–20:40): violazione 2,33 → 1,12 in 60 iterazioni (P06_forze_b: 2,25 → 0,0012): Moco avanza a passi piccolissimi; non diverge. Obiettivo iniziale 4,58 contro 0,236 senza il termine: il ginocchio pesa circa 18 volte tutto il resto e domina il problema. Probabile causa: con l'esponente 3 (Park) lo sforzo è molto più piccolo che con l'esponente 2 di Clancy, quindi lo stesso peso 1e-3 vale molto di più che in Clancy J2 (stimato, non misurato). Secondo bloccante: pedali r 0,793 (soglia 0,8; somma verticale delle due gambe), sella r 0,806. Seduto ok (354 contro 334 N; sella 405 contro 423). 38 s per iterazione, al massimo 10,6 ore."
   }
  ],
  "prossima": {
-  "esperimento": "P06_ginocchio (R30)",
-  "stato": "pre-controllo in corso dal 12/12 19:57",
-  "cambia": "termine del ginocchio di Clancy J2 (1e-3)",
-  "domanda": "Il termine del ginocchio avvicina le attivazioni a quelle di Clancy (V3 > 0,41)?"
+  "esperimento": "da decidere con Jean",
+  "stato": "P06_ginocchio (R30) bloccata dal pre-controllo",
+  "domanda": "Prima l'esponente 2 (come Clancy) e poi il ginocchio, oppure lancio con eccezione?"
  }
 }
