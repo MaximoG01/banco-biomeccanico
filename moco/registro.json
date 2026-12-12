@@ -383,10 +383,10 @@
    "esperimento": "P06_esp2",
    "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
    "cambia": "P06_forze_b con UN solo fattore: esponente dello sforzo 3 → 2 (come Clancy J2); partenza dalla soluzione di P06_forze_b (R29)",
-   "esito": "pre-controllo in corso dallo Studio",
-   "iterazioni": null,
+   "esito": "pre-controllo: DUE BLOCCANTI, gli stessi di R29 (divergenza nella prova breve, pedali r 0,665); decisione di Jean",
+   "iterazioni": 60,
    "minuti": null,
-   "conclusione": "Decisione di Jean dopo R30. Domanda: l'esponente di Clancy avvicina le attivazioni a quelle di MocoInverse J2 (V3 > 0,41)?"
+   "conclusione": "Decisione di Jean dopo R30. Domanda: l'esponente di Clancy avvicina le attivazioni a quelle di MocoInverse J2 (V3 > 0,41)? PRE-CONTROLLO (12/12 20:50): violazione 2,33 → 0,0001 in 60 iterazioni (avanza bene); obiettivo 0,846 → 1,76 (iter. 28) → 0,798 (iter. 58), barriera risalita di 3,7 ordini: stesso andamento di R29 (partenza ottima per un altro problema), che poi è convergita. Pedali r 0,665 (somma verticale; R29 0,635 al pre-controllo, e alla fine forze per gamba r 0,95), sella r 0,752. Seduto ok (369 contro 334 N; sella 391 contro 423). 26,6 s per iterazione, al massimo 7,4 ore."
   }
  ],
  "prossima": {
