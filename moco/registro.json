@@ -388,11 +388,22 @@
    "minuti": 366.3,
    "conclusione": "Decisione di Jean dopo R30. Domanda: l'esponente di Clancy avvicina le attivazioni a quelle di MocoInverse J2 (V3 > 0,41)? PRE-CONTROLLO (12/12 20:50): violazione 2,33 → 0,0001 in 60 iterazioni (avanza bene); obiettivo 0,846 → 1,76 (iter. 28) → 0,798 (iter. 58), barriera risalita di 3,7 ordini: stesso andamento di R29 (partenza ottima per un altro problema), che poi è convergita. Pedali r 0,665 (somma verticale; R29 0,635 al pre-controllo, e alla fine forze per gamba r 0,95), sella r 0,752. Seduto ok (369 contro 334 N; sella 391 contro 423). 26,6 s per iterazione, al massimo 7,4 ore. Pre-controllo rifatto con le eccezioni di Jean: bloccanti nessuno; lanciata dallo Studio il 13/12 alle 01:50. RISULTATO: convergita in 828 iterazioni (6,1 ore; R29: 438). V1 ✓ (anca e ginocchio 1,4–1,8°, caviglia 3,1–3,9°). V2 nuova (forze per gamba contro le misurate) ✓: r 0,955–0,975, scarto 20–22 N avanti-indietro e 43–47 N verticale (R29: 20 e 34 N). V3 r mediana 0,44 su 48 muscoli (R29 sugli stessi 48: 0,41): miglioramento piccolo, lontano da 0,7. Migliorano soleo sinistro (0,44 → 0,73), semimembranoso, tibiale anteriore, iliaco; peggiorano bicipite femorale breve (0,35 → 0,06), semitendinoso destro, gastrocnemio mediale destro. Il bicipite femorale lungo resta in controfase (r −0,30). Riserve ~0 (rotazione dell'anca 0,34–0,44 come prima). Lettura: l'esponente da solo non spiega la differenza dei muscoli; ora il criterio è quello di Clancy J2 tranne il termine del ginocchio, che è il prossimo fattore.",
    "costo": 0.7349
+  },
+  {
+   "id": "R32",
+   "data": "2026-12-13 08:10",
+   "esperimento": "P06_esp2_ginocchio",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
+   "cambia": "P06_esp2 con UN solo fattore: termine del ginocchio di Clancy J2 (1e-3); criterio uguale a Clancy J2 + inseguimento; partenza dalla soluzione di P06_esp2 (R31)",
+   "esito": "pre-controllo in corso dallo Studio",
+   "iterazioni": null,
+   "minuti": null,
+   "conclusione": "Secondo passo del piano di Jean (12/12, dopo R30). Domanda: con il criterio completo di Clancy le attivazioni si avvicinano a MocoInverse J2 (V3 > 0,44)?"
   }
  ],
  "prossima": {
   "esperimento": "P06_esp2_ginocchio (R32)",
-  "stato": "da preparare: pre-controllo",
+  "stato": "pre-controllo in corso dal 13/12 08:10",
   "cambia": "termine del ginocchio di Clancy J2 (1e-3) su P06_esp2: criterio uguale a Clancy J2",
   "domanda": "Con il criterio completo di Clancy le attivazioni si avvicinano a quelle di MocoInverse J2?"
  }
