@@ -395,16 +395,27 @@
    "esperimento": "P06_esp2_ginocchio",
    "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
    "cambia": "P06_esp2 con UN solo fattore: termine del ginocchio di Clancy J2 (1e-3); criterio uguale a Clancy J2 + inseguimento; partenza dalla soluzione di P06_esp2 (R31)",
+   "esito": "pre-controllo (13/12 10:21–11:05): UN BLOCCANTE ('Moco avanza'); non lanciata",
+   "iterazioni": 60,
+   "minuti": null,
+   "conclusione": "Secondo passo del piano di Jean (12/12, dopo R30). Domanda: con il criterio completo di Clancy le attivazioni si avvicinano a MocoInverse J2 (V3 > 0,44)? PRE-CONTROLLO: violazione 2,37 → 0,73 in 60 iterazioni (P06_esp2: 0,0001); l'obiettivo scende 5,19 → 3,99 a passi minimi: Moco abbassa il ginocchio a spese dei vincoli. Altre voci ok, anche pedali r 0,825 e sella r 0,829. Confronto con Clancy (intestazione di P06_clancy_J2.sto): sforzo 95,86, ginocchio 4,21 + 4,86 = 9,07, cioè il ginocchio vale il 9,5% dello sforzo. Da noi, alla partenza, ginocchio circa 4,34 (5,19 − 0,85) contro sforzo 0,61: 7,1 volte lo sforzo, 75 volte più che in Clancy. Lo sforzo di Clancy è molto più grande del nostro (MocoInverse su 3,5 giri invece di 1, riserve con forza ottimale 0,1 N·m, ecc.: cause stimate), quindi copiare il peso 1e-3 non copia il criterio. Decisione (piano di Jean del 12/12: 'ginocchio con i pesi nelle stesse proporzioni di Clancy'): R33 con il peso che dà la stessa proporzione, 1e-3 × 0,095 / 7,1 ≈ 1,3e-5."
+  },
+  {
+   "id": "R33",
+   "data": "2026-12-13 11:15",
+   "esperimento": "P06_esp2_ginocchio_prop",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
+   "cambia": "P06_esp2 con UN solo fattore: termine del ginocchio di Clancy J2 con peso 1,3e-5, scelto perché il ginocchio valga circa il 9,5% dello sforzo come nella soluzione J2 di Clancy (con 1e-3 valeva 7 volte lo sforzo, R32); partenza dalla soluzione di P06_esp2 (R31)",
    "esito": "pre-controllo in corso dallo Studio",
    "iterazioni": null,
    "minuti": null,
-   "conclusione": "Secondo passo del piano di Jean (12/12, dopo R30). Domanda: con il criterio completo di Clancy le attivazioni si avvicinano a MocoInverse J2 (V3 > 0,44)?"
+   "conclusione": "Domanda: con il termine del ginocchio nella stessa proporzione di Clancy, le attivazioni si avvicinano a MocoInverse J2 (V3 > 0,44)? Limite dichiarato: la proporzione è misurata sulla partenza e sulla soluzione finale di Clancy, non sullo stesso problema."
   }
  ],
  "prossima": {
-  "esperimento": "P06_esp2_ginocchio (R32)",
-  "stato": "pre-controllo in corso dal 13/12 08:10",
-  "cambia": "termine del ginocchio di Clancy J2 (1e-3) su P06_esp2: criterio uguale a Clancy J2",
-  "domanda": "Con il criterio completo di Clancy le attivazioni si avvicinano a quelle di MocoInverse J2?"
+  "esperimento": "P06_esp2_ginocchio_prop (R33)",
+  "stato": "pre-controllo in corso dal 13/12 11:15",
+  "cambia": "ginocchio 1,3e-5 (proporzione di Clancy)",
+  "domanda": "Il ginocchio nella proporzione di Clancy migliora V3?"
  }
 }
