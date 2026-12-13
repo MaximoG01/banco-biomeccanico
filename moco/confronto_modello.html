@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confronto del modello con Clancy</title>
+<link rel="icon" href="data:,">
+<style>
+/* Pagina generata da test/moco_confronto.py (dati dentro). Stessi colori dello Studio Moco.
+   Due serie: modello (blu) e riferimento (grigio inchiostro). Differenza: scala divergente blu ↔ grigio ↔ magenta. */
+:root{--fondo:#fff;--pannello:#f6f7f9;--bordo:#d9dde3;--ink:#14213d;--muto:#5b6576;--mod:#1d4ed8;--rif:#5b6576;--neg:#1d4ed8;--zero:#eef0f3;--pos:#be185d;--griglia:#e3e6eb}
+@media (prefers-color-scheme:dark){:root{--fondo:#0f1420;--pannello:#171e2c;--bordo:#2b3547;--ink:#e6eaf2;--muto:#9aa4b5;--mod:#7aa2ff;--rif:#b6bfcc;--neg:#7aa2ff;--zero:#243044;--pos:#f472b6;--griglia:#263043}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{padding:14px max(4vw,14px)}
+header{border-bottom:1px solid var(--bordo)}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:22px 0 4px}
+p{margin:4px 0;max-width:900px}.muto{color:var(--muto)}
+.card{background:var(--pannello);border:1px solid var(--bordo);border-radius:8px;padding:12px;margin:10px 0}
+svg{display:block;font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+svg text{fill:var(--ink)} svg .muto{fill:var(--muto)}
+.leg{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px;margin:6px 0}
+.leg i{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.barra{width:180px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--neg),var(--zero),var(--pos))}
+#tip{position:fixed;pointer-events:none;background:var(--fondo);border:1px solid var(--bordo);border-radius:6px;padding:6px 8px;font-size:13px;box-shadow:0 2px 8px #0002;display:none;z-index:9;font-variant-numeric:tabular-nums}
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}td,th{padding:3px 8px;border-bottom:1px solid var(--bordo);text-align:right}td:first-child,th:first-child{text-align:left}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+<h1 id="titolo">Dove il modello si discosta da Clancy</h1>
+<p class="muto" id="sotto"></p>
+</header>
+<main>
+<p>Ogni riga è un muscolo; da sinistra a destra c'è il giro del <b>suo</b> pedale: 0° = pedale in alto, 90° = avanti, 180° = in basso, 270° = indietro. Il colore è la differenza di attivazione tra il nostro modello (Moco predittivo) e il riferimento di Clancy (MocoInverse J2 sul movimento misurato): <b>magenta</b> = il nostro modello lo accende di più, <b>blu</b> = di meno, grigio = uguale. In alto i muscoli che sbagliano di più (r più basso). Tocca una riga per vedere le due curve.</p>
+<p class="muto">Attenzione: il riferimento di Clancy è anch'esso un calcolo (il riferimento deciso da Jean, 29/11), non l'EMG misurato.</p>
+<div class="leg"><span>modello meno attivo</span><span class="barra"></span><span>modello più attivo</span><span class="muto" id="scala"></span></div>
+<div class="card scroll"><svg id="mappa"></svg></div>
+<h2 id="t_det">Curve del muscolo</h2>
+<div class="leg"><span><i style="background:var(--mod)"></i>nostro modello (Moco predittivo)</span><span><i style="background:var(--rif)"></i>Clancy (MocoInverse J2)</span></div>
+<div class="card"><svg id="det"></svg></div>
+<h2>Angoli: nostro modello contro misurato</h2>
+<div class="leg"><span><i style="background:var(--mod)"></i>nostro modello</span><span><i style="background:var(--rif)"></i>misurato (Clancy)</span></div>
+<div class="griglia" id="angoli"></div>
+<details><summary>Tabella dei muscoli</summary><div class="scroll"><table id="tab"></table></div></details>
+</main>
+<div id="tip"></div>
+<script>
+const D = /*DATI*/null;
+const NS = 'http://www.w3.org/2000/svg', $ = s => document.querySelector(s), tip = $('#tip');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const mk = (p, t, a = {}, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.append(e); return e; };
+const pct = x => (x * 100).toFixed(0).replace('.', ',') + '%', num = (x, d = 2) => x.toFixed(d).replace('.', ',');
+const mostra = (ev, html) => { tip.innerHTML = html; tip.style.display = 'block'; const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + 'px'; tip.style.top = (ev.clientY + 14) + 'px'; };
+const nascondi = () => tip.style.display = 'none';
+$('#titolo').textContent = `Dove il modello si discosta da Clancy · ${D.esperimento}`;
+$('#sotto').textContent = `${D.muscoli.length} muscoli attivi, r mediana ${num(D.r_mediana)} (soglia 0,7) · angoli: scarto medio ${D.angoli.map(a => num(a.rms, 1) + '°').join(', ')}`;
+// colore divergente
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function colore(d, M) { const t = Math.max(-1, Math.min(1, d / M)); const a = hex(css('--zero')), b = hex(css(t < 0 ? '--neg' : '--pos')); const k = Math.abs(t);
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`; }
+const G = D.gradi, NB = G.length;
+const dmax = Math.max(...D.muscoli.flatMap(m => m.modello.map((v, i) => Math.abs(v - m.clancy[i]))));
+const M = Math.max(0.05, Math.ceil(dmax * 20) / 20);
+$('#scala').textContent = `scala ±${pct(M)} di attivazione`;
+// mappa
+function mappa() {
+  const s = $('#mappa'); s.replaceChildren(); const L = 230, cw = 9, rh = 15, top = 22, W = L + cw * NB + 12, H = top + rh * D.muscoli.length + 8;
+  s.setAttribute('width', W); s.setAttribute('height', H);
+  for (const [g, lab] of [[0, '0° alto'], [90, '90° avanti'], [180, '180° basso'], [270, '270° dietro'], [360, '360°']]) {
+    const x = L + g / 360 * cw * NB; mk(s, 'line', {x1: x, x2: x, y1: top - 4, y2: H - 6, stroke: css('--ink'), 'stroke-opacity': .25});
+    mk(s, 'text', {x, y: 12, 'text-anchor': g === 0 ? 'start' : g === 360 ? 'end' : 'middle', class: 'muto'}, lab); }
+  D.muscoli.forEach((m, r) => {
+    const y = top + r * rh, g = mk(s, 'g', {style: 'cursor:pointer'});
+    mk(g, 'text', {x: L - 8, y: y + rh - 4, 'text-anchor': 'end'}, `${m.nome}  r ${num(m.r)}`);
+    m.modello.forEach((v, i) => mk(g, 'rect', {x: L + i * cw, y: y + 1, width: cw, height: rh - 2, fill: colore(v - m.clancy[i], M)}));
+    const hit = mk(g, 'rect', {x: 0, y, width: W, height: rh, fill: 'transparent'});
+    hit.addEventListener('mousemove', ev => { const b = s.getBoundingClientRect(), i = Math.floor((ev.clientX - b.left - L) / cw);
+      if (i < 0 || i >= NB) return mostra(ev, `<b>${m.nome}</b><br>r ${num(m.r)} · tocca per le curve`);
+      mostra(ev, `<b>${m.nome}</b> · pedale a ${num(G[i], 1)}°<br>modello ${pct(m.modello[i])} · Clancy ${pct(m.clancy[i])}<br>differenza ${(m.modello[i] - m.clancy[i] >= 0 ? '+' : '') + pct(m.modello[i] - m.clancy[i])}`); });
+    hit.addEventListener('mouseleave', nascondi); hit.addEventListener('click', () => dettaglio(m));
+  });
+}
+// grafico a linee con mirino
+function linee(s, serie, opz) {
+  s.replaceChildren(); const W = opz.W, H = opz.H, l = 46, r = 14, t = 10, b = 26; s.setAttribute('width', W); s.setAttribute('height', H); s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const tutti = serie.flatMap(x => x.y); let y0 = opz.y0 ?? Math.min(...tutti), y1 = Math.max(...tutti); const pad = (y1 - y0) * .08 || 1; if (opz.y0 == null) y0 -= pad; y1 += pad;
+  const X = g => l + g / 360 * (W - l - r), Y = v => H - b - (v - y0) / (y1 - y0) * (H - b - t);
+  for (let k = 0; k <= 4; k++) { const v = y0 + (y1 - y0) * k / 4; mk(s, 'line', {x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: css('--griglia')}); mk(s, 'text', {x: l - 6, y: Y(v) + 4, 'text-anchor': 'end', class: 'muto'}, opz.fmt(v)); }
+  for (const g of [0, 90, 180, 270, 360]) mk(s, 'text', {x: X(g), y: H - 8, 'text-anchor': g === 0 ? 'start' : g === 360 ? 'end' : 'middle', class: 'muto'}, g + '°');
+  for (const x of serie) mk(s, 'path', {d: x.y.map((v, i) => (i ? 'L' : 'M') + X(G[i]).toFixed(1) + ' ' + Y(v).toFixed(1)).join(''), fill: 'none', stroke: x.c, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-dasharray': x.tratto || ''});
+  const cur = mk(s, 'line', {y1: t, y2: H - b, stroke: css('--ink'), 'stroke-opacity': .4, visibility: 'hidden'});
+  const pts = serie.map(x => mk(s, 'circle', {r: 4, fill: x.c, stroke: css('--fondo'), 'stroke-width': 2, visibility: 'hidden'}));
+  const hit = mk(s, 'rect', {x: l, y: t, width: W - l - r, height: H - b - t, fill: 'transparent'});
+  hit.addEventListener('mousemove', ev => { const bb = s.getBoundingClientRect(), gx = (ev.clientX - bb.left) * W / bb.width; const i = Math.max(0, Math.min(NB - 1, Math.round(((gx - l) / (W - l - r) * 360) / (360 / NB) - .5)));
+    cur.setAttribute('x1', X(G[i])); cur.setAttribute('x2', X(G[i])); cur.setAttribute('visibility', 'visible');
+    pts.forEach((p, k) => { p.setAttribute('cx', X(G[i])); p.setAttribute('cy', Y(serie[k].y[i])); p.setAttribute('visibility', 'visible'); });
+    mostra(ev, `pedale a ${num(G[i], 1)}°<br>` + serie.map(x => `${x.nome}: ${opz.fmt(x.y[i])}`).join('<br>')); });
+  hit.addEventListener('mouseleave', () => { nascondi(); cur.setAttribute('visibility', 'hidden'); pts.forEach(p => p.setAttribute('visibility', 'hidden')); });
+}
+function dettaglio(m) {
+  $('#t_det').textContent = `Curve del muscolo: ${m.nome} (r ${num(m.r)})`;
+  linee($('#det'), [{nome: 'Clancy', y: m.clancy, c: css('--rif')}, {nome: 'modello', y: m.modello, c: css('--mod')}], {W: Math.min(900, innerWidth - 60), H: 260, y0: 0, fmt: pct});
+}
+function angoli() {
+  const box = $('#angoli'); box.replaceChildren();
+  for (const a of D.angoli) { const c = document.createElement('div'); c.className = 'card'; c.innerHTML = `<b>${a.nome}</b> <span class="muto">scarto ${num(a.rms, 1)}°, r ${num(a.r, 3)}</span>`;
+    const s = document.createElementNS(NS, 'svg'); c.append(s); box.append(c);
+    linee(s, [{nome: 'misurato', y: a.misurato, c: css('--rif')}, {nome: 'modello', y: a.modello, c: css('--mod')}], {W: 300, H: 170, fmt: v => num(v, 0) + '°'}); }
+}
+function tabella() {
+  const t = $('#tab'); t.innerHTML = '<tr><th>muscolo</th><th>r</th><th>media modello</th><th>media Clancy</th><th>massima differenza</th><th>a</th></tr>' +
+    D.muscoli.map(m => { const d = m.modello.map((v, i) => v - m.clancy[i]); const k = d.reduce((a, v, i) => Math.abs(v) > Math.abs(d[a]) ? i : a, 0); const me = x => x.reduce((a, b) => a + b, 0) / x.length;
+      return `<tr><td>${m.nome}</td><td>${num(m.r)}</td><td>${pct(me(m.modello))}</td><td>${pct(me(m.clancy))}</td><td>${(d[k] >= 0 ? '+' : '') + pct(d[k])}</td><td>${num(G[k], 0)}°</td></tr>`; }).join('');
+}
+const disegna = () => { mappa(); dettaglio(D.muscoli[0]); angoli(); tabella(); };
+disegna(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', disegna);
+</script>
+</body>
+</html>
