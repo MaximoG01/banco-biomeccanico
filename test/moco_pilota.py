@@ -21,6 +21,9 @@ tok = [t for t in opt.split(",") if t]                                          
 valuta = "valuta" in tok                                                             # solo valutare la partenza nel nostro problema (0 iterazioni)
 maxit = next((int(t[4:]) for t in tok if t.startswith("max=")), -1)                  # blocchi: al massimo N iterazioni, poi si salva e si riparte (test/moco_coda.py)
 carico = next((float(t[7:]) for t in tok if t.startswith("carico=")), 1.0)          # esperimento A4: forze e momenti ai pedali × carico, stesso movimento
+pedopt = next((t[7:] for t in tok if t.startswith("pedali=")), "")                 # 13/12 diagnosi: altro file di forze ai pedali (stesso formato, es. forze di una soluzione predittiva)
+qopt = next((t[2:] for t in tok if t.startswith("q=")), "")                         # 13/12 diagnosi: altro file di movimento (stesso formato del file di Clancy)
+nomeopt = next((t[5:] for t in tok if t.startswith("nome=")), "diag")
 T = {"P01": (120.63, 122.9), "P02": (120.34, 122.8), "P03": (120.45, 122.8), "P04": (120.5, 122.6), "P05": (120.45, 122.85), "P06": (120.52, 122.9),
      "P07": (120.2, 122.3), "P08": (120.5, 122.75), "P09": (120.09, 122.65), "P10": (120.35, 122.65), "P11": (120, 122.45), "P12": (120.67, 122.95),
      "P13": (120.4, 122.68), "P14": (120.35, 122.65), "P15": (120.55, 122.8), "P16": (120.63, 122.68)}
@@ -50,6 +53,9 @@ if carico != 1:                                                                 
         open(pf, "w").write(NL.join(L[:7]) + NL + NL.join(TAB.join(r) for r in rows) + NL)
         open(cf, "w").write(open(f"{pid}_carichi.xml").read().replace(f"{pid}_pedali.mot", pf))
     carfile = cf; print(f"carico × {carico:g}: forze e momenti ai pedali moltiplicati, stesso movimento", flush=True)
+if pedopt:
+    carfile = f"{pid}_carichi_{nomeopt}.xml"; tagc += f"_{nomeopt}"
+    open(carfile, "w").write(open(f"{pid}_carichi.xml").read().replace(f"{pid}_pedali.mot", os.path.basename(pedopt))); print("forze ai pedali da", pedopt, flush=True)
 # 2) cinematica con la sella spostata
 qfile = f"{pid}_q.sto"; tag = f"sella{delta:+.0f}"
 if delta != 0 and os.path.exists(f"{pid}_q_{tag}.sto") and os.path.getmtime(f"{pid}_q_{tag}.sto") > os.path.getmtime(os.path.abspath(__file__)):
@@ -100,6 +106,9 @@ elif delta != 0:
     qfile = f"{pid}_q_{tag}.sto"; osim.STOFileAdapter.write(tab, qfile); res = np.array(res)
     i0 = labels.index("knee_angle_r"); kk = Q[keep, i0]
     print(f"cinematica con sella {delta:+.0f} mm: piede sul pedale entro {res[:, 0].max():.1f} mm (mediana {np.median(res[:, 0]):.2f}), inclinazione del piede cambiata al massimo di {np.abs(res[:, 1]).max():.1f}° · ginocchio destro {kk.min():.1f}–{kk.max():.1f}°", flush=True)
+if qopt:
+    if delta != 0: sys.exit("q= vale solo con la sella invariata (Δ 0)")
+    qfile = qopt; tag += f"_{nomeopt}" if not pedopt else ""; print("movimento da", qopt, flush=True)
 # 3) MocoInverse J2 come Clancy
 tag += tagc
 mp = osim.ModelProcessor(f"{pid}_modello.osim"); mp.append(osim.ModOpAddExternalLoads(carfile)); mp.append(osim.ModOpIgnoreTendonCompliance())

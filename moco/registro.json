@@ -410,12 +410,34 @@
    "iterazioni": 155,
    "minuti": 164.6,
    "conclusione": "Domanda: con il termine del ginocchio nella stessa proporzione di Clancy, le attivazioni si avvicinano a MocoInverse J2 (V3 > 0,44)? Limite dichiarato: la proporzione è misurata sulla partenza e sulla soluzione finale di Clancy, non sullo stesso problema. PRE-CONTROLLO: violazione 2,37 → 1e-6 in 60 iterazioni, obiettivo 0,815 → 0,791 senza salti (il migliore finora). Pedali r 0,716 (somma verticale), spinta media 401 contro 334 N; sella r 0,80, 359 contro 423 N. 45,7 s per iterazione, al massimo 12,7 ore. RISULTATO: V1 ✓ (1,5–4,0°); V2 forze per gamba ✓ (r 0,956–0,976, come R31); V3 r mediana 0,453 su 48 muscoli (R31 0,44) ✗. Il termine del ginocchio vale 0,056 contro sforzo 0,607 (9%, come Clancy), ma la compressione del ginocchio scende solo di circa l'1% e i muscoli quasi non cambiano: bicipite femorale lungo ancora in controfase (r −0,30 / −0,29), glutei massimo 3 e minimo ~0, sartorio 0,38 / 0,19. Conclusione: né l'esponente (R31) né il ginocchio (R33) di Clancy chiudono la distanza dalle sue attivazioni; CORREZIONE: il modello muscolare non è la causa, perché MocoInverse J2 rifatto sul nostro modello P06 ritrova Clancy (r 0,999, 1/12, test/moco_pilota.py). La differenza viene da come il predittivo cambia il problema: forze ai pedali solo inseguite (x, y per gamba; verticale media 199 contro 166 N) invece che imposte, angoli non imposti, griglia grossa, un giro solo. Pagina confronto.html nella cartella della prova."
+  },
+  {
+   "id": "R34",
+   "data": "2026-12-13",
+   "esperimento": "DIAG_inverso_forze_P06_esp2_ginocchio_prop",
+   "tipo": "diagnosi (MocoInverse)",
+   "cambia": "MocoInverse J2 di Clancy (test/moco_pilota.py, sul nostro P06 ritrova Clancy r 0,999), partenza dalla soluzione di Clancy, al massimo 1000 iterazioni, sorveglianza moco_guardiano; script test/moco_diagnosi_inversa.py (lanciato fuori dallo Studio: lo Studio lancia solo il predittivo); UN ingresso cambiato: forze ai pedali di R33 (molla, x y z; momenti ai pedali 0 perché la molla non ne dà; punti di applicazione misurati) al posto delle misurate, riportate sul tempo misurato per angolo della pedivella",
+   "esito": "lanciata (Jean 13/12)",
+   "iterazioni": null,
+   "minuti": null,
+   "conclusione": "Domanda: le forze ai pedali del predittivo (verticale media 201–203 contro 162–172 N misurati) spostano i muscoli da Clancy verso R33?"
+  },
+  {
+   "id": "R35",
+   "data": "2026-12-13",
+   "esperimento": "DIAG_inverso_movimento_P06_esp2_ginocchio_prop",
+   "tipo": "diagnosi (MocoInverse)",
+   "cambia": "MocoInverse J2 di Clancy (test/moco_pilota.py, sul nostro P06 ritrova Clancy r 0,999), partenza dalla soluzione di Clancy, al massimo 1000 iterazioni, sorveglianza moco_guardiano; script test/moco_diagnosi_inversa.py (lanciato fuori dallo Studio: lo Studio lancia solo il predittivo); UN ingresso cambiato: movimento di R33 (bacino fermo, gambe, rotula) al posto del misurato; caviglia RMS 3–4°, rotazione del bacino 4°",
+   "esito": "in coda dopo R34 (Jean 13/12)",
+   "iterazioni": null,
+   "minuti": null,
+   "conclusione": "Domanda: il movimento del predittivo (bacino fermo, caviglia più in punta) sposta i muscoli da Clancy verso R33?"
   }
  ],
  "prossima": {
-  "esperimento": "da concordare con Jean",
-  "stato": "proposta",
-  "cambia": "diagnosi con MocoInverse J2 di Clancy (converge): (a) movimento misurato + forze ai pedali di R33 al posto di quelle misurate; (b) movimento di R33 + forze misurate",
-  "domanda": "Quale ingresso del predittivo (forze ai pedali o movimento) sposta i muscoli da Clancy?"
+  "esperimento": "R34 poi R35",
+  "stato": "in corso dal 13/12",
+  "cambia": "forze (R34) / movimento (R35) di R33 nel MocoInverse di Clancy",
+  "domanda": "Quale ingresso del predittivo sposta i muscoli da Clancy?"
  }
 }
