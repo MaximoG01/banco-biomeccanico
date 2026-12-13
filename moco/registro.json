@@ -406,10 +406,10 @@
    "esperimento": "P06_esp2_ginocchio_prop",
    "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
    "cambia": "P06_esp2 con UN solo fattore: termine del ginocchio di Clancy J2 con peso 1,3e-5, scelto perché il ginocchio valga circa il 9,5% dello sforzo come nella soluzione J2 di Clancy (con 1e-3 valeva 7 volte lo sforzo, R32); partenza dalla soluzione di P06_esp2 (R31)",
-   "esito": "pre-controllo in corso dallo Studio",
-   "iterazioni": null,
+   "esito": "pre-controllo (11:15–12:00): un bloccante (pedali r 0,716, somma verticale); Jean (13/12): lancio con eccezione; pre-controllo rifatto, poi lancio dallo Studio",
+   "iterazioni": 60,
    "minuti": null,
-   "conclusione": "Domanda: con il termine del ginocchio nella stessa proporzione di Clancy, le attivazioni si avvicinano a MocoInverse J2 (V3 > 0,44)? Limite dichiarato: la proporzione è misurata sulla partenza e sulla soluzione finale di Clancy, non sullo stesso problema."
+   "conclusione": "Domanda: con il termine del ginocchio nella stessa proporzione di Clancy, le attivazioni si avvicinano a MocoInverse J2 (V3 > 0,44)? Limite dichiarato: la proporzione è misurata sulla partenza e sulla soluzione finale di Clancy, non sullo stesso problema. PRE-CONTROLLO: violazione 2,37 → 1e-6 in 60 iterazioni, obiettivo 0,815 → 0,791 senza salti (il migliore finora). Pedali r 0,716 (somma verticale), spinta media 401 contro 334 N; sella r 0,80, 359 contro 423 N. 45,7 s per iterazione, al massimo 12,7 ore."
   }
  ],
  "prossima": {
