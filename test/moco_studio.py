@@ -73,6 +73,8 @@ for _f in cfg["fasi"]:                                                      # gr
 json.dump({"centro": C.tolist(), "raggio": Rm, "verso": sgn, "theta0": th0, "cadenza_rpm": cad, "freno_Nm": TB, "volano_kgm2": IV},
           open(f"{pid}_ergometro.json", "w"), indent=1)                    # serve all'analisi (test/moco_pred_analisi.py)
 MOD = cfg.get("modello", {})
+if MOD.get("aggancio_calcagno_mm"):                                         # 15/12 (Jean, R38): punto d'aggancio del piede scelto nell'esperimento (mm, sistema del calcagno)
+    G["aggancio_calcagno_m"] = {sd_: [float(v_) / 1000 for v_ in MOD["aggancio_calcagno_mm"][sd_]] for sd_ in ("r", "l")}
 ELASTICI = MOD.get("tendini", "elastici_clancy") == "elastici_clancy"; LARGHEZZA = float(MOD.get("larghezza_curva_forza_lunghezza", 1.5)); SOLEO = bool(MOD.get("soleo_allungato", True))
 BACINO_FERMO = MOD.get("bacino") == "saldato"                               # 8/12 (prova b1, come Park 2022): bacino fermo nella posizione media
 FRENO_MISURATO = MOD.get("freno") == "misurato"                             # 8/12 (come Park): coppia resistente = coppia misurata dei pedali per posizione della pedivella, pedivella leggera

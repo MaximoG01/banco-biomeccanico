@@ -3,7 +3,9 @@ il bacino prende il movimento imposto dal modello (pred_modello.osim) e, nodo pe
 caviglia cambiano DEL MINIMO (Gauss-Newton, passo di norma minima) perché il punto d'aggancio del piede resti dove era nella soluzione
 (stessa molla piede-pedale, quindi stessa forza ai pedali) e il piede tenga la sua inclinazione. Cambia solo da dove parte Moco, non il problema.
 14/12, prima versione: angoli dal riferimento misurato richiuso → piede a ~6 mm dal pedale del modello = ~600 N di molla finti, violazione 978.
-Uso (Python dell'ambiente opensim, nella cartella dell'esperimento): python test/moco_partenza_coerente.py <soluzione.sto> <uscita.sto>"""
+15/12 (R38): con un terzo argomento (modello della soluzione) il punto da raggiungere è quello del VECCHIO aggancio nel vecchio modello,
+mentre si muove il NUOVO aggancio del modello della cartella (punto del piede cambiato).
+Uso (Python dell'ambiente opensim, nella cartella dell'esperimento): python test/moco_partenza_coerente.py <soluzione.sto> <uscita.sto> [modello_della_soluzione.osim]"""
 import sys, os, json
 import numpy as np
 _lib = os.path.join(os.path.dirname(sys.executable), "Library", "bin")
@@ -36,9 +38,22 @@ def piede(side):
     return np.array([g.get(0), g.get(1), g.get(2)]), np.arctan2(ax.get(1), ax.get(0))
 
 
+VEC = None
+if len(sys.argv) > 3:                                                       # vecchio modello: dove stava il vecchio aggancio
+    VEC = osim.Model(sys.argv[3]); VEC.initSystem(); vcs = VEC.getCoordinateSet()
+    for c in PELV: vcs.get(c).setDefaultIsPrescribed(False)
+    vs = VEC.initSystem(); vcs = VEC.getCoordinateSet()
+def piede_vecchio(k, side):
+    for n_, v_ in X.items():
+        try: vcs.get(n_.split("/")[-2]).setValue(vs, float(v_[k]), False)
+        except Exception: pass
+    VEC.realizePosition(vs); sp = osim.PointToPointSpring.safeDownCast(VEC.getForceSet().get("piede_pedale_" + side)); b = sp.getBody2()
+    g = b.findStationLocationInGround(vs, sp.get_point2()); R = b.getTransformInGround(vs).R(); ax = R.multiply(osim.Vec3(1, 0, 0))
+    return np.array([g.get(0), g.get(1), g.get(2)]), np.arctan2(ax.get(1), ax.get(0))
+X0 = {n_: v_.copy() for n_, v_ in X.items()}
 res = []
 for k in range(nt):
-    metti(k); tgt = {sd: piede(sd) for sd in ("r", "l")}                  # piede nella soluzione (bacino fermo)
+    metti(k); tgt = {sd: (piede_vecchio(k, sd) if VEC else piede(sd)) for sd in ("r", "l")}   # piede nella soluzione (bacino fermo)
     pel = {c: P[c][k] for c in PELV}; metti(k, pel)
     for sd in ("r", "l"):
         var = [f"hip_flexion_{sd}", f"hip_adduction_{sd}", f"hip_rotation_{sd}", f"knee_angle_{sd}", f"ankle_angle_{sd}"]
