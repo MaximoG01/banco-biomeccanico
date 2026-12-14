@@ -131,7 +131,7 @@ if cmd == "analizza":                                                       # mu
         return out
     fc = fase(np.interp(Dc[:, 0], tp, th)); A = {"Clancy": curve(cc, Dc, fc), "soluzione": curve(cs_, Ds, fs)}
     for caso, d in CASI.items():
-        fsol = sorted(glob.glob(os.path.join(d, f"{pid}_moco_*.sto")))
+        fsol = sorted(f_ for f_ in glob.glob(os.path.join(d, f"{pid}_moco_*.sto")) if "_valuta" not in f_)
         if fsol: _, ca, Da = leggi(fsol[-1]); A[caso] = curve(ca, Da, fase(np.interp(Da[:, 0], tp, th)))
     def r_med(x, y):
         rr = []

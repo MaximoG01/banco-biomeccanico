@@ -428,16 +428,16 @@
    "esperimento": "DIAG_inverso_movimento_P06_esp2_ginocchio_prop",
    "tipo": "diagnosi (MocoInverse)",
    "cambia": "MocoInverse J2 di Clancy (test/moco_pilota.py, sul nostro P06 ritrova Clancy r 0,999), partenza dalla soluzione di Clancy, al massimo 1000 iterazioni, sorveglianza moco_guardiano; script test/moco_diagnosi_inversa.py (lanciato fuori dallo Studio: lo Studio lancia solo il predittivo); UN ingresso cambiato: movimento di R33 (bacino fermo, gambe, rotula) al posto del misurato; caviglia RMS 3–4°, rotazione del bacino 4°",
-   "esito": "primo lancio (13/12 22:10) bloccato: violazione 4460 ferma per 7 iterazioni in 3,7 h; ERRORE MIO: movimento della soluzione riportato sul tempo misurato con tratti di retta, accelerazioni enormi agli spigoli. Fermata a mano il 14/12 01:56; movimento rifatto con serie di Fourier (10 armoniche, scarto < 0,01°), valutazione a zero iterazioni prima del rilancio",
-   "iterazioni": null,
-   "minuti": null,
-   "conclusione": "Domanda: il movimento del predittivo (bacino fermo, caviglia più in punta) sposta i muscoli da Clancy verso R33?"
+   "esito": "primo lancio (13/12 22:10) bloccato: violazione 4460 ferma per 7 iterazioni in 3,7 h; ERRORE MIO: movimento della soluzione riportato sul tempo misurato con tratti di retta, accelerazioni enormi agli spigoli. Fermata a mano il 14/12 01:56; movimento rifatto con serie di Fourier (10 armoniche, scarto < 0,01°), valutazione a zero iterazioni prima del rilancio; rilanciata il 14/12 dall'Utilità di pianificazione (indipendente da VS Code; prime 3 ore a priorità bassa per errore mio, poi normale): NON convergita, fermata dalla sorveglianza (ristagno) all'iterazione 89, 391,9 min, violazione 0,025, obiettivo 35.052 (Clancy 104,9)",
+   "iterazioni": 89,
+   "minuti": 391.9,
+   "conclusione": "Domanda: il movimento del predittivo (bacino fermo, caviglia più in punta) sposta i muscoli da Clancy verso R33? RISULTATO (quasi ammissibile, non convergita): muscoli contro Clancy r mediana 0,49, contro R33 0,33: si allontanano da Clancy ma NON verso R33. Riserve enormi: rotazione dell'anca 76–80 N·m RMS (in R34 8), sostegno verticale del bacino 427 N: il movimento di R33 non è compatibile con le forze misurate, quindi i muscoli di questa prova sono deformati dall'incompatibilità e la prova non isola l'effetto del movimento. CONCLUSIONE R34+R35: le forze ai pedali scelte dal predittivo (entro la tolleranza dell'inseguimento: 20–45 N di scarto) spostano i muscoli verso R33 con riserve normali, quindi sono la causa principale dimostrata; il movimento di R33 (bacino fermo, rotazione dell'anca) è incompatibile con le forze misurate."
   }
  ],
  "prossima": {
-  "esperimento": "R34 poi R35",
-  "stato": "in corso dal 13/12",
-  "cambia": "forze (R34) / movimento (R35) di R33 nel MocoInverse di Clancy",
-  "domanda": "Quale ingresso del predittivo sposta i muscoli da Clancy?"
+  "esperimento": "da concordare con Jean",
+  "stato": "proposta",
+  "cambia": "predittivo P06_esp2_ginocchio_prop con UN fattore: peso dell'inseguimento delle forze ×10 (come PARK_e su Park)",
+  "domanda": "Con le forze più vicine alle misurate (scarto sotto 10 N) i muscoli si avvicinano a Clancy (V3 > 0,45)?"
  }
 }
