@@ -439,7 +439,7 @@
    "esperimento": "P06_bacino_mobile",
    "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
    "cambia": "P06_esp2_ginocchio_prop (R33) con UN solo fattore: bacino con il movimento misurato (3 armonici) al posto del bacino saldato; cinematica richiusa col bacino mobile (piede sul pedale, angoli cambiati RMS 0,5–2,0°, max 4,6°); partenza dalla soluzione di R33; senza eccezioni",
-   "esito": "primo pre-controllo (14/12, 43,9 min): 3 bloccanti dovuti alla partenza col bacino fermo (bacino della partenza ≠ imposto 0,098; violazione 14 → 2,53 in 60 iterazioni; ottimalità ×37). Ma col bacino mobile pedali r 0,87 (R33 0,72) e sella r 0,86 con Clancy: passano. Jean 14/12: partenza coerente (muscoli da R33, angoli e bacino dal nuovo riferimento), pre-controllo rifatto; secondo pre-controllo (angoli dal riferimento misurato): 2 bloccanti, violazione 978 → 123 (ERRORE MIO: piede a ~6 mm dal pedale del modello, ~600 N di molla finti; sella r 0,81 pedali r 0,77). Terza partenza: piede fermo dove era in R33, gambe cambiate del minimo per il bacino mobile; pre-controllo rifatto",
+   "esito": "primo pre-controllo (14/12, 43,9 min): 3 bloccanti dovuti alla partenza col bacino fermo (bacino della partenza ≠ imposto 0,098; violazione 14 → 2,53 in 60 iterazioni; ottimalità ×37). Ma col bacino mobile pedali r 0,87 (R33 0,72) e sella r 0,86 con Clancy: passano. Jean 14/12: partenza coerente (muscoli da R33, angoli e bacino dal nuovo riferimento), pre-controllo rifatto; secondo pre-controllo (angoli dal riferimento misurato): 2 bloccanti, violazione 978 → 123 (ERRORE MIO: piede a ~6 mm dal pedale del modello, ~600 N di molla finti; sella r 0,81 pedali r 0,77). Terza partenza: piede fermo dove era in R33, gambe cambiate del minimo per il bacino mobile; pre-controllo rifatto; terzo pre-controllo (14/12 20:00–20:45): NESSUN bloccante (violazione 133 → 1,77 in 60 iterazioni, ottimalità ferma, sella r 0,85 con Clancy, pedali r 0,86; 38,7 s per iterazione, al massimo 10,8 h); lanciata dallo Studio il 14/12 alle 20:45",
    "iterazioni": null,
    "minuti": null,
    "conclusione": "Domanda (Jean 14/12): se sbagliamo angoli e forze, è sbagliato un riferimento della configurazione? Controllo senza Moco: pedali e pedivella del modello entro 1–3 mm (medio) dai punti di spinta misurati, quindi la bici è giusta; il riferimento sbagliato è il bacino saldato (nel misurato ruota 12°, si inclina 4° e 4°), che fa compensare le anche (R35: 80 N·m di riserve alla rotazione dell'anca). Ipotesi: col bacino mobile V3 sale sopra 0,45."
@@ -447,7 +447,7 @@
  ],
  "prossima": {
   "esperimento": "P06_bacino_mobile (R36)",
-  "stato": "pre-controllo",
+  "stato": "in corso dal 14/12 20:45",
   "cambia": "bacino mobile come nel misurato",
   "domanda": "Col bacino mobile i muscoli si avvicinano a Clancy?"
  }
