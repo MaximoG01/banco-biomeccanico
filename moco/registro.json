@@ -443,12 +443,23 @@
    "iterazioni": 162,
    "minuti": 121.7,
    "conclusione": "Domanda (Jean 14/12): se sbagliamo angoli e forze, è sbagliato un riferimento della configurazione? Controllo senza Moco: pedali e pedivella del modello entro 1–3 mm (medio) dai punti di spinta misurati, quindi la bici è giusta; il riferimento sbagliato è il bacino saldato (nel misurato ruota 12°, si inclina 4° e 4°), che fa compensare le anche (R35: 80 N·m di riserve alla rotazione dell'anca). Ipotesi: col bacino mobile V3 sale sopra 0,45. RISULTATO: non convergita, come tutte le prove col bacino mobile (R01–R19); quelle convergite hanno tutte il bacino saldato. Indicazione sul punto raggiunto (non valido, violazione 0,74): muscoli contro Clancy r mediana 0,41 (R33 0,42 con lo stesso conto, test/moco_confronto.py), bicipite femorale lungo ancora −0,26/−0,23: il bacino mobile non sembra correggere i muscoli. Con R34 (le forze di R33 bastano a spostare i muscoli) la causa principale resta la forza ai pedali scelta dal predittivo, non il bacino."
+  },
+  {
+   "id": "R37",
+   "data": "2026-12-14",
+   "esperimento": "P06_forze10",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
+   "cambia": "P06_esp2_ginocchio_prop (R33) con UN solo fattore: peso dell'inseguimento delle forze ×10 (0,0045 → 0,045 per DS²); partenza dalla soluzione di R33; senza eccezioni",
+   "esito": "pre-controllo dallo Studio (Jean 14/12: 'si')",
+   "iterazioni": null,
+   "minuti": null,
+   "conclusione": "Domanda: con le forze ai pedali più vicine alle misurate (R33: scarti 20–45 N) i muscoli si avvicinano a Clancy? R34 dice che le forze di R33 bastano a spostarli; su Park ×10 (PARK_e) aveva portato la spinta avanti-indietro da r −0,06 a 0,73."
   }
  ],
  "prossima": {
-  "esperimento": "da concordare con Jean",
-  "stato": "proposta",
-  "cambia": "R33 (bacino saldato, converge) con UN fattore: peso dell'inseguimento delle forze ×10",
+  "esperimento": "P06_forze10 (R37)",
+  "stato": "pre-controllo",
+  "cambia": "inseguimento delle forze ×10",
   "domanda": "Con le forze più vicine alle misurate i muscoli si avvicinano a Clancy?"
  }
 }
