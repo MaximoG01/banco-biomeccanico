@@ -45,7 +45,7 @@
     "divergenza"
    ],
    "partenza": "P06_partenza_coerente",
-   "nota_partenza": "14/12 (Jean, dopo il primo pre-controllo bloccato dalla partenza col bacino fermo): P06_partenza_coerente.sto = soluzione di R33 (muscoli, tendini, controlli) con angoli, velocità e accelerazioni dal riferimento richiuso col bacino mobile e il bacino dal movimento imposto (test/moco_partenza_coerente.py). Cambia solo la partenza, non il problema."
+   "nota_partenza": "14/12 (Jean): P06_partenza_coerente.sto = soluzione di R33 (muscoli, tendini, controlli, pedivella) col bacino dal movimento imposto e anca, ginocchio e caviglia cambiati del minimo perché il piede resti dove era in R33 (stessa molla, stesse forze; cambio 1,3–2,8° RMS) — test/moco_partenza_coerente.py. Seconda versione: la prima prendeva gli angoli dal riferimento misurato e metteva il piede a ~6 mm dal pedale del modello (violazione 978)."
   }
  ],
  "verifiche": {
