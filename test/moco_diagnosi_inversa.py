@@ -96,6 +96,7 @@ if cmd == "prepara":
 
 if cmd == "lancia":                                                         # in fila: (a) poi (b), ognuno con la sorveglianza di moco_guardiano
     PY = sys.executable
+    import ctypes; ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)   # 14/12: PC sveglio finché gira (come lo Studio); il coperchio chiuso lo sospende comunque
     scelti = sys.argv[4].split(",") if len(sys.argv) > 4 else list(CASI)     # es. "movimento" per rilanciarne uno solo
     for caso, d in [(k, v) for k, v in CASI.items() if k in scelti]:
         opz = f"max=1000,pedali={pid}_pedali_soluzione.mot,nome=forze" if caso == "forze" else f"max=1000,q={pid}_q_soluzione.sto,nome=movimento"
