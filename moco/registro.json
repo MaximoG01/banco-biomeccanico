@@ -432,12 +432,23 @@
    "iterazioni": 89,
    "minuti": 391.9,
    "conclusione": "Domanda: il movimento del predittivo (bacino fermo, caviglia più in punta) sposta i muscoli da Clancy verso R33? RISULTATO (quasi ammissibile, non convergita): muscoli contro Clancy r mediana 0,49, contro R33 0,33: si allontanano da Clancy ma NON verso R33. Riserve enormi: rotazione dell'anca 76–80 N·m RMS (in R34 8), sostegno verticale del bacino 427 N: il movimento di R33 non è compatibile con le forze misurate, quindi i muscoli di questa prova sono deformati dall'incompatibilità e la prova non isola l'effetto del movimento. CONCLUSIONE R34+R35: le forze ai pedali scelte dal predittivo (entro la tolleranza dell'inseguimento: 20–45 N di scarto) spostano i muscoli verso R33 con riserve normali, quindi sono la causa principale dimostrata; il movimento di R33 (bacino fermo, rotazione dell'anca) è incompatibile con le forze misurate."
+  },
+  {
+   "id": "R36",
+   "data": "2026-12-14",
+   "esperimento": "P06_bacino_mobile",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
+   "cambia": "P06_esp2_ginocchio_prop (R33) con UN solo fattore: bacino con il movimento misurato (3 armonici) al posto del bacino saldato; cinematica richiusa col bacino mobile (piede sul pedale, angoli cambiati RMS 0,5–2,0°, max 4,6°); partenza dalla soluzione di R33; senza eccezioni",
+   "esito": "pre-controllo dallo Studio (Jean 14/12: 'si 2')",
+   "iterazioni": null,
+   "minuti": null,
+   "conclusione": "Domanda (Jean 14/12): se sbagliamo angoli e forze, è sbagliato un riferimento della configurazione? Controllo senza Moco: pedali e pedivella del modello entro 1–3 mm (medio) dai punti di spinta misurati, quindi la bici è giusta; il riferimento sbagliato è il bacino saldato (nel misurato ruota 12°, si inclina 4° e 4°), che fa compensare le anche (R35: 80 N·m di riserve alla rotazione dell'anca). Ipotesi: col bacino mobile V3 sale sopra 0,45."
   }
  ],
  "prossima": {
-  "esperimento": "da concordare con Jean",
-  "stato": "proposta",
-  "cambia": "predittivo P06_esp2_ginocchio_prop con UN fattore: peso dell'inseguimento delle forze ×10 (come PARK_e su Park)",
-  "domanda": "Con le forze più vicine alle misurate (scarto sotto 10 N) i muscoli si avvicinano a Clancy (V3 > 0,45)?"
+  "esperimento": "P06_bacino_mobile (R36)",
+  "stato": "pre-controllo",
+  "cambia": "bacino mobile come nel misurato",
+  "domanda": "Col bacino mobile i muscoli si avvicinano a Clancy?"
  }
 }
