@@ -44,8 +44,8 @@
     "ristagno",
     "divergenza"
    ],
-   "partenza": "P06_esp2_ginocchio_prop_grossa",
-   "nota_partenza": "14/12: P06_esp2_ginocchio_prop_grossa.sto = grossa.sto di R33 (Solve_Succeeded, 155 iterazioni); il bacino della partenza è fermo, quello del problema si muove: la prima violazione lo dirà."
+   "partenza": "P06_partenza_coerente",
+   "nota_partenza": "14/12 (Jean, dopo il primo pre-controllo bloccato dalla partenza col bacino fermo): P06_partenza_coerente.sto = soluzione di R33 (muscoli, tendini, controlli) con angoli, velocità e accelerazioni dal riferimento richiuso col bacino mobile e il bacino dal movimento imposto (test/moco_partenza_coerente.py). Cambia solo la partenza, non il problema."
   }
  ],
  "verifiche": {
