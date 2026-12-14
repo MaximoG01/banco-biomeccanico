@@ -22,7 +22,8 @@ TAB, NL = "\t", "\n"
 
 def leggi(f):
     L = open(f).read().splitlines(); i = next(j for j, l in enumerate(L) if l.strip() == "endheader")
-    return L[:i + 1], L[i + 1].split(TAB), np.array([[float(x) for x in l.split(TAB)] for l in L[i + 2:] if l.strip()])
+    R = [l for l in L[i + 1:] if l.strip()]                                    # righe vuote saltate (file di Clancy con \r\r\n)
+    return L[:i + 1], R[0].split(TAB), np.array([[float(x) for x in l.split(TAB)] for l in R[1:]])
 
 
 # angolo della pedivella destra dai pedali misurati (come test/moco_studio.py, righe 52–70)
@@ -59,6 +60,13 @@ def periodica(fm, y, fq):
     o = np.argsort(fm); return np.interp(fq, fm[o], y[o], period=2 * np.pi)
 
 
+def liscia(fm, y, fq, nh=10):
+    """serie di Fourier (nh armoniche) sulla fase: per il movimento, che MocoInverse deriva due volte. 14/12: con l'interpolazione a
+    tratti di retta le accelerazioni esplodevano agli spigoli (violazione 4460 ferma, prova R35 bloccata)"""
+    M = lambda f: np.column_stack([np.ones_like(f)] + [g(k * f) for k in range(1, nh + 1) for g in (np.cos, np.sin)])
+    c = np.linalg.lstsq(M(fm), y, rcond=None)[0]; return M(fq) @ c, float(np.sqrt(np.mean((M(fm) @ c - y) ** 2)))
+
+
 if cmd == "prepara":
     fm, Fm, Qm = soluzione()
     for d in CASI.values():
@@ -73,14 +81,14 @@ if cmd == "prepara":
     hd = [l.replace(f"{pid}_pedali", f"{pid}_pedali_soluzione") if l.strip() == f"{pid}_pedali" else l for l in hp]
     open(os.path.join(CASI["forze"], f"{pid}_pedali_soluzione.mot"), "w").write(NL.join(hd + [TAB.join(cp)] + [TAB.join(repr(float(x)) for x in r) for r in D]) + NL)
     # (b) movimento della soluzione sul tempo misurato (gradi come nel file di Clancy; rotula = ginocchio in radianti)
-    hq, cq, Dq = leggi(os.path.join(SRC, f"{pid}_q.sto")); fqq = fase(np.interp(Dq[:, 0], tp, th)); cambiate = []
+    hq, cq, Dq = leggi(os.path.join(SRC, f"{pid}_q.sto")); fqq = fase(np.interp(Dq[:, 0], tp, th)); cambiate = []; scarti = {}
     for j, c in enumerate(cq):
         if c in Qm:
-            v = periodica(fm, Qm[c], fqq)
+            v, res_ = liscia(fm, Qm[c], fqq); scarti[c] = round(res_ if (c in ("pelvis_tx", "pelvis_ty", "pelvis_tz") or c.endswith("_beta")) else float(np.degrees(res_)), 4)
             Dq[:, j] = v if (c in ("pelvis_tx", "pelvis_ty", "pelvis_tz") or c.endswith("_beta")) else np.degrees(v); cambiate.append(c)
     open(os.path.join(CASI["movimento"], f"{pid}_q_soluzione.sto"), "w").write(NL.join(hq + [TAB.join(cq)] + [TAB.join(repr(float(x)) for x in r) for r in Dq]) + NL)
     # controlli: le forze misurate e quelle della soluzione, medie su tutta la finestra
-    rep = {"soluzione": os.path.join(NOMESOL, SOLF), "coordinate_cambiate": cambiate,
+    rep = {"soluzione": os.path.join(NOMESOL, SOLF), "coordinate_cambiate": cambiate, "scarto_serie_di_Fourier_gradi_o_m": scarti,
            "forze_medie_N": {sd: {"misurata": [round(float(Dp[w, kp[f"{sd}_force_v{a}"]].mean()), 1) for a in "xyz"],
                                   "soluzione": [round(float(D[w, kp[f"{sd}_force_v{a}"]].mean()), 1) for a in "xyz"]} for sd in ("right", "left")}}
     json.dump(rep, open(os.path.join(CASI["forze"], "..", f"DIAG_prepara_{NOMESOL}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

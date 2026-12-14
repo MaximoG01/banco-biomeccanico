@@ -417,10 +417,10 @@
    "esperimento": "DIAG_inverso_forze_P06_esp2_ginocchio_prop",
    "tipo": "diagnosi (MocoInverse)",
    "cambia": "MocoInverse J2 di Clancy (test/moco_pilota.py, sul nostro P06 ritrova Clancy r 0,999), partenza dalla soluzione di Clancy, al massimo 1000 iterazioni, sorveglianza moco_guardiano; script test/moco_diagnosi_inversa.py (lanciato fuori dallo Studio: lo Studio lancia solo il predittivo); UN ingresso cambiato: forze ai pedali di R33 (molla, x y z; momenti ai pedali 0 perché la molla non ne dà; punti di applicazione misurati) al posto delle misurate, riportate sul tempo misurato per angolo della pedivella",
-   "esito": "lanciata (Jean 13/12)",
-   "iterazioni": null,
-   "minuti": null,
-   "conclusione": "Domanda: le forze ai pedali del predittivo (verticale media 201–203 contro 162–172 N misurati) spostano i muscoli da Clancy verso R33?"
+   "esito": "NON convergita: fermata dalla sorveglianza (ristagno) all'iterazione 80, 267,5 min (13/12 17:42 → 22:04), violazione 0,0115 (tolleranza 0,001), obiettivo 104,8 (Clancy 104,9)",
+   "iterazioni": 80,
+   "minuti": 267.5,
+   "conclusione": "Domanda: le forze ai pedali del predittivo (verticale media 201–203 contro 162–172 N misurati) spostano i muscoli da Clancy verso R33? RISULTATO PROVVISORIO (quasi ammissibile, non convergita): muscoli contro Clancy r mediana 0,76 su 53 muscoli (Clancy con forze misurate 0,999; R33 0,35 con lo stesso conto), contro R33 0,68; bicipite femorale lungo −0,19 / −0,16 (R33 −0,30). Le forze ai pedali del predittivo da sole spostano i muscoli per buona parte verso R33 e mettono fuori tempo il bicipite femorale lungo. Analisi in dati/moco/studio/DIAG_analisi_P06_esp2_ginocchio_prop.json."
   },
   {
    "id": "R35",
@@ -428,7 +428,7 @@
    "esperimento": "DIAG_inverso_movimento_P06_esp2_ginocchio_prop",
    "tipo": "diagnosi (MocoInverse)",
    "cambia": "MocoInverse J2 di Clancy (test/moco_pilota.py, sul nostro P06 ritrova Clancy r 0,999), partenza dalla soluzione di Clancy, al massimo 1000 iterazioni, sorveglianza moco_guardiano; script test/moco_diagnosi_inversa.py (lanciato fuori dallo Studio: lo Studio lancia solo il predittivo); UN ingresso cambiato: movimento di R33 (bacino fermo, gambe, rotula) al posto del misurato; caviglia RMS 3–4°, rotazione del bacino 4°",
-   "esito": "in coda dopo R34 (Jean 13/12)",
+   "esito": "primo lancio (13/12 22:10) bloccato: violazione 4460 ferma per 7 iterazioni in 3,7 h; ERRORE MIO: movimento della soluzione riportato sul tempo misurato con tratti di retta, accelerazioni enormi agli spigoli. Fermata a mano il 14/12 01:56; movimento rifatto con serie di Fourier (10 armoniche, scarto < 0,01°), valutazione a zero iterazioni prima del rilancio",
    "iterazioni": null,
    "minuti": null,
    "conclusione": "Domanda: il movimento del predittivo (bacino fermo, caviglia più in punta) sposta i muscoli da Clancy verso R33?"
