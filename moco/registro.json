@@ -483,7 +483,7 @@
    "esperimento": "P06_metatarsi_b",
    "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
    "cambia": "R38 identica, solo la partenza: soluzione delle 60 iterazioni del pre-controllo di R38 (violazione 0,507, obiettivo 0,785)",
-   "esito": "pre-controllo dallo Studio (Jean 15/12), stessa eccezione di R38",
+   "esito": "pre-controllo dallo Studio (Jean 15/12), stessa eccezione di R38; finito il 15/12 alle 16:04 (53 min, 48,9 s per iterazione): violazione 2,3 → 0,00015 all'iterazione 26 (R38: 94 → 0,507 in 60), obiettivo 0,754 (sotto R33 0,79); poi passi minuscoli (alfa 0,02), direzioni enormi (37) e barriera che sale e scende (lg mu tra −11 e −4,1, strategia adattiva di Ipopt): violazione 0,0127 all'iterazione 60. Bloccante 'Moco non diverge' (errore di ottimalità ×81 sul minimo, barriera risalita di 4,9 ordini, obiettivo fermo); pedali r 0,732 col misurato (stessa eccezione di R38). Non lanciata: in attesa di Jean",
    "iterazioni": null,
    "minuti": null,
    "conclusione": "Domanda: partendo più vicino alla soluzione, R38 converge invece di fermarsi a violazione 0,3 con il salto della barriera?"
