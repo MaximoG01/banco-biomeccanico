@@ -461,8 +461,8 @@
    "esperimento": "P06_metatarsi",
    "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
    "cambia": "P06_esp2_ginocchio_prop (R33) con UN solo fattore: aggancio del piede al centro tra le teste del 1° e 5° metatarso, 1 cm dietro lungo l'asse del piede (r 162,9/−68,7/11,1 mm, prima 148,8/−68,7/15,2; l 173,2/−62,7/−11,4, prima 172,3/−62,7/−38,8); movimento richiuso col nuovo punto; partenza = R33 con le gambe cambiate del minimo (ginocchio destro 2,4°, caviglia destra 2,1° RMS) perché il nuovo punto stia dove stava il vecchio",
-   "esito": "pre-controllo dallo Studio (Jean 15/12)",
-   "iterazioni": null,
+   "esito": "pre-controllo (15/12, fino alle 01:40): un bloccante (pedali r 0,725, somma verticale; violazione 93,9 → 0,507, ottimalità ferma, 39,4 s per iterazione); Jean (15/12): lancio con la stessa eccezione di R33; pre-controllo rifatto, poi lancio dallo Studio",
+   "iterazioni": 60,
    "minuti": null,
    "conclusione": "Domanda di Jean (15/12): l'aggancio era bloccato sul tallone per un errore di interpretazione dei dati? Prova senza Moco: nel movimento misurato di Clancy il punto del pedale, visto dal piede, si sposta lungo il giro di ~5 cm di lato e ~2,5 cm avanti-indietro, in modo sistematico; il nostro aggancio fisso (con sottoastragalica bloccata) lo scarica sull'anca: la riserva più usata in R31/R33 è la rotazione dell'anca (0,34–0,44). Il punto di prima stava 1–4 cm dietro le teste ed era asimmetrico. Il margine di tolleranza voluto da Jean (punto scelto da Moco entro ±1 cm) è R39: richiede un altro modo di inseguire le forze (la molla e il punto che misura la forza devono spostarsi insieme)."
   }

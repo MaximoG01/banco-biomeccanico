@@ -102,5 +102,8 @@
    }
   ]
  },
- "copia_di": "P06_esp2_ginocchio_prop"
+ "copia_di": "P06_esp2_ginocchio_prop",
+ "eccezioni_controlli": {
+  "La sella reagisce come in Clancy lungo il giro (dopo la prova breve)": "Jean 15/12 (come R33 il 13/12): sella esclusa per il bacino saldato; pedali r 0,725 è la somma verticale delle due gambe (R33 0,716 al pre-controllo, poi forze per gamba r ≥ 0,95). V2 per gamba si valuta alla fine."
+ }
 }
