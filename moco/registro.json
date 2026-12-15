@@ -472,16 +472,27 @@
    "esperimento": "P06_metatarsi_margine",
    "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
    "cambia": "P06_metatarsi (R38) con UN solo fattore: margine ±10 mm del punto d'aggancio (avanti-indietro e di lato nel sistema del calcagno): tacchetta con due scorrimenti, velocità 0 (ferma nel giro), attuatore senza costo; molla e punto che misura la forza sulla tacchetta; partenza di R38 con la tacchetta al centro",
-   "esito": "pre-controllo dallo Studio (Jean 15/12: 'si' a R39 invece del rilancio di R38)",
-   "iterazioni": null,
+   "esito": "pre-controllo: prima interrotto (nomi dei vincoli della rotula cambiati dalle nuove articolazioni, corretto), poi un bloccante 'Moco avanza' (violazione 1040 → 380; R38 94). Indagine: file di partenza identico a R38 colonna per colonna, dinamica nei punti identica, non è il vincolo di velocità 0 né i moltiplicatori: le equazioni delle articolazioni legate alla molla valgono ~10 volte R38 nella valutazione di Moco; causa non trovata. Messa da parte (Jean 15/12: riprovare R38 migliorando la partenza)",
+   "iterazioni": 60,
    "minuti": null,
    "conclusione": "Domanda (Jean): con un margine Moco trova il punto d'aggancio corretto e la soluzione converge? Se il punto scelto finisce al bordo dei ±10 mm il margine non basta."
+  },
+  {
+   "id": "R40",
+   "data": "2026-12-15",
+   "esperimento": "P06_metatarsi_b",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
+   "cambia": "R38 identica, solo la partenza: soluzione delle 60 iterazioni del pre-controllo di R38 (violazione 0,507, obiettivo 0,785)",
+   "esito": "pre-controllo dallo Studio (Jean 15/12), stessa eccezione di R38",
+   "iterazioni": null,
+   "minuti": null,
+   "conclusione": "Domanda: partendo più vicino alla soluzione, R38 converge invece di fermarsi a violazione 0,3 con il salto della barriera?"
   }
  ],
  "prossima": {
-  "esperimento": "P06_metatarsi_margine (R39)",
+  "esperimento": "P06_metatarsi_b (R40)",
   "stato": "pre-controllo",
-  "cambia": "margine ±10 mm sull'aggancio",
-  "domanda": "Col margine converge e i muscoli si avvicinano a Clancy?"
+  "cambia": "R38 con partenza migliore",
+  "domanda": "R38 converge partendo più vicino?"
  }
 }
