@@ -487,6 +487,17 @@
    "iterazioni": null,
    "minuti": null,
    "conclusione": "Domanda: partendo più vicino alla soluzione, R38 converge invece di fermarsi a violazione 0,3 con il salto della barriera?"
+  },
+  {
+   "id": "R41",
+   "data": "2026-12-15",
+   "esperimento": "P06_metatarsi_c",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
+   "cambia": "R40 con UN solo fattore: barriera di Ipopt monotona (mu_strategy monotone, barriera iniziale 1e-4) invece che adattiva; stessa partenza (60 iterazioni del pre-controllo di R38)",
+   "esito": "pre-controllo lanciato il 15/12 sera (Jean: 'si' alla proposta)",
+   "iterazioni": null,
+   "minuti": null,
+   "conclusione": "Domanda: il blocco di R38/R40 vicino all'ammissibilità (barriera che sale e scende, passi minuscoli) viene dalla strategia adattiva della barriera? Se con la monotona la violazione continua a scendere sotto 0,01 senza divergenza, sì."
   }
  ],
  "prossima": {

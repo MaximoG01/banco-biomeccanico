@@ -26,6 +26,11 @@ SRC = os.path.join(ROOT, "dati", "moco", "predittivo")                  # dati m
 for f in (f"{pid}_modello.osim", f"{pid}_q.sto", f"{pid}_pedali.mot", f"{pid}_predittivo_geometria.json", f"{pid}_clancy_J2.sto"):
     if not os.path.exists(os.path.join(OUT, f)): shutil.copy(os.path.join(SRC, f), OUT)
 os.chdir(OUT)
+# 15/12 (R41): opzioni di Ipopt che Moco non espone (es. "ipopt": {"mu_strategy": "monotone"}). Ipopt legge ipopt.opt dalla cartella di lavoro
+# (verificato: con limited-memory la strategia predefinita è adattiva, la barriera sale e scende); senza la voce il file si toglie.
+if cfg.get("ipopt"):
+    with open("ipopt.opt", "w") as fh: fh.writelines(f"{k} {v}\n" for k, v in cfg["ipopt"].items())
+elif os.path.exists("ipopt.opt"): os.remove("ipopt.opt")
 if cmd in ("controlla", "lancia"):                                         # la pagina vede il calcolo anche se non l'ha lanciato lei
     import atexit, ctypes
     if os.path.exists("in_corso.json"):                                     # un solo calcolo per esperimento (6/12: due controlli insieme si rovinavano i file)
