@@ -78,6 +78,7 @@ if MOD.get("aggancio_calcagno_mm"):                                         # 15
 ELASTICI = MOD.get("tendini", "elastici_clancy") == "elastici_clancy"; LARGHEZZA = float(MOD.get("larghezza_curva_forza_lunghezza", 1.5)); SOLEO = bool(MOD.get("soleo_allungato", True))
 BACINO_FERMO = MOD.get("bacino") == "saldato"                               # 8/12 (prova b1, come Park 2022): bacino fermo nella posizione media
 FRENO_MISURATO = MOD.get("freno") == "misurato"                             # 8/12 (come Park): coppia resistente = coppia misurata dei pedali per posizione della pedivella, pedivella leggera
+TOLL = float(MOD.get("aggancio_tolleranza_mm", 0) or 0) / 1000             # 15/12 (Jean, R39): margine del punto d'aggancio (tacchetta che Moco sposta e tiene ferma nel giro)
 MOLLA = float(MOD.get("molla_piede_N_m", 0) or 0)                          # piede–pedale: 0 = vincolo rigido; >0 = molla (Park 2022: 100.000 N/m)
 FTR = cfg["criterio"].get("inseguimento_forze")                            # 11/12 (Jean, strada 2 provata su Park: PARK_e): sforzo + forze misurate ai pedali
 SOST_VINCOLO = str(cfg["criterio"].get("sostegno_bacino", 1.0)) == "vincolo"                # bacino retto solo dalla forza del vincolo del movimento imposto (7/12)
@@ -133,13 +134,23 @@ def modello():
     pin = osim.PinJoint("pedivella_perno", model.getGround(), osim.Vec3(C[0], C[1], 0), osim.Vec3(0), crank, osim.Vec3(0), osim.Vec3(0)); model.addJoint(pin)
     pin.updCoordinate().setName("pedivella_angolo"); pin.updCoordinate().setRangeMin(-50); pin.updCoordinate().setRangeMax(50)
     for side, z, ang in (("r", zr, 0.0), ("l", zl, np.pi)):
+        corpo_p, punto_p = model.getBodySet().get("calcn_" + side), osim.Vec3(*G["aggancio_calcagno_m"][side])
+        if TOLL:                                                            # 15/12 (R39): tacchetta = due scorrimenti (avanti-indietro e di lato nel sistema del calcagno) dal punto
+            sl_ = osim.Body(f"tacchetta_mezzo_{side}", 1e-3, osim.Vec3(0), osim.Inertia(1e-7, 1e-7, 1e-7)); model.addBody(sl_)   # d'aggancio; un attuatore senza costo la
+            tc_ = osim.Body(f"tacchetta_{side}", 1e-3, osim.Vec3(0), osim.Inertia(1e-7, 1e-7, 1e-7)); model.addBody(tc_)          # tiene: Moco sceglie dove, la velocità è 0
+            j1_ = osim.SliderJoint(f"tacchetta_x_{side}", corpo_p, punto_p, osim.Vec3(0), sl_, osim.Vec3(0), osim.Vec3(0)); model.addJoint(j1_)
+            j2_ = osim.SliderJoint(f"tacchetta_z_{side}", sl_, osim.Vec3(0), osim.Vec3(0, -np.pi / 2, 0), tc_, osim.Vec3(0), osim.Vec3(0, -np.pi / 2, 0)); model.addJoint(j2_)
+            for jj_ in (j1_, j2_):
+                co_ = jj_.updCoordinate(); co_.setName(jj_.getName()); co_.setRangeMin(-TOLL); co_.setRangeMax(TOLL); co_.setDefaultValue(0.0)
+                at_ = osim.CoordinateActuator(); at_.setName(f"tieni_{jj_.getName()}"); at_.setCoordinate(co_); at_.setOptimalForce(1000.0); at_.setMinControl(-1); at_.setMaxControl(1); model.addForce(at_)
+            corpo_p, punto_p = tc_, osim.Vec3(0)
         if MOLLA:                                                           # 7/12: come Park, Caldwell, Umberger 2022 (doi 10.1371/journal.pone.0264346): con il vincolo
-            sp_ = osim.PointToPointSpring(crank, osim.Vec3(Rm * np.cos(ang), Rm * np.sin(ang), z), model.getBodySet().get("calcn_" + side),   # rigido non risolvevano,
-                                          osim.Vec3(*G["aggancio_calcagno_m"][side]), MOLLA, 0.0)                                           # con una molla di 100.000 N/m sì
+            sp_ = osim.PointToPointSpring(crank, osim.Vec3(Rm * np.cos(ang), Rm * np.sin(ang), z), corpo_p,   # rigido non risolvevano,
+                                          punto_p, MOLLA, 0.0)                                           # con una molla di 100.000 N/m sì
             sp_.setName("piede_pedale_" + side); model.addForce(sp_)
             if FTR:                                                         # 11/12: punti della molla come Station, per inseguire la forza misurata = k × (punto pedivella − punto piede)
                 for nome_, fr_, pt_ in ((f"st_molla1_{side}", crank, osim.Vec3(Rm * np.cos(ang), Rm * np.sin(ang), z)),
-                                        (f"st_molla2_{side}", model.getBodySet().get("calcn_" + side), osim.Vec3(*G["aggancio_calcagno_m"][side]))):
+                                        (f"st_molla2_{side}", corpo_p, punto_p)):
                     stn_ = osim.Station(fr_, pt_); stn_.setName(nome_); model.addModelComponent(stn_)
             continue
         pcn = osim.PointConstraint(crank, osim.Vec3(Rm * np.cos(ang), Rm * np.sin(ang), z), model.getBodySet().get("calcn_" + side), osim.Vec3(*G["aggancio_calcagno_m"][side]))
@@ -204,6 +215,11 @@ def problema(model, fase, N, partenza=None, maxit=None):
     for c in (() if SOST_VINCOLO else ("pelvis_tilt", "pelvis_list", "pelvis_rotation", "pelvis_tx", "pelvis_ty", "pelvis_tz")): g_eff.setWeightForControl(f"/forceset/sostegno_{c}", ws)
     pr.setStateInfo(CK + "/value", [th0 - 3 * np.pi, th0 + 3 * np.pi], th0, th0 + sgn * 2 * np.pi)
     om0 = sgn * 2 * np.pi / TG; pr.setStateInfoPattern("/jointset/.*/speed", [-50, 50]); pr.setStateInfo(CK + "/speed", sorted([om0 * 0.7, om0 * 1.3]))
+    if TOLL:                                                                # 15/12 (R39): tacchetta entro ±TOLL, ferma nel giro; il suo attuatore non costa
+        for sd_ in ("r", "l"):
+            for ax_ in ("x", "z"):
+                pth_ = f"/jointset/tacchetta_{ax_}_{sd_}/tacchetta_{ax_}_{sd_}"; pr.setStateInfo(pth_ + "/value", [-TOLL, TOLL]); pr.setStateInfo(pth_ + "/speed", [0, 0])
+                g_eff.setWeightForControl(f"/forceset/tieni_tacchetta_{ax_}_{sd_}", 0.0)
     per = osim.MocoPeriodicityGoal("periodico"); pr.addGoal(per); SV = model.getStateVariableNames()
     for sn in [SV.get(i) for i in range(SV.getSize())]:                     # periodicità su tutti gli stati tranne bacino (imposto) e angolo della pedivella (+360°).
         if "pelvis" not in sn and sn != CK + "/value": per.addStatePair(osim.MocoPeriodicityGoalPair(sn))   # 7/12: provata solo sulle grandezze indipendenti

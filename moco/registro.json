@@ -464,13 +464,24 @@
    "esito": "pre-controllo (15/12, fino alle 01:40): un bloccante (pedali r 0,725, somma verticale; violazione 93,9 → 0,507, ottimalità ferma, 39,4 s per iterazione); Jean (15/12): lancio con la stessa eccezione di R33; pre-controllo rifatto, poi lancio dallo Studio; lanciata il 15/12 alle 02:26; NON convergita: fermata dalla sorveglianza (divergenza) all'iterazione 122, 81,8 min (03:47). Fino all'iterazione 110 scendeva bene e regolare (costo 0,752, sotto R33 0,79; violazione 94 → 0,30, poi quasi ferma), poi Ipopt ha rialzato la barriera (lg mu −8,4 → −2,5) e il costo è salito a 9,8 con violazione 2,36; all'ultima iterazione violazione 0,26 e costo 8,3",
    "iterazioni": 123,
    "minuti": 81.8,
-   "conclusione": "Domanda di Jean (15/12): l'aggancio era bloccato sul tallone per un errore di interpretazione dei dati? Prova senza Moco: nel movimento misurato di Clancy il punto del pedale, visto dal piede, si sposta lungo il giro di ~5 cm di lato e ~2,5 cm avanti-indietro, in modo sistematico; il nostro aggancio fisso (con sottoastragalica bloccata) lo scarica sull'anca: la riserva più usata in R31/R33 è la rotazione dell'anca (0,34–0,44). Il punto di prima stava 1–4 cm dietro le teste ed era asimmetrico. Il margine di tolleranza voluto da Jean (punto scelto da Moco entro ±1 cm) è R39: richiede un altro modo di inseguire le forze (la molla e il punto che misura la forza devono spostarsi insieme). Nessun angolo ai limiti e nessun muscolo saturo nella soluzione raggiunta: la causa del rallentamento sotto 0,3 non è nei limiti delle articolazioni."
+   "conclusione": "Domanda di Jean (15/12): l'aggancio era bloccato sul tallone per un errore di interpretazione dei dati? Prova senza Moco: nel movimento misurato di Clancy il punto del pedale, visto dal piede, si sposta lungo il giro di ~5 cm di lato e ~2,5 cm avanti-indietro, in modo sistematico; il nostro aggancio fisso (con sottoastragalica bloccata) lo scarica sull'anca: la riserva più usata in R31/R33 è la rotazione dell'anca (0,34–0,44). Il punto di prima stava 1–4 cm dietro le teste ed era asimmetrico. Il margine di tolleranza voluto da Jean (punto scelto da Moco entro ±1 cm) è R39: richiede un altro modo di inseguire le forze (la molla e il punto che misura la forza devono spostarsi insieme). Nessun angolo ai limiti e nessun muscolo saturo nella soluzione raggiunta: la causa del rallentamento sotto 0,3 non è nei limiti delle articolazioni. Jean (15/12): invece di rilanciarla, passare a R39 col margine di tolleranza."
+  },
+  {
+   "id": "R39",
+   "data": "2026-12-15",
+   "esperimento": "P06_metatarsi_margine",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
+   "cambia": "P06_metatarsi (R38) con UN solo fattore: margine ±10 mm del punto d'aggancio (avanti-indietro e di lato nel sistema del calcagno): tacchetta con due scorrimenti, velocità 0 (ferma nel giro), attuatore senza costo; molla e punto che misura la forza sulla tacchetta; partenza di R38 con la tacchetta al centro",
+   "esito": "pre-controllo dallo Studio (Jean 15/12: 'si' a R39 invece del rilancio di R38)",
+   "iterazioni": null,
+   "minuti": null,
+   "conclusione": "Domanda (Jean): con un margine Moco trova il punto d'aggancio corretto e la soluzione converge? Se il punto scelto finisce al bordo dei ±10 mm il margine non basta."
   }
  ],
  "prossima": {
-  "esperimento": "P06_metatarsi (R38), poi R39 margine di tolleranza",
+  "esperimento": "P06_metatarsi_margine (R39)",
   "stato": "pre-controllo",
-  "cambia": "aggancio sotto i metatarsi",
-  "domanda": "Con l'aggancio sotto l'avampiede caviglia e muscoli si avvicinano a Clancy?"
+  "cambia": "margine ±10 mm sull'aggancio",
+  "domanda": "Col margine converge e i muscoli si avvicinano a Clancy?"
  }
 }
