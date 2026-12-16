@@ -1,0 +1,28 @@
+{
+ "scopo": "Ciclo automatico (Jean 16/12/2026: 'facciamoci le domande'): perché in Moco predittivo i muscoli di P06 restano lontani da Clancy (V3 r 0,43 in R40) mentre angoli e forze per gamba tornano? Una domanda per prova, un fattore per prova.",
+ "regole": "Autonomia di Jean (16/12): Claude lancia da solo le prove a un fattore di questo grafo, con le eccezioni già usate (divergenza al pre-controllo, pedali somma verticale). Avvio: test/moco_lancio_lungo.py <esperimento> completo, con l'Utilità di pianificazione; un Moco alla volta; registro subito. Ci si ferma e si chiede a Jean se serve cambiare modello o criterio, o a budget finito.",
+ "budget": {"lanci_lunghi_max": 3, "ore_max": 24, "inizio": "2026-12-16 22:30", "fine_al_piu_tardi": "2026-12-17 22:30", "lanci_usati": 0},
+ "obiettivo_stop": "V3 (attivazioni contro MocoInverse di Clancy) r mediana ≥ 0,7, oppure domande finite",
+ "fatti": [
+  "R40 (aggancio sotto i metatarsi) convergita: V1 ✓, V2 per gamba ✓ (r 0,97), V3 0,43 ✗ (R33 0,45).",
+  "Forze di R40 contro le misurate (comando forze, 16/12): verticale 200 contro 166 N per gamba (+20%), RMS 43–45 N; avanti-indietro r 0,97, RMS 19–21 N; laterale NON inseguita r 0,26 (destra) / 0,61 (sinistra), medie −18/+16 contro −7/+5 N. R33 uguale.",
+  "Coppie misurate al pedale piccole (RMS ≤ 1,1 N·m): l'aggancio a un punto, che non le trasmette, non è la causa.",
+  "Diagnosi 14/12 (R34): con le sole forze di R33 MocoInverse sposta i muscoli da r 0,999 a 0,76 con Clancy: le forze sono la causa principale trovata, ma non tutta la distanza (0,76 → 0,45).",
+  "Lezione R40: le oscillazioni del pre-controllo (bloccante divergenza) non hanno impedito la convergenza."
+ ],
+ "domande": [
+  {"id": "D1", "domanda": "La tolleranza dell'inseguimento delle forze (avanti-indietro e verticale) lascia a Moco forze che spostano i muscoli?",
+   "prova": "R43 P06_metatarsi_forze10 = R40 con inseguimento ×10, partenza dalla soluzione di R40",
+   "criterio": "Sì se V3 sale di almeno 0,1 (≥ 0,53) con la verticale media entro il 10% della misurata; no se V3 resta entro ±0,05 pur con le forze vicine alle misurate.",
+   "se_si": "D2 sulla base R43", "se_no": "D2 sulla base R40",
+   "stato": "da lanciare"},
+  {"id": "D2", "domanda": "La spinta laterale, oggi libera, sposta i muscoli dell'anca (bicipite femorale lungo, glutei piccolo e medio)?",
+   "prova": "R44 = base di D1 + inseguimento anche della forza laterale (z), stessa normalizzazione dell'avanti-indietro (DS 16,8 N, scelta di Claude: Park non dà la DS laterale)",
+   "criterio": "Sì se V3 sale di almeno 0,1 e il bicipite femorale lungo passa da r negativo a positivo.",
+   "stato": "in attesa di D1"},
+  {"id": "D3", "domanda": "Se forze vicine alle misurate in 3 componenti non bastano, la distanza viene dal criterio (sforzo minimo) o dal movimento: serve cambiare il criterio o il modello.",
+   "prova": "nessuna automatica: fuori dal grafo, si chiede a Jean",
+   "stato": "in attesa"}
+ ],
+ "giri": []
+}

@@ -509,6 +509,17 @@
    "iterazioni": null,
    "minuti": null,
    "conclusione": "Con questo problema (Clancy 3D, 15 intervalli) l'Hessiana esatta non è praticabile: la sola preparazione supera 12 h. La domanda sulle oscillazioni resta aperta."
+  },
+  {
+   "id": "R43",
+   "data": "2026-12-16",
+   "esperimento": "P06_metatarsi_forze10",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa; ciclo automatico D1",
+   "cambia": "R40 con UN solo fattore: inseguimento delle forze ai pedali ×10 (0,0045 → 0,045 per DS²); partenza dalla soluzione di R40",
+   "esito": "lanciata dal ciclo automatico (Jean 16/12) il 16/12: chiudi → pre-controllo → lancio se i bloccanti sono tutti tra le eccezioni (test/moco_lancio_lungo.py completo)",
+   "iterazioni": null,
+   "minuti": null,
+   "conclusione": "Domanda D1 (moco/ciclo.json): la tolleranza dell'inseguimento delle forze lascia a Moco forze che spostano i muscoli?"
   }
  ],
  "prossima": {

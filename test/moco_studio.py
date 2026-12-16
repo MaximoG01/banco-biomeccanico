@@ -444,11 +444,13 @@ def forze_contro_misurate(sto_):                                            # 12
     out = {}
     for side, sd in (("r", "right"), ("l", "left")):
         A_ = np.array(Fm[side])
-        for idx, c_ in ((0, "x"), (1, "y")):
+        for idx, c_ in ((0, "x"), (1, "y"), (2, "z")):                    # 16/12: anche z (laterale), non inseguita
             a_, b_ = per_fase_(ang_m, A_[:, idx]), per_fase_(th[w], F[sd][w, idx]); ok_ = ~np.isnan(a_) & ~np.isnan(b_)
             out[f"{c_}_{side}"] = {"r": round(float(np.corrcoef(a_[ok_], b_[ok_])[0, 1]), 3), "RMS_N": round(float(np.sqrt(np.mean((a_[ok_] - b_[ok_]) ** 2))), 1),
                                    "media_modello_N": round(float(np.mean(a_[ok_])), 1), "media_misurata_N": round(float(np.mean(b_[ok_])), 1)}
     tqm_ = sgn * (np.array(Fm["r_tq"]) + np.array(Fm["l_tq"])); a_, b_ = per_fase_(ang_m, tqm_), per_fase_(th[w], TQ[w]); ok_ = ~np.isnan(a_) & ~np.isnan(b_)
+    for sd in ("right", "left"):                                            # 16/12: coppie misurate al pedale (l'aggancio a molla, un punto, non le trasmette)
+        out[f"coppie_misurate_{sd}_Nm"] = {a: {"media": round(float(np.mean(ped[w, pk[f"{sd}_torque_{a}"]])), 2), "RMS": round(float(np.sqrt(np.mean(ped[w, pk[f"{sd}_torque_{a}"]] ** 2))), 2)} for a in "xyz"}
     out["coppia_pedivella"] = {"r": round(float(np.corrcoef(a_[ok_], b_[ok_])[0, 1]), 3), "media_modello_Nm": round(float(np.mean(a_[ok_])), 2), "media_misurata_Nm": round(float(np.mean(b_[ok_])), 2),
                                "nota": "con il freno misurato e la pedivella leggera la coppia è imposta (= misurata): non è una verifica; V2 di moco_pred_analisi (I=10, freno costante) non vale qui"}
     return out
