@@ -356,11 +356,16 @@ def diagnosi(model, gs):
                 r_.append((np.array([pa.get(i) for i in range(3)]), np.array([pb.get(i) for i in range(3)])))
             return r_
         for i, c in enumerate(ordine):
+            if MOLLA: break                                                 # 17/12: con l'aggancio a molla le forze ai pedali sono già forze del modello (le conta ids.solve);
+                                                                            # sottrarre anche le misurate le contava due volte (falso residuo di ~96 N·m all'anca da R38 a R43)
             cs.get(c).setValue(s, q0[c] + eps, False); P1 = punti(); cs.get(c).setValue(s, q0[c] - eps, False); P2 = punti(); cs.get(c).setValue(s, q0[c], False)
             for (a1, b1), (a2, b2_), sd in zip(P1, P2, ("right", "left")):
                 Qp[i] += Fp[sd][k] @ ((a1 - a2) / (2 * eps)) - Fp[sd][k] @ ((b1 - b2_) / (2 * eps))
         for c in ordine: cs.get(c).setValue(s, q0[c], False)
         model.realizeDynamics(s)
+        for sd in ("r", "l"):                                               # 17/12: il vincolo rotula = ginocchio dà coppie uguali e opposte (moltiplicatore, che ids.solve non
+            ik, ib = ordine.index(f"knee_angle_{sd}"), ordine.index(f"knee_angle_{sd}_beta")   # conta): il residuo vero è la somma, la rotula non si conta a parte
+            tau.set(ik, tau.get(ik) + tau.get(ib)); tau.set(ib, 0.0)
         for i, c in enumerate(ordine):
             tau.set(i, tau.get(i) - Qp[i])                                  # parte data dalle forze misurate ai pedali
             if c.startswith("pelvis") and f"/forceset/sostegno_{c}" in sost: tau.set(i, tau.get(i) - sost[f"/forceset/sostegno_{c}"][k] * 100)   # forza data dal sostegno della partenza

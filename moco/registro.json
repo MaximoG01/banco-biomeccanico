@@ -516,10 +516,21 @@
    "esperimento": "P06_metatarsi_forze10",
    "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa; ciclo automatico D1",
    "cambia": "R40 con UN solo fattore: inseguimento delle forze ai pedali ×10 (0,0045 → 0,045 per DS²); partenza dalla soluzione di R40",
-   "esito": "lanciata dal ciclo automatico (Jean 16/12) il 16/12: chiudi → pre-controllo → lancio se i bloccanti sono tutti tra le eccezioni (test/moco_lancio_lungo.py completo)",
+   "esito": "pre-controllo 16/12 22:18–22:59: violazione 2,38 → 0,197 in 60 iterazioni, divergenza (coperta dall'eccezione), pedali r 0,815; lancio 22:59: FERMATA dalla sorveglianza (divergenza) all'iterazione 31, 22 min (23:21): obiettivo 13,6, violazione 8,5",
+   "iterazioni": 32,
+   "minuti": 22.4,
+   "conclusione": "D1 senza risposta. Scoperta del 17/12: la partenza 'dalla soluzione di R40' non lo era: Ipopt sposta la partenza dai limiti (bound_push 0,01) e la soluzione convergita diventa violazione 2,38 al primo passo (con bound_push 1e-10 resta 3,5e-8). Vale per tutte le partenze da una soluzione (R29, R40, R43). Errore anche nella diagnosi del pre-controllo con l'aggancio a molla: forze ai pedali contate due volte (falso residuo di ~96 N·m all'anca) e vincolo della rotula non contato; corretti (residuo di R40 = solo le riserve di rotazione dell'anca, 2,6–3,2 N·m)."
+  },
+  {
+   "id": "R44",
+   "data": "2026-12-17",
+   "esperimento": "P06_metatarsi_forze10_b",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa; ciclo automatico D1",
+   "cambia": "R43 con la partenza calda vera (Ipopt bound_push e bound_frac 1e-10): parte davvero dalla soluzione di R40 (violazione 3,5e-8)",
+   "esito": "lanciata dal ciclo automatico il 17/12 (chiudi → pre-controllo → lancio se i bloccanti sono tutti tra le eccezioni)",
    "iterazioni": null,
    "minuti": null,
-   "conclusione": "Domanda D1 (moco/ciclo.json): la tolleranza dell'inseguimento delle forze lascia a Moco forze che spostano i muscoli?"
+   "conclusione": "Domanda D1: con la partenza davvero calda l'inseguimento ×10 converge? E allora le forze vicine alle misurate avvicinano i muscoli a Clancy?"
   }
  ],
  "prossima": {
