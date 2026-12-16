@@ -23,14 +23,14 @@
    "domanda": "La tolleranza dell'inseguimento delle forze (avanti-indietro e verticale) lascia a Moco forze che spostano i muscoli?",
    "prova": "R43 (divergita all'iterazione 31, partenza rovinata) → R44 P06_metatarsi_forze10_b = R43 con la partenza calda vera",
    "criterio": "Sì se V3 sale di almeno 0,1 (≥ 0,53) con la verticale media entro il 10% della misurata; no se V3 resta entro ±0,05 pur con le forze vicine alle misurate.",
-   "se_si": "D2 sulla base R43",
+   "se_si": "D2 sulla base R44",
    "se_no": "D2 sulla base R40",
    "stato": "in corso (R44)"
   },
   {
    "id": "D2",
    "domanda": "La spinta laterale, oggi libera, sposta i muscoli dell'anca (bicipite femorale lungo, glutei piccolo e medio)?",
-   "prova": "R44 = base di D1 + inseguimento anche della forza laterale (z), stessa normalizzazione dell'avanti-indietro (DS 16,8 N, scelta di Claude: Park non dà la DS laterale)",
+   "prova": "prova successiva (R45) = base di D1 + inseguimento anche della forza laterale (z), stessa normalizzazione dell'avanti-indietro (DS 16,8 N, scelta di Claude: Park non dà la DS laterale)",
    "criterio": "Sì se V3 sale di almeno 0,1 e il bicipite femorale lungo passa da r negativo a positivo.",
    "stato": "in attesa di D1"
   },
