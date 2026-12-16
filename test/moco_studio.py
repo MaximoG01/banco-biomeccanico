@@ -253,6 +253,7 @@ def problema(model, fase, N, partenza=None, maxit=None):
     if wd and ELASTICI: so.set_minimize_implicit_auxiliary_derivatives(True); so.set_implicit_auxiliary_derivatives_weight(wd)   # Clancy J2: 1e-5 (riga 134 del suo script)
     so.set_multibody_dynamics_mode("implicit"); so.set_enforce_constraint_derivatives(True)
     so.set_optim_convergence_tolerance(1e-3); so.set_optim_constraint_tolerance(1e-3); so.set_optim_max_iterations(fase["iterazioni_max"] if maxit is None else maxit)
+    if cfg.get("hessiana"): so.set_optim_hessian_approximation(cfg["hessiana"])   # 16/12 (R42): "exact" = Moco/CasADi calcolano le derivate seconde (predefinita "limited-memory", stimata)
     if partenza: so.setGuessFile(partenza)
     else: so.setGuess(partenza_misurata(model, so))
     return st, so

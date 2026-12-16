@@ -498,6 +498,17 @@
    "iterazioni": null,
    "minuti": null,
    "conclusione": "Domanda: il blocco di R38/R40 viene dalla strategia adattiva della barriera? NO: con la barriera ferma le stesse oscillazioni (violazione e ottimalità che salgono e scendono, passi dimezzati) compaiono già dall'iterazione 13. La causa va cercata altrove (candidato da verificare: l'Hessiana approssimata, limited-memory, o il problema stesso mal condizionato vicino alla soluzione)."
+  },
+  {
+   "id": "R42",
+   "data": "2026-12-16",
+   "esperimento": "P06_metatarsi_d",
+   "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
+   "cambia": "R40 con UN solo fattore: Hessiana esatta invece di limited-memory; stessa partenza (60 iterazioni del pre-controllo di R38), barriera adattiva come R40",
+   "esito": "pre-controllo lanciato il 16/12 (Jean: '1')",
+   "iterazioni": null,
+   "minuti": null,
+   "conclusione": "Domanda: le oscillazioni vicino alla soluzione (R40, R41) vengono dall'Hessiana stimata? Se con quella esatta la violazione scende sotto 0,001 senza divergenza, sì. Prima domanda pratica: il tempo per iterazione è sostenibile?"
   }
  ],
  "prossima": {
