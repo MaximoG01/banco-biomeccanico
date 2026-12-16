@@ -505,10 +505,10 @@
    "esperimento": "P06_metatarsi_d",
    "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
    "cambia": "R40 con UN solo fattore: Hessiana esatta invece di limited-memory; stessa partenza (60 iterazioni del pre-controllo di R38), barriera adattiva come R40",
-   "esito": "pre-controllo lanciato il 16/12 (Jean: '1')",
+   "esito": "pre-controllo 16/12 dalle 03:22: controlli 1–2 come R40; poi Moco/CasADi non finiscono di preparare l'Hessiana esatta: 13 min su tutti i processori, poi un solo processore; alle 15:16 (12 h, 41 840 s di CPU, memoria 2–4 GB, PC probabilmente in sospensione tra le 03:35 e le 07:00 circa) Ipopt non era ancora partito. Fermata da Claude (Jean: 'è bloccato?'). R40 preparava in 2 min",
    "iterazioni": null,
    "minuti": null,
-   "conclusione": "Domanda: le oscillazioni vicino alla soluzione (R40, R41) vengono dall'Hessiana stimata? Se con quella esatta la violazione scende sotto 0,001 senza divergenza, sì. Prima domanda pratica: il tempo per iterazione è sostenibile?"
+   "conclusione": "Con questo problema (Clancy 3D, 15 intervalli) l'Hessiana esatta non è praticabile: la sola preparazione supera 12 h. La domanda sulle oscillazioni resta aperta."
   }
  ],
  "prossima": {
