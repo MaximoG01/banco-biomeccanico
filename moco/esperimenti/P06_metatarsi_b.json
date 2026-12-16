@@ -104,6 +104,7 @@
  },
  "copia_di": "P06_metatarsi",
  "eccezioni_controlli": {
-  "La sella reagisce come in Clancy lungo il giro (dopo la prova breve)": "Jean 15/12: stessa prova R38 riprovata con una partenza migliore; stessa eccezione di R38. Jean 15/12 (come R33 il 13/12): sella esclusa per il bacino saldato; pedali r 0,725 è la somma verticale delle due gambe (R33 0,716 al pre-controllo, poi forze per gamba r ≥ 0,95). V2 per gamba si valuta alla fine."
+  "La sella reagisce come in Clancy lungo il giro (dopo la prova breve)": "Jean 15/12: stessa prova R38 riprovata con una partenza migliore; stessa eccezione di R38. Jean 15/12 (come R33 il 13/12): sella esclusa per il bacino saldato; pedali r 0,725 è la somma verticale delle due gambe (R33 0,716 al pre-controllo, poi forze per gamba r ≥ 0,95). V2 per gamba si valuta alla fine.",
+  "Moco non diverge nelle 60 iterazioni della prova": "Jean 16/12 ('si'): lancio di R40 nonostante le oscillazioni del pre-controllo (violazione 0,013 all'iterazione 60); né la barriera monotona (R41) né l'Hessiana esatta (R42, impraticabile) le hanno tolte. La sorveglianza ferma il calcolo se diverge davvero."
  }
 }
