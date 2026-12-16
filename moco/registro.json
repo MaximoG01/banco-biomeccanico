@@ -494,10 +494,10 @@
    "esperimento": "P06_metatarsi_c",
    "tipo": "predittivo (Clancy P06 + forze misurate), solo fase grossa",
    "cambia": "R40 con UN solo fattore: barriera di Ipopt monotona (mu_strategy monotone, barriera iniziale 1e-4) invece che adattiva; stessa partenza (60 iterazioni del pre-controllo di R38)",
-   "esito": "pre-controllo lanciato il 15/12 sera (Jean: 'si' alla proposta)",
+   "esito": "pre-controllo 15–16/12 (prima fermato: mancava 'chiudi', rifatto): opzioni lette da Ipopt (mu_strategy monotone, mu_init 1e-4 nella lista), iterazione 0 identica a R40. Barriera ferma a 1e-4 per tutte le 60 iterazioni (il sottoproblema non viene mai risolto); violazione 2,3 → 6e-5 (iterazione 13), poi oscilla tra 1e-4 e 5e-2, 0,0033 all'iterazione 60; obiettivo 1,07–1,10 (R40 0,754); errore di ottimalità ×119 sul minimo (0,026 → 3,05). Bloccante 'Moco non diverge' (senza salti della barriera); pedali r 0,732 come R40. 37 s per iterazione. Non lanciata",
    "iterazioni": null,
    "minuti": null,
-   "conclusione": "Domanda: il blocco di R38/R40 vicino all'ammissibilità (barriera che sale e scende, passi minuscoli) viene dalla strategia adattiva della barriera? Se con la monotona la violazione continua a scendere sotto 0,01 senza divergenza, sì."
+   "conclusione": "Domanda: il blocco di R38/R40 viene dalla strategia adattiva della barriera? NO: con la barriera ferma le stesse oscillazioni (violazione e ottimalità che salgono e scendono, passi dimezzati) compaiono già dall'iterazione 13. La causa va cercata altrove (candidato da verificare: l'Hessiana approssimata, limited-memory, o il problema stesso mal condizionato vicino alla soluzione)."
   }
  ],
  "prossima": {
