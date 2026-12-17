@@ -110,7 +110,9 @@
  },
  "ipopt": {
   "bound_push": 1e-10,
-  "bound_frac": 1e-10
+  "bound_frac": 1e-10,
+  "mu_strategy": "monotone",
+  "mu_init": 1e-07
  },
- "nota_ipopt": "17/12 (R44): partenza calda vera; senza, ogni partenza da una soluzione (R29, R40, R43) veniva spostata a violazione ~2,3 al primo passo."
+ "nota_ipopt": "17/12 (R44): partenza calda vera; senza, ogni partenza da una soluzione (R29, R40, R43) veniva spostata a violazione ~2,3 al primo passo. Prove brevi del 17/12 (12 iterazioni, cartella P06_diag_partenza): con la sola bound_push la barriera adattiva salta (log 2,8) e la violazione esplode (374 al passo 3); monotona con mu_init 1e-4 stabile ma l'obiettivo sale (0,94 → 1,26); monotona con mu_init 1e-7 l'obiettivo scende (0,940 → 0,922) con violazione < 0,01: scelta questa."
 }
