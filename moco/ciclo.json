@@ -6,7 +6,7 @@
   "ore_max": 24,
   "inizio": "2026-12-16 22:30",
   "fine_al_piu_tardi": "2026-12-17 22:30",
-  "lanci_usati": 1
+  "lanci_usati": 2
  },
  "obiettivo_stop": "V3 (attivazioni contro MocoInverse di Clancy) r mediana ≥ 0,7, oppure domande finite",
  "fatti": [
@@ -25,7 +25,7 @@
    "criterio": "Sì se V3 sale di almeno 0,1 (≥ 0,53) con la verticale media entro il 10% della misurata; no se V3 resta entro ±0,05 pur con le forze vicine alle misurate.",
    "se_si": "D2 sulla base R44",
    "se_no": "D2 sulla base R40",
-   "stato": "sospesa: R44 bloccata dal pre-controllo ('Moco avanza', non adatto a una partenza già ammissibile); eccezione da chiedere a Jean"
+   "stato": "in corso (R44 lanciata con l'eccezione 'Moco avanza', Jean 17/12)"
   },
   {
    "id": "D2",
@@ -54,5 +54,5 @@
   }
  ],
  "decisione_jean": "17/12: 'ok ferma dopo d1'. Il ciclo si chiude con la risposta a D1 (R44); D2 non si lancia. Poi: chiudere la linea Clancy 3D nel laboratorio e tornare al binario principale (modello semplice tipo Park, profilo di forza tipico, differenze tra assetti, griglia per il sito).",
- "stato_ciclo": "fermato il 17/12 11:50 in attesa di Jean"
+ "stato_ciclo": "ripreso il 17/12 dopo il sì di Jean; si chiude con la risposta a D1"
 }
