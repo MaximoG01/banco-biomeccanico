@@ -1,0 +1,14 @@
+# GitHub Pages (Jekyll): si pubblicano solo le pagine del sito (index.html, i18n.js, bike3d.js, teoria*.html, lab.html, lab/*.json e lab/*.html).
+# Il resto del repository (documenti di lavoro .md, test, Moco, archivio) resta nel repository ma NON sul sito (18/12/2026, privacy).
+exclude:
+  - "*.md"
+  - test
+  - moco
+  - archivio-v05
+  - richieste
+  - dati
+  - lab/traduci_ipotesi.py
+  - lab/__pycache__
+  - "lab/*.ipynb"
+  - .venv
+  - .claude

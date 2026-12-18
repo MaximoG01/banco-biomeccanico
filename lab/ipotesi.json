@@ -1199,7 +1199,7 @@
     "S6"
    ],
    "perche": "Jean (11/12): verificare in generale se le previsioni della pagina (soglia, VO₂max dalla FTP, curva di potenza, bike fit) e la loro dipendenza dalle misure del corpo sono in linea con dati misurati, letteratura e i suoi dati.",
-   "domanda": "Con le misure di 276 ciclisti veri (Zenodo, doi 10.5281/zenodo.10841412), 2000 virtuali e i dati di Jean, la pagina riproduce soglia, VO₂max e curva misurati, e il bike fit consigliato è stabile e in linea con la letteratura?",
+   "domanda": "Con le misure di 276 ciclisti veri (Zenodo, doi 10.5281/zenodo.10841412), 2000 virtuali e i dati del ciclista di riferimento, la pagina riproduce soglia, VO₂max e curva misurati, e il bike fit consigliato è stabile e in linea con la letteratura?",
    "risultato": "Soglia dal VO₂max misurato: uomini −3,4% contro la potenza a 4 mmol (errore assoluto mediano 6,3%, r 0,75), +6,7% contro la soglia del lattato; donne −6,9% contro 4 mmol. Come una formula semplice con la frazione mediana (MAE 5,8%, r 0,73): la parte stimata della frazione (fibre, mitocondri) non aggiunge né toglie molto. VO₂max ricavato dalla FTP (= 4 mmol): +4,4%, MAE 7,0%, appena meglio della media della popolazione (7,8%). Curva: rapporto 20/60 min 1,16 = GoldenCheetah, ma la stima della FTP dai 20 minuti usa 0,905 (rapporto 1,10): incoerenza interna del 5%. Bike fit: ginocchio consigliato 34–36°, ma la sella finale dipende dalla sella di partenza (−7 contro +17 mm da LeMond partendo da −40 o +40 mm) e la pedivella cambia nell'89% dei casi per la regola 19–21% della gamba, poco sostenuta dalle revisioni. Jean: con FTP 273 la pagina dà VO₂max 58 e curva 5 min 353 W (misurato 355), 20 min 317 (294), 1 min 540 (650), sprint 1036–1088 (1356).",
    "numeri": [
     [

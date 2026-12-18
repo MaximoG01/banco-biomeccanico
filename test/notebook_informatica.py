@@ -61,7 +61,7 @@ Dal 5/12 la soglia si calcola dal consumo di ossigeno **misurato** in 275 test i
 
 **soglia = (frazione · VO₂max · massa − a) / b**
 
-Esempio con i valori di Jean (VO₂max 62,6, 73 kg, frazione 80%):"""),
+Esempio con i valori di un ciclista di riferimento (VO₂max 62,6, 73 kg, frazione 80%):"""),
 C("""import json
 z = json.load(open('test/zenodo-b2.json', encoding='utf-8'))
 massa, vo2max, frazione = 73, 62.6, 0.80
@@ -198,7 +198,7 @@ Since 5/12 the threshold comes from oxygen uptake **measured** in 275 incrementa
 
 **threshold = (fraction · VO₂max · mass − a) / b**
 
-Example with Jean's values (VO₂max 62,6, 73 kg, fraction 80%):""",
+Example with a reference cyclist's values (VO₂max 62,6, 73 kg, fraction 80%):""",
 """## 3. The muscles copied from OpenSim
 
 **OpenSim** is a Stanford University program that simulates the body as bones (segments), joints and muscles. The model used by Clancy 2023 has 40 muscles per leg. From those models we **copied**:
@@ -277,7 +277,7 @@ Desde el 5/12 el umbral se calcula a partir del consumo de oxígeno **medido** e
 
 **umbral = (fracción · VO₂max · masa − a) / b**
 
-Ejemplo con los valores de Jean (VO₂max 62,6, 73 kg, fracción 80%):""",
+Ejemplo con los valores de un ciclista de referencia (VO₂max 62,6, 73 kg, fracción 80%):""",
 """## 3. Los músculos copiados de OpenSim
 
 **OpenSim** es un programa de la Universidad de Stanford que simula el cuerpo como huesos (segmentos), articulaciones y músculos. El modelo usado por Clancy 2023 tiene 40 músculos por pierna. De esos modelos hemos **copiado**:
@@ -356,7 +356,7 @@ Des del 5/12 el llindar es calcula a partir del consum d’oxigen **mesurat** en
 
 **llindar = (fracció · VO₂max · massa − a) / b**
 
-Exemple amb els valors de Jean (VO₂max 62,6, 73 kg, fracció 80%):""",
+Exemple amb els valors d'un ciclista de referència (VO₂max 62,6, 73 kg, fracció 80%):""",
 """## 3. Els músculs copiats d’OpenSim
 
 **OpenSim** és un programa de la Universitat de Stanford que simula el cos com a ossos (segments), articulacions i músculs. El model que fa servir Clancy 2023 té 40 músculs per cama. D’aquests models hem **copiat**:

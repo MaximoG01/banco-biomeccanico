@@ -16,3 +16,6 @@ dati/
 
 # log di OpenSim/Moco (scritti nella cartella di lavoro)
 opensim.log
+
+# dati personali del ciclista di riferimento (18/12/2026): solo locale
+PRIVATO.md
