@@ -1,0 +1,164 @@
+{
+ "scopo": "Tre compartimenti con prestazione su BLOCCHI di 2–3 mesi (Jean 18/12/2026: \"usa il migliore su 2-3 mesi\").\nPerché: nel mese singolo la CP dipende dall'occasione di fare sforzi massimali (gc_banister2: l'occasione spiega 22–66% del compartimento\nrapido). Su 3 mesi quasi tutti fanno qualche sforzo massimale, e l'occasione pesa meno.\nScelte fissate PRIMA di vedere i risultati:\n  BLOCCHI di calendario che non si sovrappongono (trimestri; 2 mesi come controllo). Prestazione = CP in W/kg dai migliori valori a\n    3–30 min del blocco (modello lavoro–tempo, R² ≥ 0,98, 1–7 W/kg, W′ > 0); peso = mediana del blocco.\n  CARICO: kJ al giorno, forma a saturazione, τ 14 / 90 / 365 (base scelta in gc_banister v1). Compartimenti presi al giorno PRIMA\n    dell'inizio del blocco (principale: previsione vera); controllo: presi a metà blocco.\n  Inclusione: uomini; blocco con ≥ 4 uscite per mese in media; i 12 mesi prima del blocco con almeno un'uscita ciascuno; ciclisti con\n    ≥ 6 blocchi validi. Modelli: M0 = tre compartimenti; M1 = M0 + log(1 + uscite del blocco). Modello misto come v1. Errore nel futuro\n    sull'ultimo 25% dei blocchi di ogni ciclista, contro la media del ciclista.",
+ "analisi": {
+  "blocchi_3_mesi_carico_inizio": {
+   "blocchi": 1504,
+   "ciclisti": 132,
+   "M0": {
+    "effetti_W_kg_per_1_DS_dentro": {
+     "vel": [
+      0.081,
+      0.053,
+      0.11
+     ],
+     "med": [
+      0.004,
+      -0.044,
+      0.053
+     ],
+     "len": [
+      0.004,
+      -0.03,
+      0.038
+     ]
+    },
+    "errore_futuro_W_kg": 0.3409,
+    "errore_media_ciclista": 0.3709,
+    "convergito": true
+   },
+   "M1": {
+    "effetti_W_kg_per_1_DS_dentro": {
+     "vel": [
+      0.062,
+      0.034,
+      0.09
+     ],
+     "med": [
+      0.005,
+      -0.042,
+      0.052
+     ],
+     "len": [
+      0.018,
+      -0.016,
+      0.051
+     ],
+     "usc": [
+      0.08,
+      0.062,
+      0.097
+     ]
+    },
+    "errore_futuro_W_kg": 0.3316,
+    "errore_media_ciclista": 0.3709,
+    "convergito": true
+   }
+  },
+  "blocchi_2_mesi_carico_inizio": {
+   "blocchi": 2456,
+   "ciclisti": 167,
+   "M0": {
+    "effetti_W_kg_per_1_DS_dentro": {
+     "vel": [
+      0.084,
+      0.062,
+      0.106
+     ],
+     "med": [
+      0.016,
+      -0.021,
+      0.053
+     ],
+     "len": [
+      0.002,
+      -0.024,
+      0.028
+     ]
+    },
+    "errore_futuro_W_kg": 0.3328,
+    "errore_media_ciclista": 0.3731,
+    "convergito": true
+   },
+   "M1": {
+    "effetti_W_kg_per_1_DS_dentro": {
+     "vel": [
+      0.066,
+      0.045,
+      0.087
+     ],
+     "med": [
+      0.015,
+      -0.02,
+      0.051
+     ],
+     "len": [
+      0.012,
+      -0.014,
+      0.037
+     ],
+     "usc": [
+      0.085,
+      0.071,
+      0.098
+     ]
+    },
+    "errore_futuro_W_kg": 0.3187,
+    "errore_media_ciclista": 0.3731,
+    "convergito": true
+   }
+  },
+  "blocchi_3_mesi_carico_meta": {
+   "blocchi": 1504,
+   "ciclisti": 132,
+   "M0": {
+    "effetti_W_kg_per_1_DS_dentro": {
+     "vel": [
+      0.068,
+      0.041,
+      0.095
+     ],
+     "med": [
+      0.083,
+      0.039,
+      0.128
+     ],
+     "len": [
+      -0.021,
+      -0.052,
+      0.01
+     ]
+    },
+    "errore_futuro_W_kg": 0.323,
+    "errore_media_ciclista": 0.3709,
+    "convergito": true
+   },
+   "M1": {
+    "effetti_W_kg_per_1_DS_dentro": {
+     "vel": [
+      0.051,
+      0.023,
+      0.078
+     ],
+     "med": [
+      0.072,
+      0.027,
+      0.116
+     ],
+     "len": [
+      -0.008,
+      -0.039,
+      0.023
+     ],
+     "usc": [
+      0.052,
+      0.034,
+      0.071
+     ]
+    },
+    "errore_futuro_W_kg": 0.3159,
+    "errore_media_ciclista": 0.3709,
+    "convergito": true
+   }
+  }
+ }
+}
