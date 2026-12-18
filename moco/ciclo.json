@@ -25,7 +25,7 @@
    "criterio": "Sì se V3 sale di almeno 0,1 (≥ 0,53) con la verticale media entro il 10% della misurata; no se V3 resta entro ±0,05 pur con le forze vicine alle misurate.",
    "se_si": "D2 sulla base R44",
    "se_no": "D2 sulla base R40",
-   "stato": "in corso (R44 lanciata con l'eccezione 'Moco avanza', Jean 17/12)"
+   "stato": "risposta: SÌ per i muscoli (V3 0,43 → 0,61), verticale +11% (soglia 10%: criterio a metà); R44 ferma all'iterazione 576, non convergita formalmente"
   },
   {
    "id": "D2",
@@ -51,8 +51,13 @@
    "prova": "R44",
    "esito": "pre-controllo: partenza calda vera (3,5e-8), obiettivo 0,940 → 0,895, violazione 0,032; bloccante 'Moco avanza' non coperto; ciclo fermato, si chiede a Jean",
    "data": "2026-12-17 11:50"
+  },
+  {
+   "prova": "R44",
+   "esito": "V3 0,606 (R40 0,43); forze per gamba r 0,98, verticale +11%; ferma all'iterazione 576 con obiettivo fermo da ~290",
+   "data": "2026-12-17 17:40"
   }
  ],
  "decisione_jean": "17/12: 'ok ferma dopo d1'. Il ciclo si chiude con la risposta a D1 (R44); D2 non si lancia. Poi: chiudere la linea Clancy 3D nel laboratorio e tornare al binario principale (modello semplice tipo Park, profilo di forza tipico, differenze tra assetti, griglia per il sito).",
- "stato_ciclo": "ripreso il 17/12 dopo il sì di Jean; si chiude con la risposta a D1"
+ "stato_ciclo": "CHIUSO il 17/12 17:40 dopo D1 (decisione di Jean); lanci lunghi usati 2 su 3"
 }
