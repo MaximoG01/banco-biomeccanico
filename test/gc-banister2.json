@@ -1,0 +1,131 @@
+{
+ "scopo": "Tre compartimenti, pulizia (18/12/2026): il compartimento rapido positivo è allenamento o \"più occasioni di sforzi massimali\"?\nBase fissa dalla v1 (test/gc_banister.py, scelta sull'errore nel futuro): carico in kJ, forma a saturazione, τ 14 / 90 / 365 giorni.\nScelte fissate PRIMA di vedere i risultati:\n  OCCASIONI (nel mese misurato): n_uscite; n_sforzi = uscite in cui il migliore a 5 min o a 20 min è ≥ 95% della potenza prevista dalla\n    CP dei 90 giorni precedenti (CP90 + W′90/t). Entrano come log(1+n), scomposte in media del ciclista e scarto. Il mese senza CP90 si toglie.\n  INTENSITÀ (curva propria): carico giornaliero = ore × max(0, IF − 0,75), IF = xPower / CP90 (max 1,5); compartimento τ 42 giorni,\n    forma a saturazione con c = mediana dei valori positivi.\n  MODELLI: M0 = v1; M1 = M0 + occasioni; M2 = M1 + intensità. Stesso modello misto (intercetta e pendenza del compartimento medio per ciclista).\n  CRITERIO: se l'effetto del rapido (W/kg per 1 DS dentro il ciclista) scende di almeno metà da M0 a M1, il rapido era soprattutto occasione.\n    Errore nel futuro (ultimo 25% dei mesi di ogni ciclista) per M0, M1, M2. Nota: le occasioni sono del mese misurato, quindi M1/M2 servono\n    a interpretare, non a prevedere un mese che non è ancora avvenuto.",
+ "mesi": 4862,
+ "ciclisti": 185,
+ "modelli": {
+  "M0": {
+   "effetti_W_kg_per_1_DS_dentro": {
+    "vel": [
+     0.088,
+     0.074,
+     0.103
+    ],
+    "med": [
+     0.039,
+     0.013,
+     0.064
+    ],
+    "len": [
+     -0.004,
+     -0.022,
+     0.013
+    ]
+   },
+   "errore_futuro_W_kg": 0.3191,
+   "errore_media_ciclista": 0.3798,
+   "convergito": true
+  },
+  "M1": {
+   "effetti_W_kg_per_1_DS_dentro": {
+    "vel": [
+     0.03,
+     0.016,
+     0.043
+    ],
+    "med": [
+     0.097,
+     0.073,
+     0.121
+    ],
+    "len": [
+     -0.015,
+     -0.031,
+     0.001
+    ],
+    "usc": [
+     0.038,
+     0.028,
+     0.047
+    ],
+    "sf": [
+     0.142,
+     0.132,
+     0.151
+    ]
+   },
+   "errore_futuro_W_kg": 0.2945,
+   "errore_media_ciclista": 0.3798,
+   "convergito": true
+  },
+  "M2": {
+   "effetti_W_kg_per_1_DS_dentro": {
+    "vel": [
+     0.03,
+     0.016,
+     0.043
+    ],
+    "med": [
+     0.097,
+     0.073,
+     0.121
+    ],
+    "len": [
+     -0.016,
+     -0.032,
+     0.0
+    ],
+    "usc": [
+     0.037,
+     0.028,
+     0.047
+    ],
+    "sf": [
+     0.142,
+     0.132,
+     0.151
+    ],
+    "int": [
+     0.006,
+     -0.002,
+     0.015
+    ]
+   },
+   "errore_futuro_W_kg": 0.2946,
+   "errore_media_ciclista": 0.3798,
+   "convergito": true
+  }
+ },
+ "verdetto_rapido": {
+  "M0": 0.088,
+  "M1": 0.03,
+  "riduzione": 0.659,
+  "soprattutto_occasione": true
+ },
+ "sensibilita_M1b_solo_uscite": {
+  "effetti_W_kg_per_1_DS_dentro": {
+   "vel": [
+    0.069,
+    0.055,
+    0.083
+   ],
+   "med": [
+    0.038,
+    0.013,
+    0.063
+   ],
+   "len": [
+    0.0,
+    -0.017,
+    0.018
+   ],
+   "usc": [
+    0.08,
+    0.07,
+    0.089
+   ]
+  },
+  "errore_futuro_W_kg": 0.3095,
+  "errore_media_ciclista": 0.3798
+ },
+ "nota_dopo_i_risultati": "Aggiunta dopo aver visto M1: n_sforzi è in parte circolare (chi è migliorato supera più spesso il 95% della CP90 precedente), quindi M1 può togliere anche miglioramento vero. Con le sole uscite il rapido scende del 22% (0,088 → 0,069). Verdetto: l'occasione spiega tra il 22% e il 66% del rapido; non risolto."
+}
