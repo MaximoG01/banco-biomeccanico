@@ -1,0 +1,161 @@
+{
+ "scopo": "Volume e prestazione APPAIATI sul singolo ciclista, mese per mese (Jean 17/12/2026: \"analizzando la prestazione in base ai km/settimana\nmedi negli ultimi 6 mesi, appaiato sul soggetto singolo\", senza perdere la variabilità tra individui).\nDati: GoldenCheetah OpenData (riepiloghi JSON scaricati con test/gc_scarica.py). Scelte fissate PRIMA di vedere i risultati:\n  - unità = ciclista × mese; prestazione y = miglior 20 min del mese in W/kg (peso: mediana del mese, altrimenti del ciclista);\n    mese valido con ≥ 4 uscite e ≥ 2 uscite con il valore dei 20 min;\n  - esposizione x = km/settimana medi nei 6 mesi PRECEDENTI (m−6 … m−1, il mese della prestazione escluso), solo se tutti e 6 i mesi\n    hanno almeno un'uscita registrata (altrimenti non si distingue il riposo dal non registrato); scala log2 → effetto per raddoppio;\n  - modello misto: y ~ x_dentro + x_tra + età + mese dell'anno, con intercetta E pendenza di x_dentro diverse per ciclista\n    (x_tra = media del ciclista, x_dentro = scarto dalla sua media: scomposizione di Mundlak). Si stimano: effetto dentro il ciclista,\n    effetto tra ciclisti, deviazione standard delle pendenze individuali (quanto la risposta al volume varia da un ciclista all'altro);\n  - stessi filtri di qualità di test/gc_volume.py (uscite impossibili, curva non decrescente, 20 min ≤ 7 W/kg);\n  - sensibilità: 2ª migliore del mese; ore invece di km; finestra di 3 mesi; senza i mesi dopo un calo brusco del volume (mese precedente\n    < 50% della media dei 6: possibile malattia o infortunio); mesi non sovrapposti (uno ogni 6, contro l'autocorrelazione); donne a parte.\nLimiti: osservazionale; la prestazione si vede solo se il ciclista ha fatto uno sforzo massimale nel mese; le finestre si sovrappongono\n(errori standard ottimisti nel modello principale: per questo la sensibilità a mesi non sovrapposti).",
+ "analisi": [
+  {
+   "nome": "principale: uomini, km/sett 6 mesi, miglior 20 min",
+   "mesi": 6869,
+   "ciclisti": 264,
+   "km_sett_mediana": 157.2,
+   "dentro_W_kg_per_raddoppio": [
+    0.121,
+    0.082,
+    0.16
+   ],
+   "tra_W_kg_per_raddoppio": [
+    0.433,
+    0.349,
+    0.517
+   ],
+   "DS_pendenze_individuali": 0.213,
+   "pendenze_individuali_P10_P50_P90": [
+    -0.035,
+    0.115,
+    0.268
+   ],
+   "quota_ciclisti_pendenza_positiva": 0.84,
+   "DS_intercette_W_kg": 0.515,
+   "convergito": true
+  },
+  {
+   "nome": "2ª migliore del mese",
+   "mesi": 6870,
+   "ciclisti": 264,
+   "km_sett_mediana": 157.2,
+   "dentro_W_kg_per_raddoppio": [
+    0.137,
+    0.098,
+    0.175
+   ],
+   "tra_W_kg_per_raddoppio": [
+    0.428,
+    0.347,
+    0.509
+   ],
+   "DS_pendenze_individuali": 0.217,
+   "pendenze_individuali_P10_P50_P90": [
+    -0.007,
+    0.13,
+    0.31
+   ],
+   "quota_ciclisti_pendenza_positiva": 0.89,
+   "DS_intercette_W_kg": 0.495,
+   "convergito": true
+  },
+  {
+   "nome": "ore/settimana invece di km",
+   "mesi": 6869,
+   "ciclisti": 264,
+   "km_sett_mediana": 6.2,
+   "dentro_W_kg_per_raddoppio": [
+    0.155,
+    0.11,
+    0.2
+   ],
+   "tra_W_kg_per_raddoppio": [
+    0.483,
+    0.391,
+    0.574
+   ],
+   "DS_pendenze_individuali": 0.26,
+   "pendenze_individuali_P10_P50_P90": [
+    -0.043,
+    0.149,
+    0.322
+   ],
+   "quota_ciclisti_pendenza_positiva": 0.85,
+   "DS_intercette_W_kg": 0.512,
+   "convergito": true
+  },
+  {
+   "nome": "finestra di 3 mesi",
+   "mesi": 7983,
+   "ciclisti": 297,
+   "km_sett_mediana": 152.1,
+   "dentro_W_kg_per_raddoppio": [
+    0.152,
+    0.125,
+    0.179
+   ],
+   "tra_W_kg_per_raddoppio": [
+    0.382,
+    0.303,
+    0.46
+   ],
+   "DS_pendenze_individuali": 0.167,
+   "pendenze_individuali_P10_P50_P90": [
+    0.026,
+    0.146,
+    0.284
+   ],
+   "quota_ciclisti_pendenza_positiva": 0.93,
+   "DS_intercette_W_kg": 0.533,
+   "convergito": true
+  },
+  {
+   "nome": "senza mesi dopo un calo brusco del volume",
+   "mesi": 6173,
+   "ciclisti": 259,
+   "km_sett_mediana": 162.2,
+   "dentro_W_kg_per_raddoppio": [
+    0.12,
+    0.081,
+    0.16
+   ],
+   "tra_W_kg_per_raddoppio": [
+    0.443,
+    0.358,
+    0.528
+   ],
+   "DS_pendenze_individuali": 0.211,
+   "pendenze_individuali_P10_P50_P90": [
+    -0.022,
+    0.111,
+    0.266
+   ],
+   "quota_ciclisti_pendenza_positiva": 0.84,
+   "DS_intercette_W_kg": 0.512,
+   "convergito": true
+  },
+  {
+   "nome": "mesi non sovrapposti (uno ogni 6)",
+   "mesi": 1254,
+   "ciclisti": 264,
+   "km_sett_mediana": 154.2,
+   "dentro_W_kg_per_raddoppio": [
+    0.154,
+    0.088,
+    0.219
+   ],
+   "tra_W_kg_per_raddoppio": [
+    0.445,
+    0.361,
+    0.528
+   ],
+   "DS_pendenze_individuali": 0.221,
+   "pendenze_individuali_P10_P50_P90": [
+    0.069,
+    0.152,
+    0.247
+   ],
+   "quota_ciclisti_pendenza_positiva": 0.97,
+   "DS_intercette_W_kg": 0.47,
+   "convergito": true
+  },
+  {
+   "nome": "donne",
+   "nota": "troppo pochi dati",
+   "mesi": 88,
+   "ciclisti": 5
+  }
+ ]
+}
