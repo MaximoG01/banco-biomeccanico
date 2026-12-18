@@ -152,7 +152,7 @@ with sync_playwright() as pw:
         ok("allenamento: 4 durate con percentile e mediana", len(rows) == 4 and all(r[2] and r[3] for r in rows), rows[:1])
         pg.fill("#v-h", "4"); pg.dispatch_event("#v-h", "change"); pg.fill("#v-h2", "8"); pg.dispatch_event("#v-h2", "change"); pg.wait_for_timeout(200)
         last = pg.eval_on_selector_all("#vtab tbody tr", "t => t.map(r => r.cells[4].textContent)")
-        ok("allenamento: raddoppiando le ore, 20 min +0,33 W/kg", "+0,33" in last[3], last[3])
+        ok("allenamento: raddoppiando le ore, 20 min +0,16 W/kg (appaiato mese per mese, 18/12)", "+0,16" in last[3], last[3])
         pg.fill("#v-km", "250"); pg.dispatch_event("#v-km", "change"); pg.wait_for_timeout(200)
         ok("allenamento: 250 km a settimana → 10 ore", pg.input_value("#v-h") == "10", pg.input_value("#v-h"))
         pg.fill("#v-kmy", "6500"); pg.dispatch_event("#v-kmy", "change"); pg.wait_for_timeout(200)

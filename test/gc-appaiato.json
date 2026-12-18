@@ -157,5 +157,107 @@
    "mesi": 88,
    "ciclisti": 5
   }
- ]
+ ],
+ "pagina_ore": {
+  "p5s": {
+   "nome": "pagina: ore/settimana 6 mesi, p5s",
+   "mesi": 6858,
+   "ciclisti": 264,
+   "km_sett_mediana": 6.2,
+   "dentro_W_kg_per_raddoppio": [
+    0.226,
+    -0.023,
+    0.476
+   ],
+   "tra_W_kg_per_raddoppio": [
+    1.41,
+    1.046,
+    1.773
+   ],
+   "DS_pendenze_individuali": 1.435,
+   "pendenze_individuali_P10_P50_P90": [
+    -0.652,
+    0.216,
+    1.208
+   ],
+   "quota_ciclisti_pendenza_positiva": 0.63,
+   "DS_intercette_W_kg": 2.025,
+   "convergito": true
+  },
+  "p1m": {
+   "nome": "pagina: ore/settimana 6 mesi, p1m",
+   "mesi": 6866,
+   "ciclisti": 264,
+   "km_sett_mediana": 6.2,
+   "dentro_W_kg_per_raddoppio": [
+    0.211,
+    0.113,
+    0.309
+   ],
+   "tra_W_kg_per_raddoppio": [
+    0.726,
+    0.572,
+    0.881
+   ],
+   "DS_pendenze_individuali": 0.547,
+   "pendenze_individuali_P10_P50_P90": [
+    -0.11,
+    0.199,
+    0.606
+   ],
+   "quota_ciclisti_pendenza_positiva": 0.77,
+   "DS_intercette_W_kg": 0.852,
+   "convergito": true
+  },
+  "p5m": {
+   "nome": "pagina: ore/settimana 6 mesi, p5m",
+   "mesi": 6863,
+   "ciclisti": 264,
+   "km_sett_mediana": 6.1,
+   "dentro_W_kg_per_raddoppio": [
+    0.171,
+    0.115,
+    0.228
+   ],
+   "tra_W_kg_per_raddoppio": [
+    0.554,
+    0.453,
+    0.656
+   ],
+   "DS_pendenze_individuali": 0.335,
+   "pendenze_individuali_P10_P50_P90": [
+    -0.066,
+    0.15,
+    0.435
+   ],
+   "quota_ciclisti_pendenza_positiva": 0.85,
+   "DS_intercette_W_kg": 0.567,
+   "convergito": true
+  },
+  "p20": {
+   "nome": "pagina: ore/settimana 6 mesi, p20",
+   "mesi": 6869,
+   "ciclisti": 264,
+   "km_sett_mediana": 6.2,
+   "dentro_W_kg_per_raddoppio": [
+    0.155,
+    0.11,
+    0.2
+   ],
+   "tra_W_kg_per_raddoppio": [
+    0.483,
+    0.391,
+    0.574
+   ],
+   "DS_pendenze_individuali": 0.26,
+   "pendenze_individuali_P10_P50_P90": [
+    -0.043,
+    0.149,
+    0.322
+   ],
+   "quota_ciclisti_pendenza_positiva": 0.85,
+   "DS_intercette_W_kg": 0.512,
+   "convergito": true
+  }
+ }
 }

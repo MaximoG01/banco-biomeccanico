@@ -1,0 +1,271 @@
+{
+ "scopo": "Carico di allenamento e prestazione con TRE compartimenti (settimane, mesi, anni), appaiato sul singolo ciclista (Jean 17–18/12/2026).\nDati: GoldenCheetah OpenData (riepiloghi JSON di test/gc_scarica.py). Scelte fissate PRIMA di vedere i risultati:\n  PRESTAZIONE (metrica dalla curva intensità–durata): per ogni mese i migliori valori a 3, 5, 8, 10, 20, 30 min; modello lavoro–tempo\n    (lavoro = CP·t + W′) sulle durate disponibili (≥ 4); CP in W/kg è la prestazione; il mese vale se R² ≥ 0,98, 1 ≤ CP ≤ 7 W/kg, W′ > 0.\n  CARICO (intensità × durata, calcolato da noi, non dalla soglia impostata nel programma): per uscita durata_h × (xPower/CP90)² × 100,\n    con CP90 = CP stimata dai migliori valori dei 90 giorni PRECEDENTI (stesso modello); IF limitato a 1,5. Controllo: lavoro meccanico (kJ).\n  COMPARTIMENTI: Fk(t) = media esponenziale del carico giornaliero fino al giorno prima del mese, costante τk; τ veloce ∈ {7, 14} giorni,\n    τ medio ∈ {42, 90}, τ lento = 365. Forme: lineare, logaritmica log(1+F), a saturazione 1−exp(−F/c) con c = mediana di F.\n  MODELLO MISTO: y = livello personale + Σk guadagno_k · f(Fk) + età + mese dell'anno; ogni Fk scomposto in media del ciclista (tra) e\n    scarto dalla sua media (dentro); intercetta e pendenza del compartimento medio diverse per ciclista.\n  SCELTA (forma e τ): errore nel prevedere il FUTURO di ogni ciclista: per ogni ciclista l'ultimo 25% dei mesi fa da prova; confronto con il\n    riferimento \"media del ciclista\". Si tiene il modello con l'errore minore.\n  Inclusione: uomini; mese con ≥ 4 uscite; i 12 mesi precedenti con almeno un'uscita ciascuno (altrimenti riposo e non registrato si\n    confondono e il compartimento lento non ha senso); ciclisti con ≥ 8 mesi validi.\nLimiti: osservazionale; la CP mensile è bassa nei mesi senza sforzi massimali; il modello di Banister ha parametri poco identificabili sul\nsingolo (qui stimati in un modello misto, che prende in prestito informazione dagli altri ciclisti); solo uomini.",
+ "confronti": [
+  {
+   "carico": "tss",
+   "forma": "lineare",
+   "tau_veloce": 7,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3798,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "tss",
+   "forma": "lineare",
+   "tau_veloce": 7,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3794,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "tss",
+   "forma": "lineare",
+   "tau_veloce": 14,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3797,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "tss",
+   "forma": "lineare",
+   "tau_veloce": 14,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3794,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "tss",
+   "forma": "log",
+   "tau_veloce": 7,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3791,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "tss",
+   "forma": "log",
+   "tau_veloce": 7,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3789,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "tss",
+   "forma": "log",
+   "tau_veloce": 14,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.379,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "tss",
+   "forma": "log",
+   "tau_veloce": 14,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3788,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "tss",
+   "forma": "saturazione",
+   "tau_veloce": 7,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3786,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "tss",
+   "forma": "saturazione",
+   "tau_veloce": 7,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3792,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "tss",
+   "forma": "saturazione",
+   "tau_veloce": 14,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3786,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "tss",
+   "forma": "saturazione",
+   "tau_veloce": 14,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3792,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "lineare",
+   "tau_veloce": 7,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3557,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "lineare",
+   "tau_veloce": 7,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3658,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "lineare",
+   "tau_veloce": 14,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3562,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "lineare",
+   "tau_veloce": 14,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3657,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "log",
+   "tau_veloce": 7,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3403,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "log",
+   "tau_veloce": 7,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.34,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "log",
+   "tau_veloce": 14,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3402,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "log",
+   "tau_veloce": 14,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3391,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "saturazione",
+   "tau_veloce": 7,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3333,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "saturazione",
+   "tau_veloce": 7,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3329,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "saturazione",
+   "tau_veloce": 14,
+   "tau_medio": 42,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3334,
+   "errore_media_ciclista": 0.3875
+  },
+  {
+   "carico": "kj",
+   "forma": "saturazione",
+   "tau_veloce": 14,
+   "tau_medio": 90,
+   "tau_lento": 365,
+   "errore_W_kg": 0.3323,
+   "errore_media_ciclista": 0.3875
+  }
+ ],
+ "scelto": {
+  "carico": "kj",
+  "forma": "saturazione",
+  "tau_veloce": 14,
+  "tau_medio": 90,
+  "tau_lento": 365,
+  "errore_W_kg": 0.3323,
+  "errore_media_ciclista": 0.3875
+ },
+ "stima_finale": {
+  "mesi": 4999,
+  "ciclisti": 189,
+  "effetti_W_kg_per_1_DS_dentro_il_ciclista": {
+   "vel": [
+    0.09,
+    0.075,
+    0.105
+   ],
+   "med": [
+    0.034,
+    0.007,
+    0.061
+   ],
+   "len": [
+    -0.003,
+    -0.022,
+    0.015
+   ]
+  },
+  "effetti_tra_ciclisti_coefficienti": {
+   "vel": [
+    2.016,
+    -1.066,
+    5.098
+   ],
+   "med": [
+    0.003,
+    -4.528,
+    4.535
+   ],
+   "len": [
+    -0.096,
+    -2.052,
+    1.859
+   ]
+  },
+  "DS_pendenze_individuali_compartimento_medio_per_1_DS": 0.087,
+  "DS_livello_personale_W_kg": 0.439,
+  "convergito": true
+ }
+}

@@ -34,7 +34,7 @@ def leggi(cartella):
         a = d.get("ATHLETE", {}); sex = a.get("gender", "")
         try: yob = int(a.get("yob") or 0)
         except Exception: yob = 0
-        M = defaultdict(lambda: {"km": 0.0, "t": 0.0, "n": 0, "w": [], "p20": [], "giorni": set()})
+        M = defaultdict(lambda: {"km": 0.0, "t": 0.0, "n": 0, "w": [], "p20": [], "p5s": [], "p1m": [], "p5m": [], "giorni": set()})
         for r in d.get("RIDES", []):
             if (r.get("sport") or "").lower() not in ("bike", ""): continue
             m = r.get("METRICS", {}); date = (r.get("date") or "")[:10].replace("/", "-")
@@ -45,22 +45,22 @@ def leggi(cartella):
             c = M[date[:7]]; c["km"] += km; c["t"] += t; c["n"] += 1; c["giorni"].add(date)
             if 40 <= w <= 130: c["w"].append(w)
             ok = 0 < p["20m"] <= p["5m"] + 1 <= p["1m"] + 2 <= p["5s"] + 3 and p["5s"] <= 2500
-            if ok: c["p20"].append(p["20m"])
+            if ok: c["p20"].append(p["20m"]); c["p5s"].append(p["5s"]); c["p1m"].append(p["1m"]); c["p5m"].append(p["5m"])
         if not M: continue
         wall = [x for c in M.values() for x in c["w"]]
         wmed = float(np.median(wall)) if wall else None
         for mese, c in M.items():
             righe.append({"id": os.path.basename(f)[:8], "sex": sex, "yob": yob, "mese": mese, "km": c["km"], "h": c["t"] / 3600, "n": c["n"],
-                          "w": float(np.median(c["w"])) if c["w"] else wmed, "p20": sorted(c["p20"])})
+                          "w": float(np.median(c["w"])) if c["w"] else wmed, "p20": sorted(c["p20"]), "p5s": sorted(c["p5s"]), "p1m": sorted(c["p1m"]), "p5m": sorted(c["p5m"])})
     return pd.DataFrame(righe)
 
 
-def tabella(D, fin=6, misura="km", seconda=False, calo=False):
+def tabella(D, fin=6, misura="km", seconda=False, calo=False, durata="p20"):
     out = []
     for cid, g in D.groupby("id"):
         g = g.set_index("mese"); idx = set(g.index)
         for mese, r in g.iterrows():
-            if r["n"] < 4 or len(r["p20"]) < 2 or not r["w"]: continue
+            if r["n"] < 4 or len(r[durata]) < 2 or not r["w"]: continue
             y0 = dt.date(int(mese[:4]), int(mese[5:]), 1)
             prec = [(y0.replace(day=1) - pd.DateOffset(months=k)).strftime("%Y-%m") for k in range(1, fin + 1)]
             if not all(p in idx for p in prec): continue
@@ -68,8 +68,8 @@ def tabella(D, fin=6, misura="km", seconda=False, calo=False):
             x = sum(g.loc[p, misura] for p in prec) / sett
             if x <= 0: continue
             if calo and g.loc[prec[0], misura] / (pd.Period(prec[0]).days_in_month / 7) < 0.5 * x: continue
-            y = (r["p20"][-2] if seconda else r["p20"][-1]) / r["w"]
-            if not (0.5 < y <= 7): continue
+            y = (r[durata][-2] if seconda else r[durata][-1]) / r["w"]
+            if not (0.5 < y <= {"p20": 7, "p5m": 8.5, "p1m": 13, "p5s": 28}[durata]): continue
             eta = int(mese[:4]) - r["yob"] if r["yob"] else None
             out.append({"id": cid, "sex": r["sex"], "mese": mese, "mm": int(mese[5:]), "x": np.log2(x), "x_lin": x, "y": y,
                         "eta": eta if eta is not None and 15 <= eta <= 85 else np.nan})
@@ -115,4 +115,6 @@ if __name__ == "__main__":
         Tn = T.sort_values(["id", "mese"]); Tn = Tn[Tn.groupby("id").cumcount() % 6 == 0]
         res["analisi"].append(stima(Tn, "mesi non sovrapposti (uno ogni 6)"))
     res["analisi"].append(stima(tabella(D[D["sex"] == "F"]), "donne"))
+    # 18/12: per la pagina (ingresso = ore a settimana), tutte le durate della tabella, stesso disegno
+    res["pagina_ore"] = {d: stima(tabella(U, misura="h", durata=d), f"pagina: ore/settimana 6 mesi, {d}") for d in ("p5s", "p1m", "p5m", "p20")}
     json.dump(res, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
