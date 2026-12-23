@@ -1,0 +1,1534 @@
+{
+ "aggiornato": "2026-12-23",
+ "nota": "Albero delle ipotesi del banco. Un nodo = una domanda verificabile. stato: verificata (regge sui dati), stimata (plausibile, con incertezza dichiarata), aperta (in corso), da_fare, scartata (non regge o senza fonte), errore (errore nostro trovato e corretto). pagina = usata nella pagina pubblica. Si aggiorna a ogni esperimento (vedi METODO.md). Versione pubblica: il metodo Moco predittivo è riservato.",
+ "nodi": [
+  {
+   "id": "radice",
+   "padre": null,
+   "titolo": "Dalla bici e dal corpo a soglia, sprint e curva di potenza",
+   "stato": "aperta",
+   "domanda": "Si può prevedere la prestazione di un ciclista (soglia, sprint, curva 1 s–60 min) dai suoi dati e dalla sua bici, con un modello causale verificato?",
+   "risultato": "Due modelli accoppiati: A biomeccanico (copiato da OpenSim/Moco) e B fisiologico (test incrementali misurati). Il ponte A→B (assetto → consumo di O₂) non è ancora verificato.",
+   "scopi": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "perche": "È la domanda di tutto il progetto.",
+   "confuta": "Se la previsione su ciclisti mai visti non batte le medie di popolazione, il modello non serve."
+  },
+  {
+   "id": "A",
+   "padre": "radice",
+   "titolo": "A · Biomeccanica (OpenSim/Moco, Clancy 2023)",
+   "stato": "aperta",
+   "domanda": "I muscoli e le articolazioni della pedalata, copiati da OpenSim, spiegano potenza, sprint e bike fit?",
+   "fonti": [
+    {
+     "t": "Clancy et al. 2023, Sci Rep 13: 16 ciclisti, EMG e cinematica, Moco"
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "padre": "A",
+   "titolo": "Vecchio modello a 8 gruppi scritto a mano",
+   "stato": "scartata",
+   "data": "2026-11-30",
+   "domanda": "Il modello muscolare a 8 gruppi riproduce la ripartizione del lavoro tra muscoli?",
+   "risultato": "No: vasti 55% del lavoro contro 24–32% di OpenSim, ileopsoas 3% contro 11%; bracci di leva e forze sbagliati. Simulava bene lo sprint, ma con costanti tarate (sovradattamento, Jean 5/12).",
+   "numeri": [
+    [
+     "vasti, quota del lavoro",
+     "55% contro 24% (OpenSim)"
+    ],
+    [
+     "quote su P12–P16",
+     "errore 9,9 punti contro 1,9 della copia di OpenSim"
+    ]
+   ],
+   "decisione": "Non è più la base (30/11). Resta nella pagina solo per lo sprint finché il modello a 40 muscoli non lo sostituisce.",
+   "scopi": [
+    "S1",
+    "S5"
+   ],
+   "perche": "Era la base del bike fit e dell'efficienza.",
+   "confuta": "Quote di lavoro dei muscoli lontane da OpenSim su ciclisti mai visti (successo: 9,9 punti contro 1,9)."
+  },
+  {
+   "id": "A2",
+   "padre": "A",
+   "titolo": "Libreria OpenSim: 16 ciclisti, 40 muscoli, ogni 5°",
+   "stato": "verificata",
+   "pagina": true,
+   "data": "2026-11-30",
+   "domanda": "La potenza dei 40 muscoli copiata da Moco torna con la potenza misurata ai pedali?",
+   "risultato": "Sì: la media della somma dei muscoli corrisponde al pedale entro 2 W in 10 ciclisti su 16 (scarti massimi P03 −6, P12 +6 W). Attenzione: è in parte per costruzione (MocoInverse deve riprodurre le forze ai pedali), quindi è un controllo di coerenza, non una validazione indipendente; la validazione indipendente è il confronto con l'EMG che Clancy ha fatto nel suo articolo (EMG non presente negli archivi pubblici).",
+   "script": [
+    "test/libreria_opensim.py"
+   ],
+   "dati": [
+    "test/libreria-opensim.json"
+   ],
+   "scopi": [
+    "S1",
+    "S3"
+   ],
+   "perche": "Tutto il modello A parte da qui: se la copia non torna con i pedali, nient'altro regge.",
+   "confuta": "Somma dei muscoli diversa dalla potenza misurata al pedale oltre pochi W."
+  },
+  {
+   "id": "A2b",
+   "padre": "A2",
+   "titolo": "MocoInverse è stato aggiustato per 'funzionare'? (riserve)",
+   "stato": "verificata",
+   "data": "2026-12-05",
+   "scopi": [
+    "S7",
+    "S1"
+   ],
+   "perche": "Domanda di Jean: una simulazione che usa molto i motori di aiuto (riserve) o curve dei muscoli allargate 'funziona' sempre e non può fallire: sarebbe sovradattata. Bisogna sapere se la libreria che copiamo regge con i soli muscoli.",
+   "domanda": "Nelle 16 soluzioni J2 di Clancy (base della libreria) quanto lavorano le riserve rispetto ai momenti articolari?",
+   "risultato": "Riserve di anca (flessione), ginocchio e caviglia ≤ 0,05% del momento netto in tutti i 16: nel piano della pedalata i muscoli spiegano da soli movimento e forze. Fa eccezione la rotazione dell'anca (riserva 2–8 N·m, forza ottimale 10: fuori dal piano). Le 144 simulazioni a varie cadenze invece sotto 100 rpm usano molto le riserve (A8b): non hanno la stessa qualità. Scelte di Clancy che rendono i muscoli più capaci del vero e vanno dichiarate: curva forza-lunghezza allargata ×1,5, fibre del soleo allungate, forza massima uguale per tutti (non scalata), dita e sottoastragalica bloccate; contano poco a carico moderato con movimento e forze misurati, molto nello sprint (A6).",
+   "numeri": [
+    [
+     "riserve anca/ginocchio/caviglia (16 ciclisti)",
+     "mediana 0,02%, massimo 0,05% del momento netto"
+    ],
+    [
+     "riserva rotazione dell'anca",
+     "2–8 N·m"
+    ]
+   ],
+   "confuta": "Riserve oltre qualche % del momento articolare in uno o più ciclisti.",
+   "script": [
+    "test/riserve_j2.py"
+   ],
+   "dati": [
+    "test/riserve-j2.json"
+   ]
+  },
+  {
+   "id": "A3",
+   "padre": "A",
+   "titolo": "Le differenze tra ciclisti si prevedono dalle misure?",
+   "stato": "scartata",
+   "data": "2026-12-01",
+   "domanda": "La potenza per grado di ogni muscolo di un ciclista mai visto si prevede da carico e misure (lineare, gradient boosting, ciclista più simile)?",
+   "risultato": "No oltre il carico: errore 21–49% sui muscoli principali, nessun metodo migliora. Ogni ciclista ripartisce il lavoro a modo suo.",
+   "script": [
+    "test/confronto_regressioni.py",
+    "test/generalizza.py"
+   ],
+   "dati": [
+    "test/confronto-regressioni.json",
+    "test/generalizza.json"
+   ],
+   "decisione": "La pagina mostra media e minimo–massimo dei 16.",
+   "scopi": [
+    "S1",
+    "S4"
+   ],
+   "perche": "Se le differenze tra ciclisti si prevedono dalle misure, il bike fit si può personalizzare muscolo per muscolo.",
+   "confuta": "Errore fuori campione non migliore del solo carico (successo: nessun metodo migliora)."
+  },
+  {
+   "id": "A4",
+   "padre": "A",
+   "titolo": "DoWhy: effetto dell'assetto sui muscoli (16 ciclisti)",
+   "stato": "stimata",
+   "pagina": true,
+   "data": "2026-11-30",
+   "domanda": "Ginocchio in basso, anca e busto cambiano la potenza dei muscoli a parità di carico?",
+   "risultato": "4 effetti su 39 con intervallo che non contiene 0 (circa 2 attesi per caso); lavoro muscolare per watt al pedale invariato. Con n = 16 'nessun effetto' significa 'non misurabile qui'.",
+   "script": [
+    "test/assetto_dowhy.py"
+   ],
+   "dati": [
+    "test/assetto-dowhy.json"
+   ],
+   "scopi": [
+    "S1",
+    "S7"
+   ],
+   "perche": "Prima prova causale dell'effetto dell'assetto sui muscoli con i dati veri.",
+   "confuta": "Effetti significativi non più numerosi di quelli attesi per caso."
+  },
+  {
+   "id": "A6",
+   "padre": "A",
+   "titolo": "Sprint dai 40 muscoli",
+   "stato": "aperta",
+   "data": "2026-12-05",
+   "domanda": "La potenza massima sul giro si ottiene dai 40 muscoli copiati, senza costanti tarate oltre a una (forza per cm²)?",
+   "script": [
+    "test/sprint40_export.js",
+    "test/sprint40_lp.py",
+    "test/sprint40_valida.py"
+   ],
+   "dati": [
+    "test/sprint40-valida.json"
+   ],
+   "scopi": [
+    "S2",
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "perche": "Lo sprint è il secondo estremo della curva di potenza e dipende dalle fibre: serve a stimarle (S2) e a prevedere la curva (S6).",
+   "confuta": "Livello o cadenza ottimale fuori dagli studi senza tarare più di una costante."
+  },
+  {
+   "id": "A6a",
+   "padre": "A6",
+   "titolo": "Muscoli ottimizzati uno per uno",
+   "stato": "scartata",
+   "risultato": "2030 W con le forze di OpenSim: ogni muscolo al massimo senza tener conto che il pedale riceve una sola forza.",
+   "scopi": [
+    "S7"
+   ],
+   "confuta": "Superato: ignorava il vincolo del pedale."
+  },
+  {
+   "id": "A6b",
+   "padre": "A6",
+   "titolo": "Vincolo del pedale (forza × velocità del pedale)",
+   "stato": "verificata",
+   "risultato": "Le coppie dei muscoli devono dare una sola forza al pedale: −4/−5% di potenza. Effetto piccolo ma corretto.",
+   "scopi": [
+    "S5",
+    "S7"
+   ],
+   "perche": "La potenza alla pedivella è forza × velocità del pedale (Jean).",
+   "confuta": "Effetto nullo o soluzione impossibile con il vincolo."
+  },
+  {
+   "id": "A6c",
+   "padre": "A6",
+   "titolo": "Inerzia di coscia, gamba e piede",
+   "stato": "verificata",
+   "risultato": "< 1% fino a 170 rpm: la pedivella passa l'energia da una gamba all'altra. Con inerzia doppia −16% a 170 rpm.",
+   "fonti": [
+    {
+     "t": "Winter, Biomechanics and Motor Control of Human Movement (segmenti)"
+    }
+   ],
+   "scopi": [
+    "S5"
+   ],
+   "perche": "L'inerzia della gamba potrebbe limitare le cadenze alte.",
+   "confuta": "Effetto grande alle cadenze reali (trovato < 1%)."
+  },
+  {
+   "id": "A6d",
+   "padre": "A6",
+   "titolo": "Fibre lente/veloci 5 e 15 lunghezze/s (vecchio modello)",
+   "stato": "scartata",
+   "risultato": "Valori senza fonte verificata; cadenza ottimale 102 rpm contro 120–130 misurata. Restano solo come prova (FIBRE=1).",
+   "scopi": [
+    "S2"
+   ],
+   "perche": "Le fibre devono avere effetti con fonte.",
+   "confuta": "Valori senza fonte: scartata per metodo."
+  },
+  {
+   "id": "A6e",
+   "padre": "A6",
+   "titolo": "Costanti copiate da Clancy + tendini elastici",
+   "stato": "aperta",
+   "risultato": "Attivazione 10/40 ms, fibre passive 70%, 23 tendini elastici (4,9%): tendini +1/+3,5%; cadenza ottimale 142 contro 120–130. La cadenza dipende soprattutto dai tempi di attivazione (Moco predefinito 15/60 ms → 102–113).",
+   "numeri": [
+    [
+     "forza per cm² (k tarata)",
+     "≈ 38 N/cm² (OpenSim 60)"
+    ],
+    [
+     "livello, lasciando fuori uno studio",
+     "+11, +21, −7, −19%"
+    ],
+    [
+     "donne/uomini",
+     "0,656 contro 0,668 (Winter 1991)"
+    ]
+   ],
+   "fonti": [
+    {
+     "t": "Winter 1991",
+     "doi": "10.1080/02640419108729850"
+    },
+    {
+     "t": "Martin 1997, 2001; Dorel 2005",
+     "doi": "10.1055/s-2004-830493"
+    }
+   ],
+   "scopi": [
+    "S2",
+    "S5",
+    "S6"
+   ],
+   "perche": "Copiare tutte le costanti di Clancy toglie scelte arbitrarie.",
+   "confuta": "Cadenza ottimale o livello fuori dagli studi.",
+   "decisione": "Jean 5/12: si usano i valori di Clancy (attivazione 10 ms, disattivazione 40 ms). Sono parametri del suo modello, non misure; di misurato negli archivi pubblici ci sono movimento (marker) e forze ai pedali, non l’EMG. La coordinazione misurata (EMG) è nei dati Queensland, da scaricare dal browser."
+  },
+  {
+   "id": "A6f",
+   "padre": "A6",
+   "titolo": "Pedivella: il modello sbaglia il verso",
+   "stato": "aperta",
+   "domanda": "Perché nel modello la potenza cresce fino a 220 mm, mentre negli studi è massima a 145–170 mm?",
+   "risultato": "Il guadagno a 220 mm viene da ischiocrurali (+20 W), adduttori (+12) e glutei (+8) in flessione d'anca profonda. Escluse: estrapolazione delle formule (ginocchio 133°, griglia fino a 130°), inerzia. Anche il vecchio modello con Hill aveva lo stesso errore (220 mm il migliore): non è un problema nuovo del modello a 40 muscoli.",
+   "fonti": [
+    {
+     "t": "Martin e Spirduso 2001 (pedivelle 120–220 mm)"
+    }
+   ],
+   "scopi": [
+    "S1",
+    "S5",
+    "S7"
+   ],
+   "perche": "Se il modello sbaglia l'effetto della pedivella, non può consigliare la pedivella né l'assetto.",
+   "confuta": "Massimo a 220 mm contro 145–170 misurato (oggi confutato: va spiegato).",
+   "numeri": [
+    [
+     "vecchio modello (Hill, 8 gruppi)",
+     "120 mm 93,5% · 220 mm 100% (stesso errore)"
+    ],
+    [
+     "nuovo modello (40 muscoli)",
+     "120 mm 93,2% · 220 mm 100%"
+    ],
+    [
+     "studi (Martin e Spirduso 2001)",
+     "massimo a 145–170 mm, estremi circa −4%"
+    ]
+   ]
+  },
+  {
+   "id": "A6g",
+   "padre": "A6f",
+   "titolo": "Ipotesi di Jean: coordinazione reale (minimo sforzo)",
+   "stato": "aperta",
+   "domanda": "Se ogni muscolo mantiene i tempi di accensione di Moco (144 simulazioni di Clancy, 60–120 rpm) e può solo alzare l'ampiezza, l'effetto della pedivella torna?",
+   "risultato": "Prova fatta (test/sprint40_a6g.py): ogni muscolo mantiene la forma di attivazione delle simulazioni Moco di Clancy (6 ciclisti, carico 50, 60–120 rpm, movimento misurato con il bacino, quindi con i ritardi del corpo sul pedale) e alza solo l'ampiezza. NON CONCLUSIVA: usando la forma dei 120 rpm anche a 130–160 rpm la pedivella torna giusta (massimo 145–170 mm, 220 mm −4,4%) ma la cadenza ottimale sale a 160–175 rpm (forma troppo rapida per quelle cadenze); limitandosi a 70–120 rpm (dove ci sono i dati) 220 mm torna la migliore perché le pedivelle corte hanno il massimo sopra 120 rpm, fuori dai dati. Il risultato dipende dall'estrapolazione oltre 120 rpm.",
+   "scopi": [
+    "S1",
+    "S3",
+    "S7"
+   ],
+   "perche": "Prova l'ipotesi di Jean: la persona non usa la coordinazione ideale ma quella del minimo sforzo.",
+   "confuta": "Con i tempi di Moco l'effetto della pedivella resta crescente.",
+   "data": "2026-12-05",
+   "numeri": [
+    [
+     "pedivella, forma dei 120 rpm usata fino a 160",
+     "120 mm 99,2% · 170 mm 100% · 220 mm 95,6%"
+    ],
+    [
+     "cadenza ottimale con quella forma",
+     "161–175 rpm"
+    ],
+    [
+     "pedivella, solo 70–120 rpm",
+     "120 mm 93% · 170 mm 94% · 220 mm 100%"
+    ],
+    [
+     "donne/uomini",
+     "0,64–0,71 (Winter 0,668)"
+    ]
+   ],
+   "decisione": "Prossimo passo: ricavare dalle forme di Moco il comando nervoso (eccitazione) e applicare la dinamica di attivazione di Clancy (10/40 ms) alla cadenza della prova, con lo spostamento di fase che le simulazioni mostrano tra 60 e 120 rpm; senza questo l'estrapolazione oltre 120 rpm non è lecita.",
+   "script": [
+    "test/sprint40_a6g.py"
+   ],
+   "dati": [
+    "test/sprint40-a6g.json",
+    "test/sprint40-a6g-120.json"
+   ]
+  },
+  {
+   "id": "A6h",
+   "padre": "A6",
+   "titolo": "Sprint con fibre lente e veloci separate (valori di Lai 2021)",
+   "stato": "scartata",
+   "data": "2026-12-05",
+   "scopi": [
+    "S2",
+    "S6",
+    "S7"
+   ],
+   "perche": "Ipotesi di Jean: a potenza massima si reclutano anche le fibre veloci (cresce la quota dei muscoli grossi e veloci) e le fibre lente limitano la cadenza per la loro attivazione più lenta: due tipi di fibra dovrebbero portare la cadenza ottimale dello sprint verso 120–130 rpm.",
+   "domanda": "Ogni muscolo con due elementi contrattili indipendenti (lente e veloci, forza divisa secondo la quota di fibre lente di Clancy), valori di Lai et al. 2021: velocità massima 5 e 10 l0/s, curvatura forza-velocità 0,18 e 0,25, attivazione 45 e 25 ms, disattivazione = attivazione/0,6. Tendini rigidi. Test: cadenza ottimale 120–130 rpm.",
+   "risultato": "Con questi valori la potenza massima si dimezza (80 rpm 692 W, 110 rpm 648, 140 rpm 552, 170 rpm 375) e il massimo scende sotto 80 rpm: verso OPPOSTO a quello atteso. Motivo: Lai dà alle fibre veloci la stessa velocità che OpenSim dà a tutte (10 l0/s) e alle lente 5, con curve più curve e attivazioni più lente: il muscolo nel complesso diventa più lento. I valori di Lai vengono dal controllo dei flessori plantari in pedalata moderata, non dallo sprint.",
+   "numeri": [
+    [
+     "potenza massima 80 / 110 / 140 / 170 rpm",
+     "692 / 648 / 552 / 375 W"
+    ],
+    [
+     "prima (un tipo di fibra)",
+     "~1300 / ~1300 / ~1200 / ~1040 W"
+    ]
+   ],
+   "confuta": "Cadenza ottimale fuori da 120–130 rpm (qui sotto 80): confutata con questi valori.",
+   "decisione": "L'idea dei due tipi di fibra resta; i valori di Lai non sono adatti allo sprint. Servono velocità delle fibre umane misurate a temperatura del corpo (lente e veloci) da fonti dirette; prima di usarli, verifica che il muscolo con quota media dia la velocità di OpenSim (10 l0/s) o quella degli studi in vivo.",
+   "fonti": [
+    {
+     "t": "Lai, Dick, Biewener, Wakeling 2021, J R Soc Interface",
+     "doi": "10.1098/rsif.2020.0765"
+    },
+    {
+     "t": "Dick, Biewener, Wakeling 2017, J Exp Biol",
+     "doi": "10.1242/jeb.154807"
+    }
+   ],
+   "script": [
+    "test/sprint40_lp.py"
+   ]
+  },
+  {
+   "id": "A7",
+   "padre": "A",
+   "titolo": "Modello muscolo-scheletrico predittivo per il bike fit (in sviluppo)",
+   "stato": "aperta",
+   "data": "2026-12-23",
+   "scopi": [
+    "S1",
+    "S3",
+    "S7"
+   ],
+   "perche": "Bike fit basato su un modello muscolo-scheletrico (OpenSim Moco) scalato sul corpo: in sviluppo. Metodo e risultati sono riservati finché non saranno pubblicati."
+  },
+  {
+   "id": "A8",
+   "padre": "A",
+   "titolo": "Potenze inferiori: cadenza e pedivella cambiano il costo?",
+   "stato": "da_fare",
+   "data": "2026-12-05",
+   "scopi": [
+    "S5",
+    "S3",
+    "S1"
+   ],
+   "perche": "Sotto il massimo la domanda non è quanta potenza si fa, ma quanto costa (O₂, fibre veloci reclutate): è ciò che decide soglia e scelta di cadenza e pedivella. Oggi la pagina non dà nessun effetto di cadenza e pedivella sul costo, perché nessun dato verificato lo lega.",
+   "domanda": "A potenza submassimale, il costo in O₂ e il reclutamento delle fibre veloci cambiano con cadenza e lunghezza della pedivella come negli studi?",
+   "risultato": "Da fare. Dati disponibili: 144 simulazioni Moco di Clancy (6 ciclisti, 3 carichi, 60–120 rpm, con le sonde metaboliche) — prima analisi: consumo dei muscoli che cala con la cadenza, contrario agli studi di laboratorio, quindi sospetto; la qualità va controllata prima di usarle. Da cercare (PubMed) studi con VO₂ misurato a varie cadenze e pedivelle.",
+   "confuta": "Andamento del costo con la cadenza opposto a quello misurato negli studi (che in genere trovano costo più alto alle cadenze alte a bassa potenza), oppure effetto della pedivella grande dove gli studi lo trovano piccolo.",
+   "script": [
+    "test/clancy_cadenza.py"
+   ],
+   "dati": [
+    "test/clancy-cadenza.json"
+   ],
+   "fonti": [
+    {
+     "t": "Foss e Hallén 2004: cadenza più economica 60 rpm a 0 W → 80 rpm a 350 W (ciclisti élite)",
+     "doi": "10.1007/s00421-004-1175-5"
+    },
+    {
+     "t": "Brisswalter 2000: cadenza energeticamente ottimale 70 → 86 rpm dopo 25 min; cadenza libera 83 rpm",
+     "doi": "10.1055/s-2000-8857"
+    },
+    {
+     "t": "Neptune e Hull 1999: attivazione, forza, stress muscolari minimi a 90 rpm (265 W, modello muscolare)",
+     "doi": "10.1016/s0021-9290(98)00182-1"
+    },
+    {
+     "t": "Vercruyssen 2002: ottimale energetica 72,5 rpm, libera 81 rpm",
+     "doi": "10.1097/00005768-200203000-00022"
+    }
+   ],
+   "numeri": [
+    [
+     "massima potenza (sprint)",
+     "120–130 rpm"
+    ],
+    [
+     "massima economia (minimo VO₂)",
+     "60–80 rpm, sale con la potenza e con la durata"
+    ],
+    [
+     "minimo sforzo muscolare (modello)",
+     "≈ 90 rpm a 265 W"
+    ],
+    [
+     "cadenza scelta liberamente",
+     "≈ 81–90 rpm"
+    ]
+   ]
+  },
+  {
+   "id": "A8a",
+   "padre": "A8",
+   "titolo": "Cadenza di massima economia (minimo VO₂)",
+   "stato": "verificata",
+   "scopi": [
+    "S5",
+    "S3"
+   ],
+   "domanda": "Grandezza: cadenza con il VO₂ più basso a potenza fissa. Criterio: minimo consumo di O₂ (modello B + costo dei muscoli). Confronto: Foss e Hallén 2004 (60 rpm a 0 W → 80 rpm a 350 W), Brisswalter 2000 (70 → 86 rpm con la durata).",
+   "confuta": "Cadenza prevista fuori di oltre 10 rpm, oppure che non sale con la potenza.",
+   "data": "2026-12-05",
+   "script": [
+    "test/queensland_cadenza.py"
+   ],
+   "dati": [
+    "test/queensland-cadenza.json"
+   ],
+   "risultato": "Queensland (12 soggetti, EMG e VO₂ misurati): la potenza metabolica è minima a 67 rpm con sella normale (IC 62–75), 70 con sella bassa (55–77), 54 con sella alta (47–70); cioè sotto la cadenza scelta liberamente, come Foss e Hallén. Protocollo (articolo): 2,5 W/kg fissi per tutte le prove (197 ± 25 W), 3 min per cadenza, VO₂ nell'ultimo minuto; selle 88 / 100 / 110% dell'altezza del grande trocantere (83,3 / 94,7 / 104 cm: circa −11 e +9 cm). L'ipotesi della potenza uguale è VERIFICATA. Riprodotto l'articolo: minimo del consumo 65 ± 7 (normale), 67 ± 8 (bassa), 51 ± 3 rpm (alta) contro i nostri 67 / 70 / 54.",
+   "fonti": [
+    {
+     "t": "Riveros-Matthey, Connick, Lichtwark, Carroll: dataset Queensland (UQ eSpace 2024)",
+     "doi": "10.48610/6413ffe"
+    },
+    {
+     "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
+     "doi": "10.1098/rsif.2026.0006"
+    }
+   ]
+  },
+  {
+   "id": "A8b",
+   "padre": "A8",
+   "titolo": "Cadenza di minimo sforzo muscolare",
+   "stato": "aperta",
+   "scopi": [
+    "S5",
+    "S1",
+    "S3"
+   ],
+   "domanda": "Grandezza: cadenza con la somma delle attivazioni (criterio J2 di Moco) più bassa a potenza fissa. Criterio: minimo sforzo muscolare. Confronto: Neptune e Hull 1999 (minimo a 90 rpm a 265 W); 144 simulazioni di Clancy (60–120 rpm).",
+   "confuta": "Minimo lontano più di 10 rpm da 90 rpm a 265 W, o andamento piatto.",
+   "data": "2026-12-05",
+   "risultato": "Test fatto sulle 144 simulazioni di Clancy (126 lette): a parità di potenza lo sforzo dei muscoli ha il minimo a 119 rpm (IC95 103–220; somma semplice 120 rpm), lontano dai 90 rpm di Neptune e Hull. MA il test NON È VALIDO: sotto 100 rpm le simulazioni usano molto le riserve di anca, ginocchio e caviglia (motori di aiuto: al carico 50 a 60 rpm 1915 contro 0,7 a 120 rpm), cioè i muscoli da soli non spiegano movimento e forze; lo sforzo alle cadenze basse è quindi falsato. Non è una confutazione: l'ipotesi resta da verificare con dati senza riserve (Moco nostro su P06 a varie cadenze, o EMG Queensland). AGGIORNAMENTO con EMG misurato (Queensland, 8 muscoli): minimo dello sforzo (somma dei quadrati dell'EMG) a 70 rpm con sella normale (IC largo 10–77), 77 con sella bassa (75–80), 66 con sella alta (61–78); somma semplice 77 / 78 / 69 rpm. Più alto del minimo del consumo ma sotto i 90 rpm di Neptune e Hull: con il criterio fissato (±10 rpm da 90) l'ipotesi è al limite/confutata per la sella normale e alta. Gli autori trovano che il minimo dell'attivazione si avvicina alla cadenza libera (che non è nel file): da confrontare col manoscritto. Con il criterio dell'articolo (picco di attivazione al quadrato, test/queensland_picco.py): minimo 75 (bassa) / 67 (normale) / 64 rpm (alta); muscolo più attivato 80 / 75 / 78 rpm; cadenza libera dell'articolo 101,9 / 95,5 / 78,3 rpm. Stesso VERSO della cadenza libera (sella più bassa → cadenza più alta) ma livello più basso tranne la sella alta: NON riproduciamo la vicinanza alla cadenza libera trovata dagli autori (R² 0,72), probabilmente per l'elaborazione dell'EMG (normalizzazione) che dal file non si replica. Protocollo (articolo): 2,5 W/kg fissi per tutte le prove (197 ± 25 W), 3 min per cadenza, VO₂ nell'ultimo minuto; selle 88 / 100 / 110% dell'altezza del grande trocantere (83,3 / 94,7 / 104 cm: circa −11 e +9 cm). L'ipotesi della potenza uguale è VERIFICATA.",
+   "numeri": [
+    [
+     "minimo dello sforzo (carichi 30–50)",
+     "119 rpm (IC95 103–220)"
+    ],
+    [
+     "Neptune e Hull 1999",
+     "90 rpm a 265 W"
+    ],
+    [
+     "riserve delle articolazioni, carico 50",
+     "60 rpm 1915 · 90 rpm 414 · 120 rpm 0,7"
+    ]
+   ],
+   "decisione": "Le simulazioni di Clancy sotto 100 rpm non si usano per confronti di sforzo o consumo (anche il consumo che calava con la cadenza, nodo A8, viene probabilmente da qui). Controllare sempre le riserve prima di usare una simulazione.",
+   "script": [
+    "test/a8b_sforzo.py",
+    "test/a8b_riserve.py",
+    "test/queensland_cadenza.py",
+    "test/queensland_picco.py"
+   ],
+   "dati": [
+    "test/a8b-sforzo.json",
+    "test/a8b-riserve.json",
+    "test/queensland-cadenza.json",
+    "test/queensland-picco.json"
+   ],
+   "fonti": [
+    {
+     "t": "Riveros-Matthey, Connick, Lichtwark, Carroll: dataset Queensland (UQ eSpace 2024)",
+     "doi": "10.48610/6413ffe"
+    },
+    {
+     "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
+     "doi": "10.1098/rsif.2026.0006"
+    }
+   ]
+  },
+  {
+   "id": "A8c",
+   "padre": "A8",
+   "titolo": "Cadenza scelta liberamente",
+   "stato": "verificata",
+   "scopi": [
+    "S4",
+    "S5"
+   ],
+   "domanda": "Grandezza: la cadenza che il ciclista sceglie da solo. Criterio: da scoprire (economia, sforzo, fatica o una combinazione). Confronto: Brisswalter 2000 e Vercruyssen 2002 (81–83 rpm), cadenza libera (SSC) nelle simulazioni di Clancy, cadenza nei file dell'utente.",
+   "confuta": "Nessun criterio tra A8a e A8b la riproduce entro 10 rpm.",
+   "data": "2026-12-05",
+   "risultato": "Cadenza scelta liberamente (Queensland, dopo la fase di prova, 2,5 W/kg): sella bassa 101,9 ± 8, normale 95,5 ± 12, alta 78,3 ± 13 rpm; prima della prova 94,9 / 89,7 / 81,6. È ben sopra la cadenza di minimo consumo (54–70 rpm) e cala alzando la sella. Il criterio che la spiega resta da trovare nei nostri dati (A8b non riprodotto).",
+   "fonti": [
+    {
+     "t": "Riveros-Matthey, Connick, Lichtwark, Carroll: dataset Queensland (UQ eSpace 2024)",
+     "doi": "10.48610/6413ffe"
+    },
+    {
+     "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
+     "doi": "10.1098/rsif.2026.0006"
+    }
+   ]
+  },
+  {
+   "id": "A9",
+   "padre": "A8",
+   "titolo": "Cadenza di minimo costo muscolare per watt, dal modello (senza EMG)",
+   "stato": "verificata",
+   "data": "2026-12-05",
+   "scopi": [
+    "S5",
+    "S1",
+    "S3"
+   ],
+   "perche": "Proposta di Jean: senza EMG, il modello deve dire a quale cadenza (e sella) i muscoli producono i watt con il minimo costo, lavorando nel loro range di contrazione ottimale (lunghezza e velocità delle fibre), con le inerzie della gamba e il movimento della caviglia. Serve alla pagina per cadenza e sella dell'utente.",
+   "domanda": "Grandezza: cadenza con costo di attivazione minimo a 2,5 W/kg. Criterio: min Σ volume·attivazione (proxy energetico degli autori Queensland) e, da fare, Σ attivazione² (fatica). Confronto: cadenza libera Queensland 95,5 ± 12 rpm (sella normale).",
+   "risultato": "Costo lineare (Σ volume·attivazione): minimo 79 rpm, confutato (−16 rpm) e non fisiologico (muscoli al 100% o spenti). Costo AL QUADRATO pesato sul volume (fatica, 5 tratti lineari esatti per la funzione convessa): minimo a 98 rpm contro la cadenza libera 95,5 ± 12 → NON confutato (entro ±10); senza peso del volume 84 rpm; attivazione massima 41–60% (lavoro distribuito tra i muscoli). Il modello a 40 muscoli copiato da OpenSim, senza EMG e senza tarare niente sulla cadenza, riproduce la cadenza scelta liberamente con il criterio della fatica, come trovano gli autori con l'EMG. Solo sella normale, tendini rigidi, bacino fermo. CON I TENDINI ELASTICI (23 muscoli di Clancy, fibre simulate con le attivazioni trovate e ricalcolo a passi): minimo a 96 rpm (pesato sul volume) e 84 rpm (senza peso); costo per cadenza quasi invariato. Limite tecnico: i passi alternano due soluzioni equivalenti che differiscono di un gradino dell'approssimazione del quadrato (0,198); il costo non cambia, il minimo è affidabile; da affinare con gradini più fini. ERRORE (corretto in A10): la prova delle tre selle di A9 non spostava la sella (nel banco l'altezza in mm vale solo con l'arretramento, che l'esportatore non passava); le differenze venivano solo dal piede regolato. Quel risultato è annullato.",
+   "numeri": [
+    [
+     "costo lineare: minimo",
+     "79 rpm (confutato)"
+    ],
+    [
+     "costo al quadrato pesato sul volume: minimo",
+     "98 rpm"
+    ],
+    [
+     "costo al quadrato senza peso",
+     "84 rpm"
+    ],
+    [
+     "cadenza libera Queensland (sella normale)",
+     "95,5 ± 12 rpm"
+    ],
+    [
+     "con tendini elastici (pesato sul volume)",
+     "96 rpm"
+    ]
+   ],
+   "confuta": "Minimo a più di 10 rpm dalla cadenza libera (95,5 normale; 101,9 bassa; 78,3 alta) o verso dell'effetto della sella opposto (sella alta → cadenza più bassa).",
+   "decisione": "Il criterio della fatica regge sulla cadenza con sella normale e sul verso dell'effetto della sella. Per i valori con selle estreme servono il bacino che si muove (sella bassa) e la caviglia misurata invece che stimata; nel bike fit reale (±1–2 cm) gli spostamenti sono molto più piccoli.",
+   "fonti": [
+    {
+     "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
+     "doi": "10.1098/rsif.2026.0006"
+    }
+   ],
+   "script": [
+    "test/a9_lavoro.py",
+    "test/a9_selle.py"
+   ],
+   "dati": [
+    "test/a9-lavoro.json",
+    "test/a9-lavoro-quad.json",
+    "test/a9-lavoro-tendini.json",
+    "test/a9-selle.json"
+   ]
+  },
+  {
+   "id": "A9e",
+   "padre": "A9",
+   "titolo": "Errore: la sella non si spostava nella prova delle tre selle",
+   "stato": "errore",
+   "data": "2026-12-05",
+   "scopi": [
+    "S7"
+   ],
+   "risultato": "Nel banco l'altezza della sella in mm (sh) vale solo insieme all'arretramento (setback); l'esportatore non lo passava, quindi la sella restava quella predefinita. Corretto (setback 65 mm, tubo 73,5°) e verificato: −119 mm → ginocchio più esteso 70,4°, normale 37,1°, +40 mm → 14,2°.",
+   "decisione": "Controllo aggiunto: prima di ogni prova di sella si stampa l'angolo del ginocchio per verificare che la sella cambi davvero."
+  },
+  {
+   "id": "A10",
+   "padre": "A8",
+   "titolo": "Caviglia libera scelta dal modello: sella, cadenza e piede",
+   "stato": "verificata",
+   "data": "2026-12-05",
+   "scopi": [
+    "S1",
+    "S5",
+    "S3"
+   ],
+   "perche": "Jean: la caviglia è una parte a mobilità libera e la sceglie il modello. Così gli angoli vengono solo da ossa, articolazioni e muscoli, e i dati misurati restano verifiche.",
+   "domanda": "Per ogni sella e cadenza il modello sceglie l'inclinazione media del piede con il costo muscolare minimo (Σ volume·attivazione², 40 muscoli, 2,5 W/kg, tendini rigidi, bacino fermo). Verifica 1: ginocchio più esteso contro quello ricavato dal vasto misurato (Queensland). Verifica 2: cadenza normale entro ±10 rpm da 95,5.",
+   "risultato": "Verifica 1: sella bassa 66,9° contro 62,7° (+4,2) ✓, normale 35,4° contro 37,8° (−2,4) ✓, alta (+10 cm) 0,8° contro 14,8° (−14) ✗: con +10 cm la gamba del banco è al limite dell'estensione (bacino fermo). Verifica 2: 96 rpm ✓. Nel campo del bike fit reale (±4 cm): cadenza di minimo costo 103 / 100 / 96 / 95 / 89 rpm da −40 a +40 mm (sella più alta → cadenza più bassa, come Queensland); piede scelto più in punta alzando la sella (21,5 → 32°, fisiologico); costo a 90 rpm minimo con la sella normale e più alto sia sotto (+13% a −40 mm) sia sopra (+9% a +40 mm), come il consumo misurato in Queensland (B7).",
+   "numeri": [
+    [
+     "cadenza di minimo costo −40/−20/0/+20/+40 mm",
+     "103 / 100 / 96 / 95 / 89 rpm"
+    ],
+    [
+     "piede scelto a 90 rpm",
+     "21,5 / 22,5 / 25,2 / 28,5 / 32,0°"
+    ],
+    [
+     "costo a 90 rpm",
+     "0,0114 / 0,0107 / 0,0101 / 0,0102 / 0,0110"
+    ],
+    [
+     "ginocchio: previsto / dal vasto (bassa, normale, alta)",
+     "66,9/62,7 · 35,4/37,8 · 0,8/14,8°"
+    ]
+   ],
+   "confuta": "Ginocchio previsto a più di 10° da quello misurato; cadenza normale fuori da ±10 rpm.",
+   "decisione": "Il modello con caviglia libera è adottato per il bike fit entro ±4 cm (verifiche superate lì); oltre serve il bacino mobile. Prossimo: tendini elastici nella scelta, poi nella pagina cadenza consigliata e costo della sella per l'utente.",
+   "fonti": [
+    {
+     "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
+     "doi": "10.1098/rsif.2026.0006"
+    },
+    {
+     "t": "dataset Queensland",
+     "doi": "10.48610/6413ffe"
+    }
+   ],
+   "script": [
+    "test/a10_caviglia.py"
+   ],
+   "dati": [
+    "test/a10-caviglia.json"
+   ]
+  },
+  {
+   "id": "A11",
+   "padre": "A10",
+   "titolo": "Caviglia libera + bacino solo agli estremi + tendini elastici",
+   "stato": "aperta",
+   "data": "2026-12-05",
+   "scopi": [
+    "S1",
+    "S5",
+    "S3"
+   ],
+   "perche": "Jean: il bacino si muove solo agli angoli estremi, in modo continuo, per accompagnare ginocchio e caviglia oltre il loro range; con una sella molto alta anche un ginocchio quasi teso (~15°) è possibile.",
+   "domanda": "Regola finale (Jean, 5/12): caviglia sempre libera (la sceglie il modello con il costo minimo); il bacino oscilla (inclinazione laterale: l'anca della gamba che spinge scende solo verso il punto morto inferiore) SOLO con la sella alta, in modo progressivo: 0 fino a +1 cm, poi lineare fino ai 21° misurati in Clancy alla sella Queensland +10 cm (0,25° per mm); con la sella bassa non oscilla. Costo finale con i 23 tendini elastici. Verifiche fissate: ginocchio entro 10° da quello del vasto misurato; cadenza normale entro ±10 rpm da 95,5.",
+   "risultato": "Verifica 1: sella bassa 64,8° contro 62,7° ✓, normale 34,5° contro 37,8° ✓, alta (+10 cm, bacino 21°) nessuna soluzione: la gamba arriva al pedale ma con peso e inerzia i muscoli non la tengono in qualche punto del giro (senza peso e inerzia sì); da capire punto per punto. Verifica 2: 93 rpm ✓. Bike fit: cadenza di minimo costo 100 / 97 / 93 / 87 / 88 rpm da −40 a +40 mm; bacino 0 / 0 / 0 / 3,6 / 11 mm; costo a 90 rpm +12% / +5% / minimo / +7% / +8%. L'oscillazione del bacino riduce il costo della sella alta (+40 mm: da +24% a +8%) e rende la curva quasi simmetrica, come il consumo misurato in Queensland. Errori corretti durante la prova: inerzie calcolate con l'anca ferma mentre il bacino si muoveva (ora traiettoria vera dell'anca).",
+   "numeri": [
+    [
+     "ginocchio previsto / dal vasto (bassa, normale)",
+     "64,8/62,7 · 34,5/37,8°"
+    ],
+    [
+     "cadenza di minimo costo −40…+40 mm",
+     "100 / 97 / 93 / 87 / 88 rpm"
+    ],
+    [
+     "bacino (discesa dell'anca) −40…+40 mm",
+     "0 / 0 / 0 / 3,6 / 11 mm"
+    ],
+    [
+     "costo a 90 rpm rispetto alla sella normale",
+     "+12% / +5% / 0 / +7% / +8%"
+    ]
+   ],
+   "confuta": "Ginocchio a più di 10° dal misurato; bacino oltre i movimenti misurati; cadenza normale fuori da ±10 rpm.",
+   "decisione": "Modello adottato per il bike fit entro ±4 cm (altezza). Prossimi: arretramento insieme all'altezza (posizione dell'anca) verificato su Valencia; tacchetta; busto; braccia fuori dal modello (dichiarato). La sella +10 cm resta aperta.",
+   "script": [
+    "test/a11_bacino.py"
+   ],
+   "dati": [
+    "test/a11-bacino.json"
+   ]
+  },
+  {
+   "id": "A12",
+   "padre": "A11",
+   "titolo": "Lunghezza della pedivella (potenza submassimale)",
+   "stato": "aperta",
+   "data": "2026-12-06",
+   "scopi": [
+    "S1",
+    "S5",
+    "S3"
+   ],
+   "perche": "Ipotesi di Jean: la pedivella sposta gli angoli di lavoro e la velocità del pedale, quindi è legata alla cadenza; va decisa subito dopo l'altezza della sella (allungandola si abbassa la sella). Prima di usare il modello nel bike fit, deve riprodurre quello che gli studi misurano cambiando la pedivella.",
+   "domanda": "Stesso modello di A11 (40 muscoli, caviglia libera, tendini elastici, costo Σ volume·attivazione²), 240 W. Sella spostata come in Barratt 2016: estensione massima della gamba uguale (sella−pedale al punto più lontano), arretramento fermo; bacino fermo (la sella non è più alta). Verifiche fissate prima del calcolo di costi e potenze: V1 cinematica (Ferrer-Roca 2017; Barratt 2016): flessione massima del ginocchio +0,9…3,4° ogni +5 mm (il riassunto dice 1,8–3,4° senza chiarire se per 5 o 10 mm: si accettano entrambe le letture); caviglia quasi invariata. Nota onesta: gli angoli (pura geometria) li ho visti prima di fissare il criterio. V2 potenze articolari (Barratt 2016, 150–190 mm a 90 rpm): le quote di lavoro positivo di anca, ginocchio e caviglia cambiano poco (R² 2%): confutata se una quota cambia più di 5 punti tra 150 e 190 mm; tendenza attesa ginocchio giù, anca su (solo riportata). V3 costo a ±5 mm (Ferrer-Roca 2017: efficienza 20,4/20,1/20,3%; Li 2025: nessuna differenza tra 165, 170 e 175 mm): confutata se il costo cambia più del 5% per ±5 mm. Indiretta: il nostro costo è di fatica, non il consumo. V4 struttura (McDaniel 2002, 145/170/195 mm × 40–100 rpm: il consumo dipende da potenza e velocità del pedale, non da pedivella e cadenza in sé): costo a 145, 170, 195 mm e 50–110 rpm; la velocità del pedale deve spiegare il costo meglio della cadenza (R²), e aggiungere la pedivella deve migliorare poco (< 0,05). Indiretta come V3. Diagnosi (ipotesi di Jean): per ogni pedivella la cadenza di minimo costo, la velocità del pedale corrispondente e la lunghezza delle fibre rispetto all'ottimo (l/l0 media pesata sulla forza).",
+   "risultato": "V1 superata: flessione massima del ginocchio +1,55° ogni 5 mm (anca +1,1°), caviglia quasi ferma fino a 177,5 mm (escursione 21,0 → 22,2°; 24,5° a 190 mm). V2 CONFUTATA nell'ampiezza: da 150 a 190 mm a 90 rpm la quota di lavoro positivo dell'anca sale di 7,6 punti (20,6 → 28,2%), ginocchio −3,6, caviglia −3,9; il verso è quello della tendenza di Barratt 2016 (ginocchio giù, anca su), ma lì l'effetto è piccolo (R² 2%, effetto 0,37) e la caviglia non cambia. Attenzione: Barratt separa le fasi di estensione e flessione, noi sommiamo tutto il lavoro positivo dell'articolazione (confronto non identico). V3 superata: costo −0,0% a −5 mm e +0,7% a +5 mm; da 150 a 190 mm la curva è piatta con il minimo verso 170 mm (±1,4%). V4 NON DECISIVA: velocità del pedale e cadenza spiegano il costo allo stesso modo (R² 0,922 contro 0,921); aggiungere la pedivella porta a 0,965 (+0,043, appena sotto la soglia di 0,05). Il criterio è superato solo formalmente. Osservazione non fissata prima (da non contare come verifica): la cadenza di minimo costo scende allungando la pedivella (145 mm 108 rpm, 170 mm 98, 195 mm 90) mentre la velocità del pedale sale (1,63 → 1,75 → 1,84 m/s): né cadenza fissa né velocità fissa, ma nel mezzo, lo stesso andamento che Martin e Spirduso 2001 misurano nello sprint (136 → 110 rpm, 1,71 → 2,53 m/s). Ipotesi di Jean sulle fibre: a 240 W e 90 rpm le fibre lavorano poco oltre la lunghezza ottimale (l/l0 1,089 → 1,094 da 150 a 190 mm) e lentamente (6,9–7,1% della velocità massima): a potenza submassimale la pedivella cambia poco lunghezza e velocità delle fibre; l'effetto sul costo passa soprattutto dal momento in cui si chiede lavoro all'anca. Controllo: la somma delle potenze di anca, ginocchio e caviglia dai 40 muscoli fa 120,0 W in tutti i casi (= una gamba a 240 W).",
+   "numeri": [
+    [
+     "ginocchio: flessione massima ogni +5 mm",
+     "+1,55° (atteso 0,9–3,4)"
+    ],
+    [
+     "quote di lavoro 150 → 190 mm (anca / ginocchio / caviglia)",
+     "20,6→28,2 / 54,9→51,3 / 24,4→20,5%"
+    ],
+    [
+     "costo −5 / +5 mm rispetto a 172,5",
+     "−0,0% / +0,7%"
+    ],
+    [
+     "R² velocità del pedale / cadenza / + pedivella",
+     "0,922 / 0,921 / 0,965"
+    ],
+    [
+     "cadenza di minimo costo 145 / 170 / 195 mm",
+     "108 / 98 / 90 rpm"
+    ],
+    [
+     "velocità del pedale al minimo",
+     "1,63 / 1,75 / 1,84 m/s"
+    ],
+    [
+     "fibre: l/l0 e v/vmax (150 → 190 mm)",
+     "1,089→1,094 · 0,069→0,071"
+    ],
+    [
+     "spinta 150/170/190 mm: anca",
+     "23 / 28 / 33 W"
+    ],
+    [
+     "spinta: ginocchio",
+     "61 / 57 / 55 W"
+    ],
+    [
+     "spinta: caviglia",
+     "33 / 31 / 29 W"
+    ],
+    [
+     "momento estensore massimo del ginocchio",
+     "53 / 47 / 38 N·m"
+    ]
+   ],
+   "confuta": "V1 fuori da 0,9–3,4° ogni 5 mm; V2 una quota articolare cambia più di 5 punti; V3 costo ±5 mm oltre il 5%; V4 la cadenza spiega meglio della velocità del pedale o la pedivella aggiunge ≥ 0,05 di R².",
+   "decisione": "Per il bike fit: la pedivella entro 165–177,5 mm cambia il costo meno dell'1% (come negli studi); si può usare con la sella spostata per tenere l'estensione massima. Da NON usare ancora: la quota di lavoro dell'anca con pedivelle lontane dalla media (sopravvalutata rispetto a Barratt). Possibili cause da verificare, non da tarare: bacino fermo (Reynolds 2025: con pedivelle più lunghe il bacino ruota e si inclina di più, e assorbe parte dell'escursione dell'anca); criterio di fatica che sposta il lavoro sui muscoli con escursione maggiore; confronto tra fasi non identico. V4 va rifatta con il consumo vero (fase 3, ponte A→B), non con il costo di fatica.",
+   "fonti": [
+    {
+     "t": "Barratt, Martin, Elmer, Korff 2016, Med Sci Sports Exerc",
+     "doi": "10.1249/MSS.0000000000000817"
+    },
+    {
+     "t": "Ferrer-Roca et al. 2017, J Sports Sci",
+     "doi": "10.1080/02640414.2016.1215490"
+    },
+    {
+     "t": "McDaniel, Durstine, Hand, Martin 2002, J Appl Physiol",
+     "doi": "10.1152/japplphysiol.00982.2001"
+    },
+    {
+     "t": "Li et al. 2025, J Exerc Sci Fit",
+     "doi": "10.1016/j.jesf.2025.100384"
+    },
+    {
+     "t": "Martin e Spirduso 2001, Eur J Appl Physiol",
+     "doi": "10.1007/s004210100400"
+    },
+    {
+     "t": "Barratt, Korff, Elmer, Martin 2011, Med Sci Sports Exerc",
+     "doi": "10.1249/MSS.0b013e3182125e96"
+    },
+    {
+     "t": "Reynolds, Chidley, Briley, Outram 2025, Sports Biomech",
+     "doi": "10.1080/14763141.2025.2511755"
+    }
+   ],
+   "script": [
+    "test/a12_pedivella.py",
+    "test/a12_dinamica.py"
+   ]
+  },
+  {
+   "id": "A12b",
+   "padre": "A12",
+   "titolo": "Adattamento progressivo caviglia → ginocchio → anca (ipotesi di Jean)",
+   "stato": "scartata",
+   "data": "2026-12-06",
+   "scopi": [
+    "S1",
+    "S3",
+    "S7"
+   ],
+   "perche": "Jean (6/12): quando cambia la bici il corpo si adatta prima con la caviglia, poi con il ginocchio, poi con l'anca (bacino), in modo progressivo; il criterio è la massa muscolare coinvolta: i muscoli grandi (gluteo, quadricipite) devono lavorare nel loro range ottimale e i piccoli (caviglia) compensano. Potrebbe spiegare perché in A12 la quota dell'anca cambia troppo: oggi la caviglia può scegliere solo l'inclinazione media del piede, non ampiezza e fase del suo movimento.",
+   "domanda": "Con la caviglia più libera (inclinazione media, ampiezza e fase del movimento del piede, scelte dal modello con lo stesso costo Σ volume·attivazione²), 150 / 170 / 190 mm, 90 rpm, 240 W, sella come in A12. Verifiche fissate prima: P1 (logica dell'ipotesi, interna al modello): passando da 150 a 190 mm la lunghezza di lavoro dei muscoli grandi (grande gluteo, vasti; l/l0 media pesata sulla forza) cambia meno di quella dei piccoli della caviglia (soleo, gastrocnemi, tibiale anteriore); confutata se cambia di più. P2 (dati): la caviglia deve adattarsi poco: Ferrer-Roca 2017 caviglia invariata a ±5 mm, Barratt 2016 escursione della caviglia uguale tra 150 e 175 mm e più grande solo a 190; confutata se l'escursione della caviglia cambia più di 3° tra 165 e 175 mm, o se a 190 non è la più grande. P3 (effetto atteso): con la caviglia libera la quota di lavoro dell'anca tra 150 e 190 mm cambia meno dei 7,6 punti di A12 (obiettivo ≤ 5, criterio V2). Nota: con l'anca ferma ginocchio e anca seguono dalla geometria una volta scelto il piede; il bacino (terzo stadio) resta fermo in questa prova.",
+   "risultato": "P1 superata ma non per il motivo atteso: da 150 a 190 mm la lunghezza di lavoro dei muscoli grandi cambia meno di quella dei piccoli della caviglia (l/l0 +0,037 contro −0,049), però succede anche con la caviglia di A12 (+0,026 contro −0,057): non è la caviglia libera a proteggere i muscoli grandi. P2 CONFUTATA: con la caviglia libera il modello cambia il movimento del piede a salti (fino a 170 mm piede 20°, ampiezza 21°, fase 0°; da 175 mm piede 32°, ampiezza 31°, fase 18°): escursione della caviglia 34,5 / 35,9 / 36,5 / 31,6 / 28,8° da 150 a 190 mm, 4,3° di differenza tra 165 e 175 e la più grande non è a 190; i dati (Barratt 2016, Ferrer-Roca 2017) dicono caviglia quasi ferma. P3 CONFUTATA: la quota di lavoro dell'anca cambia ancora di 8,3 punti (17,0 → 25,3%). In più: con la caviglia libera il costo scende del 2–5% e la caviglia arriva al 30–35% del lavoro positivo (con la caviglia di A12 20–27%), cioè il costo pesato sul volume sposta lavoro verso i muscoli piccoli: il contrario dell'idea 'i grandi lavorano nel range ottimale, i piccoli compensano'. I muscoli grandi lavorano più lunghi dell'ottimo (l/l0 1,18–1,22, parte discendente della curva forza-lunghezza) con tutte le pedivelle.",
+   "numeri": [
+    [
+     "Δ l/l0 150→190 mm grandi / caviglia (caviglia libera)",
+     "+0,037 / −0,049"
+    ],
+    [
+     "stessa cosa con la caviglia di A12",
+     "+0,026 / −0,057"
+    ],
+    [
+     "escursione caviglia libera 150/165/170/175/190 mm",
+     "34,5 / 35,9 / 36,5 / 31,6 / 28,8°"
+    ],
+    [
+     "quota anca 150→190 mm (libera / A12)",
+     "17,0→25,3 / 20,2→28,2%"
+    ],
+    [
+     "quota caviglia (libera / A12)",
+     "30–35% / 20–27%"
+    ],
+    [
+     "l/l0 dei muscoli grandi",
+     "1,18–1,22"
+    ]
+   ],
+   "confuta": "P1 i muscoli grandi cambiano lunghezza di lavoro più dei piccoli; P2 la caviglia si adatta più di quanto misurato; P3 non migliora la quota dell'anca.",
+   "decisione": "Non adottata: la caviglia resta come in A12 (solo l'inclinazione media libera), che rispetta i dati sulla caviglia (P2 passa con quella: 1,5° tra 165 e 175, massima a 190). L'idea di Jean non è confutata in sé: è confutato il modo in cui il nostro costo la traduce. Σ volume·attivazione² punisce l'attivazione dei muscoli grandi e sposta lavoro sui piccoli; il criterio di Jean riguarda invece la lunghezza di lavoro dei muscoli grandi. Prossima prova possibile (scheda da fissare prima): costo che includa la distanza dalla lunghezza ottimale pesata sulla massa, verificato sugli stessi dati (Barratt, Ferrer-Roca) e senza tarare sul risultato.",
+   "fonti": [
+    {
+     "t": "Barratt, Martin, Elmer, Korff 2016, Med Sci Sports Exerc",
+     "doi": "10.1249/MSS.0000000000000817"
+    },
+    {
+     "t": "Ferrer-Roca et al. 2017, J Sports Sci",
+     "doi": "10.1080/02640414.2016.1215490"
+    },
+    {
+     "t": "Mileva e Turner 2003, Exp Brain Res",
+     "doi": "10.1007/s00221-003-1561-y"
+    }
+   ],
+   "script": [
+    "test/a12_caviglia.py"
+   ]
+  },
+  {
+   "id": "B",
+   "padre": "radice",
+   "titolo": "B · Fisiologia (test incrementali misurati)",
+   "stato": "aperta",
+   "fonti": [
+    {
+     "t": "Zenodo, record 10841412: 836 test incrementali (275 in bici usati)",
+     "url": "https://zenodo.org/records/10841412"
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "padre": "B",
+   "titolo": "Costo in O₂ della potenza = ACSM",
+   "stato": "verificata",
+   "pagina": true,
+   "risultato": "10,82 mL/min per W (metà dei ciclisti 10,0–11,5) contro 10,8 di ACSM.",
+   "script": [
+    "test/zenodo_b.py"
+   ],
+   "dati": [
+    "test/zenodo-b.json"
+   ],
+   "scopi": [
+    "S3",
+    "S5"
+   ],
+   "perche": "Il costo in O₂ per watt è il primo anello tra meccanica e fisiologia.",
+   "confuta": "Pendenza lontana da 10,8 mL/min per W."
+  },
+  {
+   "id": "B2",
+   "padre": "B",
+   "titolo": "Retta VO₂ = consumo fisso + 10,8 · watt",
+   "stato": "verificata",
+   "pagina": true,
+   "risultato": "Riproduce l'efficienza lorda misurata a ogni fascia di potenza entro 0,5 punti (17,4% a 100–150 W → 21,6% a 300–400 W). Consumo fisso = 297 + 5,91 · massa mL/min.",
+   "script": [
+    "test/zenodo_b2.py"
+   ],
+   "dati": [
+    "test/zenodo-b2.json"
+   ],
+   "decisione": "Nella pagina dal 5/12 (K.GEZ = 1).",
+   "scopi": [
+    "S3",
+    "S5",
+    "S6"
+   ],
+   "perche": "Se la retta riproduce l'efficienza a ogni potenza, si può usare al posto del vecchio modello.",
+   "confuta": "Efficienza per fascia lontana dalla misurata (trovato entro 0,5 punti)."
+  },
+  {
+   "id": "B3",
+   "padre": "B",
+   "titolo": "Efficienza del vecchio modello muscolare",
+   "stato": "scartata",
+   "risultato": "Quasi piatta con la potenza (21–22% da 80 a 450 W) contro 14→23% misurato: giusta solo alla soglia, dove era tarata. Faceva cambiare la soglia con la sella senza dati.",
+   "script": [
+    "test/b_confronto_ge.js"
+   ],
+   "dati": [
+    "test/b-confronto-ge.json"
+   ],
+   "scopi": [
+    "S5",
+    "S7"
+   ],
+   "perche": "Verificare il vecchio modello sulla grandezza che governava la soglia.",
+   "confuta": "Efficienza piatta con la potenza contro dati crescenti: confutato."
+  },
+  {
+   "id": "B4",
+   "padre": "B",
+   "titolo": "Frazione del VO₂max alla soglia",
+   "stato": "verificata",
+   "pagina": true,
+   "risultato": "81,8% (5–95%: 74–90%) alla soglia del lattato dei test; 4 mmol/L a 88%; non legata al VO₂max (r −0,01). La soglia del lattato dei test non è la FTP.",
+   "scopi": [
+    "S2",
+    "S4"
+   ],
+   "perche": "La frazione sostenibile è il dato che i watt del ciclista determinano davvero.",
+   "confuta": "Frazione fuori dal 70–95% o legata al VO₂max."
+  },
+  {
+   "id": "B5",
+   "padre": "B",
+   "titolo": "Soglia da VO₂max e massa con le medie di popolazione",
+   "stato": "stimata",
+   "pagina": true,
+   "risultato": "|errore| mediano 7% (10–90%: −13…+16%), r 0,83. Con i valori del ciclista 1,7%.",
+   "scopi": [
+    "S2",
+    "S4",
+    "S6"
+   ],
+   "perche": "Quanto si sbaglia prevedendo la soglia senza conoscere il ciclista."
+  },
+  {
+   "id": "B6",
+   "padre": "B",
+   "titolo": "Fibre: variabile nascosta a due direzioni",
+   "stato": "da_fare",
+   "domanda": "La % di fibre lente causa sprint, cadenza e frazione sostenibile e si stima all'indietro dalle prestazioni?",
+   "risultato": "Non è un dato: nel vasto laterale 15–85% tra persone, CV ~30%, ~45% ereditario. Va nel grafo come nodo latente con distribuzione di popolazione, stimato come intervallo. Serve una proprietà delle fibre con fonte.",
+   "fonti": [
+    {
+     "t": "Simoneau e Bouchard 1989",
+     "doi": "10.1152/ajpendo.1989.257.4.E567"
+    },
+    {
+     "t": "Simoneau e Bouchard 1995",
+     "doi": "10.1096/fasebj.9.11.7649409"
+    },
+    {
+     "t": "Johnson 1973 (autopsie, 36 muscoli)",
+     "doi": "10.1016/0022-510x(73)90023-3"
+    }
+   ],
+   "scopi": [
+    "S2",
+    "S4",
+    "S5"
+   ],
+   "perche": "Le fibre causano sprint, cadenza e frazione, e si stimano all'indietro (Jean: due direzioni).",
+   "confuta": "Stima delle fibre dalle prestazioni non più stretta della distribuzione di popolazione."
+  },
+  {
+   "id": "B7",
+   "padre": "B",
+   "titolo": "Ponte A→B: assetto → consumo di O₂",
+   "stato": "verificata",
+   "risultato": "PRIMA PROVA DIRETTA (Queensland, stessa persona e cadenza): la sella CAMBIA il consumo. Rispetto alla sella normale, sella bassa +4,5…+7,8% fino a 95 rpm (+2,5% a 110, non significativo); sella alta +5,7…+8,6% a 65–95 rpm e +14,7% a 110 rpm. La vecchia previsione della pagina ('la bici non cambia il consumo') è CONFUTATA; la pagina ora segnala l'effetto con spostamenti di circa 10 cm senza estrapolarlo ai millimetri. Il ponte assetto → consumo esiste e si può misurare. Protocollo (articolo): 2,5 W/kg fissi per tutte le prove (197 ± 25 W), 3 min per cadenza, VO₂ nell'ultimo minuto; selle 88 / 100 / 110% dell'altezza del grande trocantere (83,3 / 94,7 / 104 cm: circa −11 e +9 cm). L'ipotesi della potenza uguale è VERIFICATA. ATTENZIONE alla scala: gli effetti (+5…+15%) sono per spostamenti di circa 10 cm, molto più grandi di un aggiustamento di bike fit (1–2 cm); per pochi mm l'effetto atteso è piccolo, va stimato (forma della curva con soli 3 punti).",
+   "scopi": [
+    "S3",
+    "S5",
+    "S7"
+   ],
+   "perche": "È il ponte tra assetto e consumo: senza, il bike fit non si può scegliere sulla FTP.",
+   "confuta": "Variazione di VO₂ prevista diversa da quella misurata negli studi con la sella cambiata.",
+   "data": "2026-12-05",
+   "script": [
+    "test/queensland_cadenza.py"
+   ],
+   "dati": [
+    "test/queensland-cadenza.json"
+   ],
+   "numeri": [
+    [
+     "sella bassa, 80 rpm",
+     "+0,58 W/kg (+7,8%; IC +0,38…+0,83)"
+    ],
+    [
+     "sella alta, 80 rpm",
+     "+0,62 W/kg (+8,4%; IC +0,25…+0,99)"
+    ],
+    [
+     "sella alta, 110 rpm",
+     "+1,22 W/kg (+14,7%)"
+    ]
+   ],
+   "decisione": "La pagina riconosce che spostamenti di circa 10 cm cambiano il VO₂ a potenza uguale; non interpolare l'effetto a 1–2 cm né applicarlo al bike fit finché la scala non è verificata con dati adatti.",
+   "fonti": [
+    {
+     "t": "Riveros-Matthey, Connick, Lichtwark, Carroll: dataset Queensland (UQ eSpace 2024)",
+     "doi": "10.48610/6413ffe"
+    },
+    {
+     "t": "Riveros-Matthey et al. 2026, J R Soc Interface",
+     "doi": "10.1098/rsif.2026.0006"
+    }
+   ]
+  },
+  {
+   "id": "B8",
+   "padre": "B",
+   "titolo": "Fick: VO₂max = DO₂max × estrazione di O₂",
+   "stato": "aperta",
+   "data": "2026-12-05",
+   "scopi": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "perche": "Proposta di Jean (dalla rianimazione): separa la parte centrale (cuore ed emoglobina: trasporto DO₂) da quella periferica (estrazione del muscolo), e può dare un significato misurabile alla 'capacità aerobica del muscolo' che oggi è un cursore senza base.",
+   "domanda": "Il VO₂max segue il trasporto di O₂ (gittata × CaO₂, CaO₂ = 1,34 × Hb × SaO₂) e l'estrazione massima? Quanto pesa l'emoglobina tra persone?",
+   "risultato": "280 test con Hb: a parità di massa e sesso l'Hb non aggiunge capacità predittiva (−0,01 L/min per g/dL, IC −0,09…+0,06). Impulso di O₂ massimo 16,8 / 24,3 / 30,0 mL/battito e prodotto gittata × estrazione 90 / 122 / 156 mL/battito (percentili 5/50/95; CaO₂ calcolata con SaO₂ 97% assunta). Primo passo in pagina: controllo di coerenza dall'impulso di O₂ ricavato dal VO₂max del modello e dal picco FC inserito o letto da FIT/CSV; Hb facoltativa converte in gittata × estrazione. Non modifica il VO₂max, non è indipendente se questo viene dalla FTP, e non separa gittata ed estrazione.",
+   "numeri": [
+    [
+     "Hb (5/50/95%)",
+     "13,2 / 15,1 / 16,6 g/dL"
+    ],
+    [
+     "effetto dell'Hb a parità di massa e sesso",
+     "−0,01 L/min per g/dL (−0,09…+0,06)"
+    ],
+    [
+     "impulso di O₂ massimo",
+     "24 mL per battito"
+    ],
+    [
+     "gittata × estrazione",
+     "122 mL"
+    ]
+   ],
+   "confuta": "Gittata sistolica ricavata fuori dal campo fisiologico (circa 100–200 mL nei ciclisti allenati), oppure un effetto dell'Hb opposto al segno atteso quando l'Hb varia molto (anemia, altitudine).",
+   "decisione": "Prima versione = controllo diagnostico del prodotto combinato; i dati non identificano separatamente gittata ed estrazione, quindi non introdurre una stima isolata né cambiare il VO₂max principale. Il nodo resta aperto finché il ramo Fick non è validato indipendentemente.",
+   "script": [
+    "test/zenodo_fick.py"
+   ],
+   "fonti": [
+    {
+     "t": "ATS/ACCP 2003, test cardiopolmonare (impulso di O₂)",
+     "doi": "10.1164/rccm.167.2.211"
+    },
+    {
+     "t": "Whipp 1996: gittata sistolica ≈ 5 × pendenza VO₂–FC (r 0,80 col catetere)",
+     "doi": "10.1152/jappl.1996.81.6.2674"
+    },
+    {
+     "t": "Uth 2004: VO₂max ≈ 15 × FC max / FC a riposo",
+     "doi": "10.1007/s00421-003-0988-y"
+    },
+    {
+     "t": "Zenodo, record 10841412",
+     "url": "https://zenodo.org/records/10841412"
+    }
+   ],
+   "dati": [
+    "test/zenodo-fick.json"
+   ]
+  },
+  {
+   "id": "B9",
+   "padre": "B",
+   "titolo": "Le uscite della pagina contro ciclisti reali e virtuali",
+   "stato": "stimata",
+   "data": "2026-12-11",
+   "scopi": [
+    "S2",
+    "S3",
+    "S6"
+   ],
+   "perche": "Jean (11/12): verificare in generale se le previsioni della pagina (soglia, VO₂max dalla FTP, curva di potenza, bike fit) e la loro dipendenza dalle misure del corpo sono in linea con dati misurati, letteratura e i suoi dati.",
+   "domanda": "Con le misure di 276 ciclisti veri (Zenodo, doi 10.5281/zenodo.10841412), 2000 virtuali e i dati del ciclista di riferimento, la pagina riproduce soglia, VO₂max e curva misurati, e il bike fit consigliato è stabile e in linea con la letteratura?",
+   "risultato": "Soglia dal VO₂max misurato: uomini −3,4% contro la potenza a 4 mmol (errore assoluto mediano 6,3%, r 0,75), +6,7% contro la soglia del lattato; donne −6,9% contro 4 mmol. Come una formula semplice con la frazione mediana (MAE 5,8%, r 0,73): la parte stimata della frazione (fibre, mitocondri) non aggiunge né toglie molto. VO₂max ricavato dalla FTP (= 4 mmol): +4,4%, MAE 7,0%, appena meglio della media della popolazione (7,8%). Curva: rapporto 20/60 min 1,16 = GoldenCheetah, ma la stima della FTP dai 20 minuti usa 0,905 (rapporto 1,10): incoerenza interna del 5%. Bike fit: ginocchio consigliato 34–36°, ma la sella finale dipende dalla sella di partenza (−7 contro +17 mm da LeMond partendo da −40 o +40 mm) e la pedivella cambia nell'89% dei casi per la regola 19–21% della gamba, poco sostenuta dalle revisioni. Jean: con FTP 273 la pagina dà VO₂max 58 e curva 5 min 353 W (misurato 355), 20 min 317 (294), 1 min 540 (650), sprint 1036–1088 (1356).",
+   "numeri": [
+    [
+     "soglia contro 4 mmol, uomini",
+     "−3,4%, MAE 6,3%, r 0,75"
+    ],
+    [
+     "VO₂max dalla FTP",
+     "+4,4%, MAE 7,0% (media popolazione 7,8%)"
+    ],
+    [
+     "peso di massa e VO₂max sulla soglia",
+     "+18% e +29% rispetto al misurato"
+    ],
+    [
+     "altezza ed età",
+     "effetto quasi nullo nella pagina, piccolo nel misurato"
+    ],
+    [
+     "bike fit: pedivella cambiata",
+     "89% dei casi"
+    ],
+    [
+     "sella finale secondo la partenza",
+     "24 mm di differenza"
+    ]
+   ],
+   "confuta": "Errore assoluto mediano della soglia oltre 10% o VO₂max dalla FTP non migliore della media della popolazione; bike fit che cambia risultato secondo il punto di partenza.",
+   "decisione": "Proposte da concordare con Jean: (1) VO₂max dalla FTP con intervallo (frazione 74–90%) e avviso che non sostituisce un test; (2) un solo rapporto 20 min → FTP coerente con la curva; (3) bike fit: pedivella invariata salvo richiesta, risultato come intervallo, verifica che non dipenda dalla partenza; (4) taglie fuori da 171–192 cm segnalate; (5) sprint e 1 minuto: con i soli valori predefiniti la pagina sottostima chi ha molte fibre veloci, i record caricati li correggono.",
+   "script": [
+    "test/zenodo_gemelli_export.py",
+    "test/ciclisti_virtuali.py",
+    "test/ciclisti_virtuali_analisi.py"
+   ],
+   "fonti": [
+    {
+     "t": "Zenodo, test incrementali in laboratorio",
+     "doi": "10.5281/zenodo.10841412"
+    },
+    {
+     "t": "Husband et al. 2024, revisione sistematica sul bike fit",
+     "doi": "10.1080/02640414.2024.2394752"
+    },
+    {
+     "t": "Swart e Holliday 2019, angolo del ginocchio",
+     "doi": "10.1249/JSR.0000000000000665"
+    }
+   ],
+   "dati": [
+    "test/ciclisti-virtuali.json"
+   ]
+  },
+  {
+   "id": "C",
+   "padre": "radice",
+   "titolo": "C · Curva di potenza e allenamento",
+   "stato": "aperta"
+  },
+  {
+   "id": "C1",
+   "padre": "C",
+   "titolo": "W′ dalla popolazione",
+   "stato": "stimata",
+   "pagina": true,
+   "risultato": "Poco prevedibile: R² 0,12 (372 ciclisti GoldenCheetah, solo uomini).",
+   "scopi": [
+    "S6"
+   ]
+  },
+  {
+   "id": "C2",
+   "padre": "C",
+   "titolo": "Fatica dai record dell'utente",
+   "stato": "verificata",
+   "pagina": true,
+   "data": "2026-12-05",
+   "risultato": "Con ≥ 2 record tra 10 s e 20 min, W′ e calo oltre 30 min si stimano dai record (soglia fissa). Verificato in pagina (test 62/62).",
+   "scopi": [
+    "S2",
+    "S4",
+    "S6"
+   ],
+   "perche": "I record del ciclista contengono la sua fatica: usarli è meglio della popolazione.",
+   "confuta": "Curva adattata lontana dai record oltre pochi %."
+  },
+  {
+   "id": "C3",
+   "padre": "C",
+   "titolo": "Più ore di allenamento → più potenza",
+   "stato": "stimata",
+   "pagina": true,
+   "risultato": "Dentro lo stesso ciclista, raddoppio delle ore: 20 min +0,33 W/kg (0,26–0,41). Associazione, non esperimento; un confondente moderato lo annullerebbe.",
+   "script": [
+    "test/gc_volume.py",
+    "test/gc_dowhy.py"
+   ],
+   "scopi": [
+    "S6"
+   ],
+   "perche": "Dire quanto si guadagna allenandosi di più.",
+   "confuta": "Effetto annullato da un confondente plausibile (succede con 0,2 DS: debole)."
+  },
+  {
+   "id": "D",
+   "padre": "radice",
+   "titolo": "D · Corpo: massa muscolare, grasso, sesso",
+   "stato": "aperta"
+  },
+  {
+   "id": "D1",
+   "padre": "D",
+   "titolo": "Massa muscolare da massa, altezza, sesso ed età",
+   "stato": "stimata",
+   "risultato": "Lee 2000 (risonanza): ±2,8 kg; con circonferenze e pliche ±2,2 kg. Non vede il muscolo in più degli atleti (velocisti sottostimati).",
+   "fonti": [
+    {
+     "t": "Lee 2000",
+     "doi": "10.1093/ajcn/72.3.796"
+    },
+    {
+     "t": "Janssen 2000 (distribuzione per sesso)",
+     "doi": "10.1152/jappl.2000.89.1.81"
+    }
+   ],
+   "scopi": [
+    "S2",
+    "S4"
+   ],
+   "perche": "La massa muscolare delle gambe dà la forza: serve allo sprint e alla curva.",
+   "confuta": "Errore sullo sprint degli studi non migliore che con la sola massa corporea."
+  },
+  {
+   "id": "D2",
+   "padre": "D",
+   "titolo": "% di grasso dal BMI",
+   "stato": "stimata",
+   "risultato": "Deurenberg 1991: grasso% = 1,20·BMI + 0,23·età − 10,8·sesso − 5,4 (±4,1 punti).",
+   "fonti": [
+    {
+     "t": "Deurenberg 1991",
+     "doi": "10.1079/bjn19910073"
+    }
+   ],
+   "scopi": [
+    "S2"
+   ],
+   "perche": "Il grasso separa massa magra e massa totale (Jean)."
+  },
+  {
+   "id": "D3",
+   "padre": "D",
+   "titolo": "Volume magro della gamba e potenza",
+   "stato": "verificata",
+   "risultato": "Negli studi la potenza segue il volume magro della gamba (r 0,53–0,92); per litro uomini e donne uguali (136 contro 131 W/L).",
+   "fonti": [
+    {
+     "t": "Winter 1991",
+     "doi": "10.1080/02640419108729850"
+    },
+    {
+     "t": "Pearson 2006",
+     "doi": "10.1249/01.mss.0000227638.75983.9d"
+    },
+    {
+     "t": "Dorel 2005",
+     "doi": "10.1055/s-2004-830493"
+    }
+   ],
+   "scopi": [
+    "S2",
+    "S4",
+    "S7"
+   ],
+   "perche": "Giustifica l'uso del volume magro della gamba invece della circonferenza."
+  },
+  {
+   "id": "D4",
+   "padre": "D",
+   "titolo": "Sesso e % di grasso nella pagina",
+   "stato": "da_fare",
+   "risultato": "Da inserire tra i dati (grasso facoltativo: se manca, Deurenberg). Percentili GoldenCheetah solo uomini: da dichiarare per le donne.",
+   "scopi": [
+    "S2",
+    "S4"
+   ],
+   "perche": "Sesso e grasso cambiano massa muscolare e distribuzione (Jean)."
+  },
+  {
+   "id": "E",
+   "padre": "radice",
+   "titolo": "E · Fenotipo: dal corpo e dalla curva a fibre, VO₂max corretto e allenabilità (modello nostro)",
+   "stato": "aperta",
+   "data": "2026-12-11",
+   "scopi": [
+    "S2",
+    "S4",
+    "S6",
+    "S7"
+   ],
+   "perche": "Idea di Jean (11/12): con le misure del corpo (massa magra della coscia da BMI, cavallo, femore/tibia) e la curva di potenza stimare il tipo di fibre; con la FTP la parte periferica (estrazione, mitocondri); da qui un VO₂max corretto e un'ipotesi di allenabilità. Modello nostro: va dimostrato accurato e robusto. Il collegamento al bike fit è un progetto extra, per dopo.",
+   "domanda": "La catena corpo → massa magra → fibre → frazione sostenuta → VO₂max → allenabilità regge anello per anello su dati mai visti, e batte le formule pubblicate?",
+   "risultato": "Protocollo in FENOTIPO.md (ipotesi H1–H7, dati, metodo, criteri fissati prima). Dati mancanti: fibre misurate con sprint (H2), curva su strada con test di laboratorio (H3, H4), DXA per la massa magra delle gambe (H1).",
+   "confuta": "Se un anello non batte la sua previsione di base fuori campione, o un parametro nascosto non si ritrova nemmeno sui ciclisti virtuali, quell'anello non entra nella pagina.",
+   "decisione": "Ordine: prova di recupero sui virtuali; anelli su Zenodo; ricerca dei dati mancanti; GoldenCheetah per l'allenabilità; Jean come caso di prova.",
+   "script": [
+    "test/zenodo_vo2_catena.py"
+   ],
+   "dati": [
+    "FENOTIPO.md",
+    "test/zenodo-vo2-catena.json"
+   ],
+   "fonti": [
+    {
+     "t": "Hautier et al. 1996, cadenza ottimale e fibre",
+     "doi": "10.1007/BF00376503"
+    },
+    {
+     "t": "Bouchard et al. 1999, HERITAGE, risposta del VO₂max",
+     "doi": "10.1152/jappl.1999.87.3.1003"
+    },
+    {
+     "t": "Bex et al. 2017, carnosina e tipologia muscolare",
+     "doi": "10.1111/sms.12648"
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "padre": "E",
+   "titolo": "H1: dalle misure del corpo alla massa magra delle gambe",
+   "stato": "stimata",
+   "data": "2026-12-11",
+   "scopi": [
+    "S2",
+    "S7"
+   ],
+   "perche": "Le fibre si possono stimare dalla curva solo se si conosce la massa del muscolo (prova di recupero, §6 di FENOTIPO.md).",
+   "domanda": "Altezza, peso, sesso, età e circonferenze stimano la massa magra delle gambe misurata con DXA?",
+   "risultato": "NHANES 1999–2006, 13.587 adulti: altezza, peso, sesso ed età 5,8% (uomini magri 5,5%); con polpaccio e vita 5,0% (uomini magri 3,9%); la sola circonferenza della coscia, usata oggi dalla pagina, 7,9% (6,8%). Le misure del corpo danno già circa la precisione che nella prova di recupero rendeva le fibre stimabili.",
+   "numeri": [
+    [
+     "pagina oggi (solo coscia)",
+     "7,9%"
+    ],
+    [
+     "altezza, peso, sesso, età",
+     "5,8%"
+    ],
+    [
+     "+ polpaccio e vita",
+     "5,0%; uomini magri 3,9%"
+    ]
+   ],
+   "confuta": "Sui ciclisti (es. Jeppesen 2024) errore oltre il 10% o sistematico (muscolo degli atleti sottostimato).",
+   "decisione": "Da verificare sui ciclisti prima di usarlo; proposta per la pagina: muscolo delle gambe da altezza, peso, sesso ed età (+ polpaccio e vita), non dalla sola coscia. Femore/tibia non verificabile con NHANES.",
+   "script": [
+    "test/nhanes_massa_gambe.py"
+   ],
+   "dati": [
+    "test/nhanes-massa-gambe.json"
+   ],
+   "fonti": [
+    {
+     "t": "Santos et al. 2019, NHANES 1999–2006, massa muscolare degli arti dalle circonferenze",
+     "doi": "10.1002/jpen.1605"
+    },
+    {
+     "t": "Jeppesen et al. 2024, ciclisti d'élite con DXA, biopsia e sprint",
+     "doi": "10.1111/sms.14500"
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "padre": "E",
+   "titolo": "H2/H5 identificabilità: fibre e capacità aerobica si ritrovano dalla curva?",
+   "stato": "stimata",
+   "data": "2026-12-11",
+   "scopi": [
+    "S2",
+    "S4",
+    "S7"
+   ],
+   "perche": "Se un parametro non si ritrova nemmeno sui ciclisti virtuali generati dal modello stesso, sui ciclisti veri non si può stimare.",
+   "domanda": "Con sprint, 5 minuti, FTP e il muscolo stimato dalle misure del corpo, si ritrovano fibre lente, capacità aerobica e VO₂max?",
+   "risultato": "12.000 virtuali, 300 casi. VO₂max sempre (r 0,99). Fibre lente stimabili solo conoscendo il muscolo: con la coscia misurata o con il muscolo dalle misure del corpo (±5,5%: DS a posteriori 0,41 della priori, r 0,90; ±8%: 0,46). Ma se il ciclista ha il 10% di muscolo in più del previsto, la stima delle fibre sbaglia di 6,5 punti con copertura 0,49. Capacità aerobica mai stimabile (DS 0,52–0,66): si separa dalle fibre solo come grandezza unica.",
+   "numeri": [
+    [
+     "fibre, muscolo ±5,5%",
+     "DS 0,41; r 0,90"
+    ],
+    [
+     "fibre, 10% di muscolo in più del previsto",
+     "−6,5 punti; copertura 0,49"
+    ],
+    [
+     "capacità aerobica",
+     "mai stimabile"
+    ]
+   ],
+   "confuta": "Parametro con DS a posteriori > 0,5 della priori o copertura all'80% fuori da 75–85%.",
+   "decisione": "Fibre: stimabili con intervallo, ma va misurato quanto il muscolo dei ciclisti si discosta dalle misure del corpo (Jeppesen 2024). Capacità aerobica: una sola 'capacità periferica'.",
+   "script": [
+    "test/fenotipo_recupero.js",
+    "test/fenotipo_recupero2.js"
+   ],
+   "dati": [
+    "test/fenotipo-recupero.json",
+    "test/fenotipo-recupero2.json"
+   ],
+   "fonti": [
+    {
+     "t": "Hautier et al. 1996, cadenza ottimale e fibre",
+     "doi": "10.1007/BF00376503"
+    },
+    {
+     "t": "Coyle et al. 1992, efficienza e fibre lente (Med Sci Sports Exerc 24:782)"
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "padre": "E",
+   "titolo": "H6: VO₂max corretto combinando corpo e prestazione",
+   "stato": "stimata",
+   "data": "2026-12-11",
+   "scopi": [
+    "S2",
+    "S7"
+   ],
+   "perche": "Se il VO₂max si stima meglio combinando gli anelli, è la prima uscita utile del modello F.",
+   "domanda": "Su Zenodo, la combinazione di massa magra, grasso, altezza, sesso, età, potenza massima e soglia stima il VO₂max relativo meglio della media, di ACSM e di ciascuna misura da sola?",
+   "risultato": "Sì su Zenodo (276 test, validazione incrociata 10 × 10): errore mediano 9,1% (media), 7,6% (ACSM, sottostima di 5,3 mL/kg/min), 7,4% (solo potenza massima), 5,8% (solo corpo), 4,6% (tutto; R² 0,68). Per kg di massa magra la differenza uomini–donne scende dal 12% all'1%. Il rapporto soglia/potenza massima spiega circa il 30% della frazione sostenuta (r 0,55).",
+   "numeri": [
+    [
+     "media / ACSM / corpo / tutto",
+     "9,1% / 7,6% / 5,8% / 4,6%"
+    ],
+    [
+     "uomini contro donne per kg di massa / di massa magra",
+     "+12,3% / +1,3%"
+    ],
+    [
+     "soglia/potenza massima contro frazione",
+     "r 0,55"
+    ]
+   ],
+   "confuta": "Su un insieme di dati indipendente, con potenza su strada, errore non migliore di ACSM ricalibrato.",
+   "decisione": "Da replicare con dati indipendenti e con potenze su strada (5 min, FTP) prima di usarlo nella pagina.",
+   "script": [
+    "test/zenodo_vo2_catena.py"
+   ],
+   "dati": [
+    "test/zenodo-vo2-catena.json"
+   ],
+   "fonti": [
+    {
+     "t": "Zenodo, test incrementali",
+     "doi": "10.5281/zenodo.10841412"
+    }
+   ]
+  }
+ ],
+ "scopi": [
+  {
+   "id": "S1",
+   "t": "Bike fit: come si comportano i muscoli quando cambia l'assetto",
+   "perche": "Dare regole di bike fit basate su ciò che i muscoli fanno davvero, non su formule empiriche."
+  },
+  {
+   "id": "S2",
+   "t": "Stimare fibre e variabili fisiologiche dai dati di partenza",
+   "perche": "Dai dati che il ciclista ha (watt, record, misure) risalire a ciò che non si misura senza laboratorio, con l'incertezza giusta."
+  },
+  {
+   "id": "S3",
+   "t": "Teoria che colleghi biomeccanica e fisiologia",
+   "perche": "Spiegare con una catena causale verificata come la meccanica dei muscoli diventa consumo di O₂, fatica e soglia."
+  },
+  {
+   "id": "S4",
+   "t": "Ipotesi sulle caratteristiche del soggetto dai dati di potenza",
+   "perche": "Dire al ciclista che profilo ha (resistente, veloce, misto) e con quale certezza, partendo dalla sua curva di potenza."
+  },
+  {
+   "id": "S5",
+   "t": "Rendimento alle varie cadenze e ai vari assetti",
+   "perche": "Sapere quanto cambiano efficienza e soglia cambiando cadenza o bici, e quando la differenza è reale."
+  },
+  {
+   "id": "S6",
+   "t": "Prestazione e allenamento: curva di potenza e potenziale",
+   "perche": "Prevedere la curva 1 s–60 min e come risponde all'allenamento."
+  },
+  {
+   "id": "S7",
+   "t": "Scienza: verificare o confutare ipotesi pubblicabili",
+   "perche": "Ogni risultato deve reggere a un tentativo di confutazione dichiarato prima, così vale anche fuori dal banco."
+  }
+ ]
+}

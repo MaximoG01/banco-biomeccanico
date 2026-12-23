@@ -1,0 +1,314 @@
+{
+ "lingua": "en",
+ "scopi": {
+  "S1": {
+   "t": "Bike fit: how the muscles behave when the setup changes",
+   "perche": "Give bike-fit rules based on what muscles really do, not on empirical formulas."
+  },
+  "S2": {
+   "t": "Estimate fibres and physiological variables from the starting data",
+   "perche": "From the data the cyclist has (watts, records, measurements) infer what cannot be measured without a lab, with the right uncertainty."
+  },
+  "S3": {
+   "t": "A theory linking biomechanics and physiology",
+   "perche": "Explain with a verified causal chain how muscle mechanics becomes oxygen uptake, fatigue and threshold."
+  },
+  "S4": {
+   "t": "Hypotheses on the rider's characteristics from power data",
+   "perche": "Tell the cyclist which profile they have (endurance, fast, mixed) and how sure we are, from their power curve."
+  },
+  "S5": {
+   "t": "Efficiency at different cadences and setups",
+   "perche": "Know how much efficiency and threshold change with cadence or bike, and when the difference is real."
+  },
+  "S6": {
+   "t": "Performance and training: power curve and potential",
+   "perche": "Predict the 1 s–60 min curve and how it responds to training."
+  },
+  "S7": {
+   "t": "Science: verify or refute publishable hypotheses",
+   "perche": "Every result must survive a refutation attempt declared beforehand, so it holds outside the bench too."
+  }
+ },
+ "nodi": {
+  "radice": {
+   "titolo": "From bike and body to threshold, sprint and power curve",
+   "domanda": "Can a cyclist's performance (threshold, sprint, 1 s–60 min curve) be predicted from their data and bike, with a verified causal model?",
+   "risultato": "Two coupled models: A biomechanical (copied from OpenSim/Moco) and B physiological (measured incremental tests). The A→B bridge (setup → oxygen uptake) is not yet verified.",
+   "perche": "It is the question of the whole project.",
+   "confuta": "If the prediction on unseen cyclists does not beat population averages, the model is useless."
+  },
+  "A": {
+   "titolo": "A · Biomechanics (OpenSim/Moco, Clancy 2023)",
+   "domanda": "Do the pedalling muscles and joints, copied from OpenSim, explain power, sprint and bike fit?"
+  },
+  "A1": {
+   "titolo": "Old hand-written 8-group model",
+   "domanda": "Does the 8-group muscle model reproduce how work is shared between muscles?",
+   "risultato": "No: vasti 55% of the work against 24–32% in OpenSim, iliopsoas 3% against 11%; wrong moment arms and forces. It simulated the sprint well, but with tuned constants (overfitting, Jean 5/12).",
+   "decisione": "No longer the basis (30/11). It stays in the page only for the sprint until the 40-muscle model replaces it.",
+   "perche": "It was the basis of bike fit and efficiency.",
+   "confuta": "Muscle work shares far from OpenSim on unseen cyclists (result: 9,9 points against 1,9).",
+   "numeri": [
+    "vasti, share of work",
+    "shares on P12–P16"
+   ]
+  },
+  "A2": {
+   "titolo": "OpenSim library: 16 cyclists, 40 muscles, every 5°",
+   "domanda": "Does the power of the 40 muscles copied from Moco match the power measured at the pedals?",
+   "risultato": "Yes: the mean sum of the muscles matches the pedal within 2 W in 10 cyclists out of 16 (largest gaps P03 −6, P12 +6 W). Caution: this is partly by construction (MocoInverse must reproduce pedal forces), so it is a consistency check, not an independent validation; the independent validation is the comparison with EMG Clancy made in his paper (EMG not in the public archives).",
+   "perche": "All of model A starts here: if the copy does not match the pedals, nothing else holds.",
+   "confuta": "Sum of muscles different from measured pedal power by more than a few W."
+  },
+  "A2b": {
+   "titolo": "Was MocoInverse adjusted to 'work'? (reserves)",
+   "perche": "Jean's question: a simulation that relies heavily on helper motors (reserves) or widened muscle curves always 'works' and cannot fail: it would be overfitted. We must know whether the library we copy holds with muscles alone.",
+   "domanda": "In Clancy's 16 J2 solutions (basis of the library), how much do reserves work compared with joint moments?",
+   "risultato": "Hip (flexion), knee and ankle reserves ≤ 0,05% of the net moment in all 16: in the pedalling plane muscles alone explain movement and forces. Exception: hip rotation (reserve 2–8 N·m, optimal force 10: out of plane). The 144 simulations at various cadences instead rely heavily on reserves below 100 rpm (A8b): not the same quality. Clancy's choices that make muscles more capable than real and must be declared: force-length curve widened ×1,5, longer soleus fibres, same maximal force for all (not scaled), toes and subtalar locked; they matter little at moderate load with measured movement and forces, a lot in the sprint (A6).",
+   "confuta": "Reserves above a few % of the joint moment in one or more cyclists.",
+   "numeri": [
+    "hip/knee/ankle reserves (16 cyclists)",
+    "hip rotation reserve"
+   ]
+  },
+  "A3": {
+   "titolo": "Can differences between cyclists be predicted from measurements?",
+   "domanda": "Can the per-degree power of each muscle of an unseen cyclist be predicted from load and measurements (linear, gradient boosting, most similar cyclist)?",
+   "risultato": "Not beyond load: 21–49% error on the main muscles, no method improves. Each cyclist shares the work in their own way.",
+   "decisione": "The page shows mean and minimum–maximum of the 16.",
+   "perche": "If differences between cyclists can be predicted from measurements, bike fit can be personalised muscle by muscle.",
+   "confuta": "Out-of-sample error no better than load alone (result: no method improves)."
+  },
+  "A4": {
+   "titolo": "DoWhy: effect of the setup on muscles (16 cyclists)",
+   "domanda": "Do bottom knee angle, hip and trunk change muscle power at equal load?",
+   "risultato": "4 effects out of 39 with an interval excluding 0 (about 2 expected by chance); muscle work per pedal watt unchanged. With n = 16 'no effect' means 'not measurable here'.",
+   "perche": "First causal test of the setup effect on muscles with real data.",
+   "confuta": "Significant effects no more numerous than expected by chance."
+  },
+  "A6": {
+   "titolo": "Sprint from the 40 muscles",
+   "domanda": "Can maximal power over the revolution be obtained from the 40 copied muscles, with no tuned constants other than one (force per cm²)?",
+   "perche": "The sprint is the other end of the power curve and depends on fibres: it serves to estimate them (S2) and to predict the curve (S6).",
+   "confuta": "Level or optimal cadence outside the studies without tuning more than one constant."
+  },
+  "A6a": {
+   "titolo": "Muscles optimised one by one",
+   "risultato": "2030 W with OpenSim forces: each muscle at maximum without accounting for the pedal receiving a single force.",
+   "confuta": "Superseded: it ignored the pedal constraint."
+  },
+  "A6b": {
+   "titolo": "Pedal constraint (force × pedal velocity)",
+   "risultato": "Muscle moments must produce a single force at the pedal: −4/−5% power. Small but correct effect.",
+   "perche": "Power at the crank is force × pedal velocity (Jean).",
+   "confuta": "Zero effect or impossible solution with the constraint."
+  },
+  "A6c": {
+   "titolo": "Inertia of thigh, shank and foot",
+   "risultato": "< 1% up to 170 rpm: the crank passes energy from one leg to the other. With double inertia −16% at 170 rpm.",
+   "perche": "Leg inertia might limit high cadences.",
+   "confuta": "Large effect at real cadences (found < 1%)."
+  },
+  "A6d": {
+   "titolo": "Slow/fast fibres at 5 and 15 lengths/s (old model)",
+   "risultato": "Values without a verified source; optimal cadence 102 rpm against 120–130 measured. Kept only as a test (FIBRE=1).",
+   "perche": "Fibres must have effects backed by a source.",
+   "confuta": "Values without source: rejected by method."
+  },
+  "A6e": {
+   "titolo": "Constants copied from Clancy + elastic tendons",
+   "decisione": "Jean 5/12: Clancy's values are used (activation 10 ms, deactivation 40 ms). They are parameters of his model, not measurements; what is measured in the public archives is movement (markers) and pedal forces, not EMG. Measured coordination (EMG) is in the Queensland data, to be downloaded from the browser.",
+   "risultato": "Activation 10/40 ms, passive fibres 70%, 23 elastic tendons (4,9%): tendons +1/+3,5%; optimal cadence 142 against 120–130. Cadence depends mostly on activation times (Moco default 15/60 ms → 102–113).",
+   "perche": "Copying all of Clancy's constants removes arbitrary choices.",
+   "confuta": "Optimal cadence or level outside the studies.",
+   "numeri": [
+    "force per cm² (tuned k)",
+    "level, leaving one study out",
+    "women/men"
+   ]
+  },
+  "A6f": {
+   "titolo": "Crank length: the model gets the direction wrong",
+   "domanda": "Why does power keep rising up to 220 mm in the model, while in the studies it peaks at 145–170 mm?",
+   "risultato": "The gain at 220 mm comes from hamstrings (+20 W), adductors (+12) and glutes (+8) in deep hip flexion. Ruled out: formula extrapolation (knee 133°, grid up to 130°), inertia. The old Hill model had the same error (220 mm best): not a new problem of the 40-muscle model.",
+   "numeri": [
+    "old model (Hill, 8 groups)",
+    "new model (40 muscles)",
+    "studies (Martin and Spirduso 2001)"
+   ],
+   "perche": "If the model gets the crank effect wrong, it cannot advise on cranks or setup.",
+   "confuta": "Maximum at 220 mm against 145–170 measured (refuted today: needs explaining)."
+  },
+  "A6g": {
+   "titolo": "Jean's hypothesis: real coordination (minimum effort)",
+   "domanda": "If each muscle keeps Moco's activation timing (Clancy's 144 simulations, 60–120 rpm) and can only raise its amplitude, does the crank effect come back?",
+   "risultato": "Test done (test/sprint40_a6g.py): each muscle keeps the activation shape of Clancy's Moco simulations (6 cyclists, load 50, 60–120 rpm, measured movement including the pelvis, hence with the delays of the body on the pedal) and only raises its amplitude. NOT CONCLUSIVE: using the 120 rpm shape also at 130–160 rpm the crank becomes right (maximum 145–170 mm, 220 mm −4,4%) but the optimal cadence rises to 160–175 rpm (shape too fast for those cadences); restricting to 70–120 rpm (where data exist) 220 mm is best again because short cranks peak above 120 rpm, outside the data. The result depends on extrapolation beyond 120 rpm.",
+   "decisione": "Next step: derive the neural command (excitation) from Moco's shapes and apply Clancy's activation dynamics (10/40 ms) at the test cadence, with the phase shift the simulations show between 60 and 120 rpm; without this, extrapolating beyond 120 rpm is not legitimate.",
+   "numeri": [
+    "crank, 120 rpm shape used up to 160",
+    "optimal cadence with that shape",
+    "crank, 70–120 rpm only",
+    "women/men"
+   ],
+   "perche": "Tests Jean's hypothesis: a person does not use the ideal coordination but the minimum-effort one.",
+   "confuta": "With Moco's timing the crank effect still keeps rising."
+  },
+  "A8": {
+   "titolo": "Lower powers: do cadence and crank length change the cost?",
+   "numeri": [
+    "maximal power (sprint)",
+    "maximal economy (minimum VO₂)",
+    "minimum muscular effort (model)",
+    "freely chosen cadence"
+   ],
+   "perche": "Below maximum the question is not how much power one makes but how much it costs (O₂, fast fibres recruited): this decides the threshold and the choice of cadence and crank. Today the page gives no effect of cadence and crank on cost, because no verified data links them.",
+   "domanda": "At submaximal power, do O₂ cost and fast-fibre recruitment change with cadence and crank length as in the studies?",
+   "risultato": "To do. Available data: Clancy's 144 Moco simulations (6 cyclists, 3 loads, 60–120 rpm, with metabolic probes) — first analysis: muscle consumption falling with cadence, contrary to lab studies, hence suspicious; their quality must be checked before use. Studies with VO₂ measured at different cadences and cranks to be searched (PubMed).",
+   "confuta": "Cost trend with cadence opposite to that measured in the studies (which generally find higher cost at high cadences at low power), or a large crank effect where studies find a small one."
+  },
+  "A8a": {
+   "titolo": "Cadence of maximal economy (minimum VO₂)",
+   "domanda": "Quantity: cadence with the lowest VO₂ at fixed power. Criterion: minimum O₂ consumption (model B + muscle cost). Comparison: Foss and Hallén 2004 (60 rpm at 0 W → 80 rpm at 350 W), Brisswalter 2000 (70 → 86 rpm with duration).",
+   "confuta": "Predicted cadence off by more than 10 rpm, or not rising with power."
+  },
+  "A8b": {
+   "titolo": "Cadence of minimum muscular effort",
+   "risultato": "Test done on Clancy's 144 simulations (126 read): at equal power muscle effort has its minimum at 119 rpm (CI95 103–220; simple sum 120 rpm), far from Neptune and Hull's 90 rpm. BUT the test is NOT VALID: below 100 rpm the simulations rely heavily on hip, knee and ankle reserves (helper motors: at load 50, 1915 at 60 rpm against 0,7 at 120 rpm), i.e. muscles alone do not explain movement and forces; effort at low cadences is therefore distorted. Not a refutation: the hypothesis remains to be tested with data without reserves (our Moco on P06 at several cadences, or Queensland EMG).",
+   "decisione": "Clancy's simulations below 100 rpm are not used for effort or consumption comparisons (the consumption falling with cadence, node A8, probably comes from here too). Always check reserves before using a simulation.",
+   "numeri": [
+    "effort minimum (loads 30–50)",
+    "Neptune and Hull 1999",
+    "joint reserves, load 50"
+   ],
+   "domanda": "Quantity: cadence with the lowest sum of activations (Moco's J2 criterion) at fixed power. Criterion: minimum muscular effort. Comparison: Neptune and Hull 1999 (minimum at 90 rpm at 265 W); Clancy's 144 simulations (60–120 rpm).",
+   "confuta": "Minimum more than 10 rpm away from 90 rpm at 265 W, or a flat trend."
+  },
+  "A8c": {
+   "titolo": "Freely chosen cadence",
+   "domanda": "Quantity: the cadence the cyclist chooses by himself. Criterion: to be discovered (economy, effort, fatigue or a combination). Comparison: Brisswalter 2000 and Vercruyssen 2002 (81–83 rpm), free cadence (SSC) in Clancy's simulations, cadence in the user's files.",
+   "confuta": "No criterion among A8a and A8b reproduces it within 10 rpm."
+  },
+  "B": {
+   "titolo": "B · Physiology (measured incremental tests)"
+  },
+  "B1": {
+   "titolo": "Oxygen cost of power = ACSM",
+   "risultato": "10,82 mL/min per W (half of cyclists 10,0–11,5) against ACSM's 10,8.",
+   "perche": "Oxygen cost per watt is the first link between mechanics and physiology.",
+   "confuta": "Slope far from 10,8 mL/min per W."
+  },
+  "B2": {
+   "titolo": "Line VO₂ = fixed consumption + 10,8 · watts",
+   "risultato": "Reproduces measured gross efficiency in every power band within 0,5 points (17,4% at 100–150 W → 21,6% at 300–400 W). Fixed consumption = 297 + 5,91 · mass mL/min.",
+   "decisione": "In the page since 5/12 (K.GEZ = 1).",
+   "perche": "If the line reproduces efficiency at every power, it can replace the old model.",
+   "confuta": "Efficiency per band far from measured (found within 0,5 points)."
+  },
+  "B3": {
+   "titolo": "Efficiency of the old muscle model",
+   "risultato": "Almost flat with power (21–22% from 80 to 450 W) against 14→23% measured: right only at threshold, where it was tuned. It made the threshold change with the saddle without data.",
+   "perche": "Testing the old model on the quantity that governed the threshold.",
+   "confuta": "Efficiency flat with power against rising data: refuted."
+  },
+  "B4": {
+   "titolo": "Fraction of VO₂max at threshold",
+   "risultato": "81,8% (5–95%: 74–90%) at the lactate threshold of the tests; 4 mmol/L at 88%; not related to VO₂max (r −0,01). The lactate threshold of the tests is not FTP.",
+   "perche": "The sustainable fraction is what the cyclist's watts really determine.",
+   "confuta": "Fraction outside 70–95% or related to VO₂max."
+  },
+  "B5": {
+   "titolo": "Threshold from VO₂max and mass with population averages",
+   "risultato": "Median |error| 7% (10–90%: −13…+16%), r 0,83. With the cyclist's own values 1,7%.",
+   "perche": "How wrong we are predicting the threshold without knowing the cyclist."
+  },
+  "B6": {
+   "titolo": "Fibres: a hidden variable with two directions",
+   "domanda": "Does the % of slow fibres cause sprint, cadence and sustainable fraction, and can it be estimated backwards from performance?",
+   "risultato": "Not a datum: in vastus lateralis 15–85% between people, CV ~30%, ~45% heritable. It goes into the graph as a latent node with a population distribution, estimated as an interval. A fibre property with a source is needed.",
+   "perche": "Fibres cause sprint, cadence and fraction, and are estimated backwards (Jean: two directions).",
+   "confuta": "Fibre estimate from performance no narrower than the population distribution."
+  },
+  "B7": {
+   "titolo": "A→B bridge: setup → oxygen uptake",
+   "risultato": "Queensland measured a roughly 5–15% rise in VO₂ at equal power with saddle positions shifted by about 10 cm; this refutes the page's former claim that bike setup does not change consumption. The page now reports the large-shift result but does not extrapolate it to millimetres; effects over normal bike-fit adjustments remain unknown.",
+   "perche": "It is the bridge between setup and consumption: without it, bike fit cannot be chosen on FTP.",
+   "confuta": "Predicted VO₂ change different from that measured in studies with a changed saddle.",
+   "decisione": "Keep the Queensland result visible, but do not estimate small setup changes until studies define that scale and the bridge is validated."
+  },
+  "B8": {
+   "titolo": "Fick: VO₂max = DO₂max × O₂ extraction",
+   "perche": "Jean's proposal (from intensive care): it separates the central part (heart and haemoglobin: delivery DO₂) from the peripheral one (muscle extraction), and can give a measurable meaning to the 'muscle aerobic capacity', today a slider without basis.",
+   "domanda": "Does VO₂max follow O₂ delivery (output × CaO₂, CaO₂ = 1,34 × Hb × SaO₂) and maximal extraction? How much does haemoglobin weigh between people?",
+   "risultato": "280 tests with Hb: at equal mass and sex, Hb adds no predictive information (−0,01 L/min per g/dL, CI −0,09…+0,06). Maximal O₂ pulse is 16,8 / 24,3 / 30,0 mL/beat and stroke volume × extraction is 90 / 122 / 156 mL/beat (5th/50th/95th percentiles; CaO₂ uses assumed SaO₂ 97%). First page implementation: a consistency check from the model's VO₂max and peak HR entered or read from FIT/CSV; optional Hb converts to stroke volume × extraction. It does not change VO₂max, is not independent when VO₂max comes from FTP, and cannot separate stroke volume from extraction.",
+   "confuta": "Stroke volume outside the physiological range (about 100–200 mL in trained cyclists), or an Hb effect of the opposite sign when Hb varies a lot (anaemia, altitude).",
+   "decisione": "First version = diagnostic check of the combined product; the data do not identify stroke volume and extraction separately, so do not estimate extraction alone or change the main VO₂max. Keep the node open until the Fick branch is independently validated.",
+   "numeri": [
+    "Hb (5/50/95%)",
+    "Hb effect at equal mass and sex",
+    "maximal O₂ pulse",
+    "stroke volume × extraction"
+   ]
+  },
+  "C": {
+   "titolo": "C · Power curve and training"
+  },
+  "C1": {
+   "titolo": "W′ from the population",
+   "risultato": "Hard to predict: R² 0,12 (372 GoldenCheetah cyclists, men only)."
+  },
+  "C2": {
+   "titolo": "Fatigue from the user's records",
+   "risultato": "With ≥ 2 records between 10 s and 20 min, W′ and the decline beyond 30 min are estimated from the records (threshold fixed). Verified in the page (tests 62/62).",
+   "perche": "The cyclist's records contain their fatigue: using them is better than the population.",
+   "confuta": "Fitted curve far from the records by more than a few %."
+  },
+  "C3": {
+   "titolo": "More training hours → more power",
+   "risultato": "Within the same cyclist, doubling the hours: 20 min +0,33 W/kg (0,26–0,41). Association, not experiment; a moderate confounder would cancel it.",
+   "perche": "Tell how much is gained by training more.",
+   "confuta": "Effect cancelled by a plausible confounder (happens at 0,2 SD: weak)."
+  },
+  "D": {
+   "titolo": "D · Body: muscle mass, fat, sex"
+  },
+  "D1": {
+   "titolo": "Muscle mass from mass, height, sex and age",
+   "risultato": "Lee 2000 (MRI): ±2,8 kg; with girths and skinfolds ±2,2 kg. It does not see athletes' extra muscle (sprinters underestimated).",
+   "perche": "Leg muscle mass gives the force: needed for the sprint and the curve.",
+   "confuta": "Error on the studies' sprint no better than with body mass alone."
+  },
+  "D2": {
+   "titolo": "% body fat from BMI",
+   "risultato": "Deurenberg 1991: fat% = 1,20·BMI + 0,23·age − 10,8·sex − 5,4 (±4,1 points).",
+   "perche": "Fat separates lean mass from total mass (Jean)."
+  },
+  "D3": {
+   "titolo": "Lean leg volume and power",
+   "risultato": "In the studies power follows lean leg volume (r 0,53–0,92); per litre men and women are equal (136 against 131 W/L).",
+   "perche": "It justifies using lean leg volume instead of circumference."
+  },
+  "D4": {
+   "titolo": "Sex and % body fat in the page",
+   "risultato": "To be added to the inputs (fat optional: Deurenberg if missing). GoldenCheetah percentiles are men only: to be stated for women.",
+   "perche": "Sex and fat change muscle mass and its distribution (Jean)."
+  },
+  "A12": {
+   "titolo": "Crank length (submaximal power)",
+   "perche": "Jean's hypothesis: the crank shifts joint angles and pedal speed, so it is tied to cadence; it is chosen right after saddle height.",
+   "risultato": "V1 passed: knee peak flexion +1,55° per 5 mm. V2 REFUTED in size: from 150 to 190 mm at 90 rpm the hip share of positive work rises 7,6 points (20,6 → 28,2%), knee −3,6, ankle −3,9; same direction as the Barratt 2016 trend but there the effect is small (R² 2%). V3 passed: cost −0,0% / +0,7% at −5 / +5 mm; flat curve with its minimum near 170 mm. V4 NOT DECISIVE: pedal speed and cadence explain the cost equally (R² 0,922 vs 0,921). Observation not fixed beforehand: minimum-cost cadence 108 / 98 / 90 rpm at 145 / 170 / 195 mm, pedal speed 1,63 → 1,84 m/s (as in the sprint of Martin and Spirduso 2001). Fibres at 1,09 l0 and 7% of maximum speed. Check: hip + knee + ankle = 120,0 W.",
+   "confuta": "V1 outside 0,9–3,4° per 5 mm; V2 a joint share changes more than 5 points; V3 cost ±5 mm beyond 5%; V4 cadence explains better than pedal speed or crank adds ≥ 0,05 of R².",
+   "decisione": "Bike fit: 165–177,5 mm changes the cost by less than 1% (as in the studies). Not yet usable: the hip share with cranks far from average (overestimated). Causes to check, not to tune: fixed pelvis (Reynolds 2025), fatigue criterion, non-identical phase comparison. V4 to redo with true oxygen uptake (phase 3)."
+  },
+  "A12b": {
+   "titolo": "Progressive adaptation ankle → knee → hip (Jean's hypothesis)",
+   "perche": "Jean: the body adapts first with the ankle, then knee, then hip; large muscles should work in their optimal range and the small ankle muscles compensate.",
+   "risultato": "P1 passed but not for the expected reason (large muscles change working length less than ankle muscles also with the A12 ankle). P2 REFUTED: with a free ankle the model changes the foot movement in jumps (ankle excursion 34,5–36,5° up to 170 mm, then 31,6 and 28,8°), while data show an almost fixed ankle. P3 REFUTED: hip share still changes 8,3 points. The volume-weighted cost moves work to the small muscles (ankle 30–35% of positive work): the opposite of the idea.",
+   "decisione": "Not adopted: the ankle stays as in A12. Refuted is the way our cost translates Jean's idea, not the idea itself; next possible test: a cost including distance from optimal length weighted by mass, with a card fixed beforehand."
+  },
+  "A7": {
+   "titolo": "Predictive musculoskeletal model for bike fitting (in development)",
+   "perche": "Bike fitting based on a musculoskeletal model (OpenSim Moco) scaled to the body: in development. Method and results are confidential until published."
+  }
+ }
+}
